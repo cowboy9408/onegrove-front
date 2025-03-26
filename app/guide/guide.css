@@ -1,0 +1,70 @@
+table.table-guide {
+    width: 100%;
+    border-collapse: none;
+    border-top: 1px solid #999;
+
+    th,
+    td {
+        padding: 16px;
+        border-bottom: 1px solid #e1e1e1;
+        text-align: left;
+    }
+    th {
+        font-size: 14px;
+    }
+
+    thead th {
+        font-weight: 700;
+    }
+
+    tbody th {
+        font-weight: 500;
+    }
+}
+
+ul.table-guide {
+    width: 100%;
+    border-top: 1px solid #999;
+
+    dl {
+        @apply grid grid-cols-3 border-b border-themeGrayE1;
+
+        dt,
+        dd {
+            @apply col-span-1 p-4 text-left;
+        }
+        dt {
+            font-size: 14px;
+            font-weight: 500;
+        }
+    }
+
+    .thead {
+        @apply hidden md:block;
+        dt,
+        dd {
+            font-size: 14px;
+            font-weight: 700;
+        }
+    }
+
+    .tbody {
+        dl {
+            @apply grid grid-cols-2 md:grid-cols-3;
+            dt {
+                @apply col-span-2 md:col-span-1 flex items-center border-b-0 md:border-b font-bold md:font-medium;
+                &::before {
+                    content: '•';
+                    @apply inline md:hidden mr-1 text-themeGray9;
+                }
+            }
+            dd {
+                @apply col-span-1;
+            }
+        }
+    }
+
+    .button-basic {
+        max-width: 100%;
+    }
+}

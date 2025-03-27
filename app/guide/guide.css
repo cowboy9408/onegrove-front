@@ -10,6 +10,14 @@ table.table-guide td {
   border-bottom: 1px solid #e1e1e1;
   text-align: left;
 }
+table.table-guide th .extag,
+table.table-guide td .extag {
+  background: #e6e2e1;
+  padding: 5px;
+  border-radius: 4px;
+  width: fit-content;
+  color: #970202;
+}
 table.table-guide th {
   font-size: 14px;
 }
@@ -60,6 +68,11 @@ ul.table-guide .button-basic {
   max-width: 100%;
 }
 
+.tab-content {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
 .tab-content .inactive {
   display: none;
 }
@@ -98,10 +111,6 @@ ul.table-guide .button-basic {
   .tab-wrap .tab-menu-area [class*=mo] {
     display: block;
   }
-}
-
-h2 {
-  font-size: 60px;
 }
 
 /*# sourceMappingURL=guide.css.map */

@@ -9,10 +9,12 @@ module.exports = {
   theme: {
     extend: {
       spacing: {
+        //추후 수정 가능
         headerHeight: "88px",
         headerHeightMo: "56px",
       },
       backgroundImage: {
+        //추후 수정 가능
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
@@ -36,11 +38,12 @@ module.exports = {
         h3: "var(--font-size-h3)",
         title1: "var(--font-size-title1)",
         title2: "var(--font-size-title2)",
+        title3: "var(--font-size-title3)",
         body1: "var(--font-size-body1)",
         body2: "var(--font-size-body2)",
         body3: "var(--font-size-body3)",
-        subtext: "var(--font-size-subtext)",
-        button: "var(--font-size-button)",
+        body4: "var(--font-size-body4)",
+        body5: "var(--font-size-body5)",
       },
       lineHeight: {
         h1: "var(--line-height-h1)",
@@ -48,11 +51,12 @@ module.exports = {
         h3: "var(--line-height-h3)",
         title1: "var(--line-height-title1)",
         title2: "var(--line-height-title2)",
+        title3: "var(--line-height-title3)",
         body1: "var(--line-height-body1)",
         body2: "var(--line-height-body2)",
         body3: "var(--line-height-body3)",
-        subtext: "var(--line-height-subtext)",
-        button: "var(--line-height-button)",
+        body4: "var(--line-height-body3)",
+        body5: "var(--line-height-body5)",
       },
       letterSpacing: {
         h1: "var(--letter-spacing-h1)",
@@ -60,14 +64,16 @@ module.exports = {
         h3: "var(--letter-spacing-h3)",
         title1: "var(--letter-spacing-title1)",
         title2: "var(--letter-spacing-title2)",
+        title3: "var(--letter-spacing-title3)",
         body1: "var(--letter-spacing-body1)",
         body2: "var(--letter-spacing-body2)",
         body3: "var(--letter-spacing-body3)",
-        subtext: "var(--letter-spacing-subtext)",
-        button: "var(--letter-spacing-button)",
+        body4: "var(--letter-spacing-body4)",
+        body5: "var(--letter-spacing-body5)",
       },
     },
     screens: {
+      //모바일 디자인 나온 후 추후 수정 가능
       sm: "640px",
       // => @media (min-width: 640px) { ... }
       md: "768px",
@@ -82,7 +88,7 @@ module.exports = {
       // => @media (min-width: 1920px) { ... }
     },
     fontFamily: {
-      inter: "Inter",
+      pretendard: "$font",
     },
   },
   plugins: [],

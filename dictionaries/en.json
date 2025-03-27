@@ -1,0 +1,20 @@
+{
+  "mainPage": {
+    "title": "Welcome to the Main Page",
+    "description": "Welcome!"
+  },
+  "header": {
+    "logo": "logo",
+    "menu": {
+      "about": "about",
+      "login": "login"
+    }
+  },
+  "footer": {
+    "logo": "One grove",
+    "menu": {
+      "about": "about",
+      "contact": "contact"
+    }
+  }
+}

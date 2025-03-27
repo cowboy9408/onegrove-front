@@ -1,6 +1,8 @@
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
+  const t = useTranslations();
   return (
     <footer
       style={{
@@ -15,13 +17,13 @@ export default function Footer() {
       <div>
         <div>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <h3>원그로브</h3>
+            <h3>{t("footer.logo")}</h3>
             <ul style={{ listStyle: "none" }}>
               <li>
-                <Link href="/about">소개</Link>
+                <Link href="/about">{t("footer.menu.about")}</Link>
               </li>
               <li>
-                <Link href="/contact">문의하기</Link>
+                <Link href="/contact">{t("footer.menu.contact")}</Link>
               </li>
             </ul>
           </div>

@@ -1,0 +1,193 @@
+import Link from "next/link";
+
+const pathList = [
+  {
+    title: "Main",
+    url: "/",
+    etc: "-",
+    id: "pc_ma_00",
+    bg: true,
+  },
+  {
+    title: "What's On",
+    url: "/",
+    etc: "-",
+    id: "",
+    bg: true,
+  },
+  {
+    title: "Event & Promotion",
+    url: "/",
+    etc: "-",
+    id: "pc_ev_01_00",
+  },
+  {
+    title: "Stories of One Grove",
+    url: "/",
+    etc: "-",
+    id: "pc_st_02_00",
+  },
+  {
+    title: "Neighborhood",
+    url: "/",
+    etc: "-",
+    id: "pc_ne_03_00",
+  },
+  {
+    title: "Press & Media",
+    url: "/",
+    etc: "-",
+    id: "pc_pm_04_00",
+  },
+  {
+    title: "Lifestyle",
+    url: "/",
+    etc: "-",
+    id: "pc_br_01_00",
+    bg: true,
+  },
+
+  {
+    title: "Work",
+    url: "/",
+    etc: "-",
+    id: "",
+    bg: true,
+  },
+  {
+    title: "Life in One Grove",
+    url: "/",
+    etc: "-",
+    id: "pc_li_01_00",
+  },
+  {
+    title: "Guest Services/회원가입 및 로그인",
+    url: "/",
+    etc: "-",
+    id: "pc_gu_02_00_00",
+  },
+  {
+    title: "Guest Services /방문객 등록",
+    url: "/",
+    etc: "-",
+    id: "pc_gu_02_01_00",
+  },
+  {
+    title: "Guest Services/어메니티 회의실 예약",
+    url: "/",
+    etc: "-",
+    id: "pc_gu_02_02_00",
+  },
+  {
+    title: "Guest Services/FAQ",
+    url: "/",
+    etc: "-",
+    id: "pc_gu_02_03_00",
+  },
+  {
+    title: "Leasing",
+    url: "/",
+    etc: "-",
+    id: "pc_le_02_04",
+  },
+  {
+    title: "About",
+    url: "/",
+    etc: "-",
+    id: "",
+    bg: true,
+  },
+  {
+    title: "Building of One Grove",
+    url: "/",
+    etc: "-",
+    id: "pc_bu_01_00",
+  },
+  {
+    title: "FAQ",
+    url: "/",
+    etc: "-",
+    id: "pc_fa_02_00",
+  },
+  {
+    title: "Getting Here",
+    url: "/",
+    etc: "-",
+    id: "pc_ge_03_00",
+  },
+  {
+    title: "Contact Us",
+    url: "/",
+    etc: "-",
+    id: "pc_co_04_00",
+  },
+];
+
+export default function PageList() {
+  return (
+    <div className="flex flex-col md:flex-row md:overflow-hidden bg-white">
+      <div className="w-full overflow-x-auto">
+        <table className="w-full table-fixed text-nowrap">
+          <caption>원그로브 화면 목록</caption>
+          <thead>
+            <tr className={`border-t border-themeGrey text-center`}>
+              <th
+                scope="col"
+                className="py-[15px] px-[10px] border-r border-themeGrey bg-themeGrayF2 text-[16px] font-bold"
+              >
+                page name
+              </th>
+              <th
+                scope="col"
+                className="py-[16px] px-[10px]  border-r border-themeGrey bg-themeGrayF2 text-[16px] font-bold"
+              >
+                page url
+              </th>
+              <th
+                scope="col"
+                className="py-[16px] px-[10px] border-r border-themeGrey bg-themeGrayF2 text-[16px] font-bold"
+              >
+                page id
+              </th>
+              <th
+                scope="col"
+                className="py-[16px] px-[10px] bg-themeGrayF2 text-[16px] font-bold"
+              >
+                etc
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {pathList.map((item, idx) => (
+              <tr
+                className={`border-y border-themeGrey ${item.bg && "bg-themeWhite text-bold "}`}
+                key={idx}
+              >
+                <td
+                  className={`py-[10px]  ${item.bg ? "px-[20px] font-bold" : "px-[40px]"}  border-r border-themeGrey text-[14px] whitespace-break-spaces `}
+                >
+                  {item.title}
+                </td>
+                <td className="py-[10px] px-[20px] border-r border-themeGrey text-[14px]">
+                  <Link
+                    href={item.url}
+                    className=" hover:text-themeGreen whitespace-break-spaces break-all underline underline-offset-3 "
+                    target="_blank"
+                  >
+                    {item.url}
+                  </Link>
+                </td>
+                <td className="py-[10px] px-[20px] text-[14px] whitespace-break-spaces border-r border-themeGrey">
+                  {item.id}
+                </td>
+                <td className="py-[10px] px-[20px] text-[14px] whitespace-break-spaces">
+                  {item.etc}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

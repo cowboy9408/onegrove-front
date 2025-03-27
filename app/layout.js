@@ -1,5 +1,5 @@
 import "./globals.css";
-
+import "../style/common.scss";
 export const metadata = {
   title: "One Grove",
   description: "One Grove 프론트 페이지",

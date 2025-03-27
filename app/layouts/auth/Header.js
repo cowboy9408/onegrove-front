@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuthStore } from "@/app/store/auth";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useRouter } from "next/navigation";
 
 export default function Header() {

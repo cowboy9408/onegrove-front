@@ -127,7 +127,7 @@ export default function PageList() {
   return (
     <div className="flex flex-col md:flex-row md:overflow-hidden bg-white">
       <div className="w-full overflow-x-auto">
-        <table className="w-full table-fixed text-nowrap">
+        <table className="w-full table-fixed text-nowrap table-guide">
           <caption>원그로브 화면 목록</caption>
           <thead>
             <tr className={`border-t border-themeGrey text-center`}>

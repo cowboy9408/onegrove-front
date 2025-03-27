@@ -2,10 +2,12 @@
 
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { useAuthStore } from "@/app/store/auth";
-import Link from "next/link";
+import { Link } from "@/i18n/routing"
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function Header() {
+  const t = useTranslations();
   const accessToken = useAuthStore((state) => state.accessToken);
   const [user, setUser] = useState(null);
 
@@ -28,7 +30,7 @@ export default function Header() {
         }}
       >
         <div>
-          <Link href="/">Logo</Link>
+          <Link href="/">{t("header.logo")}</Link>
         </div>
         <div
           style={{
@@ -37,14 +39,14 @@ export default function Header() {
             gap: "10px",
           }}
         >
-          <Link href="/about">소개</Link>
+          <Link href="/about">{t("header.menu.about")}</Link>
           {user ? (
             <>
               <Link href="/dashboard">관리</Link>
               <span>{user.email}</span>
             </>
           ) : (
-            <Link href="/login">로그인</Link>
+            <Link href="/login">{t("header.menu.login")}</Link>
           )}
         </div>
       </nav>

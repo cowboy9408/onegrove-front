@@ -168,7 +168,7 @@ a {
 
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, Roboto, "Noto Sans KR", "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-  font-size: 16;
+  font-size: 16px;
   --font-size-h1: 5rem;
   --line-height-h1: 150%;
   --letter-spacing-h1: 0;
@@ -203,6 +203,17 @@ a {
   --line-height-body5: 150%;
   --letter-spacing-body5: 0;
   --font-word-break: "";
+  --themeWhite: #e6e2e1;
+  --themeBlack: #3c3a34;
+  --themeGrey: #9b9691;
+  --themeLGrey: #d2cdc7;
+  --themeGray82: #828282;
+  --themeGrayCC: #ccc;
+  --themeDarkGreen: #1f2823;
+  --themeRed: #f01717;
+  --themeBlue: #004eff;
+  --white: #fff;
+  --black: #111111;
 }
 
 .h1,

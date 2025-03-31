@@ -241,18 +241,21 @@ h3 {
   font-size: var(--font-size-title1);
   line-height: var(--line-height-title1);
   letter-spacing: var(--letter-spacing-title1);
+  font-weight: 700;
 }
 
 .title2 {
   font-size: var(--font-size-title2);
   line-height: var(--line-height-title2);
   letter-spacing: var(--letter-spacing-title2);
+  font-weight: 700;
 }
 
 .title3 {
   font-size: var(--font-size-title3);
   line-height: var(--line-height-title3);
   letter-spacing: var(--letter-spacing-title3);
+  font-weight: 700;
 }
 
 .body1 {

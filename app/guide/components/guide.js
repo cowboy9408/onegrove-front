@@ -1,4 +1,5 @@
 import KeyVisual from "@/app/components/common/KeyVisual/page";
+import Pagination from "@/app/components/common/Pagination/page";
 
 const guideData = {
   img: {
@@ -20,6 +21,12 @@ export default function Guide() {
             <dd>
               <KeyVisual data={guideData} />
             </dd>
+            <dt className="h3">Pagination</dt>
+            <dd>
+              <Pagination />
+            </dd>
+            <dt className="h3">Pc : 4열 list / Mo:</dt>
+            <dd></dd>
           </dl>
         </div>
       </div>

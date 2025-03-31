@@ -1,0 +1,7 @@
+.pagination {
+  button:not(:disabled):hover {
+    svg {
+      path {stroke: var(--mainColor);}
+    }
+  }
+}

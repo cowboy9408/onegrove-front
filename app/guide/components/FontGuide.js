@@ -4,7 +4,7 @@ export default function FontGuide() {
       <div className="flex w-full">
         <div className="flex-1">
           <p className="body1"></p>
-          <table className={"table-guide"}>
+          <table className="table-guide">
             <thead>
               <tr>
                 <th>Tag / class</th>

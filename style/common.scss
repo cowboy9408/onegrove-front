@@ -4,7 +4,7 @@
 //디자인 가이드가 수정 중이라 추후 수정 가능
 :root {
   font-family: $font;
-  font-size: $default-font-size;
+  font-size: $default-font-size + px;
 
   --font-size-h1: 5rem;
   --line-height-h1: 150%;
@@ -51,6 +51,18 @@
   --letter-spacing-body5: 0;
 
   --font-word-break: "";
+
+  --themeWhite: #e6e2e1;
+  --themeBlack: #3c3a34;
+  --themeGrey: #9b9691;
+  --themeLGrey: #d2cdc7;
+  --themeGray82: #828282;
+  --themeGrayCC: #ccc;
+  --themeDarkGreen: #1f2823;
+  --themeRed: #f01717;
+  --themeBlue: #004eff;
+  --white: #fff;
+  --black: #111111;
 }
 
 // basic font class

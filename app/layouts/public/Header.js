@@ -1,5 +1,5 @@
 "use client";
-
+import Image from 'next/image'
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { useAuthStore } from "@/app/store/auth";
 import { Link } from "@/i18n/routing"
@@ -19,19 +19,17 @@ export default function Header() {
   }, [accessToken]);
 
   return (
-    <header style={{ height: "36px", borderBottom: "1px solid green" }}>
+    <header className="h-[120px]">
       <nav
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          margin: "0px 20px",
-          height: "100%",
-        }}
+        className="flex justify-between my-[30px] mx-[100px]"
       >
-        <div>
-          <Link href="/">{t("header.logo")}</Link>
-        </div>
+        <ul className="flex leading-[60px] gap-[64px] items-center">
+          <li><Link href="/"><Image src="/images/logo_black.svg" width={119} height={60} alt={'logo'} /></Link></li>
+          <li><Link href="/">{t("header.menu.whatson")}</Link></li>
+          <li><Link href="/">{t("header.menu.lifestyle")}</Link></li>
+          <li><Link href="/">{t("header.menu.work")}</Link></li>
+          <li><Link href="/">{t("header.menu.about")}</Link></li>
+        </ul>
         <div
           style={{
             display: "flex",

@@ -6,7 +6,10 @@
   "header": {
     "logo": "로고",
     "menu": {
-      "about": "소개",
+      "whatson": "What’s On",
+      "lifestyle": "Lifestyle",
+      "work": "Work",
+      "about": "About",
       "login": "로그인"
     }
   },

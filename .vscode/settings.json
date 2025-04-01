@@ -1,5 +1,12 @@
 {
   "i18n-ally.localesPaths": [
-    "i18n"
-  ]
+    "dictionaries"
+  ],
+  "emmet.includeLanguages": { 
+    "javascript": "javascriptreact"
+  },
+  "emmet.syntaxProfiles": {
+    "javascript": "jsx"
+  },
+  "i18n-ally.keystyle": "nested",
 }

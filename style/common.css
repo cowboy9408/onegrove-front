@@ -1,16 +1,16 @@
 @import "pretendard/dist/web/static/pretendard.css";
 @font-face {
   font-family: "ChapRegular";
-  src: url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot");
-  src: url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot?#iefix") format("embedded-opentype"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff") format("woff"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff2") format("woff2"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.ttf") format("truetype"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.svg#Chap-Regular") format("svg");
+  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot");
+  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot?#iefix") format("embedded-opentype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff") format("woff"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff2") format("woff2"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.ttf") format("truetype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.svg#Chap-Regular") format("svg");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "ChapRegular";
-  src: url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot");
-  src: url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot?#iefix") format("embedded-opentype"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff") format("woff"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff2") format("woff2"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.ttf") format("truetype"), url("/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.svg#Chap-Regular") format("svg");
+  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot");
+  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot?#iefix") format("embedded-opentype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff") format("woff"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff2") format("woff2"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.ttf") format("truetype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.svg#Chap-Regular") format("svg");
   font-weight: normal;
   font-style: normal;
   font-display: swap;

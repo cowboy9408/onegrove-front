@@ -88,7 +88,7 @@ module.exports = {
       // => @media (min-width: 1920px) { ... }
     },
     fontFamily: {
-      pretendard: "$font",
+      chap: "ChapRegular",
     },
   },
   plugins: [],

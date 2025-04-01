@@ -3,7 +3,6 @@ export default function FontGuide() {
     <>
       <div className="flex w-full">
         <div className="flex-1">
-          <p className="body1"></p>
           <table className="table-guide">
             <thead>
               <tr>
@@ -12,6 +11,14 @@ export default function FontGuide() {
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td>
+                  <span className="extag">.font-chap</span>
+                </td>
+                <td>
+                  <span className="font-chap">ChapRegular</span>
+                </td>
+              </tr>
               <tr>
                 <td>
                   <p className="extag">.body1</p>

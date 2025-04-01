@@ -15,7 +15,7 @@ export default function ListCol4({ data }) {
               width={400}
               height={476}
             />
-            <div className="title3 lg:mt-8">{item.title}</div>
+            <div className="title3 text-themeBlack lg:mt-8">{item.title}</div>
           </Link>
         );
       })}

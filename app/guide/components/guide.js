@@ -36,25 +36,23 @@ const guideData = {
 export default function Guide() {
   return (
     <>
-      <div className="flex w-full">
-        <div className="flex-1">
-          <dl>
-            <dt className="body1">key Visual</dt>
-            <dd className="mt-2">
-              <KeyVisual data={guideData} />
-            </dd>
+      <div className="flex-1">
+        <dl>
+          <dt className="body1">key Visual</dt>
+          <dd className="mt-2">
+            <KeyVisual data={guideData} />
+          </dd>
 
-            <dt className="body1 mt-10">Pc : 4열 list / Mo:</dt>
-            <dd className="mt-2">
-              <ListCol4 data={guideData.list} />
-            </dd>
+          <dt className="body1 mt-10">Pc : 4열 list / Mo:</dt>
+          <dd className="mt-2">
+            <ListCol4 data={guideData.list} />
+          </dd>
 
-            <dt className="body1 mt-10">Pagination</dt>
-            <dd className="mt-2">
-              <Pagination />
-            </dd>
-          </dl>
-        </div>
+          <dt className="body1 mt-10">Pagination</dt>
+          <dd className="mt-2">
+            <Pagination />
+          </dd>
+        </dl>
       </div>
     </>
   );

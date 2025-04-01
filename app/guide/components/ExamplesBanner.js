@@ -2,6 +2,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/page";
 import Pagination from "@/app/components/common/Pagination/page";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BigBanner from "@/app/components/common/BigBanner/page";
+import LineBanner from "@/app/components/common/lineBanner/page";
 
 const guideData = {
   banner: {
@@ -19,10 +20,9 @@ const guideData = {
 export default function Banner() {
   return (
     <>
-      <div className="flex w-full">
-        <div className="">
-          <BigBanner data={guideData.banner} />
-        </div>
+      <div className="">
+        <BigBanner data={guideData.banner} />
+        <LineBanner data={guideData.banner} />
       </div>
     </>
   );

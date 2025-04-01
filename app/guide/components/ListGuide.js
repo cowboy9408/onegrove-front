@@ -12,18 +12,16 @@ const guideData = {
 export default function ListGuide() {
   return (
     <>
-      <div className="flex w-full">
-        <div className="flex-1">
-          <p className="body1"></p>
-          <dl>
-            <dt className="h3">Pagination</dt>
-            <dd>
-              <Pagination pageable currentPageNo="1" color={"white"} />
-            </dd>
-            <dt className="h3">Pc : 4열 list / Mo: 디자인 시안 미정 </dt>
-            <dd></dd>
-          </dl>
-        </div>
+      <div className="flex-1">
+        <p className="body1"></p>
+        <dl>
+          <dt className="h3">Pagination</dt>
+          <dd>
+            <Pagination pageable currentPageNo="1" color={"white"} />
+          </dd>
+          <dt className="h3">Pc : 4열 list / Mo: 디자인 시안 미정 </dt>
+          <dd></dd>
+        </dl>
       </div>
     </>
   );

@@ -231,6 +231,7 @@ a {
   --themeBlue: #004eff;
   --white: #fff;
   --black: #111111;
+  --chap: $chap;
 }
 
 .h1,
@@ -317,6 +318,39 @@ h3 {
   font-size: 25px;
   font-weight: 600;
   line-height: 130%;
+}
+
+.line-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 190px;
+}
+.line-banner .img-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+.line-banner .img-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.line-banner .desc-area .title {
+  font-family: var(--chap);
+  font-size: 36px;
+  line-height: 150%;
+  color: var(--white);
+}
+.line-banner .desc-area .desc {
+  font-size: 26px;
+  line-height: 150%;
+  color: var(--white);
 }
 
 /*# sourceMappingURL=common.css.map */

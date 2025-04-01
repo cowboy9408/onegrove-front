@@ -10,14 +10,65 @@
       "lifestyle": "Lifestyle",
       "work": "Work",
       "about": "About",
-      "login": "login"
+      "leasing": "Leasing",
+      "guestservice": "Guest Services",
+      "login": "로그인"
     }
   },
   "footer": {
-    "logo": "One grove",
+    "logo": "One Grove",
+    "contact": {
+      "address": {
+        "title": "ADDRESS",
+        "detail": "서울 강서구 공항대로 165"
+      },
+      "tel": {
+        "title": "TEL",
+        "detail": "02-1234-5678"
+      }
+    },
+    "etcmenu": {
+      "sitemap": "사이트맵",
+      "floor": "층별안내",
+      "map": "오시는 길",
+      "service": "고객서비스"
+    },
     "menu": {
-      "about": "about",
-      "contact": "contact"
+      "whatson": {
+        "title": "What’s On",
+        "event": "Event & Promotion",
+        "stories": "Stories of One Grove",
+        "neighborhood": "Neighborhood",
+        "press": "Press & Media"
+      },
+      "lifestyle": {
+        "title": "Lifestyle",
+        "all": "All",
+        "shop": "Shop",
+        "eat": "Eat & Drink",
+        "wellness": "Wellness",
+        "culture": "Culture"
+      },
+      "work": {
+        "title": "Work",
+        "lifein": "Life in One Grove",
+        "guest": "Guest Services",
+        "leasing": "Leasing"
+      },
+      "about": {
+        "title": "About",
+        "faq": "FAQ",
+        "gettinghere": "Getting Here",
+        "contact": "Contact Us"
+      },
+      "leasing": "Leasing",
+      "contact": "문의하기"
+    },
+    "utilmenu": {
+      "terms": "이용약관",
+      "privacy": "개인정보처리방침",
+      "videoterms": "영상정보처리기기 운영관리 방침",
+      "copyright": "COPYRIGHT © ONE GROVE. ALL RIGHTS RESERVED."
     }
   }
 }

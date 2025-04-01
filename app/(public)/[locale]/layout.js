@@ -22,7 +22,7 @@ export default async function RootLayout({
     <div>
       <NextIntlClientProvider messages={messages}>
         <Header />
-        <main>{children}</main>
+        <main className="pt-[120px] min-h-[calc(100vh-320px)]">{children}</main>
         <Footer />
       </NextIntlClientProvider>
     </div>

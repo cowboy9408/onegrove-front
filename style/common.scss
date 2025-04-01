@@ -51,6 +51,8 @@
   --line-height-body5: 150%;
   --letter-spacing-body5: 0;
 
+  --letter-spacing-chap64: -0.08rem;
+
   --font-word-break: "";
 
   --themeWhite: #e6e2e1;
@@ -137,4 +139,21 @@ h3 {
   font-size: var(--font-size-body5);
   line-height: var(--line-height-body5);
   letter-spacing: var(--letter-spacing-body5);
+}
+
+.button-basic {
+  padding: 18px 28px;
+  border-radius: 4px;
+  height: 68px;
+
+  &.bg-themeBlack {
+    .txt {
+      color: var(--white);
+    }
+  }
+  .txt {
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 130%;
+  }
 }

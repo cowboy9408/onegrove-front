@@ -2,16 +2,17 @@
 table.table-guide {
   width: 100%;
   border-collapse: none;
-  border-top: 1px solid #999;
+  border-top: 1px solid #ccc;
 }
 table.table-guide th,
 table.table-guide td {
   padding: 16px;
-  border-bottom: 1px solid #e1e1e1;
+  border-bottom: 1px solid #ccc;
   text-align: left;
+  color: #1f2823;
 }
 table.table-guide th {
-  font-size: 14px;
+  font-size: 16px;
 }
 table.table-guide thead th {
   font-weight: 700;
@@ -22,10 +23,10 @@ table.table-guide tbody th {
 
 ul.table-guide {
   width: 100%;
-  border-top: 1px solid #999;
+  border-top: 1px solid #ccc;
 }
 ul.table-guide dl {
-  @apply grid grid-cols-3 border-b border-themeGrey;
+  @apply grid grid-cols-3 border-b;
 }
 ul.table-guide dl dt,
 ul.table-guide dl dd {
@@ -60,26 +61,16 @@ ul.table-guide .button-basic {
   max-width: 100%;
 }
 
-.tab-content {
-  width: 100%;
-  padding: 20px;
-  box-sizing: border-box;
-}
-.tab-content .inactive {
-  display: none;
-}
-.tab-content.active {
-  display: block;
-}
-
 .tab-wrap {
   display: flex;
-  position: sticky;
-  top: 0;
-  left: auto;
 }
 .tab-wrap .tab-menu-area {
   flex: 0 0 250px;
+  height: fit-content;
+  position: sticky;
+  top: 0;
+  left: 0;
+  padding: 20px;
 }
 .tab-wrap .tab-menu-area .tab-pc .tab-button {
   display: flex;
@@ -104,13 +95,29 @@ ul.table-guide .button-basic {
     display: block;
   }
 }
+.tab-wrap .tab-content {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.tab-wrap .tab-content .inactive {
+  display: none;
+}
+.tab-wrap .tab-content.active {
+  display: block;
+}
+.tab-wrap .tab-content .key-visual {
+  z-index: 10;
+}
 
 .extag {
-  background: #e6e2e1;
+  width: fit-content;
   padding: 5px;
   border-radius: 4px;
-  width: fit-content;
-  color: #970202;
+  border: 1px solid #111;
+  color: #111;
+  font-weight: bold;
+  font-size: 14px;
 }
 
 /*# sourceMappingURL=guide.css.map */

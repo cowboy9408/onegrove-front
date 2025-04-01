@@ -70,9 +70,11 @@ export default function FontGuide() {
               <tr>
                 <td>
                   <p className="extag">&#x3C;h2&#x3E;&#x3C;/h2&#x3E; / .h2</p>
+                  <p className="extag mt-11">.font-chap .tracking-chap64</p>
                 </td>
                 <td>
                   <h2>64 / 0% / 150%</h2>
+                  <h2 className="font-chap tracking-chap64">64 / 0% / 150%</h2>
                 </td>
               </tr>
               <tr>

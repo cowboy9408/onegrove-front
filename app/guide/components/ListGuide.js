@@ -20,7 +20,7 @@ export default function ListGuide() {
             <dd>
               <Pagination pageable currentPageNo="1" color={"white"} />
             </dd>
-            <dt className="h3">Pc : 4열 list / Mo: </dt>
+            <dt className="h3">Pc : 4열 list / Mo: 디자인 시안 미정 </dt>
             <dd></dd>
           </dl>
         </div>

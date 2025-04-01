@@ -109,7 +109,6 @@ video {
   margin: 0;
   padding: 0;
   line-height: 1.5;
-  letter-spacing: -0.04em;
   vertical-align: baseline;
   box-sizing: border-box;
   font-family: Pretendard, ChapRegular, sans-serif;
@@ -219,6 +218,7 @@ a {
   --font-size-body5: 1em;
   --line-height-body5: 150%;
   --letter-spacing-body5: 0;
+  --letter-spacing-chap64: -0.08rem;
   --font-word-break: "";
   --themeWhite: #e6e2e1;
   --themeBlack: #3c3a34;
@@ -303,6 +303,20 @@ h3 {
   font-size: var(--font-size-body5);
   line-height: var(--line-height-body5);
   letter-spacing: var(--letter-spacing-body5);
+}
+
+.button-basic {
+  padding: 18px 28px;
+  border-radius: 4px;
+  height: 68px;
+}
+.button-basic.bg-themeBlack .txt {
+  color: var(--white);
+}
+.button-basic .txt {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 130%;
 }
 
 /*# sourceMappingURL=common.css.map */

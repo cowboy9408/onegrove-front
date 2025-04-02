@@ -1,5 +1,4 @@
-import KeyVisual from "@/app/components/common/KeyVisual/page";
-import Pagination from "@/app/components/common/Pagination/page";
+import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 
 const guideData = {
@@ -49,9 +48,7 @@ export default function Guide() {
           </dd>
 
           <dt className="body1 mt-10">Pagination</dt>
-          <dd className="mt-2">
-            <Pagination />
-          </dd>
+          <dd className="mt-2"></dd>
         </dl>
       </div>
     </>

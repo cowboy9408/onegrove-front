@@ -2,8 +2,6 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export default function Tab({ tabData }) {
-
-  
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();

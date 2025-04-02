@@ -1,6 +1,3 @@
-import KeyVisual from "@/app/components/common/KeyVisual/page";
-import Pagination from "@/app/components/common/Pagination/page";
-import ListCol4 from "@/app/components/common/ListCol4/page";
 import BigBanner from "@/app/components/common/BigBanner/page";
 import LineBanner from "@/app/components/common/lineBanner/page";
 

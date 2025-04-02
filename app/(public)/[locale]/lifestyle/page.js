@@ -1,4 +1,4 @@
-import KeyVisual from "@/app/components/common/KeyVisual/page";
+import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BigBanner from "@/app/components/common/BigBanner/page";
 

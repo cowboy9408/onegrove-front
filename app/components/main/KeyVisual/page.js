@@ -84,21 +84,21 @@ export default function KeyVisual({ data }) {
       <div className="key-visual">
         <h1>
           <ul className="flex flex-row items-center">
-            <li className="box mr-[16px]"><Image src={'/images/main/img_visual_logo1.svg'} alt={data.img.title || ""} width={57} height={59} /></li>
-            <li className="box mr-[22px]"><Image src={'/images/main/img_visual_logo2.svg'} alt={data.img.title || ""} width={47} height={59} /></li>
-            <li className="box mr-[16px]"><Image src={'/images/main/img_visual_logo3.svg'} alt={data.img.title || ""} width={33} height={59} /></li>
+            <li className="box mr-[16px]"><Image src={'/images/main/img_visual_logo1.svg'} alt={data?.img?.title || ""} width={57} height={59} /></li>
+            <li className="box mr-[22px]"><Image src={'/images/main/img_visual_logo2.svg'} alt={data?.img?.title || ""} width={47} height={59} /></li>
+            <li className="box mr-[16px]"><Image src={'/images/main/img_visual_logo3.svg'} alt={data?.img?.title || ""} width={33} height={59} /></li>
             <li className="box min-w-[22px]"></li>
-            <li className="box mr-[20px]"><Image src={'/images/main/img_visual_logo4.svg'} alt={data.img.title || ""} width={51} height={59} /></li>
-            <li className="box mr-[10px]"><Image src={'/images/main/img_visual_logo5.svg'} alt={data.img.title || ""} width={43} height={59} /></li>
-            <li className="box mr-[9px]"><Image src={'/images/main/img_visual_logo6.svg'} alt={data.img.title || ""} width={57} height={59} /></li>
-            <li className="box mr-[15px]"><Image src={'/images/main/img_visual_logo7.svg'} alt={data.img.title || ""} width={52} height={59} /></li>
-            <li><Image src={'/images/main/img_visual_logo8.svg'} alt={data.img.title || ""} width={33} height={59} /></li>
+            <li className="box mr-[20px]"><Image src={'/images/main/img_visual_logo4.svg'} alt={data?.img?.title || ""} width={51} height={59} /></li>
+            <li className="box mr-[10px]"><Image src={'/images/main/img_visual_logo5.svg'} alt={data?.img?.title || ""} width={43} height={59} /></li>
+            <li className="box mr-[9px]"><Image src={'/images/main/img_visual_logo6.svg'} alt={data?.img?.title || ""} width={57} height={59} /></li>
+            <li className="box mr-[15px]"><Image src={'/images/main/img_visual_logo7.svg'} alt={data?.img?.title || ""} width={52} height={59} /></li>
+            <li><Image src={'/images/main/img_visual_logo8.svg'} alt={data?.img?.title || ""} width={33} height={59} /></li>
           </ul>
         </h1>
-        <h2 className="title3 mt-[18px]">{data.img.subtitle}</h2>
+        <h2 className="title3 mt-[18px]">{data?.img?.subtitle}</h2>
         <Image
-          src={data.img.src}
-          alt={data.img.alt || ""}
+          src={data?.img?.src}
+          alt={data?.img?.alt || ""}
           width={1920}
           height={958}
         />

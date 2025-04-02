@@ -1,8 +1,9 @@
 import PageList from "@/app/guide/components/pageList";
 import Guide from "@/app/guide/components/guide";
 import FontGuide from "@/app/guide/components/FontGuide";
-import Examples from "@/app/guide/components/Examples";
 import ExamplesButton from "@/app/guide/components/ExamplesButton";
+import ExamplesBanner from "@/app/guide/components/ExamplesBanner";
+import ListGuide from "@/app/guide/components/ListGuide";
 import Tab from "@/app/components/common/Tab/page";
 import "./guide.css";
 const tabData = [
@@ -14,27 +15,33 @@ const tabData = [
   },
   {
     id: 1,
-    value: "guide",
-    title: "Guide",
-    contents: <Guide />,
-  },
-  {
-    id: 2,
     value: "fontGuide",
     title: "Font ",
     contents: <FontGuide />,
   },
   {
-    id: 3,
+    id: 2,
     value: "button",
-    title: "기본 버튼",
+    title: "button / icon",
     contents: <ExamplesButton />,
   },
   {
+    id: 3,
+    value: "guide",
+    title: "Detail Guide",
+    contents: <Guide />,
+  },
+  {
     id: 4,
-    value: "examples",
-    title: "아이콘",
-    contents: <Examples />,
+    value: "banner",
+    title: "Banner",
+    contents: <ExamplesBanner />,
+  },
+  {
+    id: 5,
+    value: "listGuide",
+    title: "List",
+    contents: <ListGuide />,
   },
 ];
 

@@ -6,7 +6,6 @@ table.table-guide {
 }
 table.table-guide th,
 table.table-guide td {
-  padding: 16px;
   border-bottom: 1px solid #ccc;
   text-align: left;
   color: #1f2823;

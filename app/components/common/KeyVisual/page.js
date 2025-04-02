@@ -2,11 +2,9 @@ import Image from "next/image";
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
-  console.log(data);
-
   return (
     <div className="key-visual">
-      <h1>{data.img.title}</h1>
+      <h1 className="font-chap">{data.img.title}</h1>
       <h2 className="title3">{data.img.subtitle}</h2>
       <Image
         src={data.img.src}

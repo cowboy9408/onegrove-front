@@ -41,7 +41,7 @@ const pathList = [
   },
   {
     title: "Lifestyle",
-    url: "/",
+    url: "/ko/lifestyle/",
     etc: "-",
     id: "pc_br_01_00",
     bg: true,
@@ -174,7 +174,7 @@ export default function PageList() {
                     className=" hover:text-themeGreen whitespace-break-spaces break-all underline underline-offset-3 "
                     target="_blank"
                   >
-                    {item.url}
+                    {item.title}
                   </Link>
                 </td>
                 <td className="py-[10px] px-[20px] text-[14px] whitespace-break-spaces border-r border-themeGrey">

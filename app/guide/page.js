@@ -5,6 +5,7 @@ import ExamplesButton from "@/app/guide/components/ExamplesButton";
 import ExamplesBanner from "@/app/guide/components/ExamplesBanner";
 import ListGuide from "@/app/guide/components/ListGuide";
 import Tab from "@/app/components/common/Tab/page";
+import { Suspense } from 'react'
 import "./guide.css";
 const tabData = [
   {
@@ -47,7 +48,7 @@ const tabData = [
 
 export default function guidePage() {
   return (
-    <>
+    <Suspense>
       <div className="relative bg-white text-themeBlack">
         <div className="flex w-full h-full min-h-screen pt-headerHeightMo lg:pt-headerHeight">
           <div className="flex flex-col flex-1 w-full max-w-screen-3xl mx-auto">
@@ -60,6 +61,6 @@ export default function guidePage() {
           </div>
         </div>
       </div>
-    </>
+    </Suspense>
   );
 }

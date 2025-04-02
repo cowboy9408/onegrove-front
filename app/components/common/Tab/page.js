@@ -2,6 +2,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export default function Tab({ tabData }) {
+
+  
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -14,22 +16,22 @@ export default function Tab({ tabData }) {
 
   const onTabClick = (tab) => {
     // 탭에 link가 있을 경우 페이지 이동
-    if (tab.link) {
-      if (tab.external) {
+    if (tab?.link) {
+      if (tab?.external) {
         if (typeof window !== "undefined") {
-          window.open(tab.link, "_blank");
+          window.open(tab?.link, "_blank");
         }
       } else {
         // window 선언 문제...
-        // window.location.href = tab.link;
-        router.push(tab.link);
+        // window.location.href = tab?.link;
+        router.push(tab?.link);
       }
       return;
     }
 
     const contentEle = document.getElementById("tab-wrap");
     urlSearchParams.delete("tab");
-    urlSearchParams.set("tab", tab.value);
+    urlSearchParams.set("tab", tab?.value);
     const search = urlSearchParams.toString();
     const query = search ? `?${search}` : "";
     const result = `${pathname}${query}`;
@@ -40,6 +42,7 @@ export default function Tab({ tabData }) {
     });
   };
 
+  if (!tabData) return;
   return (
     <section className="tab-wrap" id={"tab-wrap"}>
       <div className="tab-menu-area">
@@ -49,10 +52,10 @@ export default function Tab({ tabData }) {
             <div
               role="button"
               key={id}
-              className={`tab-button ${activeTab(tab.value) ? "tab-active" : ""}`}
+              className={`tab-button ${activeTab(tab?.value) ? "tab-active" : ""}`}
               onClick={() => onTabClick(tab)}
             >
-              <span className="tab-txt">{tab.title}</span>
+              <span className="tab-txt">{tab?.title}</span>
             </div>
           ))}
         </div>
@@ -63,10 +66,10 @@ export default function Tab({ tabData }) {
             <div
               role="button"
               key={`${id}-mo`}
-              className={`tab-button ${activeTab(tab.value) ? "tab-active" : ""}`}
+              className={`tab-button ${activeTab(tab?.value) ? "tab-active" : ""}`}
               onClick={() => onTabClick(tab)}
             >
-              <span className="tab-txt">{tab.title}</span>
+              <span className="tab-txt">{tab?.title}</span>
             </div>
           ))}
         </div>
@@ -76,10 +79,10 @@ export default function Tab({ tabData }) {
         {tabData.map((tab, index) => (
           <div
             key={index}
-            id={tab.value}
-            className={`${activeTab(tab.value) ? "active" : "inactive"}  `}
+            id={tab?.value}
+            className={`${activeTab(tab?.value) ? "active" : "inactive"}  `}
           >
-            <div>{tab.contents}</div>
+            <div>{tab?.contents}</div>
           </div>
         ))}
       </div>

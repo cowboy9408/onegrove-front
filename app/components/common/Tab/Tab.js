@@ -45,6 +45,7 @@ export default function Tab({ tabData }) {
     });
   };
 
+  if (!tabData) return;
   return (
     <section className="tab-wrap" id={"tab-wrap"}>
       <div className="tab-menu-area">

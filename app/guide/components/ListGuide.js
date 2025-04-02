@@ -1,5 +1,3 @@
-import Pagination from "@/app/components/common/Pagination/page";
-
 const guideData = {
   img: {
     src: "/images/lifestyle/lifestyle_bg.png",
@@ -16,9 +14,7 @@ export default function ListGuide() {
         <p className="body1"></p>
         <dl>
           <dt className="h3">Pagination</dt>
-          <dd>
-            <Pagination pageable currentPageNo="1" color={"white"} />
-          </dd>
+          <dd></dd>
           <dt className="h3">Pc : 4열 list / Mo: 디자인 시안 미정 </dt>
           <dd></dd>
         </dl>

@@ -4,9 +4,9 @@ import FontGuide from "@/app/guide/components/FontGuide";
 import ExamplesButton from "@/app/guide/components/ExamplesButton";
 import ExamplesBanner from "@/app/guide/components/ExamplesBanner";
 import ListGuide from "@/app/guide/components/ListGuide";
-import Tab from "@/app/components/common/Tab/page";
-import { Suspense } from 'react'
+import Tab from "@/app/components/common/Tab/Tab";
 import "./guide.css";
+import { Suspense } from "react";
 const tabData = [
   {
     id: 0,
@@ -48,7 +48,7 @@ const tabData = [
 
 export default function guidePage() {
   return (
-    <Suspense>
+    <Suspense fallback={<p>Loading tabs...</p>}>
       <div className="relative bg-white text-themeBlack">
         <div className="flex w-full h-full min-h-screen pt-headerHeightMo lg:pt-headerHeight">
           <div className="flex flex-col flex-1 w-full max-w-screen-3xl mx-auto">

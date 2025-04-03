@@ -3,6 +3,10 @@
     "title": "Welcome to the Main Page",
     "description": "Welcome!"
   },
+  "lifeStyle" : {
+    "title": "Lifestyle",
+    "subtitle": "편안한 쇼핑과 휴식을 제공하는 복합공간"
+  },
   "header": {
     "logo": "logo",
     "menu": {

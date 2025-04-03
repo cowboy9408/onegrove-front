@@ -1,7 +1,6 @@
 import Image from "next/image";
 import "./style.scss";
-import { Link } from "@/i18n/routing"
-
+import Link from "next/link";
 export default function lineBanner({ data }) {
   // 추후 변경 예정
   return (

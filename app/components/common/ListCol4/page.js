@@ -1,6 +1,6 @@
 import Image from "next/image";
 import "./style.scss";
-import { Link } from "@/i18n/routing"
+import Link from "next/link";
 export default function ListCol4({ data }) {
   return (
     <div className={`grid lg:grid-cols-4 lg:ap-x-10 lg:gap-y-20`}>
@@ -16,6 +16,10 @@ export default function ListCol4({ data }) {
               height={476}
             />
             <div className="title3 text-themeBlack lg:mt-8">{item?.title}</div>
+            <p className="font-chap">
+              Zara is a global fashion brand known for its fast-fashion
+              approach, offering trendy and affordable clothing.
+            </p>
           </Link>
         );
       })}

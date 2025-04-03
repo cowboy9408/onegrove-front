@@ -2,14 +2,19 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export default function Tab({ tabData }) {
+
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlSearchParams = new URLSearchParams(searchParams.toString());
 
+  if (router.isFallback) {
+    <h1>Data is loading</h1>;
+  }
+
   const activeTab = (tabValue) => {
     const currentTab = urlSearchParams.get("tab");
-    return currentTab ? tabValue === currentTab : tabValue === tabData[0].value;
+    return currentTab ? tabValue === currentTab : tabValue === tabData[0]?.value;
   };
 
   const onTabClick = (tab) => {
@@ -74,7 +79,7 @@ export default function Tab({ tabData }) {
       </div>
 
       <div className="tab-content ">
-        {tabData.map((tab, index) => (
+        {tabData?.map((tab, index) => (
           <div
             key={index}
             id={tab?.value}

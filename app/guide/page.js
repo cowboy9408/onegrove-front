@@ -1,10 +1,12 @@
 import PageList from "@/app/guide/components/pageList";
 import Guide from "@/app/guide/components/guide";
 import FontGuide from "@/app/guide/components/FontGuide";
-import Examples from "@/app/guide/components/Examples";
 import ExamplesButton from "@/app/guide/components/ExamplesButton";
-import Tab from "@/app/components/common/Tab/page";
+import ExamplesBanner from "@/app/guide/components/ExamplesBanner";
+import ListGuide from "@/app/guide/components/ListGuide";
+import Tab from "@/app/components/common/Tab/Tab";
 import "./guide.css";
+import { Suspense } from "react";
 const tabData = [
   {
     id: 0,
@@ -14,33 +16,39 @@ const tabData = [
   },
   {
     id: 1,
-    value: "guide",
-    title: "Guide",
-    contents: <Guide />,
-  },
-  {
-    id: 2,
     value: "fontGuide",
     title: "Font ",
     contents: <FontGuide />,
   },
   {
-    id: 3,
+    id: 2,
     value: "button",
-    title: "기본 버튼",
+    title: "button / icon",
     contents: <ExamplesButton />,
   },
   {
+    id: 3,
+    value: "guide",
+    title: "Detail Guide",
+    contents: <Guide />,
+  },
+  {
     id: 4,
-    value: "examples",
-    title: "아이콘",
-    contents: <Examples />,
+    value: "banner",
+    title: "Banner",
+    contents: <ExamplesBanner />,
+  },
+  {
+    id: 5,
+    value: "listGuide",
+    title: "List",
+    contents: <ListGuide />,
   },
 ];
 
 export default function guidePage() {
   return (
-    <>
+    <Suspense fallback={<p>Loading tabs...</p>}>
       <div className="relative bg-white text-themeBlack">
         <div className="flex w-full h-full min-h-screen pt-headerHeightMo lg:pt-headerHeight">
           <div className="flex flex-col flex-1 w-full max-w-screen-3xl mx-auto">
@@ -53,6 +61,6 @@ export default function guidePage() {
           </div>
         </div>
       </div>
-    </>
+    </Suspense>
   );
 }

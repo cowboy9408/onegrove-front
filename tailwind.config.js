@@ -70,6 +70,7 @@ module.exports = {
         body3: "var(--letter-spacing-body3)",
         body4: "var(--letter-spacing-body4)",
         body5: "var(--letter-spacing-body5)",
+        chap64: "var(--letter-spacing-chap64)", //64px -2% > 0.08rem
       },
     },
     screens: {
@@ -88,7 +89,7 @@ module.exports = {
       // => @media (min-width: 1920px) { ... }
     },
     fontFamily: {
-      pretendard: "$font",
+      chap: "ChapRegular",
     },
   },
   plugins: [],

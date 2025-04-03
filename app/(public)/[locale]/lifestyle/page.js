@@ -9,6 +9,7 @@ const lifeStyleData = {
     title: "Lifestyle",
     subtitle: "편안한 쇼핑과 휴식을 제공하는 복합공간",
   },
+  listTitle: "Walk, shop, eat and drink in One Grove",
   list: [
     {
       id: 1,
@@ -107,7 +108,11 @@ export default function lifeStylePage() {
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
+
       <div className="lg:px-[100px] lg:mt-20">
+        <h3 className="title1 font-chap text-themeBlack">
+          {lifeStyleData.listTitle}
+        </h3>
         <ListCol4 data={lifeStyleData.list} />
       </div>
       <BigBanner data={lifeStyleData.banner} />

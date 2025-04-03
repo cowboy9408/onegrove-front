@@ -3,12 +3,17 @@ import "./style.scss";
 import Link from "next/link";
 export default function ListCol4({ data }) {
   return (
-    <div className={`grid lg:grid-cols-4 lg:ap-x-10 lg:gap-y-20`}>
+    <div className={`grid lg:grid-cols-4 lg:gap-x-10 lg:gap-y-20`}>
       {data?.map((item, index) => {
         // 임시 이미지
         const imgUrl = `/images/lifestyle/list-img-0${item.id}.png`;
         return (
-          <Link href={"/"} key={index} data-id={item?.id}>
+          <Link
+            href={"/"}
+            key={index}
+            data-id={item?.id}
+            className="group relative"
+          >
             <Image
               src={`${item?.img ? item.img : imgUrl}`}
               alt={`${item?.img ? "img" : "local img"}`}
@@ -16,10 +21,12 @@ export default function ListCol4({ data }) {
               height={476}
             />
             <div className="title3 text-themeBlack lg:mt-8">{item?.title}</div>
-            <p className="font-chap">
-              Zara is a global fashion brand known for its fast-fashion
-              approach, offering trendy and affordable clothing.
-            </p>
+            <div className="dim invisible font-chap text-white group-hover:visible ease-in-out duration-1400">
+              <p>
+                Zara is a global fashion brand known for its fast-fashion
+                approach, offering trendy and affordable clothing.
+              </p>
+            </div>
           </Link>
         );
       })}

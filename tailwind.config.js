@@ -32,6 +32,9 @@ module.exports = {
         white: "#fff",
         black: "#111111",
       },
+      opacity: {
+        six: "60%",
+      },
       fontSize: {
         h1: "var(--font-size-h1)",
         h2: "var(--font-size-h2)",

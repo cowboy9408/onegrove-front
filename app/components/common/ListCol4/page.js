@@ -1,6 +1,6 @@
 import Image from "next/image";
 import "./style.scss";
-import Link from "next/link";
+import { Link } from "@/i18n/routing"
 export default function ListCol4({ data }) {
   return (
     <div className={`grid lg:grid-cols-4 lg:ap-x-10 lg:gap-y-20`}>

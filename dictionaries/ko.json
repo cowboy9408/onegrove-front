@@ -3,6 +3,10 @@
     "title": "메인페이지에 어서오세요",
     "description": "하이"
   },
+  "lifeStyle" : {
+    "title": "Lifestyle",
+    "subtitle": "편안한 쇼핑과 휴식을 제공하는 복합공간"
+  },
   "header": {
     "logo": "로고",
     "menu": {

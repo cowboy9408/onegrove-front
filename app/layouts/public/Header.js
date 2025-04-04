@@ -56,7 +56,7 @@ export default function Header() {
               className="inline-block align-middle ml-[10px]"
             />
           </li>
-          <li className="flex gap-[24px] items-center">
+          {/* <li className="flex gap-[24px] items-center">
             <Link
               href="/leasing"
               className="
@@ -87,7 +87,7 @@ export default function Header() {
             ) : (
               <Link href="/login">{t("header.menu.login")}</Link>
             )}
-          </li>
+          </li> */}
           <li className="flex gap-[24px] items-center">
             <Link href="/">
               <Image
@@ -97,14 +97,14 @@ export default function Header() {
                 alt={"icon place"}
               />
             </Link>
-            <Link href="/">
+            {/* <Link href="/">
               <Image
                 src="/images/icon/icon_search_black.svg"
                 width={30}
                 height={30}
                 alt={"icon search"}
               />
-            </Link>
+            </Link> */}
           </li>
         </ul>
       </nav>

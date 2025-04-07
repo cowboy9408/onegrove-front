@@ -1,6 +1,7 @@
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
-import BigBanner from "@/app/components/common/BigBanner/page";
+import BottomList from "@/app/components/common/BottomList/bottomList";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 const lifeStyleData = {
   img: {
@@ -93,13 +94,31 @@ const lifeStyleData = {
     },
   ],
   banner: {
-    src: "/images/lifestyle/banner.png",
+    list: [
+      {
+        id: 1,
+        src: "/images/lifestyle/banner-test.png",
+        alt: "lifestyle",
+        title: "디라이프스타일키친",
+        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
+        url: "/",
+      },
+
+      {
+        id: 2,
+        src: "/images/lifestyle/banner.png",
+        alt: "lifestyle",
+        title: "디라이프스타일키친",
+        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
+        url: "/",
+      },
+    ],
+  },
+  lineBanner: {
+    src: "/images/lifestyle/linebanner.png",
     alt: "lifestyle",
-    title: "New to One Grove",
-    semiTitle: "4월 25일, \n" + "교보문고가 원그로브에 문을 엽니다",
-    description:
-      "책장 너머 정원이 보이는 서재에서\n" +
-      "일상이 특별해지는 경험을 누려보세요",
+    title: "Enhancing your Work and Life in One Grove",
+    desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
     url: "/",
   },
 };
@@ -110,14 +129,22 @@ export default function lifeStylePage() {
       <KeyVisual data={lifeStyleData} />
 
       <div className="lg:px-[100px] lg:mt-20">
-        <h3 className="title1 font-chap text-themeBlack text-center ">
+        <h3 className="text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
-        <div className='lg:mt-120px'>
+        <div className="lg:mt-[120px]">
           <ListCol4 data={lifeStyleData.list} />
         </div>
       </div>
-      <BigBanner data={lifeStyleData.banner} />
+      <h3 className="font-chap text-center lg:mt-[180px]">
+        {lifeStyleData.listTitle}
+      </h3>
+      <div className="mt-[80px]">
+        <BottomList data={lifeStyleData.banner} />
+      </div>
+      <div className="mt-[180px]">
+        <LineBanner data={lifeStyleData.lineBanner} />
+      </div>
     </div>
   );
 }

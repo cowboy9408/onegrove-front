@@ -12,15 +12,15 @@ export default function MainPage({params}) {
   const mainData = {
     keyvisual: {
       src: "/images/main/img_main_visual.png",
-      alt: "onegrove",
-      title: "onegrove",
-      subtitle: "당신의 일상을 바꾸어줄, 하나의 숲",
+      alt: t("mainPage.keyvisual.title"),
+      title: t("mainPage.keyvisual.title"),
+      subtitle: t("mainPage.keyvisual.subtitle")
     },
     whatson: {
       src: "/images/main/img_main_whatson.png",
-      alt: "What’s On",
-      title: "What’s On",
-      subtitle: <>당신의 특별한 하루를 위한 숲, 원그로브가 5월에 열립니다.<br />도시 한가운데 숨어있는 이 숲에서 매일 조금씩 즐거워지는 일상을 경험해보세요.</>,
+      alt: t("mainPage.keyvisual.title"),
+      title: t("mainPage.whatson.title"),
+      subtitle: <>{t("mainPage.whatson.subtitle")}</>,
       slideData: [
         {
           id: 1,

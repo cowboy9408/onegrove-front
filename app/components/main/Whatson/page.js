@@ -90,7 +90,7 @@ export default function WhatsOn({ data }) {
     <div ref={container}>
       <div className="whatson">
         <h2 className="title1 !font-normal" ref={textbox}>{data?.whatson?.title}</h2>
-        <h3 className="body1 !font-semibold mt-[12px]" ref={textbox2}>{data?.whatson?.subtitle}</h3>
+        <h3 className="body1 !font-semibold mt-[12px] whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
         <div className="flex justify-between mt-[40px] gap-[40px]">
           <div className="w-[60%] pt-[86px]">
             <Link href={"/"} className="block overflow-hidden w-full h-full group">

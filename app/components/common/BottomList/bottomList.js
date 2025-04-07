@@ -5,7 +5,13 @@ import Link from "next/link";
 export default function BottomList({ data }) {
   return (
     <div
-      className={`grid grid-cols-${data?.list?.length} mx-auto lg:px-[20px] lg:w-[1760px] lg:gap-[28px] box-border`}
+      className={`grid grid-cols 1  ${
+        data?.list?.length === 2
+          ? "lg:grid-cols-2"
+          : data?.list?.length === 3
+            ? "lg:grid-cols-3"
+            : "grid-cols-1"
+      } mx-auto px-[20px] gap-[32px]  lg:max-w-[1760px] lg:gap-[28px] box-border`}
     >
       {data.list.map((item, index) => (
         <Link
@@ -14,18 +20,22 @@ export default function BottomList({ data }) {
           href={`/${item?.id}`}
           className="w-full h-full"
         >
-          <div className="w-full h-full lg:max-w-[846px] lg:max-h-[640px] overflow-hidden">
+          <div className="relative w-full h-fit aspect-[846/640] lg:max-w-[846px] lg:max-h-[640px] overflow-hidden">
             <Image
               src={item?.src}
               alt={item?.title}
               width={846}
               height={640}
-              className="w-full"
+              className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full"
             />
           </div>
-          <p className="text-title3">{item.title}</p>
-          <p className="text-body1">{item.desc}</p>
-          <div className="button-basic bg-themeBlack lg:mt-[20px]">
+          <p className="text-[18px] lg:text-title3 mt-[30px] font-bold text-themeblack">
+            {item.title}
+          </p>
+          <p className="mt-1 text-[16px] lg:text-body1 text-themeGray82 lg:mt-0 ">
+            {item.desc}
+          </p>
+          <div className="button-basic mt-[16px] bg-themeBlack lg:mt-[20px]">
             <div className="txt">Read more</div>
           </div>
         </Link>

@@ -20,8 +20,8 @@ export default function Header() {
 
   return (
     <header className="fixed left-0 top-0 w-full border-b border-b-themeGrayCC bg-white z-50">
-      <nav className="flex justify-between my-[30px] mx-[100px]">
-        <ul className="flex leading-[60px] gap-[64px] items-center">
+      <nav className="flex justify-between mx-[100px] h-[120px]">
+        <ul className="flex leading-[120px] gap-[64px] items-center">
           <li>
             <Link href="/">
               <Image
@@ -45,7 +45,7 @@ export default function Header() {
             <Link href="/about">{t("header.menu.about")}</Link>
           </li>
         </ul>
-        <ul className="flex leading-[60px] gap-[36px] items-center">
+        <ul className="flex leading-[60px] gap-[36px] items-center my-[30px]">
           <li>
             KR
             <Image

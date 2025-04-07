@@ -126,11 +126,13 @@ export default function WhatsOn({ data }) {
                 creativeEffect={{
                   "prev": {
                     "origin": "left center",
-                    "translate": ["-30%", 0, -1]
+                    "translate": [0, 0, -1],
+                    "opacity": 0
                   },
                   "next": {
-                    "origin": "right center",
-                    "translate": ["70%", 0, 0]
+                    "origin": "left center",
+                    "translate": [0, 0, 0],
+                    "opacity": 0
                   }
                 }}
               >

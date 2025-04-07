@@ -13,7 +13,12 @@
   }
 
   .swiper-wrapper {
-    height: 978px; padding-top: 86px;
+    padding-top: 86px;
+    min-height: 400px;
+    aspect-ratio: 2/1;
+  }
+  .swiper-slide {
+    min-height: 400px;
   }
   .swiper-button-prev {
     margin-top:0;

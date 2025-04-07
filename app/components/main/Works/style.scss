@@ -1,0 +1,48 @@
+.works {
+  position: relative;
+  padding: 100px 100px 120px;
+  background: var(--themeDarkGreen);
+  color: var(--white);
+  text-align: center;
+  h2 {
+    //todo font-file 확인
+    // color: var(--themeBlack);
+    font-family: "ChapRegular";
+  }
+  h3 {
+    // color: var(--white);
+    line-height: 140%;
+  }
+
+  .swiper-wrapper {
+    padding-top: 86px;
+  }
+  .swiper-button-prev {
+    margin-top: 0;
+    left: 50px;
+    width: 58px;
+    height: 58px;
+    &::after {
+      font-size: 0;
+      background-image: url("/images/main/icon_works_next.svg");
+      background-size: 100% 100%;
+      width: 58px;
+      height: 58px;
+      transform: rotate(180deg);
+    }
+  }
+
+  .swiper-button-next {
+    margin-top: 0;
+    right: 50px;
+    width:58px;
+    height: 58px;
+    &::after {
+      font-size: 0;
+      background-image: url("/images/main/icon_works_next.svg");
+      background-size: 100% 100%;
+      width: 58px;
+      height: 58px;
+    }
+  }
+}

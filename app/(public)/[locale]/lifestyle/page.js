@@ -110,10 +110,12 @@ export default function lifeStylePage() {
       <KeyVisual data={lifeStyleData} />
 
       <div className="lg:px-[100px] lg:mt-20">
-        <h3 className="title1 font-chap text-themeBlack">
+        <h3 className="title1 font-chap text-themeBlack text-center ">
           {lifeStyleData.listTitle}
         </h3>
-        <ListCol4 data={lifeStyleData.list} />
+        <div className='lg:mt-120px'>
+          <ListCol4 data={lifeStyleData.list} />
+        </div>
       </div>
       <BigBanner data={lifeStyleData.banner} />
     </div>

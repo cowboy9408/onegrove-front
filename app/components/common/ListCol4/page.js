@@ -31,7 +31,7 @@ export default function ListCol4({ data }) {
             <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold lg:mt-8 lg:text-title3">
               {item?.title}
             </div>
-            <div className="dim invisible font-chap text-white group-hover:visible ease-in-out duration-1400">
+            <div className="dim invisible font-chap text-themeBlack group-hover:visible ease-in-out duration-1400">
               <p className="font-chap body2">
                 Zara is a global fashion brand known for its fast-fashion
                 approach, offering trendy and affordable clothing.

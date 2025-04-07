@@ -143,10 +143,11 @@ h3 {
 }
 
 .button-basic {
+  width: fit-content;
   min-width: 180px;
+  height: 68px;
   padding: 18px 28px;
   border-radius: 4px;
-  height: 68px;
 
   &.bg-themeBlack {
     .txt {

@@ -1,12 +1,13 @@
+"use client";
+
 import PageList from "@/app/guide/components/pageList";
 import Guide from "@/app/guide/components/guide";
 import FontGuide from "@/app/guide/components/FontGuide";
 import ExamplesButton from "@/app/guide/components/ExamplesButton";
 import ExamplesBanner from "@/app/guide/components/ExamplesBanner";
 import ListGuide from "@/app/guide/components/ListGuide";
-import Tab from "@/app/components/common/Tab/Tab";
-import "./guide.css";
-import { Suspense } from "react";
+import Tab from "@/app/guide/components/Tab/Tab";
+import "./guide.scss";
 const tabData = [
   {
     id: 0,
@@ -48,19 +49,17 @@ const tabData = [
 
 export default function guidePage() {
   return (
-    <Suspense fallback={<p>Loading tabs...</p>}>
-      <div className="relative bg-white text-themeBlack">
-        <div className="flex w-full h-full min-h-screen pt-headerHeightMo lg:pt-headerHeight">
-          <div className="flex flex-col flex-1 w-full max-w-screen-3xl mx-auto">
-            <div className="p-10">
-              <h2>원그로브 Front-End Guide</h2>
-            </div>
-            <section className="mt-5 sm:mt-0 lg:border-t border-themeGreen20">
-              <Tab tabData={tabData}></Tab>
-            </section>
+    <div className="relative bg-white text-themeBlack">
+      <div className="flex w-full h-full min-h-screen pt-headerHeightMo lg:pt-headerHeight">
+        <div className="flex flex-col flex-1 w-full max-w-screen-3xl mx-auto">
+          <div className="p-10">
+            <h2>원그로브 Front-End Guide</h2>
           </div>
+          <section className="mt-5 sm:mt-0 lg:border-t border-themeGreen20">
+            <Tab tabData={tabData}></Tab>
+          </section>
         </div>
       </div>
-    </Suspense>
+    </div>
   );
 }

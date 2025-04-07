@@ -1,5 +1,5 @@
 import BigBanner from "@/app/components/common/BigBanner/page";
-import LineBanner from "@/app/components/common/lineBanner/page";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 const guideData = {
   banner: {

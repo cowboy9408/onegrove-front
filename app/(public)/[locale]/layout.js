@@ -17,6 +17,7 @@ export default async function RootLayout({ children, params: { locale } }) {
   }
 
   setRequestLocale(locale);
+  console.log('locale', locale);
 
   // 클라이언트에게 모든 메시지를 제공합니다.
   // side is the easiest way to get started
@@ -25,9 +26,9 @@ export default async function RootLayout({ children, params: { locale } }) {
   return (
     <div>
       <NextIntlClientProvider messages={messages}>
-        {/*<Header />*/}
+        <Header />
         <main className=" min-h-[calc(100vh-320px)]">{children}</main>
-        {/*<Footer />*/}
+        <Footer />
       </NextIntlClientProvider>
     </div>
   );

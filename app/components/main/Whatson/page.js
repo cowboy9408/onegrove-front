@@ -21,6 +21,8 @@ import "./style.scss";
 // gsap.registerPlugin(ScrollTrigger);
 
 export default function WhatsOn({ data }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
 
   console.log(data);
@@ -111,7 +113,8 @@ export default function WhatsOn({ data }) {
                 spaceBetween={0} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
-                  rows: 2
+                  rows: 2,
+                  // fill: "row"
                 }}
                 navigation={true} // prev, next button
                 // navigation={{
@@ -122,6 +125,9 @@ export default function WhatsOn({ data }) {
                   delay: 3500,
                   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
                 }}
+                onSlideChange={(e) => setActiveIndex(e.activeIndex)}
+                onSwiper={(swiper) => console.log(swiper)}
+                
                 modules={[Grid, EffectCreative]}
                 creativeEffect={{
                   "prev": {
@@ -136,10 +142,10 @@ export default function WhatsOn({ data }) {
                   }
                 }}
               >
-                {data?.whatson?.slideData.map((slide) => (
-                  <SwiperSlide key={slide.id} className="bg-white">
+                {data?.whatson?.slideData.map((slide, index) => (
+                  <SwiperSlide key={slide.id} className={`bg-white ${activeIndex === parseInt(index/2) ? '' : ''}`}>
                     <div>
-                      <div className="overflow-hidden">
+                      <div className="imagebox overflow-hidden">
                         <Image
                           src={slide?.img}
                           width={701}

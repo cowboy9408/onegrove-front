@@ -10,6 +10,30 @@ export default function Header() {
   const t = useTranslations();
   const accessToken = useAuthStore((state) => state.accessToken);
   const [user, setUser] = useState(null);
+  const [lastScrollTop, setLastScrollTop] = useState(0);
+  const [isActive, setIsActive] = useState(false);
+
+  const headerScrollUpDown = e => {
+    const headerEle = document.querySelector('.header');
+    const scrollTop = window.scrollY;
+    // 스크롤이 최상단에 있을 때는 header-down 클래스를 제거
+    if (scrollTop <= 5) {
+      headerEle?.classList.remove('header-down');
+    } else {
+      if (!isActive) {
+        if (scrollTop > lastScrollTop) {
+          headerEle?.classList.add('header-down');
+        } else if (scrollTop < lastScrollTop) {
+          headerEle?.classList.remove('header-down');
+        }
+      } else {
+        headerEle?.classList.remove('header-down');
+      }
+    }
+
+    // 마지막 스크롤 위치 업데이트
+    setLastScrollTop(scrollTop);
+  };
 
   useEffect(() => {
     if (accessToken) {
@@ -18,14 +42,21 @@ export default function Header() {
     }
   }, [accessToken]);
 
+  useEffect(() => {
+    window.addEventListener('scroll', headerScrollUpDown);
+    return () => {
+      window.removeEventListener('scroll', headerScrollUpDown);
+    };
+  }, [lastScrollTop, isActive]);
+
   return (
-    <header className="fixed left-0 top-0 w-full border-b border-b-themeGrayCC bg-white z-50">
+    <header className={`header fixed left-0 top-0 w-full ${lastScrollTop >= 5 ? 'border-b border-b-themeGrayCC bg-white' : ''} transition duration-300 ease-in-out z-50`}>
       <nav className="flex justify-between mx-[100px] h-[120px]">
         <ul className="flex leading-[120px] gap-[64px] items-center">
           <li>
             <Link href="/">
               <Image
-                src="/images/logo_black.svg"
+                src={lastScrollTop >= 5 ? '/images/logo_black.svg' : '/images/logo_white.svg'}
                 width={119}
                 height={60}
                 alt={"logo"}
@@ -33,23 +64,23 @@ export default function Header() {
             </Link>
           </li>
           <li>
-            <Link href="/whatson">{t("header.menu.whatson")}</Link>
+            <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/whatson">{t("header.menu.whatson")}</Link>
           </li>
           <li>
-            <Link href="/lifestyle">{t("header.menu.lifestyle")}</Link>
+            <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/lifestyle">{t("header.menu.lifestyle")}</Link>
           </li>
           <li>
-            <Link href="/work">{t("header.menu.work")}</Link>
+            <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/work">{t("header.menu.work")}</Link>
           </li>
           <li>
-            <Link href="/about">{t("header.menu.about")}</Link>
+            <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/about">{t("header.menu.about")}</Link>
           </li>
         </ul>
         <ul className="flex leading-[60px] gap-[36px] items-center my-[30px]">
-          <li>
+          <li className={`font-medium text-[18px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`}>
             KR
             <Image
-              src="/images/icon/icon_select_black.svg"
+              src={lastScrollTop >= 5 ? '/images/icon/icon_select_black.svg' : '/images/icon/icon_select_white.svg'}
               width={16}
               height={16}
               alt={"icon select"}
@@ -91,7 +122,7 @@ export default function Header() {
           <li className="flex gap-[24px] items-center">
             <Link href="/">
               <Image
-                src="/images/icon/icon_place_black.svg"
+                src={lastScrollTop >= 5 ? '/images/icon/icon_place_black.svg' : '/images/icon/icon_place_white.svg'}
                 width={23}
                 height={28}
                 alt={"icon place"}

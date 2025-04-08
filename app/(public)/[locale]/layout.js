@@ -25,9 +25,9 @@ export default async function RootLayout({ children, params: { locale } }) {
   return (
     <div>
       <NextIntlClientProvider messages={messages}>
-        {/*<Header />*/}
+        <Header />
         <main className=" min-h-[calc(100vh-320px)]">{children}</main>
-        {/*<Footer />*/}
+        <Footer />
       </NextIntlClientProvider>
     </div>
   );

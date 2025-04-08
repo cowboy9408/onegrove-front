@@ -138,11 +138,11 @@ export default function lifeStylePage() {
           <ListCol4 data={lifeStyleData.list} />
         </div>
       </div>
-      <h3 className="mt-[78px] font-chap text-center text-[20px] lg:mt-[180px] px-[20px] border-box">
-        {lifeStyleData.listTitle}
-      </h3>
-      <div className="mt-[32px] lg:mt-[80px] ">
-        <BottomList data={lifeStyleData.banner} />
+      <div className="mt-[78px] lg:mt-[180px] px-[20px]">
+        <BottomList
+          data={lifeStyleData.banner}
+          title={lifeStyleData.listTitle}
+        />
       </div>
       <div className="mt-[60px] lg:mt-[180px]">
         <LineBanner data={lifeStyleData.lineBanner} />

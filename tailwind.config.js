@@ -26,6 +26,7 @@ module.exports = {
         themeLGrey: "#D2CDC7",
         themeGray82: "#828282",
         themeGrayCC: "#ccc",
+        themeGray66: "#666",
         themeDarkGreen: "#1F2823",
         themeRed: "#f01717",
         themeBlue: "#004eff",

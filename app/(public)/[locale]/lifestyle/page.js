@@ -7,8 +7,11 @@ const lifeStyleData = {
   img: {
     src: "/images/lifestyle/lifestyle_bg.png",
     alt: "lifestyle",
-    title: "Lifestyle",
-    subtitle: "편안한 쇼핑과 휴식을 제공하는 복합공간",
+    title: "LIFESTYLE",
+    subtitle:
+      "인기 브랜드가 모인 원그로브몰에서 라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
+    MoSubtitle:
+      "인기 브랜드가 모인 원그로브몰에서\n  라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
   },
   listTitle: "Walk, shop, eat and drink in One Grove",
   list: [
@@ -127,22 +130,21 @@ export default function lifeStylePage() {
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
-
-      <div className="lg:px-[100px] lg:mt-20">
-        <h3 className="text-title1 font-chap font-normal text-center text-themeBlack   ">
+      <div className="w-full mt-[60px] px-[20px] lg:max-w-[1760px] lg: lg:mt-20 box-border">
+        <h3 className="text-[20px] lg:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
-        <div className="lg:mt-[120px]">
+        <div className="mt-[60px] lg:mt-[120px]">
           <ListCol4 data={lifeStyleData.list} />
         </div>
       </div>
-      <h3 className="font-chap text-center lg:mt-[180px]">
+      <h3 className="mt-[78px] font-chap text-center text-[20px] lg:mt-[180px] px-[20px] border-box">
         {lifeStyleData.listTitle}
       </h3>
-      <div className="mt-[80px]">
+      <div className="mt-[32px] lg:mt-[80px] ">
         <BottomList data={lifeStyleData.banner} />
       </div>
-      <div className="mt-[180px]">
+      <div className="mt-[60px] lg:mt-[180px]">
         <LineBanner data={lifeStyleData.lineBanner} />
       </div>
     </div>

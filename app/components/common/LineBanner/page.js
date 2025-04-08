@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function lineBanner({ data }) {
   // 추후 변경 예정
   return (
-    <div className="line-banner w-[100%] mx-auto box-border lg:px-[100px]">
+    <div className="line-banner ">
       <Link href={"/"} className="block w-full h-full">
         <div className="banner-detail">
           <div className="desc-wrap">

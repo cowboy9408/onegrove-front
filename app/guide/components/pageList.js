@@ -1,4 +1,4 @@
-import { Link } from "@/i18n/routing"
+import Link from "next/link";
 
 const pathList = [
   {
@@ -146,7 +146,7 @@ export default function PageList() {
   return (
     <div className="flex flex-col md:flex-row md:overflow-hidden bg-white">
       <div className="w-full overflow-x-auto">
-        <table className="w-full table-fixed text-nowrap table-guide">
+        <table className="w-full table-fixed text-nowrap ">
           <caption>원그로브 화면 목록</caption>
           <thead>
             <tr className={`border-t border-themeGrey text-center`}>

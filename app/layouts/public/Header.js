@@ -51,7 +51,7 @@ export default function Header() {
 
   return (
     <header className={`header fixed left-0 top-0 w-full ${lastScrollTop >= 5 ? 'border-b border-b-themeGrayCC bg-white' : ''} transition duration-300 ease-in-out z-50`}>
-      <nav className="flex justify-between mx-[100px] h-[120px]">
+      <nav className="flex justify-between mx-[20px] h-[50px] lg:mx-[100px] lg:h-[120px]">
         <ul className="flex leading-[120px] gap-[64px] items-center">
           <li>
             <Link href="/">
@@ -60,31 +60,32 @@ export default function Header() {
                 width={119}
                 height={60}
                 alt={"logo"}
+                className={`w-[85px] lg:w-[119px] h-auto`}
               />
             </Link>
           </li>
-          <li>
+          <li className="lg:block hidden">
             <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/whatson">{t("header.menu.whatson")}</Link>
           </li>
-          <li>
+          <li className="lg:block hidden">
             <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/lifestyle">{t("header.menu.lifestyle")}</Link>
           </li>
-          <li>
+          <li className="lg:block hidden">
             <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/work">{t("header.menu.work")}</Link>
           </li>
-          <li>
+          <li className="lg:block hidden">
             <Link className={`font-medium text-[20px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`} href="/about">{t("header.menu.about")}</Link>
           </li>
         </ul>
-        <ul className="flex leading-[60px] gap-[36px] items-center my-[30px]">
-          <li className={`font-medium text-[18px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`}>
+        <ul className="flex leading-[50px] lg:leading-[60px] gap-[16px] lg:gap-[36px] items-center lg:my-[30px]">
+          <li className={`font-medium text-[16px] lg:text-[18px] ${lastScrollTop >= 5 ? 'text-themeBlack' : 'text-white'}`}>
             KR
             <Image
               src={lastScrollTop >= 5 ? '/images/icon/icon_select_black.svg' : '/images/icon/icon_select_white.svg'}
               width={16}
               height={16}
               alt={"icon select"}
-              className="inline-block align-middle ml-[10px]"
+              className="hidden lg:inline-block align-middle lg:ml-[10px]"
             />
           </li>
           {/* <li className="flex gap-[24px] items-center">
@@ -119,13 +120,14 @@ export default function Header() {
               <Link href="/login">{t("header.menu.login")}</Link>
             )}
           </li> */}
-          <li className="flex gap-[24px] items-center">
+          <li className="flex gap-[16px] lg:gap-[24px] items-center">
             <Link href="/">
               <Image
                 src={lastScrollTop >= 5 ? '/images/icon/icon_place_black.svg' : '/images/icon/icon_place_white.svg'}
                 width={23}
                 height={28}
                 alt={"icon place"}
+                className={`w-[15px] lg:w-[23px] h-auto`}
               />
             </Link>
             {/* <Link href="/">
@@ -136,6 +138,14 @@ export default function Header() {
                 alt={"icon search"}
               />
             </Link> */}
+            <button className="block lg:hidden">
+              <Image
+                src={lastScrollTop >= 5 ? '/images/icon/icon_menu_black.svg' : '/images/icon/icon_menu.svg'}
+                width={24}
+                height={24}
+                alt={"icon place"}
+              />
+            </button>
           </li>
         </ul>
       </nav>

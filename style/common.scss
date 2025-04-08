@@ -159,6 +159,7 @@ h3 {
     font-weight: 600;
     line-height: 130%;
   }
+
   @media (max-width: 1279px) {
     min-width: 83px;
     height: 34px;
@@ -166,76 +167,6 @@ h3 {
     .txt {
       font-size: 12px;
       font-weight: 500;
-    }
-  }
-}
-
-.line-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 190px;
-  margin: 0 auto;
-  padding: 0 100px;
-  box-sizing: border-box;
-  .img-area {
-    z-index: -1;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    height: 100%;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-  .banner-detail {
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    height: 100%;
-    .title {
-      font-size: 36px;
-      line-height: 150%;
-      color: var(--white);
-    }
-    .desc {
-      font-size: 26px;
-      line-height: 150%;
-      color: var(--white);
-    }
-    .button-basic {
-      margin-left: auto;
-    }
-  }
-  @media (max-width: 1279px) {
-    height: 144px;
-    padding: 0 20px;
-
-    .banner-detail {
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      .title {
-        font-size: 16px;
-      }
-      .desc {
-        margin-top: 4px;
-        font-size: 12px;
-      }
-      .button-basic {
-        margin-top: 16px;
-        margin-left: 0;
-      }
     }
   }
 }

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import "./style.scss";
 import Link from "next/link";
-import { log } from "next/dist/server/typescript/utils";
 export default function ListCol4({ data }) {
   return (
     <div

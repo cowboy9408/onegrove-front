@@ -2,9 +2,13 @@
 
 import { useParams } from "next/navigation";
 import Image from "next/image";
-import testImg from "@images//lifestyle/list-img-01.png";
-import imgSm from "@images//lifestyle/detail/img2.png";
-import imgLg from "@images//lifestyle/detail/img6.png";
+import testImg from "@images/lifestyle/list-img-01.png";
+import imgSm from "@images/lifestyle/detail/img2.png";
+import imgLg from "@images/lifestyle/detail/img6.png";
+import insta from "@images/icon/ic-40-sns-instagram.svg";
+import facebook from "@images/icon/ic-40-sns-facebook.svg";
+import snsx from "@images/icon/ic-40-sns-x.svg";
+import youtube from "@images/icon/ic-40-sns-youtube.svg";
 import "../style.scss";
 import React from "react";
 import Link from "next/link";
@@ -14,13 +18,18 @@ export default function Detail() {
   return (
     <div>
       <div className="detail-wrap">
-        <h1 className="text-[32px] lg:text-h2 font-bold">UNIQLO</h1>
-        <p className="text-[12px] lg:text-body2 lg:mt-[20px]">
-          <strong>“This is LifeWear”</strong>
-          <br /> 라이프웨어는 모두의 삶을 더욱 풍요롭게 만들기 위해 탄생한
-          옷입니다. <br /> 시대와 유행을 초월하는 실용적이고 품질 높은 옷으로
-          일상의 모든 순간을 위한 최적의 스타일을 제안합니다.
-        </p>
+        <div className="w-full mx-auto px-5 lg:max-w-[1780px] box-border ">
+          <h1 className="text-[32px] font-bold text-center lg:text-h2 ">
+            UNIQLO
+          </h1>
+          <div className="text-[12px] text-center lg:text-body2 lg:mt-[20px]">
+            <p className="font-bold">“This is LifeWear”</p>
+            라이프웨어는 모두의 삶을 더욱 풍요롭게 만들기 위해 탄생한 옷입니다.
+            <br /> 시대와 유행을 초월하는 실용적이고 품질 높은 옷으로 일상의
+            모든 순간을 위한 최적의 스타일을 제안합니다.
+          </div>
+        </div>
+
         <div className="brand-visual lg:mt-[150px]">
           <Image src={testImg} alt={"testImg"} width={1920} height={600} />
         </div>
@@ -52,7 +61,7 @@ export default function Detail() {
             더 가볍고, 편안하고, 더 나은 디자인으로 끊임없이 진화하는 옷입니다.
           </p>
         </div>
-        <div className="grid lg:grid-cols-4">
+        <div className="grid lg:grid-cols-4 w-full mx-auto px-5 box-border  lg:mt-[100px] lg:max-w-[1320px]">
           <Image src={imgSm} alt={"imgSm"} width={302} height={302} />
           <Image src={imgSm} alt={"imgSm"} width={302} height={302} />
           <Image src={imgSm} alt={"imgSm"} width={302} height={302} />
@@ -62,10 +71,10 @@ export default function Detail() {
             alt={"imgLG"}
             width={954}
             height={459}
-            className="  lg:col-span-3"
+            className="lg:col-span-3"
           />
           <div className="time-table ">
-            <ul>
+            <ul className="w-full ">
               <li>
                 <span>MON</span> <span>10:30 ~ 21:00</span>
               </li>
@@ -90,28 +99,44 @@ export default function Detail() {
             </ul>
           </div>
         </div>
-        <div className="block">
+        <div className="block text-center lg:mt-[160px]">
           <a href={"tel:02-1234-5678"} className="text-body text-themeGray66 ">
             02) 1234-5678
           </a>
 
-          <address className="text-body text-themeGray66 lg:mt-3 ">
+          <address className="text-body text-themeGray66 not-italic lg:mt-3  ">
             원그로브몰 1층 104~107호
           </address>
           <Link
             href={"https://www.uniqlo.com/kr/ko/"}
             target="_blank"
-            className="lg:mt-8"
+            className="block lg:mt-8"
           >
             <span className="text-body text-themeGray66 ">
               https://www.uniqlo.com/kr/ko/
             </span>
           </Link>
-          <div className="flex lg:mt-5 justify-center items-center">
-            <button></button>
-            <button></button>
-            <button></button>
-            <button></button>
+          <div className="flex lg:mt-5 justify-center items-center lg:gap-5">
+            <Link href={"https://www.uniqlo.com/kr/ko/"} target={"_blank"}>
+              <span className="lg:w-10 lg:h-10">
+                <Image src={insta} alt={"insta"} />
+              </span>
+            </Link>
+            <Link href={"https://www.uniqlo.com/kr/ko/"} target={"_blank"}>
+              <span className="lg:w-10 lg:h-10">
+                <Image src={facebook} alt={"insta"} />
+              </span>
+            </Link>
+            <Link href={"https://www.uniqlo.com/kr/ko/"} target={"_blank"}>
+              <span className="lg:w-10 lg:h-10">
+                <Image src={youtube} alt={"insta"} />
+              </span>
+            </Link>
+            <Link href={"https://www.uniqlo.com/kr/ko/"} target={"_blank"}>
+              <span className="lg:w-10 lg:h-10">
+                <Image src={snsx} alt={"insta"} />
+              </span>
+            </Link>
           </div>
         </div>
       </div>

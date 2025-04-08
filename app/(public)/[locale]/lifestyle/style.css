@@ -1,5 +1,9 @@
 .detail-wrap {
   margin: 220px auto 0;
+  width: 100%;
+}
+.detail-wrap > * {
+  outline: 1px solid red;
 }
 .detail-wrap .brand-visual {
   position: relative;
@@ -15,11 +19,16 @@
 }
 
 .editor {
-  margin-top: 140px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 140px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 .editor p {
   font-size: 26px;
   line-height: 150%;
+  text-align: center;
 }
 
 .time-table {
@@ -27,6 +36,10 @@
   align-items: center;
   justify-content: center;
   background: var(--themeBlack);
+}
+.time-table ul {
+  width: 100%;
+  padding: 65px 40px;
 }
 .time-table ul > li {
   display: flex;
@@ -40,18 +53,20 @@
   flex: 1 auto;
   color: var(--white);
   outline: 1px solid red;
+  text-align: right;
 }
 .time-table ul > li span:first-of-type {
   position: relative;
   max-width: 72px;
   padding-right: 24px;
   color: var(--themeLGrey);
+  text-align: left;
 }
 .time-table ul > li span:first-of-type:after {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  right: 0;
   width: 2px;
   height: 14px;
   background: rgba(255, 255, 255, 0.2);

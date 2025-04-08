@@ -95,7 +95,7 @@ export default function InOnegrove({ data }) {
         ">
           <span className="txt relative z-1">Read more</span>
         </button>
-        <div className="">
+        <div className="mt-[86px]">
           <Swiper
             loop={true} // 슬라이드 루프
             spaceBetween={16} // 슬라이스 사이 간격

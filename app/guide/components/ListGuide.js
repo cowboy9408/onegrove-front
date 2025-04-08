@@ -1,3 +1,5 @@
+"use client";
+
 const guideData = {
   img: {
     src: "/images/lifestyle/lifestyle_bg.png",

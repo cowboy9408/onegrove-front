@@ -90,11 +90,11 @@ export default function WhatsOn({ data }) {
 
   return (
     <div ref={container}>
-      <div className="whatson">
-        <h2 className="title1 !font-normal" ref={textbox}>{data?.whatson?.title}</h2>
-        <h3 className="body1 !font-semibold mt-[12px] whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
-        <div className="flex justify-between mt-[40px] gap-[40px]">
-          <div className="w-[60%] pt-[86px]">
+      <div className="whatson relative pt-[80px] px-[20px] lg:pt-[140px] lg:px-[100px]">
+        <h2 className="text-title2 lg:text-title1 !font-normal" ref={textbox}>{data?.whatson?.title}</h2>
+        <h3 className="text-body3 lg:text-body1 !font-medium lg-!font-semibold mt-[12px] text-themeGray82 whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
+        <div className="flex justify-between flex-col lg:flex-row mt-[24px] lg:mt-[40px] gap-[24px] lg:gap-[40px]">
+          <div className="lg:w-[60%] lg:pt-[86px]">
             <Link href={"/"} className="block overflow-hidden w-full h-full group">
               <Image
                 src={data?.whatson?.src}
@@ -105,7 +105,7 @@ export default function WhatsOn({ data }) {
               />
             </Link>
           </div>
-          <div className="relative w-[40%] aspect-2/3 overflow-hidden">
+          <div className="relative lg:w-[40%] lg:overflow-hidden">
             <div className="relative swiper-container h-full">
               <Swiper
                 loop={true} // 슬라이드 루프
@@ -154,9 +154,9 @@ export default function WhatsOn({ data }) {
                           className="w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                         />
                       </div>
-                      <div className="inline-block mt-[32px] bg-[#E6E2E1] text-themeGrey text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
-                      <div className="mt-[8px] text-themeBlack font-bold text-[32px]">{slide.title}</div>
-                      <div className="mt-[5px] text-themeGray82 text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
+                      <div className="inline-block mt-[24px] lg:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] lg:text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
+                      <div className="mt-[8px] text-themeBlack font-bold text-[20px] lg:text-[32px]">{slide.title}</div>
+                      <div className="mt-[4px] lg:mt-[5px] text-themeGray82 text-[16px] lg:text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
                     </div>
                   </SwiperSlide>
                 ))}

@@ -5,7 +5,9 @@ import Link from "next/link";
 export default function BottomList({ data, title }) {
   return (
     <div>
-      <h3 className="font-chap text-center text-[20px] border-box">{title}</h3>
+      <h3 className="font-chap text-center text-[20px] border-box  lg:text-title1">
+        {title}
+      </h3>
       <div
         className={`grid grid-cols 1  ${
           data?.list?.length === 2
@@ -38,9 +40,6 @@ export default function BottomList({ data, title }) {
               {item.desc}
             </p>
             <div className="button-basic mt-[16px] bg-themeBlack lg:mt-[20px] ">
-              <div className="txt">Read more</div>
-            </div>
-            <div className="button-basic bg-themeWhite mt-12">
               <div className="txt">Read more</div>
             </div>
           </Link>

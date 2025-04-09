@@ -10,7 +10,6 @@ import "./style.scss";
 // gsap.registerPlugin(ScrollTrigger);
 
 export default function KeyVisual({ data }) {
-  console.log(data);
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();
@@ -43,32 +42,44 @@ export default function KeyVisual({ data }) {
         },
       });
 
-      const boxes = gsap.utils.toArray('.textboxes li img');
-      
-      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 11.5, ease: 'power3.out'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, duration: 1.3, delay: 0.3, ease: 'power1.inOut'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.7, ease: 'power1.inOut'});
+      const boxes = gsap.utils.toArray(".textboxes li img");
+
+      gsap.to(imageBox.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 11.5,
+        ease: "power3.out",
+      });
+      gsap.to(textbox.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 1.3,
+        delay: 0.3,
+        ease: "power1.inOut",
+      });
+      gsap.to(textbox.current, {
+        opacity: 1,
+        scale: 1,
+        filter: "blur(0px)",
+        duration: 1.0,
+        delay: 0.7,
+        ease: "power1.inOut",
+      });
       timeline
-        .from(boxes, { opacity: 1, y: 0, duration: 0.3, 
-          ease: 'power3.inOut'})
+        .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
         .from(textbox2.current, { opacity: 1, y: 0 }, "<")
-        .to(
-          boxes,
-          { scale: 1.30, autoAlpha: 0, duration: 0.7, 
-            stagger: {
-              each: 0.07,
-              from: 'random'
-            }, delay: 0 },
-        )
-        .to(
-          textbox2.current,
-          { duration: 0.6, y: '-100%',delay: 0.6 },
-          "<"
-        )
-        .to(
-          textbox2.current,
-          { scale: 1, autoAlpha: 0, duration: 0.5 }
-        );
+        .to(boxes, {
+          scale: 1.3,
+          autoAlpha: 0,
+          duration: 0.7,
+          stagger: {
+            each: 0.07,
+            from: "random",
+          },
+          delay: 0,
+        })
+        .to(textbox2.current, { duration: 0.6, y: "-100%", delay: 0.6 }, "<")
+        .to(textbox2.current, { scale: 1, autoAlpha: 0, duration: 0.5 });
     });
     return () => ctx.revert();
   }, []);
@@ -77,7 +88,10 @@ export default function KeyVisual({ data }) {
     <div ref={container}>
       <div className="key-visual">
         <h1>
-          <ul className="flex flex-row items-center textboxes scale-150 opacity-0 blur-lg" ref={textbox}>
+          <ul
+            className="flex flex-row items-center textboxes scale-150 opacity-0 blur-lg"
+            ref={textbox}
+          >
             <li className="box mr-[16px]">
               <Image
                 src={"/images/main/img_visual_logo1.svg"}
@@ -145,7 +159,9 @@ export default function KeyVisual({ data }) {
             </li>
           </ul>
         </h1>
-        <h2 className="title3 mt-[18px]" ref={textbox2}>{data?.keyvisual?.subtitle}</h2>
+        <h2 className="title3 mt-[18px]" ref={textbox2}>
+          {data?.keyvisual?.subtitle}
+        </h2>
         <Image
           src={data?.keyvisual?.src}
           alt={data?.keyvisual?.alt || ""}

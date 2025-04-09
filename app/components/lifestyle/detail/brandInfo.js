@@ -3,7 +3,6 @@ import React from "react";
 import Image from "next/image";
 
 export default function BrandInfo({ data }) {
-  console.log(data);
   return (
     <div className=" mt-[60px] px-5 box-border text-center lg:mt-[160px]">
       <a href={"tel:02-1234-5678"}>

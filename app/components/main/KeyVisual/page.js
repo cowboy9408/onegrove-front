@@ -112,7 +112,7 @@ export default function KeyVisual({ data }) {
                 alt={data?.keyvisual?.title || ""}
                 width={51}
                 height={59}
-                className="w-[28px] lg:w-[33px] h-auto"
+                className="w-[28px] lg:w-[51px] h-auto"
               />
             </li>
             <li className="box mr-[6px] lg:mr-[10px]">

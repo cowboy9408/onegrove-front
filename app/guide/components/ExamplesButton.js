@@ -20,14 +20,23 @@ export default function ExamplesButton() {
             <tr>
               <td>
                 <p className="extag mb-2">.button-basic</p>
-                bgColor 따로 넣어주세요
+                1. bgColor 따로 넣어주세요
+                <br />
+                2. group 사용시
+                <p className="extag">
+                  &#39;.group &gt; .button-basic.colorName&#39;
+                </p>
               </td>
               <td>
                 <div className="">
                   <p className="extag mb-2">.button-basic.bg-themeBlack</p>
-                  <button className="button-basic bg-themeBlack">
-                    <span className="txt text-white">Read more</span>
-                  </button>
+                  <div className="button-basic bg-themeBlack ">
+                    <div className="txt">Read more</div>
+                  </div>
+                  <p className="extag mt-2 mb-2">.button-basic.bg-themeWhite</p>
+                  <div className="button-basic bg-themeWhite">
+                    <div className="txt">Read more</div>
+                  </div>
                 </div>
               </td>
             </tr>

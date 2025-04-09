@@ -9,7 +9,7 @@ export default function GridList({ data }) {
     <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1320px] lg:grid-cols-4  lg:gap-6">
       {data?.smImg?.map((item, i) => (
         <Image
-          src={item.src}
+          src={item?.src}
           alt={item.alt || "small image"}
           width={302}
           height={302}
@@ -25,7 +25,7 @@ export default function GridList({ data }) {
       />
       <div className="time-table">
         <ul>
-          {data.timeTable.map((item, index) => (
+          {data?.timeTable?.map((item, index) => (
             <li key={index}>
               <span>{item.day.toUpperCase()}</span>
               <span>{`${item.start} ~ ${item.end}`}</span>

@@ -11,11 +11,10 @@ export default function ListCol4({ data }) {
         const imgUrl = `/images/lifestyle/list-img-0${item.id}.png`;
         return (
           <Link
-            to={`/detail/${item.id}`}
             key={index}
             data-id={item?.id}
             className="group relative"
-            href={`/detail/${item.id}`}
+            href={`/lifestyle/${item.id}`}
           >
             {/*{item.id}*/}
             <div className="aspect-[407.5/494]">
@@ -24,7 +23,7 @@ export default function ListCol4({ data }) {
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={407.5}
                 height={494}
-                className="h-full opacity-100 group-hover:opacity-0 transition duration-700 ease-in-out"
+                className="w-full h-full opacity-100 group-hover:opacity-0 transition duration-700 ease-in-out"
               />
             </div>
             <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold lg:mt-8 lg:text-title3">

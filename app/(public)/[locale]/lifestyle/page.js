@@ -134,7 +134,7 @@ export default function lifeStylePage() {
         <h3 className="text-[20px] lg:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
-        <div className="mt-[60px] lg:mt-[120px]">
+        <div className="mt-[60px] mx-auto lg:mt-[120px]">
           <ListCol4 data={lifeStyleData.list} />
         </div>
       </div>

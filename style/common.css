@@ -226,7 +226,6 @@ a {
   --themeLGrey: #d2cdc7;
   --themeGray82: #828282;
   --themeGrayCC: #ccc;
-  --themeGray66: #666;
   --themeDarkGreen: #1f2823;
   --themeRed: #f01717;
   --themeBlue: #004eff;
@@ -307,14 +306,52 @@ h3 {
 }
 
 .button-basic {
+  position: relative;
   width: fit-content;
   min-width: 180px;
   height: 68px;
   padding: 18px 28px;
   border-radius: 4px;
+  overflow: hidden;
+  transition: all ease-in-out 0.1s;
+}
+.button-basic .txt {
+  position: relative;
+}
+.button-basic:before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: -100%;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: 0;
+  transition: all 300ms ease-in-out;
+}
+.button-basic:hover:before {
+  bottom: 0;
+  transform: scale(1.1);
+  transition: all ease-in-out 0.3s;
 }
 .button-basic.bg-themeBlack .txt {
   color: var(--white);
+}
+.button-basic.bg-themeBlack:before {
+  background-color: var(--themeWhite);
+}
+.button-basic.bg-themeBlack:hover .txt {
+  color: var(--themeBlack);
+}
+.button-basic.bg-themeWhite .txt {
+  color: var(--themeBlack);
+}
+.button-basic.bg-themeWhite:before {
+  background-color: var(--themeBlack);
+}
+.button-basic.bg-themeWhite:hover .txt {
+  color: var(--themeWhite);
 }
 .button-basic .txt {
   font-size: 25px;
@@ -332,75 +369,16 @@ h3 {
     font-weight: 500;
   }
 }
-
-.line-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 190px;
-  margin: 0 auto;
-  padding: 0 100px;
-  box-sizing: border-box;
+.group:hover .button-basic:before {
+  bottom: 0;
+  transform: scale(1.1);
+  transition: all ease-in-out 0.3s;
 }
-.line-banner .img-area {
-  z-index: -1;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
+.group:hover .button-basic.bg-themeBlack .txt {
+  color: var(--themeBlack);
 }
-.line-banner .img-area img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.line-banner .banner-detail {
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 100%;
-}
-.line-banner .banner-detail .title {
-  font-size: 36px;
-  line-height: 150%;
-  color: var(--white);
-}
-.line-banner .banner-detail .desc {
-  font-size: 26px;
-  line-height: 150%;
-  color: var(--white);
-}
-.line-banner .banner-detail .button-basic {
-  margin-left: auto;
-}
-@media (max-width: 1279px) {
-  .line-banner {
-    height: 144px;
-    padding: 0 20px;
-  }
-  .line-banner .banner-detail {
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-  }
-  .line-banner .banner-detail .title {
-    font-size: 16px;
-  }
-  .line-banner .banner-detail .desc {
-    margin-top: 4px;
-    font-size: 12px;
-  }
-  .line-banner .banner-detail .button-basic {
-    margin-top: 16px;
-    margin-left: 0;
-  }
+.group:hover .button-basic.bg-themeWhite .txt {
+  color: var(--themeWhite);
 }
 
 /*# sourceMappingURL=common.css.map */

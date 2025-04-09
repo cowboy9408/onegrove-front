@@ -130,7 +130,7 @@ export default function lifeStylePage() {
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
-      <div className="w-full mt-[60px] px-[20px] lg:max-w-[1760px] lg: lg:mt-20 box-border">
+      <div className="w-full mt-[60px] px-[20px] mx-auto lg:max-w-[1760px]  lg:mt-20 box-border">
         <h3 className="text-[20px] lg:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>

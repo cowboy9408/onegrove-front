@@ -85,13 +85,13 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="inonegrove relative py-[60px] lg:px-[100px] lg:pt-[140px] lg:pb-[180px]">
+      <div className="inonegrove relative pt-[60px] pb-[80px] lg:px-[100px] lg:pt-[140px] lg:pb-[180px]">
         <h2 className="text-title3 lg:text-h2 !font-normal text-center px-[20px]" ref={textbox}>{data?.inOnegrove?.title}</h2>
         <h3 className="text-body3 lg:text-body1 text-themeGray82 lg:!font-semibold mt-[12px] text-center px-[20px]" ref={textbox2}>{data?.inOnegrove?.subtitle}</h3>
         <div className="mt-0 ml-[20px] lg:mt-[-54px] lg:ml-0">
           <Swiper
             // loop={true} // 슬라이드 루프
-            spaceBetween={8} // 슬라이스 사이 간격
+            spaceBetween={16} // 슬라이스 사이 간격
             slidesPerView={'auto'}
             navigation={true} // prev, next button
             // navigation={{
@@ -122,8 +122,8 @@ export default function InOnegrove({ data }) {
                     alt={""}
                   />
                 </div>
-                <div className="mt-[8px] w-[210px] lg:w-full text-themeBlack font-bold text-[32px]">{slide.title}</div>
-                <div className="mt-[5px] w-[210px] lg:w-full text-themeGray82 text-[26px] leading-[150%]">{slide.text}</div>
+                <div className="mt-[8px] w-[210px] lg:w-full text-themeBlack font-bold text-[18px] lg:text-[32px]">{slide.title}</div>
+                <div className="mt-[5px] w-[210px] lg:w-full text-themeGray82 text-[16px] lg:text-[26px] leading-[150%]">{slide.text}</div>
               </SwiperSlide>
             ))}
           </Swiper>

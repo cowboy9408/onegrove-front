@@ -306,14 +306,52 @@ h3 {
 }
 
 .button-basic {
+  position: relative;
   width: fit-content;
   min-width: 180px;
   height: 68px;
   padding: 18px 28px;
   border-radius: 4px;
+  overflow: hidden;
+  transition: all ease-in-out 0.1s;
+}
+.button-basic .txt {
+  position: relative;
+}
+.button-basic:before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: -100%;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: 0;
+  transition: all 300ms ease-in-out;
+}
+.button-basic:hover:before {
+  bottom: 0;
+  transform: scale(1.1);
+  transition: all ease-in-out 0.3s;
 }
 .button-basic.bg-themeBlack .txt {
   color: var(--white);
+}
+.button-basic.bg-themeBlack:before {
+  background-color: var(--themeWhite);
+}
+.button-basic.bg-themeBlack:hover .txt {
+  color: var(--themeBlack);
+}
+.button-basic.bg-themeWhite .txt {
+  color: var(--themeBlack);
+}
+.button-basic.bg-themeWhite:before {
+  background-color: var(--themeBlack);
+}
+.button-basic.bg-themeWhite:hover .txt {
+  color: var(--themeWhite);
 }
 .button-basic .txt {
   font-size: 25px;
@@ -330,6 +368,17 @@ h3 {
     font-size: 12px;
     font-weight: 500;
   }
+}
+.group:hover .button-basic:before {
+  bottom: 0;
+  transform: scale(1.1);
+  transition: all ease-in-out 0.3s;
+}
+.group:hover .button-basic.bg-themeBlack .txt {
+  color: var(--themeBlack);
+}
+.group:hover .button-basic.bg-themeWhite .txt {
+  color: var(--themeWhite);
 }
 
 /*# sourceMappingURL=common.css.map */

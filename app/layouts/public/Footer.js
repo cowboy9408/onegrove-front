@@ -1,27 +1,39 @@
-import Image from 'next/image'
+import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 
 export default function Footer() {
   const t = useTranslations();
   return (
-    <footer className="relative mt-[40px] lg:mt-0 px-[20px] xl:px-[106px] py-[40px] xl:pt-[94px] xl:pb-[80px] bg-[#E6E2E1]">
+    <footer className="relative xl:mt-0 px-[20px] xl:px-[106px] py-[40px] xl:pt-[94px] xl:pb-[80px] bg-[#E6E2E1]">
       <div className="flex flex-col gap-[18px]">
         <div className="flex justify-between gap-[20px] flex-col xl:flex-row">
           <div>
-            <h3><Link href="/"><Image src="/images/logo_footer.svg" width={180} height={22} alt={'logo'} /></Link></h3>
-            
+            <h3>
+              <Link href="/">
+                <Image
+                  src="/images/logo_footer.svg"
+                  width={180}
+                  height={22}
+                  alt={"logo"}
+                />
+              </Link>
+            </h3>
           </div>
 
-          <ul className="flex gap-0 lg:gap-[62px] flex-col lg:flex-row">
+          <ul className="flex gap-0 xl:gap-[62px] flex-col xl:flex-row">
             <li>
-              <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">{t("footer.contact.address.detail")}</p>
+              <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">
+                {t("footer.contact.address.detail")}
+              </p>
             </li>
             <li>
-              <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">{t("footer.contact.tel.detail")}</p>
+              <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">
+                {t("footer.contact.tel.detail")}
+              </p>
             </li>
           </ul>
-          
+
           {/* <ul className="flex gap-[40px]">
             <li>
               <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{t("footer.menu.whatson.title")}</Link>
@@ -61,37 +73,100 @@ export default function Footer() {
           </ul> */}
         </div>
 
-        <ul className="flex justify-between gap-[12px] lg:gap-[30px] items-start xl:items-center border-t border-t-[#716B65] pt-[25px] pb-[16px] flex-col lg:flex-row">
+        <ul className="flex justify-between gap-[12px] xl:gap-[30px] items-start xl:items-center border-t border-t-[#716B65] pt-[25px] pb-[16px] flex-col xl:flex-row">
           <li>
             <ul className="flex gap-[24px]">
-              <li><Link className="font-medium text-[#333] text-[18px]" href="/about">{t("footer.etcmenu.sitemap")}</Link></li>
-              <li><Link className="font-medium text-[#333] text-[18px]" href="/about">{t("footer.etcmenu.floor")}</Link></li>
-              <li><Link className="font-medium text-[#333] text-[18px]" href="/about">{t("footer.etcmenu.map")}</Link></li>
-              <li><Link className="font-medium text-[#333] text-[18px]" href="/about">{t("footer.etcmenu.service")}</Link></li>
+              <li>
+                <Link
+                  className="font-medium text-[#333] text-[18px]"
+                  href="/about"
+                >
+                  {t("footer.etcmenu.sitemap")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="font-medium text-[#333] text-[18px]"
+                  href="/about"
+                >
+                  {t("footer.etcmenu.floor")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="font-medium text-[#333] text-[18px]"
+                  href="/about"
+                >
+                  {t("footer.etcmenu.map")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="font-medium text-[#333] text-[18px]"
+                  href="/about"
+                >
+                  {t("footer.etcmenu.service")}
+                </Link>
+              </li>
             </ul>
           </li>
           <li>
             <ul className="flex gap-[20px]">
-              <li><Link href="/about"><Image src="/images/icon/icon_footer_instagram.svg" width={40} height={40} alt={'instagram'} /></Link></li>
+              <li>
+                <Link href="/about">
+                  <Image
+                    src="/images/icon/icon_footer_instagram.svg"
+                    width={40}
+                    height={40}
+                    alt={"instagram"}
+                  />
+                </Link>
+              </li>
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_facebook.svg" width={40} height={40} alt={'facebook'} /></Link></li> */}
-              <li><Link href="/about"><Image src="/images/icon/icon_footer_youtube.svg" width={40} height={40} alt={'youtube'} /></Link></li>
+              <li>
+                <Link href="/about">
+                  <Image
+                    src="/images/icon/icon_footer_youtube.svg"
+                    width={40}
+                    height={40}
+                    alt={"youtube"}
+                  />
+                </Link>
+              </li>
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_snsx.svg" width={40} height={40} alt={'x'} /></Link></li> */}
             </ul>
           </li>
         </ul>
         <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#666] flex-col xl:flex-row">
-          <ul className="flex gap-0 lg:gap-[40px] flex-col lg:flex-row">
+          <ul className="flex gap-0 xl:gap-[40px] flex-col xl:flex-row">
             <li>
-              <Link className="text-[#666] font-medium text-[16px]" href="/about">{t("footer.utilmenu.terms")}</Link>
+              <Link
+                className="text-[#666] font-medium text-[16px]"
+                href="/about"
+              >
+                {t("footer.utilmenu.terms")}
+              </Link>
             </li>
-            <li className="relative lg:pl-[41px] lg:before:content-[''] lg:before:block lg:before:absolute lg:before:left-0 lg:before:top-[7px] lg:before:w-[1px] lg:before:h-[10px] lg:before:bg-[#666]">
-              <Link className="text-[#666] font-medium text-[16px]" href="/contact">{t("footer.utilmenu.privacy")}</Link>
+            <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
+              <Link
+                className="text-[#666] font-medium text-[16px]"
+                href="/contact"
+              >
+                {t("footer.utilmenu.privacy")}
+              </Link>
             </li>
-            <li className="relative lg:pl-[41px] lg:before:content-[''] lg:before:block lg:before:absolute lg:before:left-0 lg:before:top-[7px] lg:before:w-[1px] lg:before:h-[10px] lg:before:bg-[#666]">
-              <Link className="text-[#666] font-medium text-[16px]" href="/contact">{t("footer.utilmenu.videoterms")}</Link>
+            <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
+              <Link
+                className="text-[#666] font-medium text-[16px]"
+                href="/contact"
+              >
+                {t("footer.utilmenu.videoterms")}
+              </Link>
             </li>
           </ul>
-          <p className="text-[#3D3935] text-[14px]">{t("footer.utilmenu.copyright")}</p>
+          <p className="text-[#3D3935] text-[14px]">
+            {t("footer.utilmenu.copyright")}
+          </p>
         </div>
       </div>
     </footer>

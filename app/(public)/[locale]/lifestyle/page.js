@@ -130,21 +130,21 @@ export default function lifeStylePage() {
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
-      <div className="w-full mt-[60px] px-[20px] mx-auto lg:max-w-[1760px]  lg:mt-20 box-border">
-        <h3 className="text-[20px] lg:text-title1 font-chap font-normal text-center text-themeBlack   ">
+      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-20 box-border">
+        <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
-        <div className="mt-[60px] mx-auto lg:mt-[120px]">
+        <div className="mt-[60px] mx-auto xl:mt-[120px]">
           <ListCol4 data={lifeStyleData.list} />
         </div>
       </div>
-      <div className="mt-[78px] lg:mt-[180px] px-[20px]">
+      <div className="mt-[78px] xl:mt-[180px] px-[20px]">
         <BottomList
           data={lifeStyleData.banner}
           title={lifeStyleData.listTitle}
         />
       </div>
-      <div className="mt-[60px] lg:mt-[180px]">
+      <div className="mt-[60px] xl:mt-[180px]">
         <LineBanner data={lifeStyleData.lineBanner} />
       </div>
     </div>

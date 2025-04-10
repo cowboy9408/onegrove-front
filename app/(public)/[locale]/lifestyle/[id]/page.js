@@ -107,14 +107,14 @@ export default function Detail() {
   return (
     <div>
       <div className="detail-wrap">
-        <div className="w-full mx-auto px-5 lg:max-w-[1780px] box-border ">
-          <h1 className="text-[32px] font-bold text-center lg:text-h2 ">
+        <div className="w-full mx-auto px-5 xl:max-w-[1780px] box-border ">
+          <h1 className="text-[32px] font-bold text-center xl:text-h2 ">
             {currentData?.title}
           </h1>
           <Editor data={currentData?.subTitle} />
         </div>
 
-        <div className="relative w-full h-full max-h-[160px] mt-[60px] overflow-hidden lg:max-h-[600px] lg:mt-[150px] ">
+        <div className="relative w-full h-full max-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[150px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}
@@ -123,16 +123,16 @@ export default function Detail() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="mt-[40px] lg:mt-[140px]">
+        <div className="mt-[40px] xl:mt-[140px]">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      <div className="mt-[60px] lg:mt-[160px]">
+      <div className="mt-[60px] xl:mt-[160px]">
         <BottomList data={data.banner} title={data.listTitle} />
       </div>
-      <div className="mt-[60px] lg:mt-[180px]">
+      <div className="mt-[60px] xl:mt-[180px]">
         <LineBanner data={data.lineBanner} />
       </div>
     </div>

@@ -139,19 +139,19 @@ export default function aboutPage({ params }) {
   const tabData = [
     {
       id: 0,
-      value: "list",
+      value: "subway",
       title: "지하철",
       contents: <div>지하철 내용</div>,
     },
     {
       id: 1,
-      value: "fontGuide",
+      value: "bus",
       title: "버스",
       contents: <div>버스 내용</div>,
     },
     {
       id: 2,
-      value: "button",
+      value: "bysicle",
       title: "자전거",
       contents: <div>자전거 내용</div>,
     },

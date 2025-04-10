@@ -15,6 +15,7 @@ export default function GridList({ data }) {
           width={302}
           height={302}
           key={i}
+          className="w-full h-full"
         />
       ))}
       <Image
@@ -22,7 +23,7 @@ export default function GridList({ data }) {
         alt={data?.lgImg?.alt || "large image"}
         width={954}
         height={459}
-        className="col-span-2 xl:col-span-3"
+        className="col-span-2 w-full xl:col-span-3"
       />
       <div className="time-table">
         <ul>

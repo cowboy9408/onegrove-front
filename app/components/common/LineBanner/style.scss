@@ -8,6 +8,12 @@
   margin: 0 auto;
   padding: 0 100px;
   box-sizing: border-box;
+  &.large {
+    height: 400px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
   .img-area {
     z-index: -1;
     position: absolute;
@@ -48,7 +54,9 @@
   @media (max-width: 1279px) {
     height: 144px;
     padding: 0 20px;
-
+    &.large {
+      height: 144px;
+    }
     .banner-detail {
       flex-direction: column;
       justify-content: center;

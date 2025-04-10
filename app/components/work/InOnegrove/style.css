@@ -80,7 +80,7 @@
   bottom: 0;
   left: 25%;
   right: auto;
-  margin-left: 8px;
+  margin-left: -4px;
   width: 48px;
   height: 48px;
 }
@@ -99,6 +99,7 @@
     min-height: auto;
   }
   .worklist .swiper {
+    padding-top: 24px;
     padding-bottom: 48px;
   }
   .worklist .swiper-button-prev {

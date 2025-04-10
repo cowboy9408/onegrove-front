@@ -47,7 +47,7 @@ export default function Header() {
     return () => {
       window.removeEventListener('scroll', headerScrollUpDown);
     };
-  }, [lastScrollTop, isActive]);
+  }, [lastScrollTop, isActive, headerScrollUpDown]);
 
   return (
     <header className={`header fixed left-0 top-0 w-full ${(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? 'border-b border-b-themeGrayCC bg-white' : ''} transition duration-300 ease-in-out z-50`}>

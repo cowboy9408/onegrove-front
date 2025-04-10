@@ -1,10 +1,11 @@
 "use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 
 const lifeStyleData = {
   img: {

@@ -43,18 +43,18 @@ export default function Tab({ tabData }) {
 
   if (!tabData) return;
   return (
-    <section className="tab-wrap " id={"tab-wrap"}>
+    <section className="tab-wrap mx-auto px-[20px] gap-[32px] mt-[32px] xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] box-border" id={"tab-wrap"}>
       <div className="tab-menu-area">
 
-        <div className="tab-title">
+        <div className="tab-title w-full flex flex-row text-center">
           {tabData?.map((tab, id) => (
             <div
               role="button"
               key={id}
-              className={`tab-button ${activeTab(tab?.value) ? "tab-active" : ""}`}
+              className={`tab-button w-full h-[68px] leading-[68px] ${activeTab(tab?.value) ? "border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
               onClick={() => onTabClick(tab)}
             >
-              <span className="tab-txt">{tab?.title}</span>
+              <span className={`tab-txt text-[24px] ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-semibold"}`}>{tab?.title}</span>
             </div>
           ))}
         </div>
@@ -65,7 +65,7 @@ export default function Tab({ tabData }) {
           <div
             key={index}
             id={tab?.value}
-            className={`${activeTab(tab?.value) ? "active" : "inactive"}  `}
+            className={`${activeTab(tab?.value) ? "active" : "hidden"}  `}
           >
             <div>{tab?.contents}</div>
           </div>

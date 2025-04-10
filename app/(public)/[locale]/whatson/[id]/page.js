@@ -109,7 +109,7 @@ export default function Detail() {
 
   return (
     <div>
-      <div className="detail-wrap">
+      <div className="whatson detail-wrap">
         <div className="w-full mx-auto px-5 xl:max-w-[1780px] box-border ">
           <h1 className="text-[32px] font-bold text-center xl:text-h2 ">
             {currentData?.title}

@@ -239,3 +239,27 @@ h3 {
     }
   }
 }
+
+//editor
+
+.editor {
+  width: 100%;
+  max-width: 1320px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  p {
+    font-size: 26px;
+    line-height: 150%;
+    text-align: center;
+    word-break: keep-all;
+    color: var(--themeBlack);
+  }
+  @media (max-width: 1279px) {
+    margin-top: 40px;
+    p {
+      font-size: 16px;
+    }
+  }
+}

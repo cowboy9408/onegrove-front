@@ -2,7 +2,6 @@ import Image from "next/image";
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
-  console.log("KeyVisual data:", data);
   return (
     <div className="key-visual">
       <div className="text-area">

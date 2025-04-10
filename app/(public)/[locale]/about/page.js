@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { UseTranslations } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
 import FullImage from "@/app/components/work/FullImage/page";
@@ -8,7 +8,7 @@ import Tab from "@/app/components/common/Tab/Tab";
 
 
 export default function aboutPage({ params }) {
-  const t = useTranslations();
+  let t = UseTranslations();
   const { locale } = params;
   const aboutData = {
     img: {

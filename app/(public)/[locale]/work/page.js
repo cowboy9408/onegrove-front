@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { UseTranslations } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
 import FullImage from "@/app/components/work/FullImage/page";
@@ -7,7 +7,7 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 
 
 export default function workPage({ params }) {
-  const t = useTranslations();
+  const t = UseTranslations();
   const { locale } = params;
   const workData = {
     img: {

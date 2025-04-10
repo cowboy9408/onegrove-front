@@ -13,21 +13,21 @@ export default function Header() {
   const [lastScrollTop, setLastScrollTop] = useState(0);
   const [isActive, setIsActive] = useState(false);
 
-  const headerScrollUpDown = (e) => {
-    const headerEle = document.querySelector(".header");
+  const headerScrollUpDown = e => {
+    const headerEle = document.querySelector('.header');
     const scrollTop = window.scrollY;
     // 스크롤이 최상단에 있을 때는 header-down 클래스를 제거
     if (scrollTop <= 5) {
-      headerEle?.classList.remove("header-down");
+      headerEle?.classList.remove('header-down');
     } else {
       if (!isActive) {
         if (scrollTop > lastScrollTop) {
-          headerEle?.classList.add("header-down");
+          headerEle?.classList.add('header-down');
         } else if (scrollTop < lastScrollTop) {
-          headerEle?.classList.remove("header-down");
+          headerEle?.classList.remove('header-down');
         }
       } else {
-        headerEle?.classList.remove("header-down");
+        headerEle?.classList.remove('header-down');
       }
     }
 
@@ -43,77 +43,70 @@ export default function Header() {
   }, [accessToken]);
 
   useEffect(() => {
-    window.addEventListener("scroll", headerScrollUpDown);
+    window.addEventListener('scroll', headerScrollUpDown);
     return () => {
-      window.removeEventListener("scroll", headerScrollUpDown);
+      window.removeEventListener('scroll', headerScrollUpDown);
     };
   }, [lastScrollTop, isActive]);
 
   return (
-    <header
-      className={`header fixed left-0 top-0 w-full ${lastScrollTop >= 5 ? "border-b border-b-themeGrayCC bg-white" : ""} transition duration-300 ease-in-out z-50`}
-    >
+    <header className={`header fixed left-0 top-0 w-full ${(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? 'border-b border-b-themeGrayCC bg-white' : ''} transition duration-300 ease-in-out z-50`}>
       <nav className="flex justify-between mx-[20px] h-[50px] xl:mx-[100px] xl:h-[120px]">
-        <ul className="flex leading-[120px] gap-[64px] items-center">
-          <li>
-            <Link href="/">
+        <div className="flex items-center gap-[64px]">
+          <div className="flex h-[50px] xl:h-[120px] items-center">
+            <Link href="/" onClick={() => setIsActive(false)}>
               <Image
-                src={
-                  lastScrollTop >= 5
-                    ? "/images/logo_black.svg"
-                    : "/images/logo_white.svg"
-                }
+                src={(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? '/images/logo_black.svg' : '/images/logo_white.svg'}
                 width={119}
                 height={60}
                 alt={"logo"}
                 className={`w-[85px] xl:w-[119px] h-auto`}
               />
             </Link>
-          </li>
-          <li className="xl:block hidden">
-            <Link
-              className={`font-medium text-[20px] ${lastScrollTop >= 5 ? "text-themeBlack" : "text-white"}`}
-              href="/whatson"
-            >
-              {t("header.menu.whatson")}
-            </Link>
-          </li>
-          <li className="xl:block hidden">
-            <Link
-              className={`font-medium text-[20px] ${lastScrollTop >= 5 ? "text-themeBlack" : "text-white"}`}
-              href="/lifestyle"
-            >
-              {t("header.menu.lifestyle")}
-            </Link>
-          </li>
-          <li className="xl:block hidden">
-            <Link
-              className={`font-medium text-[20px] ${lastScrollTop >= 5 ? "text-themeBlack" : "text-white"}`}
-              href="/work"
-            >
-              {t("header.menu.work")}
-            </Link>
-          </li>
-          <li className="xl:block hidden">
-            <Link
-              className={`font-medium text-[20px] ${lastScrollTop >= 5 ? "text-themeBlack" : "text-white"}`}
-              href="/about"
-            >
-              {t("header.menu.about")}
-            </Link>
-          </li>
-        </ul>
+          </div>
+          <ul className={`fixed ${ isActive ? 'left-0' : 'left-[-100%]'}  top-[51px] w-full h-full bg-white transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[64px] xl:items-center`}>
+            <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
+              <Link
+                className={`font-medium text-[20px] ${(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? 'text-themeBlack' : 'text-themeBlack xl:text-white'}`}
+                href="/whatson"
+                onClick={() => setIsActive(false)}
+              >
+                {t("header.menu.whatson")}
+              </Link>
+            </li>
+            <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
+              <Link
+                className={`font-medium text-[20px] ${(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? 'text-themeBlack' : 'text-themeBlack xl:text-white'}`}
+                href="/lifestyle"
+                onClick={() => setIsActive(false)}
+              >
+                {t("header.menu.lifestyle")}
+              </Link>
+            </li>
+            <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
+              <Link
+                className={`font-medium text-[20px] ${(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? 'text-themeBlack' : 'text-themeBlack xl:text-white'}`}
+                href="/work"
+                onClick={() => setIsActive(false)}
+              >
+                {t("header.menu.work")}
+              </Link>
+            </li>
+            <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
+              <Link
+                className={`font-medium text-[20px] ${(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? 'text-themeBlack' : 'text-themeBlack xl:text-white'}`}
+                href="/about"
+                onClick={() => setIsActive(false)}
+              >{t("header.menu.about")}</Link>
+            </li>
+          </ul>
+        </div>
+        
         <ul className="flex leading-[50px] xl:leading-[60px] gap-[16px] xl:gap-[36px] items-center xl:my-[30px]">
-          <li
-            className={`font-medium text-[16px] xl:text-[18px] ${lastScrollTop >= 5 ? "text-themeBlack" : "text-white"}`}
-          >
+          <li className={`font-medium text-[16px] xl:text-[18px] ${(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? 'text-themeBlack' : 'text-white'}`}>
             KR
             <Image
-              src={
-                lastScrollTop >= 5
-                  ? "/images/icon/icon_select_black.svg"
-                  : "/images/icon/icon_select_white.svg"
-              }
+              src={(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? '/images/icon/icon_select_black.svg' : '/images/icon/icon_select_white.svg'}
               width={16}
               height={16}
               alt={"icon select"}
@@ -155,11 +148,7 @@ export default function Header() {
           <li className="flex gap-[16px] xl:gap-[24px] items-center">
             <Link href="/">
               <Image
-                src={
-                  lastScrollTop >= 5
-                    ? "/images/icon/icon_place_black.svg"
-                    : "/images/icon/icon_place_white.svg"
-                }
+                src={(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? '/images/icon/icon_place_black.svg' : '/images/icon/icon_place_white.svg'}
                 width={23}
                 height={28}
                 alt={"icon place"}
@@ -176,14 +165,20 @@ export default function Header() {
             </Link> */}
             <button className="block xl:hidden">
               <Image
-                src={
-                  lastScrollTop >= 5
-                    ? "/images/icon/icon_menu_black.svg"
-                    : "/images/icon/icon_menu.svg"
-                }
+                src={(lastScrollTop >= 5 || (isActive && window.innerWidth < 1024)) ? '/images/icon/icon_menu_black.svg' : '/images/icon/icon_menu.svg'}
                 width={24}
                 height={24}
                 alt={"icon place"}
+                className={isActive ? 'hidden' : 'block'}
+                onClick={() => setIsActive(true)}
+              />
+              <Image
+                src={'/images/icon/icon_menu_close.svg'}
+                width={24}
+                height={24}
+                alt={"icon place"}
+                className={isActive ? 'block' : 'hidden'}
+                onClick={() => setIsActive(false)}
               />
             </button>
           </li>

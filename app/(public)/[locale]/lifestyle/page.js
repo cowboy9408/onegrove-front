@@ -1,10 +1,12 @@
 "use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+
 
 const lifeStyleData = {
   img: {
@@ -129,8 +131,8 @@ const lifeStyleData = {
   },
 };
 
-export default function lifeStylePage() {
-  const pathname = usePathname();
+export default function LifeStylePage() {
+  const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
 
@@ -145,6 +147,16 @@ export default function lifeStylePage() {
       setIsReady(true);
     }
   }, [pathname]);
+
+  // 데이터와 경로 준비 확인
+  // if (
+  //   !isReady ||
+  //   !lifeStyleData ||
+  //   !lifeStyleData.list ||
+  //   !Array.isArray(lifeStyleData.list)
+  // ) {
+  //   return <div>Loading...</div>;}
+
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />

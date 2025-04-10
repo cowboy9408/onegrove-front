@@ -9,7 +9,7 @@ export default function BigBanner({ data }) {
         <Image src={data?.src} alt={data?.alt} width={625} height={613} />
       </div>
       <div className="banner-desc">
-        <h2 className="font-chap tracking-chap64  leading-none text-themeBlack">
+        <h2 className="font-chap tracking-chap64 text-title2 lg:text-h2 leading-none text-themeBlack">
           {data?.title}
         </h2>
         <p className="title2 text-themeBlack xl:mt-7 whitespace-pre-line">

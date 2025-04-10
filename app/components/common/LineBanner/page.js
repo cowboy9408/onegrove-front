@@ -1,17 +1,17 @@
 import Image from "next/image";
 import "./style.scss";
 import Link from "next/link";
-export default function lineBanner({ data }) {
+export default function lineBanner({ data, large }) {
   // 추후 변경 예정
   return (
-    <div className="line-banner ">
+    <div className={`line-banner ${large ? "large" : ""}`}>
       <Link href={"/"} className="block w-full h-full">
         <div className="banner-detail">
           <div className="desc-wrap">
             <div className="title font-chap ">{data?.title}</div>
             <div className="desc ">{data?.title}</div>
           </div>
-          <button className="button-basic bg-themeLGrey ">
+          <button className="button-basic bg-themeLGrey">
             <span className="txt text-themeBlack ">Plan your visit</span>
           </button>
         </div>

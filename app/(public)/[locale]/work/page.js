@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
-import ListCol4 from "@/app/components/common/ListCol4/page";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";

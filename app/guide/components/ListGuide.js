@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import TestImg02 from "@images/whatson/testimg.png";
+// import TestImg02 from "/images/whatson/testimg.png";
 
 const guideData = {
   img: {
@@ -21,16 +21,16 @@ export default function ListGuide() {
           <dt className="body1">Pc : 4열 / Mo : 2열</dt>
           <div>
             <div className="aspect-[407.5/494]">
-              <Image
+              {/* <Image
                 src={TestImg02}
                 alt={`testimg`}
                 width={552}
                 height={320}
                 className="w-full h-full"
-              />
+              /> */}
             </div>
             <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold xl:mt-8 xl:text-title3">
-              {item?.title}
+              {guideData?.img?.title}
             </div>
             <div className="dim opacity-0 font-chap text-themeBlack group-hover:opacity-100 transition ease-in-out duration-700">
               <p className="font-chap body2 opacity-70 group-hover:opacity-100 transition ease-in-out duration-700">

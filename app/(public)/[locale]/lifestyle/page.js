@@ -7,7 +7,6 @@ import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
-
 const lifeStyleData = {
   img: {
     src: "/images/lifestyle/lifestyle_bg.png",
@@ -165,7 +164,7 @@ export default function LifeStylePage() {
           {lifeStyleData.listTitle}
         </h3>
         <div className="mt-[60px] mx-auto xl:mt-[120px]">
-          <ListCol4 data={lifeStyleData.list} />
+          <ListCol4 data={lifeStyleData.list} path={basePath} />
         </div>
       </div>
       <div className="mt-[78px] xl:mt-[180px] px-[20px]">

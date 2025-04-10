@@ -87,6 +87,7 @@ export default function WhatsOn({ data }) {
     return () => ctx.revert();
   }, []);
 
+  if (!data) return <div>loading...</div>;
   return (
     <div ref={container}>
       <div className="whatson relative pt-[80px] px-[20px] lg:pt-[140px] lg:px-[100px]">

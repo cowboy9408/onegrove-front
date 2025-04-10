@@ -318,6 +318,7 @@ h3 {
 .button-basic .txt {
   position: relative;
   display: block;
+  line-height: 1;
 }
 .button-basic:before {
   content: "";

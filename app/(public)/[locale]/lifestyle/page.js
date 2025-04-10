@@ -1,7 +1,10 @@
+"use client";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const lifeStyleData = {
   img: {
@@ -126,7 +129,32 @@ const lifeStyleData = {
   },
 };
 
-export default function lifeStylePage() {
+export default function LifeStylePage() {
+  const pathname = usePathname(); // usePathname 직접 사용
+  const [basePath, setBasePath] = useState(null);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (pathname) {
+      const desiredPath = pathname.match(/\/[^/]+$/);
+      if (desiredPath) {
+        setBasePath(desiredPath[0]);
+      } else {
+        setBasePath(pathname);
+      }
+      setIsReady(true);
+    }
+  }, [pathname]);
+
+  // 데이터와 경로 준비 확인
+  // if (
+  //   !isReady ||
+  //   !lifeStyleData ||
+  //   !lifeStyleData.list ||
+  //   !Array.isArray(lifeStyleData.list)
+  // ) {
+  //   return <div>Loading...</div>;}
+
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
@@ -135,7 +163,7 @@ export default function lifeStylePage() {
           {lifeStyleData.listTitle}
         </h3>
         <div className="mt-[60px] mx-auto xl:mt-[120px]">
-          <ListCol4 data={lifeStyleData.list} />
+          <ListCol4 data={lifeStyleData.list} path={basePath} />
         </div>
       </div>
       <div className="mt-[78px] xl:mt-[180px] px-[20px]">

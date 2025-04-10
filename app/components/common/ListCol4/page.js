@@ -1,7 +1,8 @@
 import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
-export default function ListCol4({ data }) {
+export default function ListCol4({ data, path }) {
+  console.log(path, 123);
   return (
     <div
       className={`grid grid-cols-2 gap-x-5 gap-y-10 mx-auto xl:grid-cols-4 xl:gap-x-[30px] xl:gap-y-[60px] gap-1`}
@@ -14,7 +15,7 @@ export default function ListCol4({ data }) {
             key={index}
             data-id={item?.id}
             className="group relative"
-            href={`/lifestyle/${item.id}`}
+            href={`${path}/${item.id}`}
           >
             {/*{item.id}*/}
             <div className="aspect-[407.5/494]">

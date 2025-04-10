@@ -7,7 +7,10 @@ $font:
   "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji",
   "Segoe UI Symbol", sans-serif;
 
-$chap: ChapRegular;
+$chap:
+  ChapRegular, "Apple SD Gothic Neo", Roboto, "Noto Sans KR", "Segoe UI",
+  "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+  sans-serif;
 
 $default-font-size: 16;
 

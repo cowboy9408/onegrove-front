@@ -4,7 +4,7 @@ import "./style.scss";
 export default function BigBanner({ data }) {
   // 추후 변경 예정
   return (
-    <div className="flex justify-between flex-col lg:flex-row lg:items-center w-[100%] mx-auto px-5 box-border lg:max-w-[1320px] py-[60px] lg:py-[147px] gap-[24px] lg:gap-[140px]">
+    <div className="flex justify-between items-center w-[100%] mx-auto px-5 box-border xl:max-w-[1320px] xl:py-[147px] xl:gap-[140px]">
       <div className="img-area">
         <Image src={data?.src} alt={data?.alt} width={625} height={613} />
       </div>
@@ -12,18 +12,14 @@ export default function BigBanner({ data }) {
         <h2 className="font-chap tracking-chap64 text-title2 lg:text-h2 leading-none text-themeBlack">
           {data?.title}
         </h2>
-        <p className="text-body2 lg:text-title2 font-bold text-themeBlack mt-3 lg:mt-7 whitespace-pre-line">
+        <p className="title2 text-themeBlack xl:mt-7 whitespace-pre-line">
           {data?.semiTitle}
         </p>
-        <p className="text-body3 lg:text-body1 text-themeGray82 mt-3 lg:mt-[5px] whitespace-pre-line">
+        <p className="body1 text-themeGray82 xl:mt-[5px] whitespace-pre-line">
           {data?.description}
         </p>
-        <button className="button-basic group bg-themeBlack mt-5 lg:mt-12 mx-auto relative border-0 outline-0 overflow-hidden txt text-themeWhite !pt-0 !pb-[4px] ease-in-out duration-100 transition
-          before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeWhite before:z-0
-          hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
-        
-        >
-          <span className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1">Read more</span>
+        <button className="button-basic bg-themeBlack mt-12">
+          <span className="txt text-white">Read more</span>
         </button>
       </div>
     </div>

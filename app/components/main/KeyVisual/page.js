@@ -10,7 +10,6 @@ import "./style.scss";
 // gsap.registerPlugin(ScrollTrigger);
 
 export default function KeyVisual({ data }) {
-  console.log(data);
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();
@@ -77,69 +76,69 @@ export default function KeyVisual({ data }) {
     <div ref={container}>
       <div className="key-visual">
         <h1>
-          <ul className="flex flex-row items-center textboxes scale-150 opacity-0 blur-lg" ref={textbox}>
-            <li className="box mr-[9px] lg:mr-[16px]">
+          <ul className="flex flex-row items-center textboxes scale-150 opacity-0 blur-xl" ref={textbox}>
+            <li className="box mr-[9px] xl:mr-[16px]">
               <Image
                 src={"/images/main/img_visual_logo1.svg"}
                 alt={data?.keyvisual?.title || ""}
                 width={57}
                 height={59}
-                className="w-[32px] lg:w-[57px] h-auto"
+                className="w-[32px] xl:w-[57px] h-auto"
               />
             </li>
-            <li className="box mr-[12px] lg:mr-[22px]">
+            <li className="box mr-[12px] xl:mr-[22px]">
               <Image
                 src={"/images/main/img_visual_logo2.svg"}
                 alt={data?.keyvisual?.title || ""}
                 width={47}
                 height={59}
-                className="w-[26px] lg:w-[47px] h-auto"
+                className="w-[26px] xl:w-[47px] h-auto"
               />
             </li>
-            <li className="box mr-0 lg:mr-[16px]">
+            <li className="box mr-0 xl:mr-[16px]">
               <Image
                 src={"/images/main/img_visual_logo3.svg"}
                 alt={data?.keyvisual?.title || ""}
                 width={33}
                 height={59}
-                className="w-[19px] lg:w-[33px] h-auto"
+                className="w-[19px] xl:w-[33px] h-auto"
               />
             </li>
             <li className="box min-w-[22px]"></li>
-            <li className="box mr-[12px] lg:mr-[20px]">
+            <li className="box mr-[12px] xl:mr-[20px]">
               <Image
                 src={"/images/main/img_visual_logo4.svg"}
                 alt={data?.keyvisual?.title || ""}
                 width={51}
                 height={59}
-                className="w-[28px] lg:w-[51px] h-auto"
+                className="w-[28px] xl:w-[51px] h-auto"
               />
             </li>
-            <li className="box mr-[6px] lg:mr-[10px]">
+            <li className="box mr-[6px] xl:mr-[10px]">
               <Image
                 src={"/images/main/img_visual_logo5.svg"}
                 alt={data?.keyvisual?.title || ""}
                 width={43}
                 height={59}
-                className="w-[24px] lg:w-[43px] h-auto"
+                className="w-[24px] xl:w-[43px] h-auto"
               />
             </li>
-            <li className="box mr-[5px] lg:mr-[9px]">
+            <li className="box mr-[5px] xl:mr-[9px]">
               <Image
                 src={"/images/main/img_visual_logo6.svg"}
                 alt={data?.keyvisual?.title || ""}
                 width={57}
                 height={59}
-                className="w-[32px] lg:w-[57px] h-auto"
+                className="w-[32px] xl:w-[57px] h-auto"
               />
             </li>
-            <li className="box mr-[8px] lg:mr-[15px]">
+            <li className="box mr-[8px] xl:mr-[15px]">
               <Image
                 src={"/images/main/img_visual_logo7.svg"}
                 alt={data?.keyvisual?.title || ""}
                 width={52}
                 height={59}
-                className="w-[29px] lg:w-[52px] h-auto"
+                className="w-[29px] xl:w-[52px] h-auto"
               />
             </li>
             <li>
@@ -148,12 +147,12 @@ export default function KeyVisual({ data }) {
                 alt={data?.keyvisual?.title || ""}
                 width={33}
                 height={59}
-                className="w-[19px] lg:w-[33px] h-auto"
+                className="w-[19px] xl:w-[33px] h-auto"
               />
             </li>
           </ul>
         </h1>
-        <h2 className="text-body3 lg:text-title3 font-medium mt-[18px]" ref={textbox2}>{data?.keyvisual?.subtitle}</h2>
+        <h2 className="text-body3 xl:text-title3 font-medium mt-[18px]" ref={textbox2}>{data?.keyvisual?.subtitle}</h2>
         <Image
           src={data?.keyvisual?.src}
           alt={data?.keyvisual?.alt || ""}

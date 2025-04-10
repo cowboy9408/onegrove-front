@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
+import FullImage from "@/app/components/work/FullImage/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
@@ -80,89 +81,30 @@ export default function workPage({ params }) {
         },
       ],
     },
-    listTitle: "Walk, shop, eat and drink in One Grove",
-    list2: [
-      {
-        id: 1,
-        title: "VIPS",
-        img: "/images/lifestyle/list-img-01.png",
-      },
-      {
-        id: 2,
-        title: "ZARA",
-        img: "/images/lifestyle/list-img-02.png",
-      },
-      {
-        id: 3,
-        title: "LUSH",
-        img: "/images/lifestyle/list-img-03.png",
-      },
-      {
-        id: 4,
-        title: "MUJI",
-        img: "/images/lifestyle/list-img-04.png",
-      },
-      {
-        id: 5,
-        title: "NIKE",
-        img: "/images/lifestyle/list-img-05.png",
-      },
-      {
-        id: 6,
-        title: "CARTIER",
-        img: "/images/lifestyle/list-img-06.png",
-      },
-      {
-        id: 7,
-        title: "THE NORTHFACE",
-        img: "/images/lifestyle/list-img-07.png",
-      },
-      {
-        id: 8,
-        title: "디라이프스타일키친",
-        img: "/images/lifestyle/list-img-08.png",
-      },
-      {
-        id: 9,
-        title: "AESOP",
-        img: "/images/lifestyle/list-img-09.png",
-      },
-      {
-        id: 10,
-        title: "BURGERKING",
-        img: "/images/lifestyle/list-img-010.png",
-      },
-      {
-        id: 11,
-        title: "DIOR",
-        img: "/images/lifestyle/list-img-011.png",
-      },
-      {
-        id: 12,
-        title: "MIXXO",
-        img: "/images/lifestyle/list-img-012.png",
-      },
-      {
-        id: 13,
-        title: "APPLE",
-        img: "/images/lifestyle/list-img-013.png",
-      },
-      {
-        id: 14,
-        title: "ABC MART",
-        img: "/images/lifestyle/list-img-014.png",
-      },
-      {
-        id: 15,
-        title: "NEW BALANCE",
-        img: "/images/lifestyle/list-img-015.png",
-      },
-      {
-        id: 16,
-        title: "VERTE",
-        img: "/images/lifestyle/list-img-016.png",
-      },
-    ],
+    leasing: {
+      img: {
+        src: "/images/work/img_leasing_bg.png",
+        alt: "Leasing",
+        title: "Leasing",
+        subtitle: "프라임 오피스의 새 지평을 열다",
+        MoSubtitle: "프라임 오피스의 새 지평을 열다",
+        description: "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
+        button: "Download Brochure",
+        url: "/"
+      }
+    },
+    outdoor: {
+      img: {
+        src: "/images/work/img_outdoor_bg.png",
+        alt: "OUTDOOR SPACE",
+        title: "OUTDOOR SPACE",
+        subtitle: "도심 속에서 누리는 편안한 휴식 공간",
+        MoSubtitle: "도심 속에서 누리는 편안한 휴식 공간",
+        description: "약 2,300평 규모의 중앙정원은 이용객에게 휴식공간이 되어주는 동시에 쾌적한 업무환경을 조성하며,\n작은 숲을 모티브로 한 약 700평 규모의 선큰가든은 도심 속 자연을 선사합니다.",
+        button: "Read more",
+        url: "/"
+      }
+    },
     banner: {
       list: [
         {
@@ -199,6 +141,12 @@ export default function workPage({ params }) {
       <KeyVisual data={workData} />
       <div className="w-full mx-auto xl:max-w-[1760px] box-border">
         <InOnegrove data={workData} />
+      </div>
+      <div>
+        <FullImage data={workData.leasing} />
+      </div>
+      <div>
+        <FullImage data={workData.outdoor} />
       </div>
       <div className="mt-[78px] xl:mt-[180px] px-[20px]">
         <BottomList

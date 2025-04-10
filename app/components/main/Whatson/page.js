@@ -25,7 +25,6 @@ export default function WhatsOn({ data }) {
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
 
-  console.log(data);
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();

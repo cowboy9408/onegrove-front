@@ -183,7 +183,7 @@ export default function MainPage({ params }) {
   };
 
   return (
-    <div className="mx-auto xl:min-w-[1280px] lg:px-0 ">
+    <div className="mx-auto xl:min-w-[1280px] xl:px-0 ">
       <KeyVisual data={mainData} />
       <Whatson data={mainData} />
       <InOnegrove data={mainData} />

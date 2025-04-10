@@ -6,10 +6,10 @@ export default function KeyVisual({ data }) {
   return (
     <div className="key-visual">
       <div className="text-area">
-        <h1 className="text-[32px] lg:text-[56px] opacity-70 font-chap ">
+        <h1 className="text-[32px] xl:text-[56px] opacity-70 font-chap ">
           {data?.img?.title}
         </h1>
-        <h2 className="text-[14px] lg:text-[22px] lg:mt-2.5">
+        <h2 className="text-[14px] xl:text-[22px] xl:mt-2.5">
           {data?.img?.subtitle}
         </h2>
         {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}

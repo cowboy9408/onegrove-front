@@ -4,6 +4,7 @@ import Whatson from "@/app/components/main/Whatson/page";
 import InOnegrove from "@/app/components/main/InOnegrove/page";
 import Works from "@/app/components/main/Works/page";
 import BigBanner from "@/app/components/common/BigBanner/page";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 export default function MainPage({ params }) {
   const t = useTranslations();
@@ -180,6 +181,13 @@ export default function MainPage({ params }) {
         "일상이 특별해지는 경험을 누려보세요",
       url: "/",
     },
+    lineBanner: {
+      src: "/images/lifestyle/linebanner.png",
+      alt: "lifestyle",
+      title: "Enhancing your Work and Life in One Grove",
+      desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
+      url: "/",
+    },
   };
 
   return (
@@ -189,7 +197,9 @@ export default function MainPage({ params }) {
       <InOnegrove data={mainData} />
       <Works data={mainData} />
       <BigBanner data={mainData.banner} />
-      {/* <div>{locale}</div> */}
+      <div className="mt-[60px] xl:mt-[180px]">
+        <LineBanner data={mainData.lineBanner} />
+      </div>
     </div>
   );
 }

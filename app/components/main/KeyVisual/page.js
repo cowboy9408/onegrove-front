@@ -74,7 +74,7 @@ export default function KeyVisual({ data }) {
 
   return (
     <div ref={container}>
-      <div className="key-visual">
+      <div className="main-visual">
         <h1>
           <ul className="flex flex-row items-center textboxes scale-150 opacity-0 blur-xl" ref={textbox}>
             <li className="box mr-[9px] xl:mr-[16px]">

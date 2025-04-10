@@ -1,14 +1,23 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
-import BigBanner from "@/app/components/common/BigBanner/page";
+import BottomList from "@/app/components/common/BottomList/bottomList";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 const lifeStyleData = {
   img: {
     src: "/images/lifestyle/lifestyle_bg.png",
     alt: "lifestyle",
-    title: "Lifestyle",
-    subtitle: "편안한 쇼핑과 휴식을 제공하는 복합공간",
+    title: "LIFESTYLE",
+    subtitle:
+      "인기 브랜드가 모인 원그로브몰에서 라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
+    MoSubtitle:
+      "인기 브랜드가 모인 원그로브몰에서\n  라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
   },
+  listTitle: "Walk, shop, eat and drink in One Grove",
   list: [
     {
       id: 1,
@@ -92,25 +101,81 @@ const lifeStyleData = {
     },
   ],
   banner: {
-    src: "/images/lifestyle/banner.png",
+    list: [
+      {
+        id: 1,
+        src: "/images/lifestyle/banner-test.png",
+        alt: "lifestyle",
+        title: "디라이프스타일키친",
+        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
+        url: "/",
+      },
+
+      {
+        id: 2,
+        src: "/images/lifestyle/banner.png",
+        alt: "lifestyle",
+        title: "디라이프스타일키친",
+        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
+        url: "/",
+      },
+    ],
+  },
+  lineBanner: {
+    src: "/images/lifestyle/linebanner.png",
     alt: "lifestyle",
-    title: "New to One Grove",
-    semiTitle: "4월 25일, \n" + "교보문고가 원그로브에 문을 엽니다",
-    description:
-      "책장 너머 정원이 보이는 서재에서\n" +
-      "일상이 특별해지는 경험을 누려보세요",
+    title: "Enhancing your Work and Life in One Grove",
+    desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
     url: "/",
   },
 };
 
-export default function lifeStylePage() {
+export default function LifeStylePage() {
+  const pathname = usePathname(); // usePathname 직접 사용
+  const [basePath, setBasePath] = useState(null);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (pathname) {
+      const desiredPath = pathname.match(/\/[^/]+$/);
+      if (desiredPath) {
+        setBasePath(desiredPath[0]);
+      } else {
+        setBasePath(pathname);
+      }
+      setIsReady(true);
+    }
+  }, [pathname]);
+
+  // 데이터와 경로 준비 확인
+  // if (
+  //   !isReady ||
+  //   !lifeStyleData ||
+  //   !lifeStyleData.list ||
+  //   !Array.isArray(lifeStyleData.list)
+  // ) {
+  //   return <div>Loading...</div>;}
+
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
-      <div className="lg:px-[100px] lg:mt-20">
-        <ListCol4 data={lifeStyleData.list} />
+      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-20 box-border">
+        <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
+          {lifeStyleData.listTitle}
+        </h3>
+        <div className="mt-[60px] mx-auto xl:mt-[120px]">
+          <ListCol4 data={lifeStyleData.list} path={basePath} />
+        </div>
       </div>
-      <BigBanner data={lifeStyleData.banner} />
+      <div className="mt-[78px] xl:mt-[180px] px-[20px]">
+        <BottomList
+          data={lifeStyleData.banner}
+          title={lifeStyleData.listTitle}
+        />
+      </div>
+      <div className="mt-[60px] xl:mt-[180px]">
+        <LineBanner data={lifeStyleData.lineBanner} />
+      </div>
     </div>
   );
 }

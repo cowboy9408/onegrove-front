@@ -1,3 +1,5 @@
+"use client";
+
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 
@@ -43,9 +45,7 @@ export default function Guide() {
           </dd>
 
           <dt className="body1 mt-10">Pc : 4열 list / Mo:</dt>
-          <dd className="mt-2">
-            <ListCol4 data={guideData.list} />
-          </dd>
+          <dd className="mt-2"></dd>
 
           <dt className="body1 mt-10">Pagination</dt>
           <dd className="mt-2"></dd>

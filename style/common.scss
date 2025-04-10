@@ -40,7 +40,7 @@
   --letter-spacing-body2: 0;
 
   --font-size-body3: 1.25rem;
-  --line-height-body3: 150%;
+  --line-height-body3: 130%;
   --letter-spacing-body3: 0;
 
   --font-size-body4: 1.125rem;
@@ -96,7 +96,6 @@ h3 {
   font-size: var(--font-size-title1);
   line-height: var(--line-height-title1);
   letter-spacing: var(--letter-spacing-title1);
-  font-weight: 700;
 }
 
 .title2 {
@@ -143,55 +142,99 @@ h3 {
   letter-spacing: var(--letter-spacing-body5);
 }
 
+//button css
 .button-basic {
+  position: relative;
+  width: fit-content;
+  min-width: 180px;
+  height: 68px;
   padding: 18px 28px;
   border-radius: 4px;
-  height: 68px;
+  overflow: hidden;
+  transition: all ease-in-out 0.1s;
+  .txt {
+    position: relative;
+    display: block;
+  }
+  //hover
+  &:before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: -100%;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 0;
+    transition: all 300ms ease-in-out;
+  }
+
+  &:hover {
+    &:before {
+      bottom: 0;
+      transform: scale(1.1);
+      transition: all ease-in-out 0.3s;
+    }
+  }
 
   &.bg-themeBlack {
     .txt {
       color: var(--white);
     }
+    &:before {
+      background-color: var(--themeWhite);
+    }
+    &:hover {
+      .txt {
+        color: var(--themeBlack);
+      }
+    }
+  }
+
+  &.bg-themeWhite {
+    .txt {
+      color: var(--themeBlack);
+    }
+    &:before {
+      background-color: var(--themeBlack);
+    }
+    &:hover {
+      .txt {
+        color: var(--themeWhite);
+      }
+    }
   }
   .txt {
     font-size: 25px;
     font-weight: 600;
-    line-height: 130%;
   }
-}
 
-.line-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 190px;
-  .img-area {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    height: 100%;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+  @media (max-width: 1279px) {
+    min-width: 83px;
+    height: 34px;
+    padding: 8px 12px;
+    .txt {
+      font-size: 12px;
+      font-weight: 500;
     }
   }
-  .desc-area {
-    .title {
-      font-family: var(--chap);
-      font-size: 36px;
-      line-height: 150%;
-      color: var(--white);
+
+  .group:hover & {
+    &:before {
+      bottom: 0;
+      transform: scale(1.1);
+      transition: all ease-in-out 0.3s;
     }
-    .desc {
-      font-size: 26px;
-      line-height: 150%;
-      color: var(--white);
+    &.bg-themeBlack {
+      .txt {
+        color: var(--themeBlack);
+      }
+    }
+    &.bg-themeWhite {
+      .txt {
+        color: var(--themeWhite);
+      }
     }
   }
 }

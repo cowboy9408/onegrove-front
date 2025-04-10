@@ -1,7 +1,19 @@
 {
   "mainPage": {
     "title": "메인페이지에 어서오세요",
-    "description": "하이"
+    "description": "하이",
+    "keyvisual" : {
+      "title" : "onegrove",
+      "subtitle" : "편안한 쇼핑과 휴식을 제공하는 복합공간"
+    },
+    "whatson" : {
+      "title" : "What’s On",
+      "subtitle" : "당신의 특별한 하루를 위한 숲, 원그로브가 5월에 열립니다.\n도시 한가운데 숨어있는 이 숲에서 매일 조금씩 즐거워지는 일상을 경험해보세요."
+    }
+  },
+  "lifeStyle" : {
+    "title": "Lifestyle",
+    "subtitle": "편안한 쇼핑과 휴식을 제공하는 복합공간"
   },
   "header": {
     "logo": "로고",
@@ -24,7 +36,7 @@
       },
       "tel": {
         "title": "TEL",
-        "detail": "02-1234-5678"
+        "detail": "고객센터 : 02-1234-5678"
       }
     },
     "etcmenu": {

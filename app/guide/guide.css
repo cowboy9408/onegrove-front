@@ -9,6 +9,7 @@ table.table-guide td {
   border-bottom: 1px solid #ccc;
   text-align: left;
   color: #1f2823;
+  padding: 15px;
 }
 table.table-guide th {
   font-size: 16px;

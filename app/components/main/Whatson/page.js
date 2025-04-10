@@ -1,0 +1,169 @@
+"use client";
+
+import Image from "next/image";
+import React, { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { Link } from "@/i18n/routing"
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Grid, Navigation, Scrollbar, Autoplay, EffectCreative } from 'swiper/modules';
+
+import SwiperCore from 'swiper';
+import gsap from "gsap";
+import ScrollTrigger from "gsap/dist/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/grid';
+import 'swiper/css/pagination';
+import "swiper/css/effect-creative"
+import "./style.scss";
+
+
+// gsap.registerPlugin(ScrollTrigger);
+
+export default function WhatsOn({ data }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
+
+  const container = useRef();
+  const textbox = useRef();
+  const textbox2 = useRef();
+  const imageBox = useRef();
+
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const timeline = gsap.timeline({
+        ease: "none",
+        scrollTrigger: {
+          trigger: container.current,
+          start: "top top",
+          end: () => `+=${container.current.scrollHeight / 2}`,
+          // pin: true,
+          scrub: 0.1,
+          // markers: true,
+          // pinType: "fixed",
+          // stagger: {
+          //   each: 0.02,
+          //   from: 'random'
+          // },
+          // pinSpacing: true,
+          // snap: {
+          //   duration: 0.3,
+          //   ease: "power1.out",
+          // },
+          // anticipatePin: 1,
+        },
+      });
+
+      const boxes = gsap.utils.toArray('.textboxes li img');
+      
+      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 11.5, ease: 'power3.out'})
+      gsap.to(textbox.current, { opacity: 1, scale: 1, duration: 1.3, delay: 0.3, ease: 'power1.inOut'})
+      gsap.to(textbox.current, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.7, ease: 'power1.inOut'});
+      timeline
+        .from(boxes, { opacity: 1, y: 0, duration: 0.3, 
+          ease: 'power3.inOut'})
+        .from(textbox2.current, { opacity: 1, y: 0 }, "<")
+        .to(
+          boxes,
+          { scale: 1.30, autoAlpha: 0, duration: 0.7, 
+            stagger: {
+              each: 0.07,
+              from: 'random'
+            }, delay: 0 },
+        )
+        .to(
+          textbox2.current,
+          { duration: 0.6, y: '-100%',delay: 0.6 },
+          "<"
+        )
+        .to(
+          textbox2.current,
+          { scale: 1, autoAlpha: 0, duration: 0.5 }
+        );
+    });
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={container}>
+      <div className="whatson relative pt-[80px] px-[20px] lg:pt-[140px] lg:px-[100px]">
+        <h2 className="text-title2 lg:text-title1 !font-normal" ref={textbox}>{data?.whatson?.title}</h2>
+        <h3 className="text-body3 lg:text-body1 !font-medium lg-!font-semibold mt-[12px] text-themeGray82 whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
+        <div className="flex justify-between flex-col lg:flex-row mt-[24px] lg:mt-[40px] gap-[24px] lg:gap-[40px]">
+          <div className="lg:w-[60%] lg:pt-[86px]">
+            <Link href={"/"} className="block overflow-hidden w-full h-full group">
+              <Image
+                src={data?.whatson?.src}
+                alt={data?.whatson?.alt || ""}
+                width={978}
+                height={978}
+                className="group w-full h-auto scale-100 group-hover:scale-110 transition duration-500 ease-out"
+              />
+            </Link>
+          </div>
+          <div className="relative lg:w-[40%] lg:overflow-hidden">
+            <div className="relative swiper-container h-full">
+              <Swiper
+                loop={true} // 슬라이드 루프
+                effect={'creative'}
+                spaceBetween={0} // 슬라이스 사이 간격
+                slidesPerView={1}
+                grid={{
+                  rows: 2,
+                  // fill: "row"
+                }}
+                navigation={true} // prev, next button
+                // navigation={{
+                //   prevEl: "button1",
+                //   nextEl: "button2",
+                // }}
+                autoplay={{
+                  delay: 3500,
+                  disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
+                }}
+                onSlideChange={(e) => setActiveIndex(e.activeIndex)}
+                onSwiper={(swiper) => console.log(swiper)}
+                
+                modules={[Grid, EffectCreative]}
+                creativeEffect={{
+                  "prev": {
+                    "origin": "left center",
+                    "translate": [0, 0, -1],
+                    "opacity": 0
+                  },
+                  "next": {
+                    "origin": "left center",
+                    "translate": [0, 0, 0],
+                    "opacity": 0
+                  }
+                }}
+              >
+                {data?.whatson?.slideData.map((slide, index) => (
+                  <SwiperSlide key={slide.id} className={`bg-white ${activeIndex === parseInt(index/2) ? '' : ''}`}>
+                    <div>
+                      <div className="imagebox overflow-hidden">
+                        <Image
+                          src={slide?.img}
+                          width={701}
+                          height={253}
+                          alt={""}
+                          className="w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                        />
+                      </div>
+                      <div className="inline-block mt-[24px] lg:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] lg:text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
+                      <div className="mt-[8px] text-themeBlack font-bold text-[20px] lg:text-[32px]">{slide.title}</div>
+                      <div className="mt-[4px] lg:mt-[5px] text-themeGray82 text-[16px] lg:text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

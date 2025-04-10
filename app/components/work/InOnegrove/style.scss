@@ -1,0 +1,144 @@
+.worklist {
+  color: var(--themeBlack);
+  h2 {
+    //todo font-file 확인
+    // color: var(--themeBlack);
+    font-family: "ChapRegular";
+  }
+  h3 {
+    // color: var(--white);
+    line-height: 140%;
+  }
+
+  .swiper-slide {
+    overflow: hidden;
+    transition: opacity 0s ease-out 0s;
+
+    .imagebox {
+      position: relative;
+
+      &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        z-index: 1;
+        transition: width 0.3s cubic-bezier(0.66, 0, 0.34, 1) 0s;
+      }
+    }
+    
+    &.swiper-slide-visible {
+      transition: opacity 0s ease-out 0.5s;
+      .imagebox {
+        &::after {
+          content: "";
+          display: block;
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 0;
+          height: 100%;
+          background: #fff;
+          z-index: 1;
+          transition: width 0.6s cubic-bezier(0.66, 0, 0.34, 1) 0.4s;
+        }
+      }
+    }
+
+    &.swiper-slide-active + .swiper-slide {
+      transition: opacity 0s ease-out 0.5s;
+      .imagebox {
+        &::after {
+          content: "";
+          display: block;
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 0;
+          height: 100%;
+          background: #fff;
+          z-index: 1;
+          transition: width 0.6s cubic-bezier(0.66, 0, 0.34, 1) 0.4s;
+        }
+        
+      }
+    }
+  }
+
+  .swiper-button-prev {
+    margin-top:0;
+    top: auto;
+    bottom: 0;
+    left: 25%;
+    right: auto;
+    margin-left: -56px;
+    width: 48px;
+    height: 48px;
+    &::after {
+      font-size: 0;
+      background-image: url("/images/main/icon_whatson_next.svg");
+      background-size: 100% 100%;
+      width: 48px;
+      height: 48px;
+      transform: rotate(180deg);
+    }
+  }
+
+  .swiper-button-next {
+    margin-top:0;
+    top: auto;
+    bottom: 0;
+    left: 25%;
+    right: auto;
+    margin-left: -4px;
+    width: 48px;
+    height: 48px;
+    &::after {
+      font-size: 0;
+      background-image: url("/images/main/icon_whatson_next.svg");
+      background-size: 100% 100%;
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  @media only screen and (max-width: 1280px) {
+    .swiper-wrapper {
+      padding-top: 0;
+      // aspect-ratio: 1.9;
+    }
+
+    .swiper-slide {
+      min-height: auto;
+    }
+
+    .swiper {
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .swiper-button-prev {
+      top: auto;
+      bottom: 0;
+      left: auto;
+      right: 50%;
+      margin-right: 4px;
+      width: 24px;
+      height: 24px;
+    }
+  
+    .swiper-button-next {
+      top: auto;
+      bottom: 0;
+      left: auto;
+      right: 50%;
+      margin-right: -28px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

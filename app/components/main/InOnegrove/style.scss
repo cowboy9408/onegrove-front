@@ -1,0 +1,76 @@
+.inonegrove {
+  color: var(--themeBlack);
+  h2 {
+    //todo font-file 확인
+    // color: var(--themeBlack);
+    font-family: "ChapRegular";
+  }
+  h3 {
+    // color: var(--white);
+    line-height: 140%;
+  }
+
+  .swiper {
+    padding-top: 114px;
+    
+  }
+  .swiper-button-prev {
+    margin-top:0;
+    top:0;
+    left: auto;
+    right: 64px;
+    width:48px;
+    height: 48px;
+    &::after {
+      font-size: 0;
+      background-image: url("/images/main/icon_whatson_next.svg");
+      background-size: 100% 100%;
+      width: 100%;
+      height: 100%;
+      transform: rotate(180deg);
+    }
+  }
+
+  .swiper-button-next {
+    margin-top:0;
+    top:0;
+    width:48px;
+    height: 48px;
+    &::after {
+      font-size: 0;
+      background-image: url("/images/main/icon_whatson_next.svg");
+      background-size: 100% 100%;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  @media only screen and (max-width: 1280px) {
+    .swiper-slide {
+      width: auto;
+    }
+    .swiper {
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .swiper-button-prev {
+      top: auto;
+      bottom: 0;
+      left: auto;
+      right: 50%;
+      margin-right: 4px;
+      width: 24px;
+      height: 24px;
+    }
+  
+    .swiper-button-next {
+      top: auto;
+      bottom: 0;
+      right: 50%;
+      margin-right: -28px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

@@ -154,6 +154,7 @@ h3 {
   transition: all ease-in-out 0.1s;
   .txt {
     position: relative;
+    display: block;
   }
   //hover
   &:before {

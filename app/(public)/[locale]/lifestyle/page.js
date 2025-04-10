@@ -1,7 +1,10 @@
+"use client";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const lifeStyleData = {
   img: {
@@ -127,6 +130,21 @@ const lifeStyleData = {
 };
 
 export default function lifeStylePage() {
+  const pathname = usePathname();
+  const [basePath, setBasePath] = useState(null);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (pathname) {
+      const desiredPath = pathname.match(/\/[^/]+$/);
+      if (desiredPath) {
+        setBasePath(desiredPath[0]);
+      } else {
+        setBasePath(pathname);
+      }
+      setIsReady(true);
+    }
+  }, [pathname]);
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />

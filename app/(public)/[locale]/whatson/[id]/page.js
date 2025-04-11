@@ -4,15 +4,8 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
+import { Link } from "@/i18n/routing";
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
-import GridList from "@/app/components/lifestyle/detail/GridList/gridList";
-import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
-import Insta from "@images/icon/ic-40-sns-instagram.svg";
-import facebook from "@images/icon/ic-40-sns-facebook.svg";
-import youtube from "@images/icon/ic-40-sns-youtube.svg";
-import snsx from "@images/icon/ic-40-sns-x.svg";
-import BottomList from "@/app/components/common/BottomList/bottomList";
-import LineBanner from "@/app/components/common/LineBanner/page";
 
 const data = {
   1: {
@@ -22,77 +15,15 @@ const data = {
       pc: { src: "/images/whatson/detail/01/pc.png", alt: "pc" },
       mo: { src: "/images/whatson/detail/01/mo.png", alt: "mo" },
     },
-    subTitle: `<p class="font-bold">젊음·건강·아름다움 디-라이프스타일 키친</p>`,
-    editor: `<p>설탕 0%의 저탄고지 식단, 지중해 식단, 파이토케미컬 식단의 디-라이프스타일 키친. <br>
-디-라이프스타일 키친에서 남프랑스의 달콤한 삶과 쉼을 경험하세요. <br>
-<생활의 달인> 3회 방영, 드라마 촬영 맛집, 네이버 예약 맛집.</p>`,
-    gridList: {
-      smImg: [
-        { src: "/images/lifestyle/detail/01/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img4.png", alt: "imgSm" },
-      ],
-      lgImg: {
-        src: "/images/lifestyle/detail/01/img5.png",
-        alt: "imgLg",
-      },
-      timeTable: [
-        { day: "mon", start: "10:30", end: "21:00" },
-        { day: "tue", start: "10:00", end: "21:00" },
-        { day: "wed", start: "10:00", end: "21:00" },
-        { day: "thu", start: "10:00", end: "21:00" },
-        { day: "fri", start: "10:00", end: "21:00" },
-        { day: "sat", start: "10:00", end: "21:00" },
-        { day: "sun", start: "10:00", end: "21:00" },
-      ],
-    },
-
-    brandInfo: {
-      call: "02) 1234-5678",
-      address: "원그로브몰 1층 104~107호",
-      web: "https://dlifestyle.co.kr/",
-      sns: [{ name: "insta", link: "https://dlifestyle.co.kr/", src: Insta }],
-    },
+    editor: `<h3 class="">마곡 원그로브점이 오픈했어요!</h3>
+<strong class="">마곡 원그로브점을 방문하여 나에게 딱 맞는 제품을 구매하신 고객님께는
+LUSH가 준비한 선물을 드려요!</strong>
+<p>러쉬 마곡 원그로브점의 오픈 소식을 듣고 방문해 준 모든 고객님들 중
+매장을 방문하여 진행 중인 프로모션에 참여하고 나의 최애 제품을 찾아 제품을 구매하신 고객님에게
+선착순 100명을 대상으로 입욕제 선물을 드려요!</p>
+`,
+    img: "/images/whatson/detail/01/img.png",
   },
-
-  banner: {
-    list: [
-      {
-        id: 1,
-        src: "/images/lifestyle/banner-test.png",
-        alt: "lifestyle",
-        title: "디라이프스타일키친",
-        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
-      },
-
-      {
-        id: 2,
-        src: "/images/lifestyle/banner.png",
-        alt: "lifestyle",
-        title: "디라이프스타일키친",
-        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
-      },
-      {
-        id: 3,
-        src: "/images/lifestyle/banner.png",
-        alt: "lifestyle",
-        title: "디라이프스타일키친",
-        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
-      },
-    ],
-  },
-  lineBanner: {
-    src: "/images/lifestyle/linebanner.png",
-    alt: "lifestyle",
-    title: "Enhancing your Work and Life in One Grove",
-    desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
-    url: "/",
-  },
-  listTitle: "Walk, shop, eat and drink in One Grove",
 };
 
 export default function Detail() {
@@ -110,7 +41,7 @@ export default function Detail() {
 
   return (
     <div>
-      <div className="whatson detail-wrap">
+      <div className="whatson-detail detail-wrap">
         <div className="h-full relative max-h-[400px] xl:w-full xl:max-h-[540px]">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full box-border text-center">
             <h1 className=" px-5 text-[32px] font-bold text-center text-white break-words break-keep xl:text-h2">
@@ -133,24 +64,38 @@ export default function Detail() {
               height={400}
               className="w-full h-full object-cover block xl:hidden"
             />
-          </div>{" "}
+          </div>
         </div>
 
-        <div className="w-full mx-auto px-5 xl:max-w-[1780px] box-border text-white ">
-          <Editor data={currentData?.subTitle} />
-        </div>
-
-        <div className="mt-[40px] xl:mt-[140px]">
+        <div className="w-full mx-auto px-5 mt-[60px] xl:max-w-[1320px] box-border xl:mt-[80px]">
           <Editor data={currentData?.editor} />
+          <div className="mt-[32px] xl:mt-[60px]">
+            <Image
+              src={currentData?.img}
+              alt={"img"}
+              width={1280}
+              height={715}
+            />
+          </div>
+          <div className="">
+            <a
+              className="mt-[40px] mx-auto button-basic bg-themeBlack xl:mt-[100px]"
+              href="/"
+              target="_blank"
+            >
+              <span className="txt">브랜드 자세히 보기</span>
+            </a>
+          </div>
         </div>
-        <GridList data={currentData?.gridList} />
-        <BrandInfo data={currentData?.brandInfo} />
-      </div>
-      <div className="mt-[60px] xl:mt-[160px]">
-        <BottomList data={data.banner} title={data.listTitle} />
-      </div>
-      <div className="mt-[60px] xl:mt-[180px]">
-        <LineBanner data={data.lineBanner} />
+
+        <div className="w-full max-w-[calc(100%-40px)] box-border xl:max-w-[1320px] mt-[40px] pt-[33px] pb-[60px] mx-auto border-t border-themeGrayCC xl:pt-[60px] xl:mt-[60px] xl:mb-[100px]">
+          <Link
+            className={"button-basic bg-themeWhite mx-auto"}
+            href={"/whatson"}
+          >
+            <span className="txt">목록으로</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

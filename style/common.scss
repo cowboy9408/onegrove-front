@@ -152,10 +152,12 @@ h3 {
   border-radius: 4px;
   overflow: hidden;
   transition: all ease-in-out 0.1s;
+  display: block;
   .txt {
     position: relative;
     display: block;
     line-height: 1;
+    text-align: center;
   }
   //hover
   &:before {

@@ -141,19 +141,67 @@ export default async function aboutPage({ params }) {
       id: 0,
       value: "subway",
       title: "지하철",
-      contents: <div>지하철 내용</div>,
+      map: "/images/about/img_map_subway.png",
+      contents: [
+        {
+          badge: "5호선",
+          badgeColor : "#8B50A4",
+          title: "마곡역 1번, 2번 출구를 통해 원그로브와 직접 연결 5호선 이용 시",
+          subtitle: "김포국제공항에서 약 5분, 광화문역에서 약 35분 소요"
+        },
+        {
+          badge: "9호선",
+          badgeColor : "#AA9872",
+          title: "마곡나루역에서 원그로브까지 도보 6분",
+          subtitle: "9호선 이용 시 여의도역에서 약 20분, 도심공항터미널(삼성역)에서 약 35분 소요"
+        },
+        {
+          badge: "공항철도",
+          badgeColor : "#63BEDF",
+          title: "마곡나루역에서 원그로브까지 도보 6분",
+          subtitle: "공항철도 이용 시 인천국제공항에서 약 35분, 서울역에서 약 26분 소요"
+        },
+      ],
     },
     {
       id: 1,
       value: "bus",
       title: "버스",
-      contents: <div>버스 내용</div>,
+      map: "/images/about/img_map_bus.png",
+      contents: [
+        {
+          badge: "/images/about/icon_bus.svg",
+          badgeColor : "#5B5F46",
+          title: "반경 500m 이내 간선, 지선 버스 정류장 10개 소재",
+          subtitle: "약 20여 대의 버스 이용 가능"
+        },
+      ],
     },
     {
       id: 2,
-      value: "bysicle",
+      value: "bicycle",
       title: "자전거",
-      contents: <div>자전거 내용</div>,
+      map: "/images/about/img_map_bicycle.png",
+      contents: [
+        {
+          badge: "5호선",
+          badgeColor : "#8B50A4",
+          title: "마곡역 1번, 2번 출구를 통해 원그로브와 직접 연결 5호선 이용 시",
+          subtitle: "김포국제공항에서 약 5분, 광화문역에서 약 35분 소요"
+        },
+        {
+          badge: "9호선",
+          badgeColor : "#AA9872",
+          title: "마곡나루역에서 원그로브까지 도보 6분",
+          subtitle: "9호선 이용 시 여의도역에서 약 20분, 도심공항터미널(삼성역)에서 약 35분 소요"
+        },
+        {
+          badge: "공항철도",
+          badgeColor : "#63BEDF",
+          title: "마곡나루역에서 원그로브까지 도보 6분",
+          subtitle: "공항철도 이용 시 인천국제공항에서 약 35분, 서울역에서 약 26분 소요"
+        },
+      ],
     },
   ];
 

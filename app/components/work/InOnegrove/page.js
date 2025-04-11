@@ -30,7 +30,7 @@ export default function InOnegrove({ data }) {
   return (
     <div ref={container}>
       <div className="worklist relative py-[60px] px-[20px] xl:py-[120px] xl:px-0">
-        <div className="flex justify-between flex-col xl:flex-row gap-[24px] xl:gap-0">
+        <div className="flex justify-between flex-col xl:flex-row gap-[24px] xl:gap-0 xl:mx-[112px]">
           <div className="relative overflow-hidden swiper-container h-full">
             <Swiper
               // loop={true} // 슬라이드 루프

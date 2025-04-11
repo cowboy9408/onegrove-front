@@ -22,7 +22,7 @@ const whatsonData = {
 
   swiper: {
     subTitle: "원그로브 인사이드",
-    title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
+    title: "서울에서 가장 젊고 활력\n 넘치는 땅, 마곡",
     description:
       "<도시의 승리>를 쓴 하버드대학교 경제학과 교수 에드워드 글레이저는 “인류 역사상 가장 위대한 발명품은 도시”라고 주장했습니다. 바퀴, 화약, 금속활자의 발명이 인류 문명에 큰 기여를 한 건 맞지만, 이 모든 배경에는 도시라는 종합 플랫폼이 있었기 때문이죠. ",
   },
@@ -45,7 +45,7 @@ const whatsonData = {
     large: true,
     src: "/images/whatson/linebanner.png",
     alt: "whatson",
-    title: "Enhancing your Work and whatson in One Grove",
+    title: "Enhancing your Work and in One Grove",
     desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
     url: "/",
   },
@@ -72,9 +72,9 @@ export default function WhatsonPage() {
     <div className="mx-auto">
       <KeyVisual data={whatsonData} />
       {/*추후 스와이퍼 영역*/}
-      <div className="w-full mx-auto px-5 box-border xl:max-w-[1640px] xl:mt-[160px] group ">
-        <div className="w-full flex justify-center items-center xl:gap-x-[72px]">
-          <div className="aspect-[1042/720] overflow-hidden ">
+      <div className="w-full mt-[60px] mx-auto px-5 box-border xl:max-w-[1640px] xl:mt-[160px] group ">
+        <div className="w-full flex justify-center flex-wrap gap-y-8 xl:items-center xl:gap-x-[72px] xl:gap-y-0 xl:">
+          <div className="flex-auto aspect-[1042/720] overflow-hidden xl:flex-[0_1_65.125%]">
             <Image
               src={swiperImg}
               alt={"swiperImg"}
@@ -83,19 +83,19 @@ export default function WhatsonPage() {
               className="group-hover:scale-110  transition duration-500 ease-out w-full h-full object-cover"
             />
           </div>
-          <div className="flex-1 xl:pr-[36px] box-border">
+          <div className="flex-auto xl:pr-[36px] box-border xl:flex-1">
             <p className=" text-themeGrey xl:text-body2 break-word">
               {whatsonData.swiper.subTitle}
             </p>
-            <h3 className="font-bold text-themeBlack break-word">
+            <h3 className="mt-[2px] text-[20px] text-themeBlack break-word break-keep font-bold xl:text-[40px] whitespace-pre-line">
               {whatsonData.swiper.title}
             </h3>
-            <p className="text-themeGrey xl:mt-8 xl:text-[28px] break-keep break-words">
+            <p className="mt-4 text-[14px] leading-[150%] text-themeGrey xl:mt-8 xl:text-[28px] break-keep break-words">
               {whatsonData.swiper.description}
             </p>
             <Link
               href={"/"}
-              className="button-basic bg-themeWhite block xl:mt-8"
+              className="mt-6 button-basic bg-themeWhite block xl:mt-8"
             >
               <span className="txt text-themeBlack ">Read More</span>
             </Link>

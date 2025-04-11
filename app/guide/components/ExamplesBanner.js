@@ -17,10 +17,7 @@ const guideData = {
 export default function Banner() {
   return (
     <>
-      <div className="">
-        <BigBanner data={guideData.banner} />
-        <LineBanner data={guideData.banner} />
-      </div>
+      <div className=""></div>
     </>
   );
 }

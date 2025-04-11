@@ -79,7 +79,7 @@ export default function Footer() {
               <li>
                 <Link
                   className="font-medium text-[#333] text-[18px]"
-                  href="/about"
+                  href="/"
                 >
                   {t("footer.etcmenu.sitemap")}
                 </Link>
@@ -87,7 +87,7 @@ export default function Footer() {
               <li>
                 <Link
                   className="font-medium text-[#333] text-[18px]"
-                  href="/about"
+                  href="/"
                 >
                   {t("footer.etcmenu.floor")}
                 </Link>
@@ -95,7 +95,7 @@ export default function Footer() {
               <li>
                 <Link
                   className="font-medium text-[#333] text-[18px]"
-                  href="/about"
+                  href="/"
                 >
                   {t("footer.etcmenu.map")}
                 </Link>
@@ -103,7 +103,7 @@ export default function Footer() {
               <li>
                 <Link
                   className="font-medium text-[#333] text-[18px]"
-                  href="/about"
+                  href="/"
                 >
                   {t("footer.etcmenu.service")}
                 </Link>
@@ -113,7 +113,7 @@ export default function Footer() {
           <li>
             <ul className="flex gap-[20px]">
               <li>
-                <Link href="/about">
+                <Link href="/">
                   <Image
                     src="/images/icon/icon_footer_instagram.svg"
                     width={40}
@@ -124,7 +124,7 @@ export default function Footer() {
               </li>
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_facebook.svg" width={40} height={40} alt={'facebook'} /></Link></li> */}
               <li>
-                <Link href="/about">
+                <Link href="/">
                   <Image
                     src="/images/icon/icon_footer_youtube.svg"
                     width={40}
@@ -142,7 +142,7 @@ export default function Footer() {
             <li>
               <Link
                 className="text-[#666] font-medium text-[16px]"
-                href="/about"
+                href="/"
               >
                 {t("footer.utilmenu.terms")}
               </Link>
@@ -150,7 +150,7 @@ export default function Footer() {
             <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
               <Link
                 className="text-[#666] font-medium text-[16px]"
-                href="/contact"
+                href="/"
               >
                 {t("footer.utilmenu.privacy")}
               </Link>
@@ -158,7 +158,7 @@ export default function Footer() {
             <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
               <Link
                 className="text-[#666] font-medium text-[16px]"
-                href="/contact"
+                href="/"
               >
                 {t("footer.utilmenu.videoterms")}
               </Link>

@@ -85,17 +85,17 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="works relative py-[60px] lg:px-[100px] lg:pt-[100px] lg:pb-[120px] text-center">
-        <h2 className="text-title2 lg:text-h2 !font-normal text-center" ref={textbox}>{data?.works?.title}</h2>
-        <h3 className="text-body3 lg:text-body1 text-themeGray82 lg:!font-semibold mt-[12px] text-center px-[20px]" ref={textbox2}>{data?.works?.subtitle}</h3>
+      <div className="works relative py-[60px] xl:px-[100px] xl:pt-[100px] xl:pb-[120px] text-center">
+        <h2 className="text-title2 xl:text-h2 !font-normal text-center" ref={textbox}>{data?.works?.title}</h2>
+        <h3 className="text-body3 xl:text-body1 text-themeGray82 xl:!font-semibold mt-[12px] text-center px-[20px]" ref={textbox2}>{data?.works?.subtitle}</h3>
 
-        <button className="button-basic bg-themeWhite mt-[20px] lg:mt-12 mx-auto relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-0 !pb-[4px] ease-in-out duration-100 transition
+        <button className="button-basic bg-themeWhite mt-[20px] xl:mt-12 mx-auto relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-0 !pb-[4px] ease-in-out duration-100 transition
           before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
           hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
         ">
           <span className="txt relative z-1">Read more</span>
         </button>
-        <div className="mt-[32px] lg:mt-[86px]">
+        <div className="mt-[32px] xl:mt-[86px]">
           <Swiper
             loop={true} // 슬라이드 루프
             spaceBetween={8} // 슬라이스 사이 간격
@@ -126,7 +126,7 @@ export default function InOnegrove({ data }) {
                     src={slide?.img}
                     width={720}
                     height={480}
-                    className="w-[210px] lg:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                    className="w-[210px] xl:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                     alt={""}
                   />
                 </div>

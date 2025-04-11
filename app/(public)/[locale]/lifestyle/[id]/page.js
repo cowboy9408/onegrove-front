@@ -55,6 +55,62 @@ const data = {
       sns: [{ name: "insta", link: "https://dlifestyle.co.kr/", src: Insta }],
     },
   },
+  2: {
+    title: "버거킹",
+    kvImg: {
+      pc: { src: "/images/lifestyle/detail/02/pc.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/02/mo.png", alt: "mo" },
+    },
+    subTitle: `<p class="font-bold">고기를 직접 불에 구워, 가장 맛있는 햄버거</p>`,
+    editor: `<p>프리미엄 QSR(Quick Service Restaurant) 브랜드로 자리매김한 버거킹을 원그로브에서 만나보세요.<br>
+1984년 종로점을 오픈하며 한국에 진출한 이래, 현재 전국에서 515개 매장을 운영 중인 버거킹은 좋은 품질의 제품(Quality), 친절한 서비스(Service), 청결한 매장(Cleanliness)을 약속합니다.<br>
+더욱 풍성하고 맛있는 제품과 정성을 다하는 고객 서비스로 여러분께 더욱 가까이 다가가도록 하겠습니다.</p>`,
+    gridList: {
+      smImg: [
+        { src: "/images/lifestyle/detail/01/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/01/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/01/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/01/img4.png", alt: "imgSm" },
+      ],
+      lgImg: {
+        src: "/images/lifestyle/detail/01/img5.png",
+        alt: "imgLg",
+      },
+      timeTable: [
+        { day: "mon", start: "10:00", end: "22:00" },
+        { day: "tue", start: "10:00", end: "22:00" },
+        { day: "wed", start: "10:00", end: "22:00" },
+        { day: "thu", start: "10:00", end: "22:00" },
+        { day: "fri", start: "10:00", end: "22:00" },
+        { day: "sat", start: "10:00", end: "22:00" },
+        { day: "sun", start: "10:00", end: "22:00" },
+      ],
+    },
+
+    brandInfo: {
+      call: "070-7459-7517",
+      address: "원그로브 B1F",
+      web: "https://www.burgerking.co.kr",
+      sns: [
+        { name: "insta", link: "https://dlifestyle.co.kr/", src: Insta },
+        {
+          name: "facebook",
+          link: "https://www.facebook.com/burgerkingkorea",
+          src: facebook,
+        },
+        {
+          name: "X",
+          link: "https://x.com/BurgerKing_KOR",
+          src: snsx,
+        },
+        {
+          name: "youtube",
+          link: "https://www.youtube.com/@burgerking_korea",
+          src: youtube,
+        },
+      ],
+    },
+  },
 
   banner: {
     list: [

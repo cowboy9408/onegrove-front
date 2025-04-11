@@ -2,17 +2,17 @@
 
 import Image from "next/image";
 import React, { useLayoutEffect, useEffect, useRef, useState } from "react";
-import { Link } from "@/i18n/routing"
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Grid, Navigation, Scrollbar, Autoplay } from 'swiper/modules';
-import SwiperCore from 'swiper';
+import { Link } from "@/i18n/routing";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Grid, Navigation, Scrollbar, Autoplay } from "swiper/modules";
+import SwiperCore from "swiper";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/grid';
-import 'swiper/css/pagination';
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/grid";
+import "swiper/css/pagination";
 import "./style.scss";
 
 // gsap.registerPlugin(ScrollTrigger);
@@ -20,7 +20,7 @@ import "./style.scss";
 export default function InOnegrove({ data }) {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
-  console.log(data);
+  //console.log(data);
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();
@@ -53,32 +53,44 @@ export default function InOnegrove({ data }) {
         },
       });
 
-      const boxes = gsap.utils.toArray('.textboxes li img');
-      
-      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 11.5, ease: 'power3.out'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, duration: 1.3, delay: 0.3, ease: 'power1.inOut'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.7, ease: 'power1.inOut'});
+      const boxes = gsap.utils.toArray(".textboxes li img");
+
+      gsap.to(imageBox.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 11.5,
+        ease: "power3.out",
+      });
+      gsap.to(textbox.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 1.3,
+        delay: 0.3,
+        ease: "power1.inOut",
+      });
+      gsap.to(textbox.current, {
+        opacity: 1,
+        scale: 1,
+        filter: "blur(0px)",
+        duration: 1.0,
+        delay: 0.7,
+        ease: "power1.inOut",
+      });
       timeline
-        .from(boxes, { opacity: 1, y: 0, duration: 0.3, 
-          ease: 'power3.inOut'})
+        .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
         .from(textbox2.current, { opacity: 1, y: 0 }, "<")
-        .to(
-          boxes,
-          { scale: 1.30, autoAlpha: 0, duration: 0.7, 
-            stagger: {
-              each: 0.07,
-              from: 'random'
-            }, delay: 0 },
-        )
-        .to(
-          textbox2.current,
-          { duration: 0.6, y: 0,delay: 0.6 },
-          "<"
-        )
-        .to(
-          textbox2.current,
-          { scale: 1, autoAlpha: 0, duration: 0.5 }
-        );
+        .to(boxes, {
+          scale: 1.3,
+          autoAlpha: 0,
+          duration: 0.7,
+          stagger: {
+            each: 0.07,
+            from: "random",
+          },
+          delay: 0,
+        })
+        .to(textbox2.current, { duration: 0.6, y: 0, delay: 0.6 }, "<")
+        .to(textbox2.current, { scale: 1, autoAlpha: 0, duration: 0.5 });
     });
     return () => ctx.revert();
   }, []);
@@ -86,20 +98,32 @@ export default function InOnegrove({ data }) {
   return (
     <div ref={container}>
       <div className="works relative py-[60px] xl:px-[100px] xl:pt-[100px] xl:pb-[120px] text-center">
-        <h2 className="text-title2 xl:text-h2 !font-normal text-center" ref={textbox}>{data?.works?.title}</h2>
-        <h3 className="text-body3 xl:text-body1 text-themeGray82 xl:!font-semibold mt-[12px] text-center px-[20px]" ref={textbox2}>{data?.works?.subtitle}</h3>
+        <h2
+          className="text-title2 xl:text-h2 !font-normal text-center"
+          ref={textbox}
+        >
+          {data?.works?.title}
+        </h2>
+        <h3
+          className="text-body3 xl:text-body1 text-themeGray82 xl:!font-semibold mt-[12px] text-center px-[20px]"
+          ref={textbox2}
+        >
+          {data?.works?.subtitle}
+        </h3>
 
-        <button className="button-basic bg-themeWhite mt-[20px] xl:mt-12 mx-auto relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-0 !pb-[4px] ease-in-out duration-100 transition
+        <button
+          className="button-basic bg-themeWhite mt-[20px] xl:mt-12 mx-auto relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-0 !pb-[4px] ease-in-out duration-100 transition
           before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
           hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
-        ">
+        "
+        >
           <span className="txt relative z-1">Read more</span>
         </button>
         <div className="mt-[32px] xl:mt-[86px]">
           <Swiper
             loop={true} // 슬라이드 루프
             spaceBetween={8} // 슬라이스 사이 간격
-            slidesPerView={'auto'}
+            slidesPerView={"auto"}
             centeredSlides={true}
             navigation={true} // prev, next button
             // navigation={{
@@ -113,12 +137,11 @@ export default function InOnegrove({ data }) {
             }}
             breakpoints={{
               1024: {
-                slidesPerView: 3,  //브라우저가 1024보다 클 때
-                spaceBetween: 16
+                slidesPerView: 3, //브라우저가 1024보다 클 때
+                spaceBetween: 16,
               },
             }}
           >
-          
             {data?.works?.slideData.map((slide) => (
               <SwiperSlide key={slide.id}>
                 <div className="overflow-hidden">

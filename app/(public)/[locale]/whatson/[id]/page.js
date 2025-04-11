@@ -16,10 +16,11 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 
 const data = {
   1: {
-    title: "디라이프스타일키친",
+    title: "LUSH 마곡 원그로브점 오픈 프로모션",
+    date: "2025. 05. 15 - 2025. 06. 30",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/01/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/01/mo.png", alt: "mo" },
+      pc: { src: "/images/whatson/detail/01/pc.png", alt: "pc" },
+      mo: { src: "/images/whatson/detail/01/mo.png", alt: "mo" },
     },
     subTitle: `<p class="font-bold">젊음·건강·아름다움 디-라이프스타일 키친</p>`,
     editor: `<p>설탕 0%의 저탄고지 식단, 지중해 식단, 파이토케미컬 식단의 디-라이프스타일 키친. <br>
@@ -109,23 +110,36 @@ export default function Detail() {
 
   return (
     <div>
-      <div className="detail-wrap">
-        <div className="w-full mx-auto px-5 xl:max-w-[1780px] box-border ">
-          <h1 className="text-[32px] font-bold text-center xl:text-h2 ">
-            {currentData?.title}
-          </h1>
+      <div className="whatson detail-wrap">
+        <div className="h-full relative max-h-[400px] xl:w-full xl:max-h-[540px]">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full box-border text-center">
+            <h1 className=" px-5 text-[32px] font-bold text-center text-white break-words break-keep xl:text-h2">
+              {currentData?.title}
+            </h1>
+            <p className="text-white">{currentData?.date}</p>
+          </div>
+          <div className="w-full h-full max-h-[400px] xl:max-h-[540px] overflow-hidden ">
+            <Image
+              src={currentData?.kvImg.pc.src}
+              alt={currentData?.kvImg.pc.alt}
+              width={1920}
+              height={540}
+              className="w-full h-full object-cover hidden xl:block"
+            />
+            <Image
+              src={currentData?.kvImg.mo.src}
+              alt={currentData?.kvImg.mo.alt}
+              width={1920}
+              height={400}
+              className="w-full h-full object-cover block xl:hidden"
+            />
+          </div>{" "}
+        </div>
+
+        <div className="w-full mx-auto px-5 xl:max-w-[1780px] box-border text-white ">
           <Editor data={currentData?.subTitle} />
         </div>
 
-        <div className="relative w-full h-full max-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[150px] ">
-          <Image
-            src={currentData?.kvImg.pc.src}
-            alt={currentData?.kvImg.pc.alt}
-            width={1920}
-            height={600}
-            className="w-full h-full object-cover"
-          />
-        </div>
         <div className="mt-[40px] xl:mt-[140px]">
           <Editor data={currentData?.editor} />
         </div>

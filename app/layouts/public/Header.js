@@ -68,9 +68,9 @@ export default function Header() {
     };
   }, [lastScrollTop, isActive, headerScrollUpDown]);
 
-  useEffect(() => {
-    console.log(pathname);
-  }, [router, pathname]);
+  // useEffect(() => {
+  //   console.log(pathname);
+  // }, [router, pathname]);
 
   return (
     <header className={`header fixed left-0 top-0 w-full ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'border-b border-b-themeGrayCC bg-white' : ''} transition duration-300 ease-in-out z-50`}>

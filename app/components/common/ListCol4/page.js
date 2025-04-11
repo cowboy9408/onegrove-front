@@ -2,7 +2,6 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 export default function ListCol4({ data, path }) {
-  console.log(data);
   return (
     <div
       className={`grid grid-cols-2 gap-x-5 gap-y-10 mx-auto xl:grid-cols-4 xl:gap-x-[30px] xl:gap-y-[60px] gap-1`}

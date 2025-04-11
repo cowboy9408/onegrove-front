@@ -94,7 +94,7 @@ export default function WhatsOn({ data }) {
         <h2 className="text-title2 xl:text-title1 !font-normal" ref={textbox}>{data?.whatson?.title}</h2>
         <h3 className="text-body3 xl:text-body1 !font-medium lg-!font-semibold mt-[12px] text-themeGray82 whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
         <div className="flex justify-between flex-col xl:flex-row mt-[24px] xl:mt-[40px] gap-[24px] xl:gap-[40px]">
-          <div className="xl:w-[60%] xl:pt-[86px]">
+          <div className="xl:w-[60%] xl:pt-[20px]">
             <Link href={"/"} className="block overflow-hidden w-full h-full group">
               <Image
                 src={data?.whatson?.src}
@@ -116,7 +116,7 @@ export default function WhatsOn({ data }) {
                   rows: 2,
                   // fill: "row"
                 }}
-                navigation={true} // prev, next button
+                navigation={false} // prev, next button
                 // navigation={{
                 //   prevEl: "button1",
                 //   nextEl: "button2",

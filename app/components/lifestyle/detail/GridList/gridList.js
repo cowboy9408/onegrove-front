@@ -1,11 +1,9 @@
 //추후 변경 예정
 import React from "react";
 import Image from "next/image";
-import imgSm from "@images/lifestyle/detail/img2.png";
-import imgLg from "@images/lifestyle/detail/img6.png";
+import "./style.scss";
 
 export default function GridList({ data }) {
-  console.log(data, "grid");
   return (
     <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-5 box-border xl:mt-[100px] xl:max-w-[1320px] xl:grid-cols-4  xl:gap-6">
       {data?.smImg?.map((item, i) => (

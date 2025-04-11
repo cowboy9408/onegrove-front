@@ -27,8 +27,18 @@ export default function GridList({ data }) {
         <ul>
           {data?.timeTable?.map((item, index) => (
             <li key={index}>
-              <span>{item.day.toUpperCase()}</span>
-              <span>{`${item.start} ~ ${item.end}`}</span>
+              {!item?.breakTime ? (
+                <>
+                  <span>{item.day.toUpperCase()}</span>
+                  <span>{`${item.start} ~ ${item.end}`}</span>
+                </>
+              ) : (
+                <div className="mt-[6px] xl:mt-[13px] w-full">
+                  <p className="text-[12px] xl:text-[16px] text-themeLGrey text-center">
+                    브레이크타임 {item.breakTime}
+                  </p>
+                </div>
+              )}
             </li>
           ))}
         </ul>

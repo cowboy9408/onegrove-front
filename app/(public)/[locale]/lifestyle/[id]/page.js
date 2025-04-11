@@ -8,10 +8,7 @@ import React, { useEffect, useState } from "react";
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
 import GridList from "@/app/components/lifestyle/detail/GridList/gridList";
 import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
-import Insta from "@images/icon/ic-40-sns-instagram.svg";
-import facebook from "@images/icon/ic-40-sns-facebook.svg";
-import youtube from "@images/icon/ic-40-sns-youtube.svg";
-import snsx from "@images/icon/ic-40-sns-x.svg";
+
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
@@ -52,7 +49,7 @@ const data = {
       call: "02) 1234-5678",
       address: "원그로브몰 1층 104~107호",
       web: "https://dlifestyle.co.kr/",
-      sns: [{ name: "insta", link: "https://dlifestyle.co.kr/", src: Insta }],
+      sns: [{ name: "instagram", link: "https://dlifestyle.co.kr/" }],
     },
   },
   2: {
@@ -67,10 +64,10 @@ const data = {
 더욱 풍성하고 맛있는 제품과 정성을 다하는 고객 서비스로 여러분께 더욱 가까이 다가가도록 하겠습니다.</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/01/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/img4.png", alt: "imgSm" },
       ],
       lgImg: {
         src: "/images/lifestyle/detail/01/img5.png",
@@ -92,21 +89,306 @@ const data = {
       address: "원그로브 B1F",
       web: "https://www.burgerking.co.kr",
       sns: [
-        { name: "insta", link: "https://dlifestyle.co.kr/", src: Insta },
+        { name: "instagram", link: "https://dlifestyle.co.kr/" },
         {
           name: "facebook",
           link: "https://www.facebook.com/burgerkingkorea",
-          src: facebook,
         },
         {
-          name: "X",
+          name: "x",
           link: "https://x.com/BurgerKing_KOR",
-          src: snsx,
         },
         {
           name: "youtube",
           link: "https://www.youtube.com/@burgerking_korea",
-          src: youtube,
+        },
+      ],
+    },
+  },
+  3: {
+    title: "빕스",
+    kvImg: {
+      pc: { src: "/images/lifestyle/detail/03/pc.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/03/mo.png", alt: "mo" },
+    },
+    subTitle: `<p class="font-bold">프리미엄 스테이크 & 시즈널 샐러드 바</p>`,
+    editor: `<p>한국의 No.1 패밀리 레스토랑, 빕스.<br/>
+빕스는 고급 스테이크 하우스에서만 맛볼 수 있던 프리미엄 스테이크와 계절마다 변하는 다채롭고 신선한 샐러드 바로
+고객에게 특별한 외식 경험을 선사하고 있습니다.<br/>
+고급스럽고 세련된 프리미엄 다이닝 공간에서 특별한 경험을 즐겨보세요.</p>`,
+    gridList: {
+      smImg: [
+        { src: "/images/lifestyle/detail/03/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/03/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/03/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/03/img4.png", alt: "imgSm" },
+      ],
+      lgImg: {
+        src: "/images/lifestyle/detail/03/img5.png",
+        alt: "imgLg",
+      },
+      timeTable: [
+        { day: "mon", start: "10:30", end: "22:00" },
+        { day: "tue", start: "10:30", end: "22:00" },
+        { day: "wed", start: "10:30", end: "22:00" },
+        { day: "thu", start: "10:30", end: "22:00" },
+        { day: "fri", start: "10:30", end: "22:00" },
+        { day: "sat", start: "10:00", end: "22:00" },
+        { day: "sun", start: "10:00", end: "22:00" },
+      ],
+    },
+
+    brandInfo: {
+      call: "02-3661-1997",
+      address: "원그로브 2F",
+      web: "https://www.ivips.co.kr/intro/250320/intro.asp",
+      sns: [
+        { name: "instagram", link: "https://www.instagram.com/vips_kr/" },
+        {
+          name: "facebook",
+          link: "https://www.facebook.com/ivips/?locale=ko_KR",
+        },
+        {
+          name: "x",
+          link: "https://x.com/vipsvips",
+        },
+      ],
+    },
+  },
+  4: {
+    title: "올리브영",
+    kvImg: {
+      pc: { src: "/images/lifestyle/detail/04/pc.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/04/mo.png", alt: "mo" },
+    },
+    subTitle: `<p class="font-bold">건강한 아름다움을 큐레이팅하는 브랜드</p>`,
+    editor: `<p>올리브영은 대한민국 No.1 뷰티 & 헬스 스토어로 전국 1,370여 개 매장과 온라인 서비스를 통해<br/>
+일상 속 새로움과 건강한 아름다움을 제안합니다.<br/>
+단순한 상품 판매 공간을 넘어 풍부하고 다채로운 고객 경험을 위해 맞춤형 큐레이션, 퀵 커머스, 트렌디한 콘텐츠를 통해<br/>
+올리브영만의 즐거운 쇼핑 경험을 제공하고 있어요. 한국을 넘어 글로벌에서도 건강한 아름다움을 만나보세요.</p>`,
+    gridList: {
+      smImg: [
+        { src: "/images/lifestyle/detail/04/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/04/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/04/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/04/img4.png", alt: "imgSm" },
+      ],
+      lgImg: {
+        src: "/images/lifestyle/detail/04/img5.png",
+        alt: "imgLg",
+      },
+      timeTable: [
+        { day: "mon", start: "10:30", end: "22:00" },
+        { day: "tue", start: "10:30", end: "22:00" },
+        { day: "wed", start: "10:30", end: "22:00" },
+        { day: "thu", start: "10:30", end: "22:00" },
+        { day: "fri", start: "10:30", end: "22:00" },
+        { day: "sat", start: "10:30", end: "22:00" },
+        { day: "sun", start: "10:30", end: "22:00" },
+      ],
+    },
+
+    brandInfo: {
+      call: "02-3661-1997",
+      address: "원그로브 B1F",
+      web: "https://www.ivips.co.kr/intro/250320/intro.asp",
+      sns: [
+        { name: "instagram", link: "https://www.instagram.com/vips_kr/" },
+        {
+          name: "facebook",
+          link: "https://www.facebook.com/ivips/?locale=ko_KR",
+        },
+        {
+          name: "x",
+          link: "https://x.com/vipsvips",
+        },
+      ],
+    },
+  },
+  5: {
+    title: "챔피언더블랙벨트",
+    kvImg: {
+      pc: { src: "/images/lifestyle/detail/05/pc.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/05/mo.png", alt: "mo" },
+    },
+    subTitle: `<p class="font-bold">와일드한 에너지가 가득한 어린이 놀이터</p>`,
+    editor: `<p>어린이 전용 실내 놀이터 챔피언더블랙벨트는 글로벌 No.1 놀이 체험 그룹, 플레이타임중앙의 대표 브랜드입니다.<br/>
+챔피언더블랙벨트는 유아부터 초등학생까지 고루 즐길 수 있는 복합 체험 공간으로, 팔근육이 발달하고 기구 사용을 통한 재미를 탐색하는 학령기 어린이를 분석하여 근력을 키우는 수평, 수직 방향의 놀이 활동을 유도하는 다채로운 시설로 구성되어 있어요.<br/>
+400여 평의 공간에서 펼쳐지는 다이내믹한 놀이의 세계로 어린이 여러분을 초대합니다!</p>`,
+    gridList: {
+      smImg: [
+        { src: "/images/lifestyle/detail/05/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/05/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/05/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/05/img4.png", alt: "imgSm" },
+      ],
+      lgImg: {
+        src: "/images/lifestyle/detail/05/img5.png",
+        alt: "imgLg",
+      },
+      timeTable: [
+        { day: "mon", start: "10:30", end: "22:00" },
+        { day: "tue", start: "10:30", end: "22:00" },
+        { day: "wed", start: "10:30", end: "22:00" },
+        { day: "thu", start: "10:30", end: "22:00" },
+        { day: "fri", start: "10:30", end: "22:00" },
+        { day: "sat", start: "10:30", end: "22:00" },
+        { day: "sun", start: "10:30", end: "22:00" },
+      ],
+    },
+
+    brandInfo: {
+      call: "02-2226-0970",
+      address: "원그로브 B1F",
+      web: " https://www.worldplaytime.com/KO/index.phpa",
+      sns: [
+        {
+          name: "instagram",
+          link: "https://www.instagram.com/playtime_j_official/",
+        },
+        ,
+        {
+          name: "youtube",
+          link: "https://www.youtube.com/channel/UCgG5m3mTQBwUje8dKTJdLLg",
+        },
+      ],
+    },
+  },
+  6: {
+    title: "팀홀튼",
+    kvImg: {
+      pc: { src: "/images/lifestyle/detail/06/pc.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/06/mo.png", alt: "mo" },
+    },
+
+    subTitle: `<p class="font-bold">캐나디안 커피 하우스</p>`,
+    editor: `<p>60여 년의 시간 동안 캐나다인과 함께한 캐나다의 커피와 문화를 대표하는 팀홀튼이 당신을 따뜻하게 환영합니다. 팀홀튼은 1964년 캐나다에서 시작해 약 60년 동안 커피에 대한 전문성을 쌓아온 캐나다 No.1 커피 전문점이에요. 시그니처 음료 메뉴인 ‘더블더블’, ‘아이스캡’, 베이커리 메뉴인 ‘멜트 샌드위치’, ‘허니 크룰러’ 등 다양한 메뉴를 제공하며 현재 미국, 영국, 두바이 등 전 세계 19개국에서 약 6,000개 매장을 운영하고 있습니다.</p>`,
+    gridList: {
+      smImg: [
+        { src: "/images/lifestyle/detail/06/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/06/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/06/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/06/img4.png", alt: "imgSm" },
+      ],
+      lgImg: {
+        src: "/images/lifestyle/detail/06/img5.png",
+        alt: "imgLg",
+      },
+      timeTable: [
+        { day: "mon", start: "10:30", end: "22:00" },
+        { day: "tue", start: "10:30", end: "22:00" },
+        { day: "wed", start: "10:30", end: "22:00" },
+        { day: "thu", start: "10:30", end: "22:00" },
+        { day: "fri", start: "10:30", end: "22:00" },
+        { day: "sat", start: "10:30", end: "22:00" },
+        { day: "sun", start: "10:30", end: "22:00" },
+      ],
+    },
+
+    brandInfo: {
+      call: "1599-0505",
+      address: "원그로브 1F",
+      web: "https://www.tim-hortons.co.kr/WEB0100",
+      sns: [
+        {
+          name: "instagram",
+          link: "https://www.instagram.com/timhortons.kr/",
+        },
+        {
+          name: "youtube",
+          link: "https://www.youtube.com/@TimHortonsKorea",
+        },
+      ],
+    },
+  },
+  7: {
+    title: "한와담",
+    kvImg: {
+      pc: { src: "/images/lifestyle/detail/07/pc.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/07/mo.png", alt: "mo" },
+    },
+
+    subTitle: `<p class="font-bold">한식의 맛과 멋을 담은 프리미엄 한우 다이닝</p>`,
+    editor: `<p>한와담은 ‘한우, 와인, 담소’라는 세 가지 가치를 정갈하게 풀어낸 프리미엄 한우 다이닝입니다. 단순히 고기를 굽는 공간이 아닌, 깊은 맛과 진심 어린 소통이 오가는 온전한 미식의 장을 지향하며 엄선된 한우와 곁들일 수 있는 와인 페어링, 절제된 인테리어와 섬세한 서비스로 품격 있는 경험을 완성합니다.<br/>
+    한와담이 진정으로 추구하는 건 ‘사람’입니다. 가장 맛있는 순간은 언제나 좋은 대화에서 시작된다는 믿음 아래, 모든 접객과 공간의 중심엔 담소의 시간이 있습니다. 비즈니스 미팅부터 가족 모임, 특별한 날의 만찬까지. 한와담은 시간을 기억하게 만드는 다이닝으로 고객의 일상에 깊이 스며듭니다.</p>`,
+    gridList: {
+      smImg: [
+        { src: "/images/lifestyle/detail/07/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/07/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/07/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/07/img4.png", alt: "imgSm" },
+      ],
+      lgImg: {
+        src: "/images/lifestyle/detail/07/img5.png",
+        alt: "imgLg",
+      },
+      timeTable: [
+        { day: "mon", start: "11:00", end: "22:00" },
+        { day: "tue", start: "11:00", end: "22:00" },
+        { day: "wed", start: "11:00", end: "22:00" },
+        { day: "thu", start: "11:00", end: "22:00" },
+        { day: "fri", start: "11:00", end: "22:00" },
+        { day: "sat", start: "11:00", end: "22:00" },
+        { day: "sun", start: "11:00", end: "22:00" },
+        { breakTime: "15:00 ~ 17:00" },
+      ],
+    },
+
+    brandInfo: {
+      call: "02-3409-2987",
+      address: "원그로브 2F",
+      web: "",
+      sns: [],
+    },
+  },
+  8: {
+    title: "교보문고",
+    kvImg: {
+      pc: { src: "/images/lifestyle/detail/08/pc.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/08/mo.png", alt: "mo" },
+    },
+
+    subTitle: `<p class="font-bold">사람은 책을 만들고, 책은 사람을 만든다.</p>`,
+    editor: `<p>교보문고는 한국 최대의 서점 브랜드로 1981년 ‘사람은 책을 만들고 책은 사람을 만든다’는 故 신용호 창립자의 철학을 바탕으로 광화문에 첫 문을 열었습니다. ‘국민교육 진흥의 실천적 구현’, ‘독서인구 저변 확대를 통한 국민정신문화 향상’, ‘사회교육적 기능을 살린 문화공간 창출’이라는 창립 이념을 토대로 단일층 최대 규모의 광화문점을 개점한 이래, 대한민국의 지식과 문화의 상징으로 자리 잡아왔습니다.<br> 6년 만에 새로 문을 여는 교보문고 원그로브점으로 초대합니다.
+</p>`,
+    gridList: {
+      smImg: [
+        { src: "/images/lifestyle/detail/08/img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/08/img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/08/img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/08/img4.png", alt: "imgSm" },
+      ],
+      lgImg: {
+        src: "/images/lifestyle/detail/08/img5.png",
+        alt: "imgLg",
+      },
+      timeTable: [
+        { day: "mon", start: "10:30", end: "22:00" },
+        { day: "tue", start: "10:30", end: "22:00" },
+        { day: "wed", start: "10:30", end: "22:00" },
+        { day: "thu", start: "10:30", end: "22:00" },
+        { day: "fri", start: "10:30", end: "22:00" },
+        { day: "sat", start: "10:30", end: "22:00" },
+        { day: "sun", start: "10:30", end: "22:00" },
+      ],
+    },
+
+    brandInfo: {
+      call: "1544-1900",
+      address: "원그로브 B1F",
+      web: "https://store.kyobobook.co.kr/store-info/003",
+      sns: [
+        {
+          name: "instagram",
+          link: "https://www.instagram.com/kyobobook_official//",
+        },
+        {
+          name: "facebook",
+          link: "https://www.facebook.com/kyobobookonline?orderClick=rwk",
+        },
+        {
+          name: "youtube",
+          link: "https://www.youtube.com/c/kbooknews",
         },
       ],
     },
@@ -178,7 +460,14 @@ export default function Detail() {
             alt={currentData?.kvImg.pc.alt}
             width={1920}
             height={600}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover xl:block hidden"
+          />
+          <Image
+            src={currentData?.kvImg.mo.src}
+            alt={currentData?.kvImg.mo.alt}
+            width={720}
+            height={320}
+            className="w-full h-full object-cover xl:hidden block"
           />
         </div>
         <div className="mt-[40px] xl:mt-[140px]">

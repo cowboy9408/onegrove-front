@@ -5,7 +5,7 @@ export default function lineBanner({ data, large }) {
   // 추후 변경 예정
   return (
     <div className={`line-banner ${large ? "large" : ""}`}>
-      <Link href={"/"} className="block w-full h-full">
+      <Link href={data?.url} className="block w-full h-full">
         <div className="banner-detail">
           <div className="desc-wrap">
             <div className="title font-chap ">{data?.title}</div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import "./style.scss";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
   return (
@@ -20,8 +20,8 @@ export default function BottomList({ data, title }) {
         {data.list.map((item, index) => (
           <Link
             key={index}
-            to={`/${item?.id}`}
-            href={`/${item?.id}`}
+            //href={`/${item?.id}`}
+            href={`/`}
             className="w-full h-full group"
           >
             <div className="relative w-full h-fit aspect-[846/640] overflow-hidden xl:max-w-[846px] xl:max-h-[640px] ">

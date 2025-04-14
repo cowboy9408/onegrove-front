@@ -27,7 +27,6 @@ LUSH가 준비한 선물을 드려요!</strong>
 };
 
 export default function Detail() {
-  console.log(data);
   const { id } = useParams();
   const [currentData, setCurrentData] = useState(null);
 

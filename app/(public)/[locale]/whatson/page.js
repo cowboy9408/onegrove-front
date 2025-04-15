@@ -116,7 +116,7 @@ export default function WhatsonPage() {
             />
           </div>
           <div className="flex-auto xl:pr-[36px] box-border xl:flex-1">
-            <p className=" text-themeGrey xl:text-body2 break-word">
+            <p className="text-themeGrey xl:text-body2 break-word">
               {whatsonData.swiper.subTitle}
             </p>
             <h3 className="mt-[2px] text-[20px] text-themeBlack break-word break-keep font-bold xl:text-[40px] whitespace-pre-line">
@@ -126,7 +126,7 @@ export default function WhatsonPage() {
               {whatsonData.swiper.description}
             </p>
             {/*<Link*/}
-            {/*  href={"/"}*/}
+            {/*  href={"/whatson/details/magoc"}*/}
             {/*  className="mt-6 button-basic bg-themeWhite block xl:mt-8"*/}
             {/*>*/}
             {/*  <span className="txt text-themeBlack ">Read More</span>*/}

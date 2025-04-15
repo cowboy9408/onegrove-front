@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
   return (
-    <div>
+    <div className={"bottom-list "}>
       <h3 className="font-chap text-center text-[20px] border-box  xl:text-title1">
         {title}
       </h3>
@@ -20,27 +20,39 @@ export default function BottomList({ data, title }) {
         {data.list.map((item, index) => (
           <Link
             key={index}
-            //href={`/${item?.id}`}
-            href={`/`}
+            href={`${item?.src}`}
+            //href={`/`}
             className="w-full h-full group"
           >
-            <div className="relative w-full h-fit aspect-[846/640] overflow-hidden xl:max-w-[846px] xl:max-h-[640px] ">
+            <div className="relative w-full h-fit aspect-[846/560] overflow-hidden xl:max-w-[846px] xl:max-h-[640px] ">
               <Image
                 src={item?.src}
                 alt={item?.title}
                 width={846}
-                height={640}
+                height={560}
                 className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full scale-100 group-hover:scale-110 transition duration-500 ease-out "
               />
             </div>
-            <p className="text-[18px] xl:text-title3 mt-[30px] font-bold text-themeblack">
-              {item.title}
-            </p>
-            <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 xl:mt-0 ">
-              {item.desc}
-            </p>
-            <div className="button-basic mt-[16px] bg-themeBlack xl:mt-[20px] ">
-              <div className="txt">Read more</div>
+
+            <div
+              className={`mt-[24px] ${data?.list?.length === 3 ? "xl:mt-[30px]" : "xl:mt-[36px]"}`}
+            >
+              {item?.flag && (
+                <span
+                  className={`block w-fit bg-themeWhite text-themeGrey box-border xl:text-[20px] xl:p-[8px_12px]`}
+                >
+                  {item?.flag}
+                </span>
+              )}
+
+              <p
+                className={`text-[18px] font-bold text-themeBlack xl:text-title3   ${data?.list?.length === 3 ? "xl:mt-[8px]" : "xl:mt-[20px]"}`}
+              >
+                {item.title}
+              </p>
+              <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 line-clamp-1 xl:mt-[5px] ">
+                {item.desc}
+              </p>
             </div>
           </Link>
         ))}

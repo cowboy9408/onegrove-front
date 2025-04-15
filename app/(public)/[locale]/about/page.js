@@ -11,7 +11,7 @@ export default async function aboutPage({ params }) {
   const { locale } = params;
   const aboutData = {
     img: {
-      src: "/images/about/img_gettinghere_bg.png",
+      src: "/images/about/bg_gettinghere.png",
       alt: "Getting Here",
       title: "Getting Here",
       subtitle: "원그로브로 오시는 길을 안내해드립니다.",

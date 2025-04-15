@@ -47,7 +47,7 @@ const data = {
         {
           id: 2,
           flag: "Event & Promotion",
-          src: "/images/banner/bottom-banner-2.png",
+          src: "/images/banner/thelifestyle.png",
           alt: "lifestyle",
           title: "디-라이프스타일 키친을 자주 즐기는 방법",
           desc: "원그로브 입주사 및 인근 회사원이라면 주목해주세요.",
@@ -166,7 +166,7 @@ const data = {
         {
           id: 2,
           flag: "Event & Promotion",
-          src: "/images/banner/bottom-banner-2.png",
+          src: "/images/banner/thelifestyle.png",
           alt: "lifestyle",
           title: "디-라이프스타일 키친을 자주 즐기는 방법",
           desc: "원그로브 입주사 및 인근 회사원이라면 주목해주세요.",
@@ -234,7 +234,7 @@ const data = {
         moImg: "/images/whatson/detail/04/mo.png",
         title: "교보문고",
         desc: `“사람은 책을 만들고, 책은 사람을 만든다.” \n 한국 최대의 서점 브랜드`,
-        url: "lifestyle/8",
+        url: "/lifestyle/8",
       },
     },
   },

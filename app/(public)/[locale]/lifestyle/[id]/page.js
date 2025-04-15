@@ -461,7 +461,7 @@ export default function Detail() {
           <Editor data={currentData?.subTitle} />
         </div>
 
-        <div className="relative w-full h-full max-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[150px] ">
+        <div className="relative w-full h-full min-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[150px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}

@@ -141,20 +141,20 @@ export default function LifeStylePage() {
         <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
-        <p className="text-themeGrey xl:text-[28px]">
+        <p className="text-themeGrey text-center xl:text-[28px]">
           {lifeStyleData.listSubTitle}
         </p>
-        <div className="flex flex-wrap align-items-center justify-center xl:gap-5 xl:mt-[32px]">
+        <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px]">
           {lifeStyleData?.flag?.map((item, index) => (
             <div
-              className={`border-r  ${item?.active ? "bg-themeBlack font-bold text-white" : ""}  border rounded border-themeBlack box-border text-themeBlack xl:p-[13px_22px] xl:text-[20px]`}
+              className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}
               key="index"
             >
-              {item.name}
+              <span className="whitespace-nowrap">{item.name}</span>
             </div>
           ))}
         </div>
-        <div className="mt-[60px] mx-auto xl:mt-[80px]">
+        <div className="mt-[40px] mx-auto xl:mt-[80px]">
           <ListCol4 data={lifeStyleData.list} path={basePath} />
         </div>
       </div>

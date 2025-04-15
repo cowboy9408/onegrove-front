@@ -15,7 +15,7 @@ export default function BottomList({ data, title }) {
             : data?.list?.length === 3
               ? "xl:grid-cols-3"
               : "grid-cols-1"
-        } mx-auto px-[20px] gap-[32px] mt-[32px] xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] box-border `}
+        } mx-auto gap-[32px] mt-[40px] xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] box-border `}
       >
         {data.list.map((item, index) => (
           <Link
@@ -39,14 +39,14 @@ export default function BottomList({ data, title }) {
             >
               {item?.flag && (
                 <span
-                  className={`block w-fit bg-themeWhite text-themeGrey box-border xl:text-[20px] xl:p-[8px_12px]`}
+                  className={`block w-fit px-2 py-1 leading-none  bg-themeWhite text-themeGrey box-border text-[12px] xl:text-[20px] xl:p-[8px_12px]`}
                 >
                   {item?.flag}
                 </span>
               )}
 
               <p
-                className={`text-[18px] font-bold text-themeBlack xl:text-title3   ${data?.list?.length === 3 ? "xl:mt-[8px]" : "xl:mt-[20px]"}`}
+                className={`mt-2 text-[18px] font-bold text-themeBlack xl:text-title3   ${data?.list?.length === 3 ? "xl:mt-[8px]" : "xl:mt-[20px]"}`}
               >
                 {item.title}
               </p>

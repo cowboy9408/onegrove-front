@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const guideData = {
   img: {
-    src: "/images/lifestyle/lifestyle_bg.png",
+    src: "/images/lifestyle/kv.png",
     alt: "lifestyle",
     title: "Lifestyle",
     subtitle: "편안한 쇼핑과 휴식을 제공하는 복합공간",

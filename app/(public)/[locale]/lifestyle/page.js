@@ -16,13 +16,16 @@ const lifeStyleData = {
     { name: "Culture" },
   ],
   img: {
-    src: "/images/lifestyle/lifestyle_bg.png",
+    src: "/images/lifestyle/kv.png",
     alt: "lifestyle",
     title: "LIFESTYLE",
     subtitle:
-      "인기 브랜드가 모인 원그로브몰에서 라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
+      "원그로브몰에서는 우리 삶에 자연스레 함께 하고 있는,\n" +
+      "꼭 필요한 브랜드부터 트렌디하고 감각적인 리테일까지 모두 경험하실 수 있어요.",
     MoSubtitle:
-      "인기 브랜드가 모인 원그로브몰에서\n  라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
+      "원그로브몰에서는 우리 삶에 자연스레 함께 하고 있는,\n" +
+      "꼭 필요한 브랜드부터 트렌디하고 감각적인 리테일까지\n" +
+      "모두 경험하실 수 있어요.",
   },
   listTitle: "Walk, shop, eat and drink in One Grove",
   listSubTitle: "일도 산책도 쇼핑도 함께, 오직 원그로브에서",
@@ -85,7 +88,7 @@ const lifeStyleData = {
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
+        url: "/whatson/1",
       },
 
       {
@@ -95,7 +98,7 @@ const lifeStyleData = {
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
+        url: "/whatson/2",
       },
     ],
   },
@@ -148,7 +151,7 @@ export default function LifeStylePage() {
           {lifeStyleData?.flag?.map((item, index) => (
             <div
               className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}
-              key="index"
+              key={index}
             >
               <span className="whitespace-nowrap">{item.name}</span>
             </div>

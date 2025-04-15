@@ -98,7 +98,7 @@ export default async function workPage({ params }) {
       list: [
         {
           id: 1,
-          src: "/images/banner/bottom-banner-1.png",
+          src: "/images/banner/thelifestyle.png",
           alt: "lifestyle",
           title: "디라이프스타일키친",
           desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -107,7 +107,7 @@ export default async function workPage({ params }) {
 
         {
           id: 2,
-          src: "/images/banner/bottom-banner-2.png",
+          src: "/images/banner/thelifestyle.png",
           alt: "lifestyle",
           title: "디라이프스타일키친",
           desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",

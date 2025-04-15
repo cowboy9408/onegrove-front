@@ -51,11 +51,11 @@ export default function Footer() {
                 {t("footer.contact.address.detail")}
               </p>
             </li>
-            <li>
+            {/* <li>
               <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">
                 {t("footer.contact.tel.detail")}
               </p>
-            </li>
+            </li> */}
           </ul>
 
           {/* <ul className="flex gap-[40px]">
@@ -179,14 +179,14 @@ export default function Footer() {
                 {t("footer.utilmenu.privacy")}
               </Link>
             </li>
-            <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
+            {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
               <Link
                 className="text-[#666] font-medium text-[16px]"
                 href="/"
               >
                 {t("footer.utilmenu.videoterms")}
               </Link>
-            </li>
+            </li> */}
           </ul>
           <p className="text-[#3D3935] text-[14px]">
             {t("footer.utilmenu.copyright")}

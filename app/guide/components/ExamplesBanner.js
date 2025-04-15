@@ -3,7 +3,7 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 
 const guideData = {
   banner: {
-    src: "/images/lifestyle/banner.png",
+    src: "/images/banner/bottom-banner-1.png",
     alt: "lifestyle",
     title: "New to One Grove",
     semiTitle: "4월 25일, \n" + "교보문고가 원그로브에 문을 엽니다",

@@ -8,16 +8,27 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
 const lifeStyleData = {
+  flag: [
+    { name: "All", active: true },
+    { name: "Shop" },
+    { name: "Eat & Drink" },
+    { name: "Wellness" },
+    { name: "Culture" },
+  ],
   img: {
-    src: "/images/lifestyle/lifestyle_bg.png",
+    src: "/images/lifestyle/kv.png",
     alt: "lifestyle",
     title: "LIFESTYLE",
     subtitle:
-      "인기 브랜드가 모인 원그로브몰에서 라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
+      "원그로브몰에서는 우리 삶에 자연스레 함께 하고 있는,\n" +
+      "꼭 필요한 브랜드부터 트렌디하고 감각적인 리테일까지 모두 경험하실 수 있어요.",
     MoSubtitle:
-      "인기 브랜드가 모인 원그로브몰에서\n  라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
+      "원그로브몰에서는 우리 삶에 자연스레 함께 하고 있는,\n" +
+      "꼭 필요한 브랜드부터 트렌디하고 감각적인 리테일까지\n" +
+      "모두 경험하실 수 있어요.",
   },
   listTitle: "Walk, shop, eat and drink in One Grove",
+  listSubTitle: "일도 산책도 쇼핑도 함께, 오직 원그로브에서",
   list: [
     {
       id: 1,
@@ -72,25 +83,27 @@ const lifeStyleData = {
     list: [
       {
         id: 1,
-        src: "/images/lifestyle/banner-test.png",
+        flag: "Event & Promotion",
+        src: "/images/banner/bottom-banner-1.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
+        url: "/whatson/1",
       },
 
       {
         id: 2,
-        src: "/images/lifestyle/banner.png",
+        flag: "Event & Promotion",
+        src: "/images/banner/bottom-banner-2.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
+        url: "/whatson/2",
       },
     ],
   },
   lineBanner: {
-    src: "/images/lifestyle/linebanner.png",
+    src: "/images/main/linebanner.png",
     alt: "lifestyle",
     title: "Enhancing your Work and Life in One Grove",
     desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
@@ -131,7 +144,20 @@ export default function LifeStylePage() {
         <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
-        <div className="mt-[60px] mx-auto xl:mt-[120px]">
+        <p className="text-themeGrey text-center xl:text-[28px]">
+          {lifeStyleData.listSubTitle}
+        </p>
+        <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px]">
+          {lifeStyleData?.flag?.map((item, index) => (
+            <div
+              className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}
+              key={index}
+            >
+              <span className="whitespace-nowrap">{item.name}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-[40px] mx-auto xl:mt-[80px]">
           <ListCol4 data={lifeStyleData.list} path={basePath} />
         </div>
       </div>

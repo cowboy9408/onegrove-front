@@ -1,10 +1,9 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from "next-intl/server";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
 import FullImage from "@/app/components/work/FullImage/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-
 
 export default async function workPage({ params }) {
   const t = await getTranslations();
@@ -29,54 +28,42 @@ export default async function workPage({ params }) {
           id: 1,
           tag: "Event & Promotion",
           title: "In One Grove",
-          text: (
-            <>잔잔한 일상 속, 즐거움이 피어나는 순간</>
-          ),
+          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 2,
           tag: "Press & Media",
           title: "In One Grove",
-          text: (
-            <>잔잔한 일상 속, 즐거움이 피어나는 순간</>
-          ),
+          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 3,
           tag: "Press & Media",
           title: "In One Grove",
-          text: (
-            <>잔잔한 일상 속, 즐거움이 피어나는 순간</>
-          ),
+          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 4,
           tag: "Event & Promotion",
           title: "In One Grove",
-          text: (
-            <>잔잔한 일상 속, 즐거움이 피어나는 순간</>
-          ),
+          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 5,
           tag: "Event & Promotion",
           title: "In One Grove",
-          text: (
-            <>잔잔한 일상 속, 즐거움이 피어나는 순간</>
-          ),
+          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 6,
           tag: "Press & Media",
           title: "In One Grove",
-          text: (
-            <>잔잔한 일상 속, 즐거움이 피어나는 순간</>
-          ),
+          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
           img: "/images/work/img_listimg1.png",
         },
       ],
@@ -88,10 +75,11 @@ export default async function workPage({ params }) {
         title: "Leasing",
         subtitle: "프라임 오피스의 새 지평을 열다",
         MoSubtitle: "프라임 오피스의 새 지평을 열다",
-        description: "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
+        description:
+          "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
         button: "Download Brochure",
-        url: "/"
-      }
+        url: "/",
+      },
     },
     outdoor: {
       img: {
@@ -100,16 +88,17 @@ export default async function workPage({ params }) {
         title: "OUTDOOR SPACE",
         subtitle: "도심 속에서 누리는 편안한 휴식 공간",
         MoSubtitle: "도심 속에서 누리는 편안한 휴식 공간",
-        description: "약 2,300평 규모의 중앙정원은 이용객에게 휴식공간이 되어주는 동시에 쾌적한 업무환경을 조성하며,\n작은 숲을 모티브로 한 약 700평 규모의 선큰가든은 도심 속 자연을 선사합니다.",
+        description:
+          "약 2,300평 규모의 중앙정원은 이용객에게 휴식공간이 되어주는 동시에 쾌적한 업무환경을 조성하며,\n작은 숲을 모티브로 한 약 700평 규모의 선큰가든은 도심 속 자연을 선사합니다.",
         button: "Read more",
-        url: "/"
-      }
+        url: "/",
+      },
     },
     banner: {
       list: [
         {
           id: 1,
-          src: "/images/lifestyle/banner-test.png",
+          src: "/images/banner/bottom-banner-1.png",
           alt: "lifestyle",
           title: "디라이프스타일키친",
           desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -118,7 +107,7 @@ export default async function workPage({ params }) {
 
         {
           id: 2,
-          src: "/images/lifestyle/banner.png",
+          src: "/images/banner/bottom-banner-2.png",
           alt: "lifestyle",
           title: "디라이프스타일키친",
           desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -127,14 +116,13 @@ export default async function workPage({ params }) {
       ],
     },
     lineBanner: {
-      src: "/images/lifestyle/linebanner.png",
+      src: "/images/main/linebanner.png",
       alt: "lifestyle",
       title: "Enhancing your Work and Life in One Grove",
       desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
       url: "/",
     },
   };
-
 
   return (
     <div className="mx-auto">
@@ -149,10 +137,7 @@ export default async function workPage({ params }) {
         <FullImage data={workData.outdoor} />
       </div>
       <div className="mt-[78px] xl:mt-[180px] px-[20px]">
-        <BottomList
-          data={workData.banner}
-          title={workData.listTitle}
-        />
+        <BottomList data={workData.banner} title={workData.listTitle} />
       </div>
       <div className="mt-[60px] xl:mt-[180px]">
         <LineBanner data={workData.lineBanner} />

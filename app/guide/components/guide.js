@@ -1,11 +1,11 @@
 "use client";
 
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
-import ListCol4 from "@/app/components/common/ListCol4/page";
+//import ListCol4 from "@/app/components/common/ListCol4/page";
 
 const guideData = {
   img: {
-    src: "/images/lifestyle/lifestyle_bg.png",
+    src: "/images/lifestyle/kv.png",
     alt: "lifestyle",
     title: "Lifestyle",
     subtitle: "편안한 쇼핑과 휴식을 제공하는 복합공간",

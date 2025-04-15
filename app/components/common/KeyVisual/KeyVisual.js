@@ -21,13 +21,6 @@ export default function KeyVisual({ data }) {
         width={1920}
         height={958}
       />
-      {/*todo 이미지 딤 버전이 달라서 추후 작업 후 반영 예정  모바일이랑 피시랑 분기되어있어요 ! */}
-      {/*<Image*/}
-      {/*  src={data?.img?.src}*/}
-      {/*  alt={data?.img?.alt || ""}*/}
-      {/*  width={1920}*/}
-      {/*  height={958}*/}
-      {/*/>*/}
     </div>
   );
 }

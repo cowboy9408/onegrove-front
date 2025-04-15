@@ -50,7 +50,7 @@ export default function Footer() {
   };
   return (
     <footer className="relative xl:mt-0 px-[20px] xl:px-[106px] py-[40px] xl:pt-[94px] xl:pb-[80px] bg-[#E6E2E1]">
-      <div className="fixed bottom-[20px] right-[20px] xl:bottom-[50%] xl:right-[40px] translate-y-[-1/2] z-40">
+      <div className="fixed right-[20px] bottom-[50%] xl:right-[40px] translate-y-[-1/2] z-40">
         <button
           onClick={() => onScrollTop()}
         >

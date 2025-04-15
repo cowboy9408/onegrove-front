@@ -13,12 +13,16 @@
   .swiper-wrapper {
     padding-top: 20px;
     min-height: 350px;
-    aspect-ratio: 2/1;
+    // aspect-ratio: 1.2;
   }
   .swiper-slide {
     min-height: 400px;
     overflow: hidden;
     transition: opacity 0s ease-out 0s;
+
+    &:nth-child(2n) {
+      margin-top: 48px !important;
+    }
 
     .imagebox {
       position: relative;
@@ -114,6 +118,10 @@
 
     .swiper-slide {
       min-height: auto;
+
+      &:nth-child(2n) {
+        margin-top: 24px !important;
+      }
     }
 
     .swiper {

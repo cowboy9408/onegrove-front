@@ -97,28 +97,28 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="works relative py-[60px] xl:px-[100px] xl:pt-[100px] xl:pb-[120px] text-center">
+      <div className="works relative py-[60px] xl:pt-[100px] xl:pb-[120px] text-center overflow-hidden">
         <h2
-          className="text-title2 xl:text-h2 !font-normal text-center"
+          className="text-title2 xl:text-h2 !font-normal text-center xl:px-[100px]"
           ref={textbox}
         >
           {data?.works?.title}
         </h2>
         <h3
-          className="text-body3 xl:text-body1 text-themeGray82 xl:!font-semibold mt-[12px] text-center px-[20px]"
+          className="text-body3 xl:text-body1 text-themeWhite xl:!font-normal mt-[12px] xl:mt-0 text-center px-[20px] xl:px-[100px]"
           ref={textbox2}
         >
           {data?.works?.subtitle}
         </h3>
 
-        <button
+        {/* <button
           className="button-basic bg-themeWhite mt-[20px] xl:mt-12 mx-auto relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-0 !pb-[4px] ease-in-out duration-100 transition
           before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
           hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
         "
         >
           <span className="txt relative z-1">Read more</span>
-        </button>
+        </button> */}
         <div className="mt-[32px] xl:mt-[86px]">
           <Swiper
             loop={true} // 슬라이드 루프
@@ -139,6 +139,7 @@ export default function InOnegrove({ data }) {
               1024: {
                 slidesPerView: 3, //브라우저가 1024보다 클 때
                 spaceBetween: 16,
+                centeredSlides: false
               },
             }}
           >

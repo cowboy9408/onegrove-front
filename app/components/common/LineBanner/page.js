@@ -9,7 +9,7 @@ export default function lineBanner({ data, large }) {
         <div className="banner-detail">
           <div className="desc-wrap">
             <div className="title font-chap ">{data?.title}</div>
-            <div className="desc ">{data?.title}</div>
+            <div className="desc ">{data?.desc}</div>
           </div>
           <button className="button-basic bg-themeLGrey">
             <span className="txt text-themeBlack ">Plan your visit</span>

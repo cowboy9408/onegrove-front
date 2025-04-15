@@ -18,7 +18,7 @@ export default function BigBanner({ data }) {
         <p className="text-body3 xl:text-body1 text-themeGray82 mt-3 xl:mt-[5px] whitespace-pre-line">
           {data?.description}
         </p>
-        <button className="button-basic group bg-themeBlack mt-5 xl:mt-12 mx-auto relative border-0 outline-0 overflow-hidden txt text-themeWhite !pt-0 !pb-[4px] ease-in-out duration-100 transition
+        <button className="button-basic group bg-themeBlack mt-5 xl:mt-12 mx-auto xl:mx-0 relative border-0 outline-0 overflow-hidden txt text-themeWhite !pt-0 !pb-[4px] ease-in-out duration-100 transition
           before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeWhite before:z-0
           hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
         

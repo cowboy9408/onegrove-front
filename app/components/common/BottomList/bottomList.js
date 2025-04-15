@@ -20,7 +20,7 @@ export default function BottomList({ data, title }) {
         {data.list.map((item, index) => (
           <Link
             key={index}
-            href={`${item?.src}`}
+            href={item?.url}
             //href={`/`}
             className="w-full h-full group"
           >

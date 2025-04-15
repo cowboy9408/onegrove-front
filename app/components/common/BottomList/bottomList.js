@@ -4,8 +4,8 @@ import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
   return (
-    <div className={"bottom-list "}>
-      <h3 className="font-chap text-center text-[20px] border-box  xl:text-title1">
+    <div className={"bottom-list px-5"}>
+      <h3 className="font-chap text-center text-[20px]  border-box  xl:text-title1">
         {title}
       </h3>
       <div
@@ -15,9 +15,9 @@ export default function BottomList({ data, title }) {
             : data?.list?.length === 3
               ? "xl:grid-cols-3"
               : "grid-cols-1"
-        } mx-auto gap-[32px] mt-[40px] xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] box-border `}
+        } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] `}
       >
-        {data.list.map((item, index) => (
+        {data?.list?.map((item, index) => (
           <Link
             key={index}
             href={item?.url}
@@ -50,7 +50,7 @@ export default function BottomList({ data, title }) {
               >
                 {item.title}
               </p>
-              <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 line-clamp-1 xl:mt-[5px] ">
+              <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 line-clamp-2 xl:mt-[5px] ">
                 {item.desc}
               </p>
             </div>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import BottomList from "@/app/components/common/BottomList/bottomList";
 
 const data = {
   1: {
@@ -29,40 +30,41 @@ const data = {
          <span>버거킹의 이벤트 페이지</span>
         </a>를 참고해 주세요.</p>
 `,
-    img: "/images/whatson/detail/01/img.png",
-  },
-};
-const listData = {
-  listTitle: "Walk, shop, eat and drink in One Grove",
-  list: [
-    {
-      id: 1,
-      flag: "Event & Promotion",
-      src: "/images/lifestyle/bottom-banner-1.png",
-      alt: "lifestyle",
-      title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
-      desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
-      url: "/whatson/3",
-    },
+    img: "/images/whatson/detail/01/img01.png",
+    listData: {
+      listTitle: "Walk, shop, eat and drink in One Grove",
+      list: [
+        {
+          id: 1,
+          flag: "Event & Promotion",
+          src: "/images/banner/bottom-banner-1.png",
+          alt: "lifestyle",
+          title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
+          desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
+          url: "/whatson/3",
+        },
 
-    {
-      id: 2,
-      flag: "Event & Promotion",
-      src: "/images/banner/bottom-banner-2.png",
-      alt: "lifestyle",
-      title: "디-라이프스타일 키친을 자주 즐기는 방법",
-      desc: "원그로브 입주사 및 인근 회사원이라면 주목해주세요.",
-      url: "/whatson/2",
+        {
+          id: 2,
+          flag: "Event & Promotion",
+          src: "/images/banner/bottom-banner-2.png",
+          alt: "lifestyle",
+          title: "디-라이프스타일 키친을 자주 즐기는 방법",
+          desc: "원그로브 입주사 및 인근 회사원이라면 주목해주세요.",
+          url: "/whatson/2",
+        },
+        {
+          id: 3,
+          flag: "Event & Promotion",
+          src: "/images/banner/bottom-banner-3.png",
+          alt: "lifestyle",
+          title: "교보문고에서 마련한 선물이 도착합니다",
+          desc: "책이 머무는 자리에서, 선착순 증정.",
+          url: "/whatson/4",
+        },
+      ],
     },
-    {
-      id: 3,
-      src: "/images/banner/bottom-banner-3.png",
-      alt: "lifestyle",
-      title: "교보문고에서 마련한 선물이 도착합니다",
-      desc: "책이 머무는 자리에서, 선착순 증정.",
-      url: "/whatson/4",
-    },
-  ],
+  },
 };
 
 const brandBanner = {
@@ -88,41 +90,49 @@ export default function Detail() {
 
   return (
     <div className="xl:mt-[200px]">
-      <div className="whatson-detail detail-wrap ">
-        <div className="h-full relative max-h-[400px] xl:w-full xl:max-h-[540px]">
+      <div className="whatson-detail detail-wrap xl:pb-[120px] box-border">
+        <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">
             <h1 className=" px-5 text-[32px] font-bold text-center text-black break-words break-keep xl:text-h2">
               {currentData?.title}
             </h1>
-            <p className="text-white">{currentData?.date}</p>
+            <p className="text-black font-normal xl:mt-[14px] xl:text-[24px]">
+              {currentData?.date}
+            </p>
           </div>
         </div>
+        <div className="mt-[32px] mx-auto xl:mt-[60px] w-fit px-5 box-border">
+          <Image src={currentData?.img} alt={"img"} width={1280} height={715} />
+        </div>
 
-        <div className="w-full mx-auto px-5 mt-[60px] xl:max-w-[1320px] box-border xl:mt-[120px]">
+        <div className="w-full mx-auto mt-[60px] xl:max-w-[1320px] box-border xl:mt-[120px]">
           <div className="xl:mt-[140px]">
             <Editor data={currentData?.editor} />
           </div>
-
-          <div className="mt-[32px] xl:mt-[60px]">
-            <Image
-              src={currentData?.img}
-              alt={"img"}
-              width={1280}
-              height={715}
-            />
-          </div>
         </div>
       </div>
-      {brandBanner.banner && (
-        <div className="relative flex items-end justify-between w-full px-5 box-border xl:h-[544px] xl:mt-[140px] xl:pb-[80px]">
-          <div className="flex flex-col xl:left-[100px] xl:bottom-[80px] px-5 z-10">
+      <div className="mt-[120px]">
+        <BottomList
+          data={currentData?.listData}
+          title={currentData?.listData?.listTitle}
+        />
+      </div>
+      {brandBanner?.banner && (
+        <div className="relative flex items-start justify-end  mt-[60px]  flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[544px] xl:mt-[140px]  xl:pb-[80px] ">
+          <div className="flex flex-col xl:left-[100px] xl:bottom-[80px]  z-10">
             <p className="font-bold text-white xl:text-[64px]">
-              {brandBanner.banner.title}
+              {brandBanner?.banner.title}
             </p>
             <p className="text-white whitespace-pre-line xl:mt-2.5 xl:text-[22px] xl:line-clamp-[1.65] ">
               {brandBanner.banner.desc}
             </p>
           </div>
+          <Link
+            href={brandBanner.banner.url}
+            className="mt-5 button-basic bg-themeLGrey z-10 xl:mt-0"
+          >
+            <p className="txt leading-[18px]">브랜드 자세히 보기</p>
+          </Link>
           <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <Image
               src={brandBanner?.banner?.img}
@@ -132,12 +142,6 @@ export default function Detail() {
               className="w-full h-full object-cover"
             />
           </div>
-          <Link
-            href={brandBanner.banner.url}
-            className="button-basic bg-themeLGrey"
-          >
-            <span className="txt">브랜드 자세히 보기</span>
-          </Link>
         </div>
       )}
     </div>

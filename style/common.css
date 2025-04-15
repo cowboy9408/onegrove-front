@@ -1,16 +1,16 @@
 @import "pretendard/dist/web/static/pretendard.css";
 @font-face {
   font-family: "ChapRegular";
-  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot");
-  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot?#iefix") format("embedded-opentype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff") format("woff"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff2") format("woff2"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.ttf") format("truetype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.svg#Chap-Regular") format("svg");
+  src: url("../public/font/Chap-Regular.eot") format(".eot");
+  src: url("../public/font/Chap-Regular.eot?#iefix") format("embedded-opentype"), url("../public/font/Chap-Regular.woff") format("woff"), url("../public/font/Chap-Regular.woff2") format("woff2"), url("../public/font/Chap-Regular.otf") format("opentype"), url("../public/font/Chap-Regular.svg#Chap-Regular") format("svg");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "ChapRegular";
-  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot");
-  src: url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.eot?#iefix") format("embedded-opentype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff") format("woff"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.woff2") format("woff2"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.ttf") format("truetype"), url("../public/font/Chap-Regular/WebFonts/966f3ed4332d5651f58424eb7c31d09f.svg#Chap-Regular") format("svg");
+  src: url("../public/font/Chap-Regular.eot") format(".eot");
+  src: url("../public/font/Chap-Regular.eot?#iefix") format("embedded-opentype"), url("../public/font/Chap-Regular.woff") format("woff"), url("../public/font/Chap-Regular.woff2") format("woff2"), url("../public/font/Chap-Regular.otf") format("opentype"), url("../public/font/Chap-Regular.svg#Chap-Regular") format("svg");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -306,6 +306,8 @@ h3 {
 }
 
 .button-basic {
+  display: flex;
+  align-items: center;
   position: relative;
   width: fit-content;
   min-width: 180px;
@@ -314,11 +316,9 @@ h3 {
   border-radius: 4px;
   overflow: hidden;
   transition: all ease-in-out 0.1s;
-  display: block;
 }
 .button-basic .txt {
   position: relative;
-  display: block;
   line-height: 1;
   text-align: center;
 }

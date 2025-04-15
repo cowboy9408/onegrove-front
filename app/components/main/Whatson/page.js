@@ -90,9 +90,9 @@ export default function WhatsOn({ data }) {
   if (!data) return <div>loading...</div>;
   return (
     <div ref={container}>
-      <div className="whatson relative pt-[80px] px-[20px] xl:pt-[140px] xl:px-[100px]">
-        <h2 className="text-title2 xl:text-title1 !font-normal" ref={textbox}>{data?.whatson?.title}</h2>
-        <h3 className="text-body3 xl:text-body1 !font-medium xl:!font-semibold mt-[12px] text-themeGray82 whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
+      <div className="whatson relative pt-[80px] px-[20px] xl:pt-[160px] xl:px-[100px] mx-auto max-w-[1920px]">
+        <h2 className="text-[36px] xl:text-[72px] font-chap font-normal" ref={textbox}>{data?.whatson?.title}</h2>
+        <h3 className="text-[14px] xl:text-[28px] font-medium xl:font-semibold mt-[12px] text-themeGrey whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
         <div className="flex justify-between flex-col xl:flex-row mt-[24px] xl:mt-[40px] gap-[24px] xl:gap-[40px]">
           <div className="xl:w-[60%] xl:pt-[20px]">
             <Link href={"/"} className="block overflow-hidden w-full h-full group">

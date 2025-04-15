@@ -12,13 +12,13 @@ export default function MainPage({ params }) {
 
   const mainData = {
     keyvisual: {
-      src: "/images/main/img_main_visual.png",
+      src: "/images/main/img_main_visual1.png",
       alt: t("mainPage.keyvisual.title"),
       title: t("mainPage.keyvisual.title"),
       subtitle: t("mainPage.keyvisual.subtitle"),
     },
     whatson: {
-      src: "/images/main/img_main_whatson.png",
+      src: "/images/main/img_main_whatson1.png",
       alt: t("mainPage.keyvisual.title"),
       title: t("mainPage.whatson.title"),
       subtitle: <>{t("mainPage.whatson.subtitle")}</>,
@@ -51,7 +51,7 @@ export default function MainPage({ params }) {
       alt: "Walk, shop, eat and drink in One Grove",
       title: "Walk, shop, eat and drink in One Grove",
       subtitle: (
-        <>잔잔한 일상 속, 즐거움이 피어나는 순간을 원그로브가 함께합니다.</>
+        <>일도 산책도 쇼핑도 함께, 오직 원그로브에서</>
       ),
       slideData: [
         {

@@ -10,7 +10,7 @@ export default async function workPage({ params }) {
   const { locale } = params;
   const workData = {
     img: {
-      src: "/images/work/work_bg.png",
+      src: "/images/work/bg_work.png",
       alt: "WORK",
       title: "WORK",
       subtitle:

@@ -135,7 +135,7 @@ export default function WhatsonPage() {
         </div>
       </div>
 
-      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-[60px] box-border">
+      <div className="w-full mt-[60px] px-5 mx-auto xl:max-w-[1760px] xl:mt-[60px] box-border">
         <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {whatsonData?.whatsonlist?.listTitle}
         </h3>

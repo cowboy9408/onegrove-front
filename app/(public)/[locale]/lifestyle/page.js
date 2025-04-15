@@ -84,7 +84,7 @@ const lifeStyleData = {
       {
         id: 1,
         flag: "Event & Promotion",
-        src: "/images/banner/bottom-banner-1.png",
+        src: "/images/banner/thelifestyle.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -94,7 +94,7 @@ const lifeStyleData = {
       {
         id: 2,
         flag: "Event & Promotion",
-        src: "/images/banner/bottom-banner-2.png",
+        src: "/images/banner/thelifestyle.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",

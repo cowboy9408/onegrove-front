@@ -22,13 +22,17 @@ export default function BrandInfo({ data }) {
         </a>
       )}
       {data?.address && (
-        <address className="mt-2 text-body text-themeGray66 not-italic xl:mt-3  ">
+        <address className="mt-1 text-body text-themeGray66 not-italic xl:mt-2  ">
           {data?.address}
         </address>
       )}
 
       {data?.web && (
-        <a href={data?.web} target="_blank" className="block mt-4 xl:mt-8">
+        <a
+          href={data?.web}
+          target="_blank"
+          className="block w-fit mt-3 xl:mt-5 mx-auto"
+        >
           <span className="text-body text-themeGray66 ">{data?.web}</span>
         </a>
       )}

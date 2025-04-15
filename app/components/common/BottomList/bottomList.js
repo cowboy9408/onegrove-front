@@ -14,7 +14,7 @@ export default function BottomList({ data, title }) {
             ? "xl:grid-cols-2"
             : data?.list?.length === 3
               ? "xl:grid-cols-3"
-              : "grid-cols-1"
+              : "xl:grid-cols-3"
         } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] `}
       >
         {data?.list?.map((item, index) => (
@@ -24,13 +24,22 @@ export default function BottomList({ data, title }) {
             //href={`/`}
             className="w-full h-full group"
           >
-            <div className="relative w-full h-fit aspect-[846/560] overflow-hidden xl:max-w-[846px] xl:max-h-[640px] ">
+            <div
+              className={`${
+                data?.list?.length === 2
+                  ? "aspect-[846/560]  xl:max-w-[846px]  xl:max-h-[640px]"
+                  : data?.list?.length === 3
+                    ? "aspect-[555/372] xl:max-w-[555px]  xl:max-h-[372px]"
+                    : "xl:grid-cols-3"
+              }
+                relative w-full h-fit overflow-hidden`}
+            >
               <Image
                 src={item?.src}
                 alt={item?.title}
-                width={846}
-                height={560}
-                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full scale-100 group-hover:scale-110 transition duration-500 ease-out "
+                width={data?.list?.length === 2 ? 846 : 555}
+                height={data?.list?.length === 2 ? 560 : 372}
+                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
               />
             </div>
 
@@ -46,11 +55,11 @@ export default function BottomList({ data, title }) {
               )}
 
               <p
-                className={`mt-2 text-[18px] font-bold text-themeBlack xl:text-title3   ${data?.list?.length === 3 ? "xl:mt-[8px]" : "xl:mt-[20px]"}`}
+                className={`mt-2 text-[18px] font-bold text-themeBlack xl:text-title3 break-keep  ${data?.list?.length === 3 ? "xl:mt-[8px]" : "xl:mt-[20px]"}`}
               >
                 {item.title}
               </p>
-              <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 line-clamp-2 xl:mt-[5px] ">
+              <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 break-keep line-clamp-2 xl:mt-[5px] ">
                 {item.desc}
               </p>
             </div>

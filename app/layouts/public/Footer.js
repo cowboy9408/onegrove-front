@@ -2,11 +2,45 @@
 
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 
 export default function Footer() {
   const t = useTranslations();
+  const [isVisual, setIsVisual] = useState(0);
+  const pathname = usePathname();
+
+  const headerScrollUpDown = (e) => {
+    const scrollTop = window?.scrollY;
+    let tempIsVisual = false;
+    // 마지막 스크롤 위치 업데이트
+    if( pathname === "/" || pathname === "/en" || pathname === "/ko") {
+      if( scrollTop >= window?.innerHeight) {
+        tempIsVisual = true;
+      } else {
+        tempIsVisual = false;
+      }
+    } else if (pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
+      tempIsVisual = true;
+    } else {
+      if( scrollTop >= window?.innerHeight / 2) {
+        tempIsVisual = true;
+      } else {
+        tempIsVisual = false;
+      }
+    }
+    
+    setIsVisual(tempIsVisual);
+  };
+
+  useEffect(() => {
+    window?.addEventListener("scroll", headerScrollUpDown);
+    return () => {
+      window?.removeEventListener("scroll", headerScrollUpDown);
+    };
+  }, [isVisual, pathname]);
 
   const onScrollTop = () => {
     window.scrollTo({
@@ -16,18 +50,24 @@ export default function Footer() {
   };
   return (
     <footer className="relative xl:mt-0 px-[20px] xl:px-[106px] py-[40px] xl:pt-[94px] xl:pb-[80px] bg-[#E6E2E1]">
-      <div className="fixed bottom-[20px] right-[20px] xl:bottom-[30px] xl:right-[30px] z-40">
+      <div className="fixed right-[20px] bottom-[50%] xl:right-[40px] translate-y-[-1/2] z-40">
         <button
-          className="w-[42px] h-[42px] xl:w-[58px] xl:h-[58px] rounded-full bg-themeBlack flex justify-center items-center"
           onClick={() => onScrollTop()}
         >
-          <Image
-            src="/images/icon/icon_topbutton.svg"
-            width={22}
-            height={11}
+          <svg width="42" height="30" viewBox="0 0 42 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+            className="w-[18px] xl:w-[44px] h-auto"
+          >
+            <path d="M19.369 1.29824C20.1662 0.174903 21.8338 0.174906 22.631 1.29825L40.7592 26.8425C41.6991 28.1669 40.7521 30 39.1282 30H2.87182C1.24787 30 0.300947 28.1668 1.2408 26.8425L19.369 1.29824Z" fill={`${isVisual ? 'black' : 'white'}`}
+              
+            />
+          </svg>
+          {/* <Image
+            src="/images/icon/icon_buttontop.svg"
+            width={44}
+            height={31}
             alt={"topbutton"}
-            className="w-[16px] xl:w-[22px] h-auto"
-          />
+            className="w-[18px] xl:w-[44px] h-auto"
+          /> */}
         </button>
       </div>
       <div className="flex flex-col gap-[18px]">
@@ -47,12 +87,12 @@ export default function Footer() {
 
           <ul className="flex gap-0 xl:gap-[62px] flex-col xl:flex-row">
             <li>
-              <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">
+              <p className="font-medium text-[#3D3935] text-[16px] leading-[22px] mt-[4px]">
                 {t("footer.contact.address.detail")}
               </p>
             </li>
             {/* <li>
-              <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">
+              <p className="font-medium text-[#3D3935] text-[16px] leading-[22px] mt-[4px]">
                 {t("footer.contact.tel.detail")}
               </p>
             </li> */}
@@ -101,36 +141,36 @@ export default function Footer() {
           <li>
             <ul className="flex gap-[24px]">
               <li>
-                <Link
-                  className="font-medium text-[#333] text-[18px]"
+                <span
+                  className="font-medium text-[#3D3935] text-[18px]"
                   href="/"
                 >
                   {t("footer.etcmenu.sitemap")}
-                </Link>
+                </span>
               </li>
               <li>
-                <Link
-                  className="font-medium text-[#333] text-[18px]"
-                  href="/"
+                <span
+                  className="font-medium text-[#3D3935] text-[18px]"
+                  href="/about"
                 >
                   {t("footer.etcmenu.floor")}
-                </Link>
+                </span>
               </li>
               <li>
                 <Link
-                  className="font-medium text-[#333] text-[18px]"
+                  className="font-medium text-[#3D3935] text-[18px]"
                   href="/"
                 >
                   {t("footer.etcmenu.map")}
                 </Link>
               </li>
               <li>
-                <Link
-                  className="font-medium text-[#333] text-[18px]"
+                <span
+                  className="font-medium text-[#3D3935] text-[18px]"
                   href="/"
                 >
                   {t("footer.etcmenu.service")}
-                </Link>
+                </span>
               </li>
             </ul>
           </li>
@@ -161,25 +201,25 @@ export default function Footer() {
             </ul>
           </li>
         </ul>
-        <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#666] flex-col xl:flex-row">
+        <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row">
           <ul className="flex gap-0 xl:gap-[40px] flex-col xl:flex-row">
             <li>
-              <Link
-                className="text-[#666] font-medium text-[16px]"
+              <span
+                className="text-[#3D3935] font-medium text-[16px] opacity-50"
                 href="/"
               >
                 {t("footer.utilmenu.terms")}
-              </Link>
+              </span>
             </li>
-            <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
-              <Link
-                className="text-[#666] font-medium text-[16px]"
+            <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935] xl:before:opacity-50">
+              <span
+                className="text-[#3D3935] font-medium text-[16px] opacity-50"
                 href="/"
               >
                 {t("footer.utilmenu.privacy")}
-              </Link>
+              </span>
             </li>
-            {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
+            {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935]">
               <Link
                 className="text-[#666] font-medium text-[16px]"
                 href="/"

@@ -8,6 +8,13 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
 const lifeStyleData = {
+  flag: [
+    { name: "All", active: true },
+    { name: "Shop" },
+    { name: "Eat & Drink" },
+    { name: "Wellness" },
+    { name: "Culture" },
+  ],
   img: {
     src: "/images/lifestyle/lifestyle_bg.png",
     alt: "lifestyle",
@@ -18,6 +25,7 @@ const lifeStyleData = {
       "인기 브랜드가 모인 원그로브몰에서\n  라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
   },
   listTitle: "Walk, shop, eat and drink in One Grove",
+  listSubTitle: "일도 산책도 쇼핑도 함께, 오직 원그로브에서",
   list: [
     {
       id: 1,
@@ -72,7 +80,8 @@ const lifeStyleData = {
     list: [
       {
         id: 1,
-        src: "/images/lifestyle/banner-test.png",
+        flag: "Event & Promotion",
+        src: "/images/banner/bottom-banner-1.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -81,7 +90,8 @@ const lifeStyleData = {
 
       {
         id: 2,
-        src: "/images/lifestyle/banner.png",
+        flag: "Event & Promotion",
+        src: "/images/banner/bottom-banner-2.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -131,7 +141,20 @@ export default function LifeStylePage() {
         <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
-        <div className="mt-[60px] mx-auto xl:mt-[120px]">
+        <p className="text-themeGrey xl:text-[28px]">
+          {lifeStyleData.listSubTitle}
+        </p>
+        <div className="flex flex-wrap align-items-center justify-center xl:gap-5 xl:mt-[32px]">
+          {lifeStyleData?.flag?.map((item, index) => (
+            <div
+              className={`border-r  ${item?.active ? "bg-themeBlack font-bold text-white" : ""}  border rounded border-themeBlack box-border text-themeBlack xl:p-[13px_22px] xl:text-[20px]`}
+              key="index"
+            >
+              {item.name}
+            </div>
+          ))}
+        </div>
+        <div className="mt-[60px] mx-auto xl:mt-[80px]">
           <ListCol4 data={lifeStyleData.list} path={basePath} />
         </div>
       </div>

@@ -93,8 +93,8 @@ export default function Header() {
                 className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                   ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('whatson') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('whatson') && lastScrollTop < 5) ? 'xl:border-b-[4px] xl:border-b-white' : ''}`}
+                  ${(pathname?.includes('whatson') && lastScrollTop >= 5) ? 'xl:border-b-[2px] xl:border-b-themeBlack' : ''}
+                  ${(pathname?.includes('whatson') && lastScrollTop < 5) ? 'xl:border-b-[2px] xl:border-b-white' : ''}`}
                 href="/whatson"
                 onClick={() => setIsActive(false)}
               >
@@ -106,8 +106,8 @@ export default function Header() {
                 className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                 ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('lifestyle') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('lifestyle') && lastScrollTop < 5) ? 'xl:border-b-[4px] xl:border-b-white' : ''}`}
+                  ${(pathname?.includes('lifestyle') && lastScrollTop >= 5) ? 'xl:border-b-[2px] xl:border-b-themeBlack' : ''}
+                  ${(pathname?.includes('lifestyle') && lastScrollTop < 5) ? 'xl:border-b-[2px] xl:border-b-white' : ''}`}
                 href="/lifestyle"
                 onClick={() => setIsActive(false)}
               >
@@ -119,8 +119,8 @@ export default function Header() {
                 className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                 ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('work') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('work') && lastScrollTop < 5) ? 'xl:border-b-[4px] xl:border-b-white' : ''}`}
+                  ${(pathname?.includes('work') && lastScrollTop >= 5) ? 'xl:border-b-[2px] xl:border-b-themeBlack' : ''}
+                  ${(pathname?.includes('work') && lastScrollTop < 5) ? 'xl:border-b-[2px] xl:border-b-white' : ''}`}
                 href="/work"
                 onClick={() => setIsActive(false)}
               >
@@ -132,8 +132,8 @@ export default function Header() {
                 className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                   ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('about') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}
-                  ${(pathname?.includes('about') && lastScrollTop < 5) ? 'xl:border-b-[4px] xl:border-b-white' : ''}`}
+                  ${(pathname?.includes('about') && lastScrollTop >= 5) ? 'xl:border-b-[2px] xl:border-b-themeBlack' : ''}
+                  ${(pathname?.includes('about') && lastScrollTop < 5) ? 'xl:border-b-[2px] xl:border-b-white' : ''}`}
                 href="/about"
                 onClick={() => setIsActive(false)}
               >{t("header.menu.about")}</Link>

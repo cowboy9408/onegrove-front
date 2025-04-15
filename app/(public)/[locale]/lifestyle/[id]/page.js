@@ -399,7 +399,7 @@ const data = {
       {
         id: 1,
         flag: "Event & Promotion",
-        src: "/images/lifestyle/bottom-banner-1.png",
+        src: "/images/banner/thelifestyle.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -409,7 +409,7 @@ const data = {
       {
         id: 2,
         flag: "Event & Promotion",
-        src: "/images/banner/bottom-banner-2.png",
+        src: "/images/banner/thelifestyle.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -417,7 +417,7 @@ const data = {
       },
       {
         id: 3,
-        src: "/images/banner/bottom-banner-3.png",
+        src: "/images/banner/kyobobook.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",

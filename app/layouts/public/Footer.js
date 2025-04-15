@@ -1,11 +1,35 @@
+"use client";
+
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 
+
 export default function Footer() {
   const t = useTranslations();
+
+  const onScrollTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
   return (
     <footer className="relative xl:mt-0 px-[20px] xl:px-[106px] py-[40px] xl:pt-[94px] xl:pb-[80px] bg-[#E6E2E1]">
+      <div className="fixed bottom-[20px] right-[20px] xl:bottom-[30px] xl:right-[30px] z-40">
+        <button
+          className="w-[42px] h-[42px] xl:w-[58px] xl:h-[58px] rounded-full bg-themeBlack flex justify-center items-center"
+          onClick={() => onScrollTop()}
+        >
+          <Image
+            src="/images/icon/icon_topbutton.svg"
+            width={22}
+            height={11}
+            alt={"topbutton"}
+            className="w-[16px] xl:w-[22px] h-auto"
+          />
+        </button>
+      </div>
       <div className="flex flex-col gap-[18px]">
         <div className="flex justify-between gap-[20px] flex-col xl:flex-row">
           <div>
@@ -27,11 +51,11 @@ export default function Footer() {
                 {t("footer.contact.address.detail")}
               </p>
             </li>
-            <li>
+            {/* <li>
               <p className="font-medium text-[#666] text-[16px] leading-[22px] mt-[4px]">
                 {t("footer.contact.tel.detail")}
               </p>
-            </li>
+            </li> */}
           </ul>
 
           {/* <ul className="flex gap-[40px]">
@@ -155,14 +179,14 @@ export default function Footer() {
                 {t("footer.utilmenu.privacy")}
               </Link>
             </li>
-            <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
+            {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#666]">
               <Link
                 className="text-[#666] font-medium text-[16px]"
                 href="/"
               >
                 {t("footer.utilmenu.videoterms")}
               </Link>
-            </li>
+            </li> */}
           </ul>
           <p className="text-[#3D3935] text-[14px]">
             {t("footer.utilmenu.copyright")}

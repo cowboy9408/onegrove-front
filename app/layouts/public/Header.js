@@ -87,10 +87,10 @@ export default function Header() {
               />
             </Link>
           </div>
-          <ul className={`fixed ${ isActive ? 'left-0' : 'left-[-100%]'} top-[51px] w-full h-full bg-white transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[64px] xl:items-center`}>
-            <li className="mx-[20px] h-[58px] xl:h-[120px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0">
+          <ul className={`fixed ${ isActive ? 'left-0' : 'left-[-100%]'} top-[51px] w-full h-full bg-white transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[44px] xl:items-center`}>
+            <li className="mx-[20px] h-[58px] xl:h-[38px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0">
               <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[120px] text-[20px] leading-[58px] xl:leading-[120px] transition-border duration-300 ease-in-out xl:hover:border-b-[4px] xl:hover:border-b-themeBlack
+                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                   ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
                   ${(pathname?.includes('whatson') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}
@@ -103,7 +103,7 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
               <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[120px] text-[20px] leading-[58px] xl:leading-[120px] transition-border duration-300 ease-in-out xl:hover:border-b-[4px] xl:hover:border-b-themeBlack
+                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                 ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
                   ${(pathname?.includes('lifestyle') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}
@@ -116,7 +116,7 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
               <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[120px] text-[20px] leading-[58px] xl:leading-[120px] transition-border duration-300 ease-in-out xl:hover:border-b-[4px] xl:hover:border-b-themeBlack
+                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                 ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
                   ${(pathname?.includes('work') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}
@@ -129,7 +129,7 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
               <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[120px] text-[20px] leading-[58px] xl:leading-[120px] transition-border duration-300 ease-in-out xl:hover:border-b-[4px] xl:hover:border-b-themeBlack
+                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
                   ${(lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes('lifestyle/')) ? 'text-themeBlack' : 'text-themeBlack xl:text-white xl:hover:border-b-white'}
                   ${(lastScrollTop >= 5 || !isMobile) ? 'hover:border-b-[4px] hover:border-b-themeBlack' : ''}
                   ${(pathname?.includes('about') && lastScrollTop >= 5) ? 'xl:border-b-[4px] xl:border-b-themeBlack' : ''}

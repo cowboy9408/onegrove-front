@@ -92,7 +92,7 @@ export default function WhatsOn({ data }) {
     <div ref={container}>
       <div className="whatson relative pt-[80px] px-[20px] xl:pt-[140px] xl:px-[100px]">
         <h2 className="text-title2 xl:text-title1 !font-normal" ref={textbox}>{data?.whatson?.title}</h2>
-        <h3 className="text-body3 xl:text-body1 !font-medium lg-!font-semibold mt-[12px] text-themeGray82 whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
+        <h3 className="text-body3 xl:text-body1 !font-medium xl:!font-semibold mt-[12px] text-themeGray82 whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
         <div className="flex justify-between flex-col xl:flex-row mt-[24px] xl:mt-[40px] gap-[24px] xl:gap-[40px]">
           <div className="xl:w-[60%] xl:pt-[20px]">
             <Link href={"/"} className="block overflow-hidden w-full h-full group">
@@ -108,7 +108,7 @@ export default function WhatsOn({ data }) {
           <div className="relative xl:w-[40%] xl:overflow-hidden">
             <div className="relative swiper-container h-full">
               <Swiper
-                loop={true} // 슬라이드 루프
+                // loop={true} // 슬라이드 루프
                 effect={'creative'}
                 spaceBetween={0} // 슬라이스 사이 간격
                 slidesPerView={1}

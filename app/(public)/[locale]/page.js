@@ -26,120 +26,23 @@ export default function MainPage({ params }) {
         {
           id: 1,
           tag: "Event & Promotion",
-          title: "Get Your Own Bottle!",
+          title: "버거킹, 오픈 기념 쿠폰을 드려요",
           text: (
-            <>
-              원그로브 프리오픈 기간 동안 방문하시는 고객
-              <br />
-              매일 선착순 100명에게 스탠리 텀블러를 선물로 드립니다.
-            </>
+            <>불맛, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.</>
           ),
           img: "/images/main/icon_whatson_listimg1.png",
         },
         {
           id: 2,
           tag: "Press & Media",
-          title: "원그로브를 가장 빠르게 만나는 법",
+          title: "원그로브 소식을 가장 빠르게 만나는 법",
           text: (
             <>
-              인스타그램에서도 원그로브 이야기는 계속됩니다.
-              <br />이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
+              인스타그램에서도 원그로브의 이야기는 계속됩니다.<br />
+              이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
             </>
           ),
           img: "/images/main/icon_whatson_listimg2.png",
-        },
-        {
-          id: 3,
-          tag: "Press & Media",
-          title: "원그로브를 가장 빠르게 만나는 법",
-          text: (
-            <>
-              인스타그램에서도 원그로브 이야기는 계속됩니다.
-              <br />이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
-            </>
-          ),
-          img: "/images/main/icon_whatson_listimg2.png",
-        },
-        {
-          id: 4,
-          tag: "Event & Promotion",
-          title: "Get Your Own Bottle!",
-          text: (
-            <>
-              원그로브 프리오픈 기간 동안 방문하시는 고객
-              <br />
-              매일 선착순 100명에게 스탠리 텀블러를 선물로 드립니다.
-            </>
-          ),
-          img: "/images/main/icon_whatson_listimg1.png",
-        },
-        {
-          id: 5,
-          tag: "Event & Promotion",
-          title: "Get Your Own Bottle!",
-          text: (
-            <>
-              원그로브 프리오픈 기간 동안 방문하시는 고객
-              <br />
-              매일 선착순 100명에게 스탠리 텀블러를 선물로 드립니다.
-            </>
-          ),
-          img: "/images/main/icon_whatson_listimg1.png",
-        },
-        {
-          id: 6,
-          tag: "Press & Media",
-          title: "원그로브를 가장 빠르게 만나는 법",
-          text: (
-            <>
-              인스타그램에서도 원그로브 이야기는 계속됩니다.
-              <br />이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
-            </>
-          ),
-          img: "/images/main/icon_whatson_listimg2.png",
-        },
-      ],
-    },
-    works: {
-      src: "/images/main/img_main_whatson.png",
-      alt: "Work in Excellence",
-      title: "Work in Excellence",
-      subtitle: (
-        <>
-          일과 휴식의 경계가 자유로이 어우러진, 새로운 차원의 오피스
-          라이프스타일이 시작됩니다
-        </>
-      ),
-      slideData: [
-        {
-          id: 1,
-          title: "VIPS",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_works_listimg1.png",
-        },
-        {
-          id: 2,
-          title: "챔피온 더 블랙벨트",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_works_listimg2.png",
-        },
-        {
-          id: 3,
-          title: "디라이프스타일키친",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_works_listimg3.png",
-        },
-        {
-          id: 4,
-          title: "디라이프스타일키친",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_works_listimg4.png",
-        },
-        {
-          id: 5,
-          title: "디라이프스타일키친",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_works_listimg5.png",
         },
       ],
     },
@@ -153,36 +56,65 @@ export default function MainPage({ params }) {
       slideData: [
         {
           id: 1,
-          title: "VIPS",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_inonegrove_listimg1.png",
+          title: "빕스",
+          text: <>프리미엄 스테이크 & 시즈널 샐러드 바</>,
+          img: "/images/main/img_inonegrove_list1.png",
         },
         {
           id: 2,
-          title: "챔피온 더 블랙벨트",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_inonegrove_listimg2.png",
+          title: "팀홀튼",
+          text: <>60여 년 동안 사랑받아 온 캐나디안 커피 하우스</>,
+          img: "/images/main/img_inonegrove_list2.png",
         },
         {
           id: 3,
-          title: "디라이프스타일키친",
-          text: <>캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에 </>,
-          img: "/images/main/icon_inonegrove_listimg3.png",
+          title: "챔피언더블랙벨트",
+          text: <>와일드한 에너지 가득한 어린이 전용 실내 놀이터</>,
+          img: "/images/main/img_inonegrove_list3.png",
+        },
+      ],
+    },
+    works: {
+      src: "/images/main/img_main_whatson.png",
+      alt: "Work in Excellence",
+      title: "Work in Excellence",
+      subtitle: (
+        <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>
+      ),
+      slideData: [
+        {
+          id: 1,
+          img: "/images/main/img_works_list1.png",
+        },
+        {
+          id: 2,
+          img: "/images/main/img_works_list2.png",
+        },
+        {
+          id: 3,
+          img: "/images/main/img_works_list3.png",
+        },
+        {
+          id: 4,
+          img: "/images/main/img_works_list4.png",
+        },
+        {
+          id: 5,
+          img: "/images/main/img_works_list5.png",
         },
       ],
     },
     banner: {
-      src: "/images/lifestyle/banner.png",
+      src: "/images/main/banner.png",
       alt: "lifestyle",
       title: "New to One Grove",
       semiTitle: "4월 25일, \n" + "교보문고가 원그로브에 문을 엽니다",
       description:
-        "책장 너머 정원이 보이는 서재에서\n" +
-        "일상이 특별해지는 경험을 누려보세요",
+        '"사람은 책을 만들고, 책은 사람을 만든다"\n 서점 너머 정원이 보이는 교보문고로 초대합니다.',
       url: "/",
     },
     lineBanner: {
-      src: "/images/lifestyle/linebanner.png",
+      src: "/images/main/linebanner.png",
       alt: "lifestyle",
       title: "Enhancing your Work and Life in One Grove",
       desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",

@@ -31,7 +31,7 @@ module.exports = {
         themeRed: "#f01717",
         themeBlue: "#004eff",
         white: "#fff",
-        black: "#111111",
+        black: "#000",
       },
       opacity: {
         six: "60%",

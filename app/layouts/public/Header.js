@@ -66,7 +66,7 @@ export default function Header() {
     return () => {
       window?.removeEventListener("scroll", headerScrollUpDown);
     };
-  }, [lastScrollTop, isActive, headerScrollUpDown]);
+  }, [lastScrollTop, isActive]);
 
   // useEffect(() => {
   //   console.log(pathname);

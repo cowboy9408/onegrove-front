@@ -70,7 +70,7 @@ const data = {
         { src: "/images/lifestyle/detail/02/img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/01/img5.png",
+        src: "/images/lifestyle/detail/02/img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -262,7 +262,7 @@ const data = {
     },
 
     subTitle: `<p class="font-bold">캐나디안 커피 하우스</p>`,
-    editor: `<p>60여 년의 시간 동안 캐나다인과 함께한 캐나다의 커피와 문화를 대표하는 팀홀튼이 당신을 따뜻하게 환영합니다. 팀홀튼은 1964년 캐나다에서 시작해 약 60년 동안 커피에 대한 전문성을 쌓아온 캐나다 No.1 커피 전문점이에요. 시그니처 음료 메뉴인 ‘더블더블’, ‘아이스캡’, 베이커리 메뉴인 ‘멜트 샌드위치’, ‘허니 크룰러’ 등 다양한 메뉴를 제공하며 현재 미국, 영국, 두바이 등 전 세계 19개국에서 약 6,000개 매장을 운영하고 있습니다.</p>`,
+    editor: `<p>60여 년의 시간 동안 캐나다인과 함께한 캐나다의 커피와 문화를 대표하는 팀홀튼이<br/> 당신을 따뜻하게 환영합니다. 팀홀튼은 1964년 캐나다에서 시작해 약 60년 동안<br/> 커피에 대한 전문성을 쌓아온 캐나다 No.1 커피 전문점이에요. 시그니처 음료 메뉴인<br/> ‘더블더블’, ‘아이스캡’, 베이커리 메뉴인 ‘멜트 샌드위치’, ‘허니 크룰러’ 등 다양한 메뉴를<br/> 제공하며 현재 미국, 영국, 두바이 등 전 세계 19개국에서 약 6,000개 매장을 운영하고 있습니다.</p>`,
     gridList: {
       smImg: [
         { src: "/images/lifestyle/detail/06/img1.png", alt: "imgSm" },
@@ -402,26 +402,27 @@ const data = {
         src: "/images/banner/thelifestyle.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
-        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/whatson/1",
+        desc: "원그로브 입주사 및 인근 회사원이라면 주목해주세요.",
+        url: "/whatson/2",
       },
 
       {
         id: 2,
         flag: "Event & Promotion",
-        src: "/images/banner/thelifestyle.png",
+        src: "/images/banner/burgerking.png",
         alt: "lifestyle",
-        title: "디라이프스타일키친",
-        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
+        title: "버거킹, 오픈 기념 쿠폰을 드려요",
+        desc: "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다.",
         url: "/whatson/2",
       },
       {
         id: 3,
+        flag: "Event & Promotion",
         src: "/images/banner/kyobobook.png",
         alt: "lifestyle",
-        title: "디라이프스타일키친",
-        desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
+        title: "교보문고에서 마련한 선물이 도착합니다",
+        desc: "책이 머무는 자리에서, 선착순 증정.",
+        url: "/whatson/4",
       },
     ],
   },
@@ -445,6 +446,10 @@ export default function Detail() {
       setCurrentData(null);
     }
   }, [id]);
+
+  if (!currentData) {
+    return <div></div>;
+  }
 
   return (
     <div>

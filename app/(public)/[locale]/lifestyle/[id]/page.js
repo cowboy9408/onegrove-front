@@ -398,24 +398,26 @@ const data = {
     list: [
       {
         id: 1,
-        src: "/images/lifestyle/banner-test.png",
+        flag: "Event & Promotion",
+        src: "/images/lifestyle/bottom-banner-1.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
+        url: "/whatson/1",
       },
 
       {
         id: 2,
-        src: "/images/lifestyle/banner.png",
+        flag: "Event & Promotion",
+        src: "/images/banner/bottom-banner-2.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
-        url: "/",
+        url: "/whatson/2",
       },
       {
         id: 3,
-        src: "/images/lifestyle/banner.png",
+        src: "/images/banner/bottom-banner-3.png",
         alt: "lifestyle",
         title: "디라이프스타일키친",
         desc: "캐나다 프리미엄 커피 브랜드 팀홀튼이 원그로브에",
@@ -424,7 +426,7 @@ const data = {
     ],
   },
   lineBanner: {
-    src: "/images/lifestyle/linebanner.png",
+    src: "/images/main/linebanner.png",
     alt: "lifestyle",
     title: "Enhancing your Work and Life in One Grove",
     desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",

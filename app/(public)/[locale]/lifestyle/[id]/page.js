@@ -93,7 +93,7 @@ const data = {
       sns: [
         {
           name: "instagram",
-          link: "https://www.instagram.com/burgerkingkorea//",
+          link: "https://www.instagram.com/burgerkingkorea",
         },
         {
           name: "facebook",

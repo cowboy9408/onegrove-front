@@ -13,7 +13,7 @@ export default function ListCol4({ data, path }) {
           <Link
             key={index}
             data-id={item?.id}
-            className="xl:group relative"
+            className="group relative"
             href={`${path}/${item.id}`}
           >
             {/*{item.id}*/}

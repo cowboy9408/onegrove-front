@@ -1,6 +1,6 @@
 "use client";
 
-import { useids, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";

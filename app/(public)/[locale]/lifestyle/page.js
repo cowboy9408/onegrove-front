@@ -33,51 +33,51 @@ const lifeStyleData = {
     {
       id: 1,
       title: "디라이프스타일키친",
-      img: "/images/lifestyle/list-img-01.png",
+      img: "/images/lifestyle/list-thumb-01.png",
       description: "젊음·건강·아름다움\n" + "디-라이프스타일 키친",
     },
     {
       id: 2,
       title: "버거킹",
-      img: "/images/lifestyle/list-img-02.png",
+      img: "/images/lifestyle/list-thumb-02.png",
       description: "고기를 직접 불에 구워,\n" + "가장 맛있는 햄버거",
     },
     {
       id: 3,
       title: "빕스",
-      img: "/images/lifestyle/list-img-03.png",
+      img: "/images/lifestyle/list-thumb-03.png",
       description: "프리미엄 스테이크 & 시즈널\n" + "샐러드 바",
     },
     {
       id: 4,
       title: "올리브영",
-      img: "/images/lifestyle/list-img-04.png",
+      img: "/images/lifestyle/list-thumb-04.png",
       description: "건강한 아름다움을\n" + "큐레이팅하는 브랜드",
     },
     {
       //5
       id: 7,
       title: "한와담",
-      img: "/images/lifestyle/list-img-05.png",
+      img: "/images/lifestyle/list-thumb-05.png",
       description: "한식의 맛과 멋을 담은\n 프리미엄 한우 다이닝",
     },
     {
       //6
       id: 5,
       title: "챔피언더블랙벨트",
-      img: "/images/lifestyle/list-img-06.png",
+      img: "/images/lifestyle/list-thumb-06.png",
       description: "와일드한 에너지가 가득한\n" + "어린이 놀이터",
     },
     {
       id: 6,
       title: "팀홀튼",
-      img: "/images/lifestyle/list-img-07.png",
+      img: "/images/lifestyle/list-thumb-07.png",
       description: "캐나디안 커피 하우스",
     },
     {
       id: 8,
       title: "교보문고",
-      img: "/images/lifestyle/list-img-08.png",
+      img: "/images/lifestyle/list-thumb-08.png",
       description: "사람은 책을 만들고,\n" + "책은 사람을 만든다.",
     },
   ],
@@ -101,7 +101,6 @@ const lifeStyleData = {
         title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
         desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
         url: "/whatson/6",
-        url: "/whatson/6",
       },
     ],
   },
@@ -110,7 +109,7 @@ const lifeStyleData = {
     alt: "lifestyle",
     title: "Enhancing your Work and Life in One Grove",
     desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
-    url: "/",
+    url: "/about",
   },
 };
 

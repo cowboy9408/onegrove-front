@@ -31,6 +31,7 @@ export default function MainPage({ params }) {
             <>불맛, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.</>
           ),
           img: "/images/main/icon_whatson_listimg1.png",
+          link: "/lifestyle/2",
         },
         {
           id: 2,
@@ -43,6 +44,7 @@ export default function MainPage({ params }) {
             </>
           ),
           img: "/images/main/icon_whatson_listimg2.png",
+          link: "",
         },
       ],
     },

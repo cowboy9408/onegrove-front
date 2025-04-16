@@ -13,7 +13,7 @@ export default function ListCol4({ data, path }) {
           <Link
             key={index}
             data-id={item?.id}
-            className="group relative"
+            className="xl:group relative"
             href={`${path}/${item.id}`}
           >
             {/*{item.id}*/}
@@ -23,14 +23,14 @@ export default function ListCol4({ data, path }) {
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={407.5}
                 height={494}
-                className="w-full h-full opacity-100 group-hover:opacity-0 transition duration-700 ease-in-out"
+                className="w-full h-full opacity-100 xl:group-hover:opacity-0 transition duration-700 ease-in-out"
               />
             </div>
             <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold xl:mt-8 xl:text-title3">
               {item?.title}
             </div>
             <div className="dim opacity-0 font-chap text-themeBlack group-hover:opacity-100 transition ease-in-out duration-700">
-              <p className="font-chap body2 opacity-70 group-hover:opacity-100 transition ease-in-out duration-700 whitespace-pre-line text-center">
+              <p className="font-chap xl:text-[24px] opacity-70 group-hover:opacity-100 transition ease-in-out duration-700 whitespace-pre-line text-center">
                 {item?.description}
               </p>
             </div>

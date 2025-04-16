@@ -48,7 +48,7 @@ const whatsonData = {
       description:
         "서울의 서남부, 마곡에 위치한 원그로브(One Grove)는 국내 최대 규모의 오피스와 리테일, 풍부한 녹지를 아우르는 복합공간이에요. 연면적 약 9만 5천 평 규모의 업무시설, 약 4만 5천 평 규모의 판매시설로 구성되며 서울에서 세 번째로 큰 규모로 마곡의 랜드마크로 꼽히고 있어요.",
       img: "/images/whatson/swiper-img-01.png",
-      url: "/whatson/details/magoc",
+      url: "/whatson/details/magoc", //todo link 확인
     },
     {
       id: "magoc",
@@ -57,14 +57,13 @@ const whatsonData = {
       description:
         "<도시의 승리>를 쓴 하버드대학교 경제학과 교수 에드워드 글레이저는 “인류 역사상 가장 위대한 발명품은 도시”라고 주장했습니다. 바퀴, 화약, 금속활자의 발명이 인류 문명에 큰 기여를 한 건 맞지만, 이 모든 배경에는 도시라는 종합 플랫폼이 있었기 때문이죠. ",
       img: "/images/whatson/swiper-img-02.png",
-      url: "/whatson/details/magoc",
+      url: "/whatson/details/magoc", // todo link 확인
     },
   ],
 
   whatsonlist: {
     listTitle: "Event & Promotion",
-    listSubTitle:
-      "책장 너머 정원이 보이는 서재에서 일상이 특별해지는 경험을 누려보세요",
+    listSubTitle: "일도 산책도 쇼핑도 함께, 오직 원그로브에서",
     list: [
       {
         id: 1,
@@ -133,10 +132,6 @@ export default function WhatsonPage() {
           slidesPerView={1}
           navigation={true} // prev, next button
           spaceBetween={8}
-          // navigation={{
-          //   prevEl: "button1",
-          //   nextEl: "button2",
-          // }}
           speed={600}
         >
           {whatsonData?.swiperData?.map((slide) => (

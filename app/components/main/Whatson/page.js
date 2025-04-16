@@ -151,7 +151,7 @@ export default function WhatsOn({ data }) {
                           <Image
                             src={slide?.img}
                             width={701}
-                            height={253}
+                            height={274}
                             alt={""}
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
@@ -166,7 +166,7 @@ export default function WhatsOn({ data }) {
                           <Image
                             src={slide?.img}
                             width={701}
-                            height={253}
+                            height={274}
                             alt={""}
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />

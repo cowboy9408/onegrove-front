@@ -49,7 +49,10 @@ const data = {
       address: "원그로브몰 BF1",
       web: "https://dlifestyle.co.kr/",
       sns: [
-        { name: "instagram", link: "https://dlifestyle.co.kr/" },
+        {
+          name: "instagram",
+          link: "https://www.instagram.com/dlifestyle_kitchen/",
+        },
         { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
       ],
     },

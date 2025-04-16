@@ -144,20 +144,38 @@ export default function WhatsOn({ data }) {
               >
                 {data?.whatson?.slideData.map((slide, index) => (
                   <SwiperSlide key={slide.id} className={`bg-white ${activeIndex === parseInt(index/2) ? '' : ''}`}>
-                    <div>
-                      <div className="imagebox overflow-hidden">
-                        <Image
-                          src={slide?.img}
-                          width={701}
-                          height={253}
-                          alt={""}
-                          className="w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
-                        />
+
+                    {slide.link !== '' ? (
+                      <Link href={slide.link}>
+                        <div className="imagebox overflow-hidden">
+                          <Image
+                            src={slide?.img}
+                            width={701}
+                            height={253}
+                            alt={""}
+                            className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                          />
+                        </div>
+                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
+                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">{slide.title}</div>
+                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
+                      </Link>
+                    ) : (
+                      <div>
+                        <div className="imagebox overflow-hidden">
+                          <Image
+                            src={slide?.img}
+                            width={701}
+                            height={253}
+                            alt={""}
+                            className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                          />
+                        </div>
+                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
+                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">{slide.title}</div>
+                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
                       </div>
-                      <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
-                      <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">{slide.title}</div>
-                      <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
-                    </div>
+                    )}
                   </SwiperSlide>
                 ))}
               </Swiper>

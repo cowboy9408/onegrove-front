@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import Image from "next/image";
-import testImg from "@images/lifestyle/list-img-01.png";
+import testImg from "@images/lifestyle/list-thumb-01.png";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
 import Editor from "@/app/components/lifestyle/detail/editor/editor";

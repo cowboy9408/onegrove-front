@@ -14,22 +14,22 @@ const guideData = {
     {
       id: 1,
       title: "VIPS",
-      img: "/images/lifestyle/list-img-01.png",
+      img: "/images/lifestyle/list-thumb-01.png",
     },
     {
       id: 2,
       title: "ZARA",
-      img: "/images/lifestyle/list-img-02.png",
+      img: "/images/lifestyle/list-thumb-02.png",
     },
     {
       id: 3,
       title: "LUSH",
-      img: "/images/lifestyle/list-img-03.png",
+      img: "/images/lifestyle/list-thumb-03.png",
     },
     {
       id: 4,
       title: "MUJI",
-      img: "/images/lifestyle/list-img-04.png",
+      img: "/images/lifestyle/list-thumb-04.png",
     },
   ],
 };

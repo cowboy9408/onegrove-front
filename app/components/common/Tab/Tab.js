@@ -84,13 +84,13 @@ export default function Tab({ tabData }) {
                     className={`w-[50px] h-[50px] xl:w-[76px] xl:h-[76px] shrink-0 rounded-full flex items-center justify-center text-[12px] xl:text-[16px] font-bold text-white`}
                     style={{backgroundColor: content?.badgeColor}}
                   >
-                    { index === 1 && content?.badge ? (
+                    { (index === 1 || index === 2) && content?.badge ? (
                       <>
                         <Image
                           src={content?.badge}
                           width={36}
                           height={36}
-                          className="w-[22px] xl:w-[36px] h-auto"
+                          className={` ${index === 2 ? "w-[24px] xl:w-[40px]" : "w-[22px]xl:w-[36px]"}  h-auto`}
                           alt={""}
                         />
                       </>

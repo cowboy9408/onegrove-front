@@ -112,17 +112,19 @@ export default function InOnegrove({ data }) {
             
             {data?.inOnegrove?.slideData.map((slide) => (
               <SwiperSlide key={slide.id}>
-                <div className="overflow-hidden">
-                  <Image
-                    src={slide?.img}
-                    width={701}
-                    height={253}
-                    className="w-[210px] xl:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
-                    alt={""}
-                  />
-                </div>
-                <div className="mt-[8px] w-[210px] xl:w-full text-themeBlack font-bold text-[18px] xl:text-[32px]">{slide.title}</div>
-                <div className="mt-[5px] w-[210px] xl:w-full text-themeGray82 text-[16px] xl:text-[26px] leading-[150%]">{slide.text}</div>
+                <Link href={slide.link}>
+                  <div className="overflow-hidden">
+                    <Image
+                      src={slide?.img}
+                      width={701}
+                      height={253}
+                      className="w-[210px] xl:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                      alt={""}
+                    />
+                  </div>
+                  <div className="mt-[8px] w-[210px] xl:w-full text-themeBlack font-bold text-[18px] xl:text-[32px]">{slide.title}</div>
+                  <div className="mt-[5px] w-[210px] xl:w-full text-themeGray82 text-[16px] xl:text-[26px] leading-[150%]">{slide.text}</div>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>

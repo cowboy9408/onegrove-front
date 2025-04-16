@@ -142,7 +142,7 @@ export default function LifeStylePage() {
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
-      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-20 box-border">
+      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-20 box-border overflow-hidden">
         <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
@@ -150,7 +150,7 @@ export default function LifeStylePage() {
           {lifeStyleData.listSubTitle}
         </p>
         <div
-          className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none "
+          className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none "
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none",

@@ -169,7 +169,7 @@ export default function WhatsonPage() {
         </Swiper>
       </div>
 
-      <div className="w-full mt-[60px] px-5 mx-auto xl:max-w-[1760px] xl:mt-[60px] box-border">
+      <div className="w-full mt-[60px] px-5 mx-auto xl:max-w-[1760px] xl:mt-[60px] box-border overflow-hidden">
         <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {whatsonData?.whatsonlist?.listTitle}
         </h3>
@@ -178,7 +178,7 @@ export default function WhatsonPage() {
         </p>
 
         <div
-          className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none"
+          className="flex items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] overflow-x-auto xl:gap-5 xl:mt-[32px] scrollbar-none xl:px-5 "
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none",
@@ -193,7 +193,7 @@ export default function WhatsonPage() {
             </div>
           ))}
         </div>
-        <div className="mt-[60px] mx-auto xl:mt-[80px]">
+        <div className="mt-[60px] mx-auto xl:mt-[80px] overflow-hidden">
           <ListCol3 data={whatsonData?.whatsonlist?.list} path={basePath} />
         </div>
       </div>

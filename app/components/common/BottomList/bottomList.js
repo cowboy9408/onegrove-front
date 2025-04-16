@@ -6,7 +6,7 @@ export default function BottomList({ data, title }) {
   return (
     <div className={"bottom-list px-5"}>
       <h3 className="font-chap text-center text-[20px]  border-box  xl:text-title1">
-        {data?.title}
+        {title || data?.title}
       </h3>
       <div
         className={`grid grid-cols 1  ${

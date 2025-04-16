@@ -146,28 +146,14 @@ export default async function aboutPage({ params }) {
       id: 2,
       value: "bicycle",
       title: "자전거",
-      map: "/images/about/img_map_bicycle.png",
+      map: "/images/about/img_map_bicycle1.png",
       contents: [
         {
-          badge: "5호선",
-          badgeColor: "#8B50A4",
+          badge: "/images/about/icon_bicycle.svg",
+          badgeColor: "#A09673",
           title:
-            "마곡역 1번, 2번 출구를 통해 원그로브와 직접 연결 5호선 이용 시",
-          subtitle: "김포국제공항에서 약 5분, 광화문역에서 약 35분 소요",
-        },
-        {
-          badge: "9호선",
-          badgeColor: "#AA9872",
-          title: "마곡나루역에서 원그로브까지 도보 6분",
-          subtitle:
-            "9호선 이용 시 여의도역에서 약 20분, 도심공항터미널(삼성역)에서 약 35분 소요",
-        },
-        {
-          badge: "공항철도",
-          badgeColor: "#63BEDF",
-          title: "마곡나루역에서 원그로브까지 도보 6분",
-          subtitle:
-            "공항철도 이용 시 인천국제공항에서 약 35분, 서울역에서 약 26분 소요",
+            "원그로브 내 대규모 자전거 스테이션 보유",
+          subtitle: <>자전거 이용객을 위한 전용 보관 장소 마련,<br />개인 시건장치를 이용하여 편리하게 자전거 보관 가능</>,
         },
       ],
     },

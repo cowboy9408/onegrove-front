@@ -190,16 +190,16 @@ const data = {
     brandInfo: {
       call: "02-3661-1997",
       address: "원그로브 B1F",
-      web: "https://www.ivips.co.kr/intro/250320/intro.asp",
+      web: "https://www.oliveyoung.co.kr/",
       sns: [
-        { name: "instagram", link: "https://www.instagram.com/vips_kr/" },
+        { name: "instagram", link: "https://www.instagram.com/oliveyoung_official?igsh=MXd6aDE4bzFtb3AzcA==" },
         {
           name: "facebook",
-          link: "https://www.facebook.com/ivips/?locale=ko_KR",
+          link: "https://www.facebook.com/OLIVEYOUNG",
         },
         {
-          name: "x",
-          link: "https://x.com/vipsvips",
+          name: "youtube",
+          link: "hhttps://www.youtube.com/user/cjoliveyoung",
         },
       ],
     },
@@ -379,7 +379,7 @@ const data = {
       sns: [
         {
           name: "instagram",
-          link: "https://www.instagram.com/kyobobook_official//",
+          link: "https://www.instagram.com/kyobobook_official/",
         },
         {
           name: "facebook",

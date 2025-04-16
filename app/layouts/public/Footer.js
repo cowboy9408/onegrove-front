@@ -60,7 +60,6 @@ export default function Footer() {
             className="w-[18px] xl:w-[44px] h-auto"
           >
             <path d="M19.369 1.29824C20.1662 0.174903 21.8338 0.174906 22.631 1.29825L40.7592 26.8425C41.6991 28.1669 40.7521 30 39.1282 30H2.87182C1.24787 30 0.300947 28.1668 1.2408 26.8425L19.369 1.29824Z" fill={`${isVisual ? 'black' : 'white'}`}
-              
             />
           </svg>
           {/* <Image
@@ -72,8 +71,8 @@ export default function Footer() {
           /> */}
         </button>
       </div>
-      <div className="flex flex-col gap-[18px]">
-        <div className="flex justify-between gap-[20px] flex-col xl:flex-row">
+      <div className="flex flex-col gap-[20px] xl:gap-[18px]">
+        <div className="flex justify-between gap-[12px] xl:gap-[20px] flex-col xl:flex-row">
           <div>
             <h3>
               <Link href="/">
@@ -82,6 +81,7 @@ export default function Footer() {
                   width={180}
                   height={22}
                   alt={"logo"}
+                  className="w-[140px] xl:w-[180px] h-auto"
                 />
               </Link>
             </h3>
@@ -89,7 +89,7 @@ export default function Footer() {
 
           <ul className="flex gap-0 xl:gap-[62px] flex-col xl:flex-row">
             <li>
-              <p className="font-medium text-[#3D3935] text-[16px] leading-[22px] mt-[4px]">
+              <p className="font-medium text-[#3D3935] text-[12px] xl:text-[16px] leading-[1.375] xl:mt-[4px]">
                 {t("footer.contact.address.detail")}
               </p>
             </li>
@@ -139,12 +139,12 @@ export default function Footer() {
           </ul> */}
         </div>
 
-        <ul className="flex justify-between gap-[12px] xl:gap-[30px] items-start xl:items-center border-t border-t-[#716B65] pt-[25px] pb-[16px] flex-col xl:flex-row">
+        <ul className="flex justify-between gap-[20px] xl:gap-[30px] items-start xl:items-center border-t border-t-[#716B65] pt-[20px] xl:pt-[25px] pb-[16px] flex-col xl:flex-row">
           <li>
             <ul className="flex gap-[24px]">
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
                   href="/"
                 >
                   {t("footer.etcmenu.sitemap")}
@@ -152,7 +152,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
                   href="/about"
                 >
                   {t("footer.etcmenu.floor")}
@@ -160,7 +160,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  className="font-medium text-[#3D3935] text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
                   href="/about"
                 >
                   {t("footer.etcmenu.map")}
@@ -168,7 +168,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
                   href="/"
                 >
                   {t("footer.etcmenu.service")}
@@ -185,6 +185,7 @@ export default function Footer() {
                     width={40}
                     height={40}
                     alt={"instagram"}
+                    className="w-[24px] xl:w-[40px] h-auto"
                   />
                 </Link>
               </li>
@@ -196,6 +197,7 @@ export default function Footer() {
                     width={40}
                     height={40}
                     alt={"youtube"}
+                    className="w-[24px] xl:w-[40px] h-auto"
                   />
                 </Link>
               </li>
@@ -204,19 +206,17 @@ export default function Footer() {
           </li>
         </ul>
         <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row">
-          <ul className="flex gap-0 xl:gap-[40px] flex-col xl:flex-row">
+          <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
             <li>
               <span
-                className="text-[#3D3935] font-medium text-[16px] opacity-50"
-                href="/"
+                className="text-[#3D3935] font-medium text-[12px] xl:text-[16px] opacity-50"
               >
                 {t("footer.utilmenu.terms")}
               </span>
             </li>
-            <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935] xl:before:opacity-50">
+            <li className="relative pl-[9px] xl:pl-[41px] xl:before:content-[''] before:block before:absolute before:left-0 before:top-[9px] xl:before:top-[7px] before:w-[1px] before:h-[10px] before:bg-[#3D3935] before:opacity-50">
               <span
-                className="text-[#3D3935] font-medium text-[16px] opacity-50"
-                href="/"
+                className="text-[#3D3935] font-medium text-[12px] xl:text-[16px] opacity-50"
               >
                 {t("footer.utilmenu.privacy")}
               </span>
@@ -230,7 +230,7 @@ export default function Footer() {
               </Link>
             </li> */}
           </ul>
-          <p className="text-[#3D3935] text-[14px]">
+          <p className="text-[#3D3935] text-[10px] xl:text-[14px] opacity-50">
             {t("footer.utilmenu.copyright")}
           </p>
         </div>

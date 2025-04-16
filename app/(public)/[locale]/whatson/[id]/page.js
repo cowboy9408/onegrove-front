@@ -66,8 +66,8 @@ const data = {
     },
     brandBanner: {
       banner: {
-        img: "/images/whatson/detail/01/pc.png",
-        moImg: "/images/whatson/detail/01/mo.png",
+        img: "/images/whatson/detail/01/pc-img.png",
+        moImg: "/images/whatson/detail/01/mo-img.png",
         title: "버거킹",
         desc: `“고기를 직접 불에 구워, 가장 맛있는 햄버거” \n 프리미엄 QSR(Quick Service Restaurant)로 자리매김한 햄버거 브랜드`,
         url: "/lifestyle/2",

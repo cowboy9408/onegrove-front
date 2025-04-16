@@ -177,7 +177,13 @@ export default function WhatsonPage() {
           {whatsonData?.whatsonlist?.listSubTitle}
         </p>
 
-        <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px]">
+        <div
+          className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
+        >
           {whatsonData?.flag?.map((item, index) => (
             <div
               className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}

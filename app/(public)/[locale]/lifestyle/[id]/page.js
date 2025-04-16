@@ -2,7 +2,6 @@
 
 import { useParams } from "next/navigation";
 import Image from "next/image";
-import testImg from "@images/lifestyle/list-img-01.png";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
@@ -16,8 +15,8 @@ const data = {
   1: {
     title: "디라이프스타일키친",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/01/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/01/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/01/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/01/mo-img.png", alt: "mo" },
     },
     subTitle: `<p class="font-bold">젊음·건강·아름다움 디-라이프스타일 키친</p>`,
     editor: `<p>설탕 0%의 저탄고지 식단, 지중해 식단, 파이토케미컬 식단의 디-라이프스타일 키친. <br>
@@ -25,13 +24,13 @@ const data = {
 <생활의 달인> 3회 방영, 드라마 촬영 맛집, 네이버 예약 맛집.</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/01/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/01/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/01/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/01/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/01/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/01/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/01/img5.png",
+        src: "/images/lifestyle/detail/01/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -55,8 +54,8 @@ const data = {
   2: {
     title: "버거킹",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/02/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/02/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/02/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/02/mo-img.png", alt: "mo" },
     },
     subTitle: `<p class="font-bold">고기를 직접 불에 구워, 가장 맛있는 햄버거</p>`,
     editor: `<p>프리미엄 QSR(Quick Service Restaurant) 브랜드로 자리매김한 버거킹을 원그로브에서 만나보세요.<br>
@@ -64,13 +63,13 @@ const data = {
 더욱 풍성하고 맛있는 제품과 정성을 다하는 고객 서비스로 여러분께 더욱 가까이 다가가도록 하겠습니다.</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/02/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/02/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/02/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/02/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/02/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/02/img5.png",
+        src: "/images/lifestyle/detail/02/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -108,8 +107,8 @@ const data = {
   3: {
     title: "빕스",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/03/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/03/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/03/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/03/mo-img.png", alt: "mo" },
     },
     subTitle: `<p class="font-bold">프리미엄 스테이크 & 시즈널 샐러드 바</p>`,
     editor: `<p>한국의 No.1 패밀리 레스토랑, 빕스.<br/>
@@ -118,13 +117,13 @@ const data = {
 고급스럽고 세련된 프리미엄 다이닝 공간에서 특별한 경험을 즐겨보세요.</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/03/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/03/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/03/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/03/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/03/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/03/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/03/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/03/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/03/img5.png",
+        src: "/images/lifestyle/detail/03/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -158,8 +157,8 @@ const data = {
   4: {
     title: "올리브영",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/04/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/04/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/04/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/04/mo-img.png", alt: "mo" },
     },
     subTitle: `<p class="font-bold">건강한 아름다움을 큐레이팅하는 브랜드</p>`,
     editor: `<p>올리브영은 대한민국 No.1 뷰티 & 헬스 스토어로 전국 1,370여 개 매장과 온라인 서비스를 통해<br/>
@@ -168,13 +167,13 @@ const data = {
 올리브영만의 즐거운 쇼핑 경험을 제공하고 있어요. 한국을 넘어 글로벌에서도 건강한 아름다움을 만나보세요.</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/04/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/04/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/04/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/04/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/04/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/04/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/04/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/04/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/04/img5.png",
+        src: "/images/lifestyle/detail/04/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -208,8 +207,8 @@ const data = {
   5: {
     title: "챔피언더블랙벨트",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/05/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/05/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/05/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/05/mo-img.png", alt: "mo" },
     },
     subTitle: `<p class="font-bold">와일드한 에너지가 가득한 어린이 놀이터</p>`,
     editor: `<p>어린이 전용 실내 놀이터 챔피언더블랙벨트는 글로벌 No.1 놀이 체험 그룹, 플레이타임중앙의 대표 브랜드입니다.<br/>
@@ -217,13 +216,13 @@ const data = {
 400여 평의 공간에서 펼쳐지는 다이내믹한 놀이의 세계로 어린이 여러분을 초대합니다!</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/05/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/05/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/05/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/05/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/05/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/05/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/05/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/05/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/05/img5.png",
+        src: "/images/lifestyle/detail/05/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -257,21 +256,21 @@ const data = {
   6: {
     title: "팀홀튼",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/06/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/06/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/06/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/06/mo-img.png", alt: "mo" },
     },
 
     subTitle: `<p class="font-bold">캐나디안 커피 하우스</p>`,
     editor: `<p>60여 년의 시간 동안 캐나다인과 함께한 캐나다의 커피와 문화를 대표하는 팀홀튼이<br/> 당신을 따뜻하게 환영합니다. 팀홀튼은 1964년 캐나다에서 시작해 약 60년 동안<br/> 커피에 대한 전문성을 쌓아온 캐나다 No.1 커피 전문점이에요. 시그니처 음료 메뉴인<br/> ‘더블더블’, ‘아이스캡’, 베이커리 메뉴인 ‘멜트 샌드위치’, ‘허니 크룰러’ 등 다양한 메뉴를<br/> 제공하며 현재 미국, 영국, 두바이 등 전 세계 19개국에서 약 6,000개 매장을 운영하고 있습니다.</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/06/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/06/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/06/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/06/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/06/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/06/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/06/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/06/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/06/img5.png",
+        src: "/images/lifestyle/detail/06/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -304,8 +303,8 @@ const data = {
   7: {
     title: "한와담",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/07/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/07/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/07/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/07/mo-img.png", alt: "mo" },
     },
 
     subTitle: `<p class="font-bold">한식의 맛과 멋을 담은 프리미엄 한우 다이닝</p>`,
@@ -313,13 +312,13 @@ const data = {
     한와담이 진정으로 추구하는 건 ‘사람’입니다. 가장 맛있는 순간은 언제나 좋은 대화에서 시작된다는 믿음 아래, 모든 접객과 공간의 중심엔 담소의 시간이 있습니다. 비즈니스 미팅부터 가족 모임, 특별한 날의 만찬까지. 한와담은 시간을 기억하게 만드는 다이닝으로 고객의 일상에 깊이 스며듭니다.</p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/07/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/07/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/07/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/07/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/07/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/07/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/07/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/07/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/07/img5.png",
+        src: "/images/lifestyle/detail/07/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [
@@ -344,8 +343,8 @@ const data = {
   8: {
     title: "교보문고",
     kvImg: {
-      pc: { src: "/images/lifestyle/detail/08/pc.png", alt: "pc" },
-      mo: { src: "/images/lifestyle/detail/08/mo.png", alt: "mo" },
+      pc: { src: "/images/lifestyle/detail/08/pc-img.png", alt: "pc" },
+      mo: { src: "/images/lifestyle/detail/08/mo-img.png", alt: "mo" },
     },
 
     subTitle: `<p class="font-bold">사람은 책을 만들고, 책은 사람을 만든다.</p>`,
@@ -353,13 +352,13 @@ const data = {
 </p>`,
     gridList: {
       smImg: [
-        { src: "/images/lifestyle/detail/08/img1.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/08/img2.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/08/img3.png", alt: "imgSm" },
-        { src: "/images/lifestyle/detail/08/img4.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/08/thumb-img1.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/08/thumb-img2.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/08/thumb-img3.png", alt: "imgSm" },
+        { src: "/images/lifestyle/detail/08/thumb-img4.png", alt: "imgSm" },
       ],
       lgImg: {
-        src: "/images/lifestyle/detail/08/img5.png",
+        src: "/images/lifestyle/detail/08/thumb-img5.png",
         alt: "imgLg",
       },
       timeTable: [

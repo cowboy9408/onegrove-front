@@ -78,7 +78,7 @@ export default function Header() {
     >
       <nav className="flex justify-between mx-[20px] h-[50px] xl:mx-[100px] xl:h-[120px]">
         <div className="flex items-center gap-[64px]">
-          <div className="flex h-[50px] xl:h-[120px] items-center">
+          <div className="flex h-[50px] xl:h-[120px] items-center shrink-0">
             <Link href="/" onClick={() => setIsActive(false)}>
               <Image
                 src={

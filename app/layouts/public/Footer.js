@@ -159,7 +159,7 @@ export default function Footer() {
               <li>
                 <Link
                   className="font-medium text-[#3D3935] text-[18px]"
-                  href="/"
+                  href="/about"
                 >
                   {t("footer.etcmenu.map")}
                 </Link>

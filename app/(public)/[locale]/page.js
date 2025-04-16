@@ -118,7 +118,7 @@ export default function MainPage({ params }) {
       alt: "lifestyle",
       title: "Enhancing your Work and Life in One Grove",
       desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
-      url: "/",
+      url: "/about",
     },
   };
 

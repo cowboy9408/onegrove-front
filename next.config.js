@@ -6,6 +6,9 @@ const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },
+  images: {
+    minimumCacheTTL: 60,
+  }
 };
 
 export default withNextIntl(nextConfig);

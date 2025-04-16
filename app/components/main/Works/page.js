@@ -24,88 +24,19 @@ export default function InOnegrove({ data }) {
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();
-  const imageBox = useRef();
 
-  useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        ease: "none",
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: () => `+=${container.current.scrollHeight / 2}`,
-          // pin: true,
-          scrub: 0.1,
-          // markers: true,
-          // pinType: "fixed",
-          // stagger: {
-          //   each: 0.02,
-          //   from: 'random'
-          // },
-          // pinSpacing: true,
-          // snap: {
-          //   duration: 0.3,
-          //   ease: "power1.out",
-          // },
-          // anticipatePin: 1,
-        },
-      });
-
-      const boxes = gsap.utils.toArray(".textboxes li img");
-
-      gsap.to(imageBox.current, {
-        opacity: 1,
-        scale: 1,
-        duration: 11.5,
-        ease: "power3.out",
-      });
-      gsap.to(textbox.current, {
-        opacity: 1,
-        scale: 1,
-        duration: 1.3,
-        delay: 0.3,
-        ease: "power1.inOut",
-      });
-      gsap.to(textbox.current, {
-        opacity: 1,
-        scale: 1,
-        filter: "blur(0px)",
-        duration: 1.0,
-        delay: 0.7,
-        ease: "power1.inOut",
-      });
-      timeline
-        .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
-        .from(textbox2.current, { opacity: 1, y: 0 }, "<")
-        .to(boxes, {
-          scale: 1.3,
-          autoAlpha: 0,
-          duration: 0.7,
-          stagger: {
-            each: 0.07,
-            from: "random",
-          },
-          delay: 0,
-        })
-        .to(textbox2.current, { duration: 0.6, y: 0, delay: 0.6 }, "<")
-        .to(textbox2.current, { scale: 1, autoAlpha: 0, duration: 0.5 });
-    });
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div ref={container}>
       <div className="works relative py-[60px] xl:pt-[100px] xl:pb-[120px] text-center overflow-hidden">
         <h2
-          className="text-title2 xl:text-h2 !font-normal text-center xl:px-[100px]"
+          className="text-title3 xl:text-[3.75rem] !font-normal text-center xl:px-[100px]"
           ref={textbox}
         >
           {data?.works?.title}
         </h2>
         <h3
-          className="text-body3 xl:text-body1 text-themeWhite xl:!font-normal mt-[12px] xl:mt-0 text-center px-[20px] xl:px-[100px]"
+          className="text-body5 xl:text-body1 text-themeWhite xl:!font-normal text-center px-[20px] xl:px-[100px]"
           ref={textbox2}
         >
           {data?.works?.subtitle}
@@ -145,7 +76,7 @@ export default function InOnegrove({ data }) {
           >
             {data?.works?.slideData.map((slide) => (
               <SwiperSlide key={slide.id}>
-                <div className="overflow-hidden">
+                <div className="overflow-hidden xl:max-w-[100%]">
                   <Image
                     src={slide?.img}
                     width={720}

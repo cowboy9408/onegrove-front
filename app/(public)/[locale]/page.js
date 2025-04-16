@@ -30,7 +30,7 @@ export default function MainPage({ params }) {
           text: (
             <>불맛, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.</>
           ),
-          img: "/images/main/icon_whatson_listimg1.png",
+          img: "/images/main/img_whatson_list1.png",
           link: "/lifestyle/2",
         },
         {
@@ -43,7 +43,7 @@ export default function MainPage({ params }) {
               이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
             </>
           ),
-          img: "/images/main/icon_whatson_listimg2.png",
+          img: "/images/main/img_whatson_list2.png",
           link: "",
         },
       ],

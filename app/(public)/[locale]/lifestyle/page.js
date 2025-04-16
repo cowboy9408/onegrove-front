@@ -149,7 +149,13 @@ export default function LifeStylePage() {
         <p className="text-themeGrey text-center xl:text-[28px]">
           {lifeStyleData.listSubTitle}
         </p>
-        <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px]">
+        <div
+          className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none "
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
+        >
           {lifeStyleData?.flag?.map((item, index) => (
             <div
               className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}
@@ -163,7 +169,7 @@ export default function LifeStylePage() {
           <ListCol4 data={lifeStyleData.list} path={basePath} />
         </div>
       </div>
-      <div className="mt-[78px] xl:mt-[180px] px-[20px]">
+      <div className="mt-[78px] xl:mt-[180px]">
         <BottomList
           data={lifeStyleData.banner}
           title={lifeStyleData.listTitle}

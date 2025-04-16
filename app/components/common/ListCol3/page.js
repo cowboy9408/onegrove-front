@@ -26,7 +26,7 @@ export default function ListCol3({ data, path }) {
                 className="w-full h-full"
               />
             </div>
-            <div className="xl:mt-8 xl:min-h-[130px]">
+            <div className="mt-2 xl:mt-8 xl:min-h-[130px]">
               <p className=" font-bold xl:text-title3 text-themeBlack">
                 {item?.title}
               </p>

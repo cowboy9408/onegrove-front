@@ -27,9 +27,7 @@ export default function MainPage({ params }) {
           id: 1,
           tag: "Event & Promotion",
           title: "버거킹, 오픈 기념 쿠폰을 드려요",
-          text: (
-            <>불맛, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.</>
-          ),
+          text: <>불맛, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.</>,
           img: "/images/main/icon_whatson_listimg1.png",
           link: "/lifestyle/2",
         },
@@ -39,8 +37,8 @@ export default function MainPage({ params }) {
           title: "원그로브 소식을 가장 빠르게 만나는 법",
           text: (
             <>
-              인스타그램에서도 원그로브의 이야기는 계속됩니다.<br />
-              이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
+              인스타그램에서도 원그로브의 이야기는 계속됩니다.
+              <br />이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
             </>
           ),
           img: "/images/main/icon_whatson_listimg2.png",
@@ -52,9 +50,7 @@ export default function MainPage({ params }) {
       src: "/images/main/img_main_whatson.png",
       alt: "Walk, shop, eat and drink in One Grove",
       title: "Walk, shop, eat and drink in One Grove",
-      subtitle: (
-        <>일도 산책도 쇼핑도 함께, 오직 원그로브에서</>
-      ),
+      subtitle: <>일도 산책도 쇼핑도 함께, 오직 원그로브에서</>,
       slideData: [
         {
           id: 1,
@@ -83,9 +79,7 @@ export default function MainPage({ params }) {
       src: "/images/main/img_main_whatson.png",
       alt: "Work in Excellence",
       title: "Work in Excellence",
-      subtitle: (
-        <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>
-      ),
+      subtitle: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
       slideData: [
         {
           id: 1,

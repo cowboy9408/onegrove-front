@@ -90,7 +90,7 @@ const lifeStyleData = {
         alt: "lifestyle",
         title: "버거킹, 오픈 기념 쿠폰을 드려요",
         desc: "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다.",
-        url: "/whatson/2",
+        url: "/whatson/1",
       },
 
       {
@@ -100,7 +100,7 @@ const lifeStyleData = {
         alt: "lifestyle",
         title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
         desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
-        url: "/whatson/6",
+        url: "/whatson/3",
       },
     ],
   },

@@ -412,7 +412,7 @@ const data = {
         alt: "lifestyle",
         title: "버거킹, 오픈 기념 쿠폰을 드려요",
         desc: "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다.",
-        url: "/whatson/2",
+        url: "/whatson/1",
       },
       {
         id: 3,

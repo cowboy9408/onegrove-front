@@ -227,7 +227,8 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
-                  pathname?.includes("lifestyle/")
+                  pathname?.includes("lifestyle/") ||
+                  pathname?.includes("whatson/")
                     ? "/images/icon/icon_menu_black.svg"
                     : "/images/icon/icon_menu.svg"
                 }

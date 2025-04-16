@@ -55,22 +55,24 @@ const lifeStyleData = {
       description: "건강한 아름다움을\n" + "큐레이팅하는 브랜드",
     },
     {
+      //5
+      id: 7,
+      title: "한와담",
+      img: "/images/lifestyle/list-img-05.png",
+      description: "한식의 맛과 멋을 담은\n 프리미엄 한우 다이닝",
+    },
+    {
+      //6
       id: 5,
       title: "챔피언더블랙벨트",
-      img: "/images/lifestyle/list-img-05.png",
+      img: "/images/lifestyle/list-img-06.png",
       description: "와일드한 에너지가 가득한\n" + "어린이 놀이터",
     },
     {
       id: 6,
       title: "팀홀튼",
-      img: "/images/lifestyle/list-img-06.png",
-      description: "캐나디안 커피 하우스",
-    },
-    {
-      id: 7,
-      title: "한와담",
       img: "/images/lifestyle/list-img-07.png",
-      description: "한식의 맛과 멋을 담은\n" + "프리미엄 한우 다이닝",
+      description: "캐나디안 커피 하우스",
     },
     {
       id: 8,
@@ -80,26 +82,26 @@ const lifeStyleData = {
     },
   ],
   banner: {
-    title: "Walk, shop, eat and drink in One Grove",
     list: [
       {
         id: 1,
         flag: "Event & Promotion",
-        src: "/images/banner/img_bottomList1.png",
+        src: "/images/banner/lg_burgerking.png",
         alt: "lifestyle",
         title: "버거킹, 오픈 기념 쿠폰을 드려요",
         desc: "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다.",
-        url: "/lifestyle/2",
+        url: "/whatson/2",
       },
 
       {
         id: 2,
         flag: "Event & Promotion",
-        src: "/images/banner/img_bottomList2.png",
+        src: "/images/banner/lg_timhorten.png",
         alt: "lifestyle",
         title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
         desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
-        url: "/lifestyle/6",
+        url: "/whatson/6",
+        url: "/whatson/6",
       },
     ],
   },
@@ -108,7 +110,7 @@ const lifeStyleData = {
     alt: "lifestyle",
     title: "Enhancing your Work and Life in One Grove",
     desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
-    url: "/about",
+    url: "/",
   },
 };
 

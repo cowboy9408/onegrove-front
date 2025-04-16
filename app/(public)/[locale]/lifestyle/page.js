@@ -55,22 +55,24 @@ const lifeStyleData = {
       description: "건강한 아름다움을\n" + "큐레이팅하는 브랜드",
     },
     {
+      //5
+      id: 7,
+      title: "한와담",
+      img: "/images/lifestyle/list-img-05.png",
+      description: "한식의 맛과 멋을 담은\n 프리미엄 한우 다이닝",
+    },
+    {
+      //6
       id: 5,
       title: "챔피언더블랙벨트",
-      img: "/images/lifestyle/list-img-05.png",
+      img: "/images/lifestyle/list-img-06.png",
       description: "와일드한 에너지가 가득한\n" + "어린이 놀이터",
     },
     {
       id: 6,
       title: "팀홀튼",
-      img: "/images/lifestyle/list-img-06.png",
-      description: "캐나디안 커피 하우스",
-    },
-    {
-      id: 7,
-      title: "한와담",
       img: "/images/lifestyle/list-img-07.png",
-      description: "한식의 맛과 멋을 담은\n" + "프리미엄 한우 다이닝",
+      description: "캐나디안 커피 하우스",
     },
     {
       id: 8,

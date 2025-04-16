@@ -101,7 +101,6 @@ const lifeStyleData = {
         title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
         desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
         url: "/whatson/6",
-        url: "/whatson/6",
       },
     ],
   },

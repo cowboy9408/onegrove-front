@@ -177,7 +177,7 @@ export default function Footer() {
           <li>
             <ul className="flex gap-[20px]">
               <li>
-                <Link href="/">
+                <Link href="https://www.instagram.com/onegrove_official/" target="_blank">
                   <Image
                     src="/images/icon/icon_footer_instagram.svg"
                     width={40}
@@ -188,7 +188,7 @@ export default function Footer() {
               </li>
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_facebook.svg" width={40} height={40} alt={'facebook'} /></Link></li> */}
               <li>
-                <Link href="/">
+                <Link href="https://www.youtube.com/@onegrove_seoul" target="_blank">
                   <Image
                     src="/images/icon/icon_footer_youtube.svg"
                     width={40}

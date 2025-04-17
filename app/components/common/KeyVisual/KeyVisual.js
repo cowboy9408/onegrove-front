@@ -49,7 +49,7 @@ export default function KeyVisual({ data }) {
         // .to(mainbox.current, { marginTop: (window.innerHeight / 4) , duration: 5.0, ease: 'power1.in'})
         .to(
           textbox.current,
-          { y: '-160%', autoAlpha: 0, duration: 3.8, 
+          { y: '-220px', autoAlpha: 0, duration: 3.8, 
             // stagger: {
             //   each: 0.7,
             //   from: 'random'
@@ -58,7 +58,7 @@ export default function KeyVisual({ data }) {
           },
           "<"
         )
-        .to(textbox2.current, { y: '-600%', duration: 3.9, autoAlpha: 0, delay: 0.2 }, "<")
+        .to(textbox2.current, { y: '-280px', duration: 3.9, autoAlpha: 0, delay: 0.2 }, "<")
     });
     return () => ctx.revert();
   }, []);

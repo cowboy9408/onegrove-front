@@ -14,6 +14,9 @@ export default function Header() {
   const [lastScrollTop, setLastScrollTop] = useState(0);
   const [isMobile, setIsMobile] = useState(true);
   const [isActive, setIsActive] = useState(false);
+  const [isScrollUp, setIsScrollUp] = useState(false);
+  const [isCurrentPage, setIsCurrentPage] = useState(false);
+  const [currentPage, setCurrentPage] = useState('');
   const pathname = usePathname();
   const router = useRouter();
 
@@ -21,17 +24,17 @@ export default function Header() {
     const headerEle = document.querySelector(".header");
     const scrollTop = window?.scrollY;
     // 스크롤이 최상단에 있을 때는 header-down 클래스를 제거
-    if (scrollTop <= 5) {
-      headerEle?.classList.remove("header-down");
+    if (scrollTop < 500) {
+      setIsScrollUp(false);
     } else {
       if (!isActive) {
         if (scrollTop > lastScrollTop) {
-          headerEle?.classList.add("header-down");
+          setIsScrollUp(true);
         } else if (scrollTop < lastScrollTop) {
-          headerEle?.classList.remove("header-down");
+          setIsScrollUp(false);
         }
       } else {
-        headerEle?.classList.remove("header-down");
+        setIsScrollUp(false);
       }
     }
 
@@ -68,15 +71,37 @@ export default function Header() {
     };
   }, [lastScrollTop, isActive]);
 
-  // useEffect(() => {
-  //   console.log(pathname);
-  // }, [router, pathname]);
+  useEffect(() => {
+    // console.log(pathname);
+    if( pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
+      setIsCurrentPage(true);
+    } else {
+      setIsCurrentPage(false);
+    }
+
+    if(pathname?.includes("whatson")) {
+      setCurrentPage("whatson");
+    } else if(pathname?.includes("lifestyle")) {
+      setCurrentPage("lifestyle");
+    } else if(pathname?.includes("work")) {
+      setCurrentPage("work");
+    } else if(pathname?.includes("about")) {
+      setCurrentPage("about");
+    } else {
+      setCurrentPage("");
+    }
+  }, [router, pathname]);
 
   return (
     <header
-      className={`header fixed left-0 top-0 w-full ${lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes("lifestyle/") || pathname?.includes("whatson/") ? "border-b border-b-themeGrayCC bg-white" : ""} transition duration-300 ease-in-out z-50`}
+      className={`
+        header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:top-[-100%] before:w-full before:h-full before:bg-white before::z-[-1]
+        transition-top duration-200 delay-300 ease-in-out
+        ${isScrollUp ? "xl:top-[-121px]" : "xl:top-0"}
+        ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "border-b border-b-themeGrayCC before:top-0" : "delay-0 duration-0"}
+        before:transition-top before:duration-300 before:ease-in-out before:delay-0 z-50`}
     >
-      <nav className="flex justify-between mx-[20px] h-[50px] xl:mx-[100px] xl:h-[120px]">
+      <nav className="relative flex justify-between mx-[20px] h-[50px] xl:mx-[100px] xl:h-[120px] z-1">
         <div className="flex items-center gap-[64px]">
           <div className="flex h-[50px] xl:h-[120px] items-center shrink-0">
             <Link href="/" onClick={() => setIsActive(false)}>
@@ -84,8 +109,7 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
-                  pathname?.includes("lifestyle/") ||
-                  pathname?.includes("whatson/")
+                  isCurrentPage
                     ? "/images/logo_black.svg"
                     : "/images/logo_white.svg"
                 }
@@ -101,11 +125,13 @@ export default function Header() {
           >
             <li className="mx-[20px] h-[58px] xl:h-[38px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0">
               <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes("lifestyle/") || pathname?.includes("whatson/") ? "text-themeBlack" : "text-themeBlack xl:text-white xl:hover:border-b-white"}
-                  ${lastScrollTop >= 5 || !isMobile ? "hover:border-b-[4px] hover:border-b-themeBlack" : ""}
-                  ${pathname?.includes("whatson") && lastScrollTop >= 5 ? "xl:border-b-[2px] xl:border-b-themeBlack" : ""}
-                  ${pathname?.includes("whatson") && lastScrollTop < 5 ? "xl:border-b-[2px] xl:border-b-white" : ""}`}
+                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+                  before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
+                  before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "whatson" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "whatson" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/whatson"
                 onClick={() => setIsActive(false)}
               >
@@ -113,12 +139,14 @@ export default function Header() {
               </Link>
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
-              <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
-                ${lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes("lifestyle/") || pathname?.includes("whatson/") ? "text-themeBlack" : "text-themeBlack xl:text-white xl:hover:border-b-white"}
-                  ${lastScrollTop >= 5 || !isMobile ? "hover:border-b-[4px] hover:border-b-themeBlack" : ""}
-                  ${pathname?.includes("lifestyle") && lastScrollTop >= 5 ? "xl:border-b-[2px] xl:border-b-themeBlack" : ""}
-                  ${pathname?.includes("lifestyle") && lastScrollTop < 5 ? "xl:border-b-[2px] xl:border-b-white" : ""}`}
+            <Link
+                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+                  before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
+                  before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "lifestyle" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "lifestyle" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/lifestyle"
                 onClick={() => setIsActive(false)}
               >
@@ -127,11 +155,13 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
               <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
-                ${lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes("lifestyle/") || pathname?.includes("whatson/") ? "text-themeBlack" : "text-themeBlack xl:text-white xl:hover:border-b-white"}
-                  ${lastScrollTop >= 5 || !isMobile ? "hover:border-b-[4px] hover:border-b-themeBlack" : ""}
-                  ${pathname?.includes("work") && lastScrollTop >= 5 ? "xl:border-b-[2px] xl:border-b-themeBlack" : ""}
-                  ${pathname?.includes("work") && lastScrollTop < 5 ? "xl:border-b-[2px] xl:border-b-white" : ""}`}
+                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+                  before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
+                  before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "work" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "work" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/work"
                 onClick={() => setIsActive(false)}
               >
@@ -140,11 +170,13 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
               <Link
-                className={`xl:mb-[-2px] inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] transition-border duration-300 ease-in-out xl:hover:border-b-[2px] xl:hover:border-b-themeBlack xl:px-[10px]
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || pathname?.includes("lifestyle/") || pathname?.includes("whatson/") ? "text-themeBlack" : "text-themeBlack xl:text-white xl:hover:border-b-white"}
-                  ${lastScrollTop >= 5 || !isMobile ? "hover:border-b-[4px] hover:border-b-themeBlack" : ""}
-                  ${pathname?.includes("about") && lastScrollTop >= 5 ? "xl:border-b-[2px] xl:border-b-themeBlack" : ""}
-                  ${pathname?.includes("about") && lastScrollTop < 5 ? "xl:border-b-[2px] xl:border-b-white" : ""}`}
+                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+                  before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
+                  before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "about" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "about" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/about"
                 onClick={() => setIsActive(false)}
               >
@@ -203,8 +235,7 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
-                  pathname?.includes("lifestyle/") ||
-                  pathname?.includes("whatson/")
+                  isCurrentPage
                     ? "/images/icon/icon_place_black.svg"
                     : "/images/icon/icon_place_white.svg"
                 }
@@ -227,8 +258,7 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
-                  pathname?.includes("lifestyle/") ||
-                  pathname?.includes("whatson/")
+                  isCurrentPage
                     ? "/images/icon/icon_menu_black.svg"
                     : "/images/icon/icon_menu.svg"
                 }

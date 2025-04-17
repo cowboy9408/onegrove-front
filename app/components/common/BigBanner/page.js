@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Link } from "@/i18n/routing";
 import "./style.scss";
 
 export default function BigBanner({ data }) {
@@ -23,7 +24,7 @@ export default function BigBanner({ data }) {
           hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
         
         >
-          <span className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-0">Read more</span>
+          <Link href={data?.url} className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-0">Read more</Link>
         </button>
       </div>
     </div>

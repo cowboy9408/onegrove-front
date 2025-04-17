@@ -116,7 +116,7 @@ export default function MainPage({ params }) {
       semiTitle: "4월 25일, \n" + "교보문고가 원그로브에 문을 엽니다",
       description:
         '"사람은 책을 만들고, 책은 사람을 만든다"\n 서점 너머 정원이 보이는 교보문고로 초대합니다.',
-      url: "/",
+      url: "/whatson/details/kyobo",
     },
     lineBanner: {
       src: "/images/main/linebanner.png",

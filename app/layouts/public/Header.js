@@ -24,7 +24,7 @@ export default function Header() {
     const headerEle = document.querySelector(".header");
     const scrollTop = window?.scrollY;
     // 스크롤이 최상단에 있을 때는 header-down 클래스를 제거
-    if (scrollTop < 500) {
+    if (scrollTop < 600) {
       setIsScrollUp(false);
     } else {
       if (!isActive) {
@@ -95,11 +95,11 @@ export default function Header() {
   return (
     <header
       className={`
-        header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:top-[-100%] before:w-full before:h-full before:bg-white before::z-[-1]
-        transition-top duration-200 delay-300 ease-in-out
+        header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-white before::z-[-1]
+        transition-top ease-in-out before:transition-top before:duration-300 before:ease-in-out before:delay-0 z-50
         ${isScrollUp ? "xl:top-[-121px]" : "xl:top-0"}
-        ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "border-b border-b-themeGrayCC before:top-0" : "delay-0 duration-0"}
-        before:transition-top before:duration-300 before:ease-in-out before:delay-0 z-50`}
+        ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage) ? "border-b border-b-themeGrayCC before:top-0 duration-200 delay-300" : "before:top-[-100%] delay-0 duration-0"}
+      `}
     >
       <nav className="relative flex justify-between mx-[20px] h-[50px] xl:mx-[100px] xl:h-[120px] z-1">
         <div className="flex items-center gap-[64px]">

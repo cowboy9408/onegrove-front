@@ -58,7 +58,7 @@ export default function KeyVisual({ data }) {
           },
           "<"
         )
-        .to(textbox2.current, { y: '-280px', duration: 3.9, autoAlpha: 0, delay: 0.2 }, "<")
+        .to(textbox2.current, { y: '-280px', duration: 3.9, autoAlpha: 0, delay: 0.1 }, "<")
     });
     return () => ctx.revert();
   }, []);
@@ -69,11 +69,11 @@ export default function KeyVisual({ data }) {
     <div className="relative h-svh overflow-hidden z-[-1]">
       <div className="key-visual" ref={container}>
         <div className="text-area">
-          <h1 className="text-[32px] xl:text-[56px] opacity-70 font-chap textboxes" ref={textbox}>
-            <span>{data?.img?.title}</span>
+          <h1 className="text-[32px] xl:text-[56px] textboxes" ref={textbox}>
+            <span className="text-[32px] xl:text-[56px] font-chap">{data?.img?.title}</span>
           </h1>
-          <h2 className="text-[14px] xl:text-[22px] xl:mt-2.5" ref={textbox2}>
-            <div ref={textbox2in}>{data?.img?.subtitle}</div>
+          <h2 className="text-[14px] xl:text-[1.375rem] xl:mt-2.5" ref={textbox2}>
+            <div className="opacity-60" ref={textbox2in}>{data?.img?.subtitle}</div>
           </h2>
           {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}
           {/*  {data?.img?.MoSubtitle}*/}

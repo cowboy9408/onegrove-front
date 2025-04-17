@@ -1,95 +1,4 @@
-.detail-wrap {
-  &.whatson-detail {
-    margin-top: 0;
-    .editor {
-      h3 {
-        font-size: var(--font-size-h3);
-        font-weight: bold;
-      }
-      strong {
-        display: block;
-        font-size: 32px;
-        font-weight: bold;
-        line-height: 160%;
-      }
-      p {
-        text-align: left;
-        font-size: 32px;
-        line-height: 160%;
-        word-break: keep-all;
-        .text-title1 {
-          font-size: var(--font-size-title1);
-        }
-      }
-      .font-bold {
-        & + .font-bold {
-          margin-top: 20px;
-        }
-      }
-      @media (max-width: 1279px) {
-        h3 {
-          font-size: 24px;
-        }
-        strong {
-          font-size: 16px;
-        }
-        p {
-          font-size: 16px;
-        }
-      }
-    }
-  }
-
-  .swiper {
-    overflow: visible;
-  }
-
-  .swiper-button-prev {
-    margin-top: -48px;
-    left: 30px;
-    width: 48px;
-    height: 48px;
-    &::after {
-      font-size: 0;
-      background-image: url("/images/main/icon_works_next2.svg");
-      background-size: 100% 100%;
-      width: 100%;
-      height: 100%;
-      transform: rotate(180deg);
-    }
-  }
-
-  .swiper-button-next {
-    margin-top: -48px;
-    right: 30px;
-    width: 48px;
-    height: 48px;
-    &::after {
-      font-size: 0;
-      background-image: url("/images/main/icon_works_next2.svg");
-      background-size: 100% 100%;
-      width: 100%;
-      height: 100%;
-    }
-  }
-
-  @media only screen and (max-width: 1280px) {
-    
-    .swiper-button-prev {
-      margin-top: -20px;
-      left: 0px;
-      width: 24px;
-      height: 24px;
-    }
-  
-    .swiper-button-next {
-      margin-top: -20px;
-      right: 0px;
-      width: 24px;
-      height: 24px;
-    }
-  }
-}
+//whatson submain inside swiper
 .whatson-inside {
   .swiper {
     .swiper-slide {
@@ -163,6 +72,121 @@
         width: 24px;
         height: 24px;
       }
+    }
+  }
+}
+
+//에디터 붙는 페이지
+.detail-wrap {
+  &.whatson-detail {
+    margin-top: 0;
+    .editor {
+      h3 {
+        font-size: 36px;
+        font-weight: bold;
+      }
+      h4 {
+        font-size: 32px;
+        font-weight: bold;
+      }
+      strong {
+        display: block;
+        font-size: 32px;
+        font-weight: bold;
+        line-height: 160%;
+      }
+      p {
+        text-align: left;
+        font-size: 22px;
+        line-height: 150%;
+        word-break: keep-all;
+        .text-title1 {
+          font-size: var(--font-size-title1);
+        }
+      }
+      .font-bold {
+        & + .font-bold {
+          margin-top: 20px;
+        }
+      }
+      @media (max-width: 1280px) {
+        h3 {
+          font-size: 24px;
+        }
+        strong {
+          font-size: 16px;
+        }
+        p {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+.whatson-inside-detail {
+  &.detail-wrap {
+    // 내부 스와이퍼
+    .swiper {
+      overflow: visible;
+      .swiper-button-prev {
+        margin-top: -48px;
+        left: 30px;
+        width: 48px;
+        height: 48px;
+        &::after {
+          font-size: 0;
+          background-image: url("/images/main/icon_works_next2.svg");
+          background-size: 100% 100%;
+          width: 100%;
+          height: 100%;
+          transform: rotate(180deg);
+        }
+      }
+      .swiper-button-next {
+        margin-top: -48px;
+        right: 30px;
+        width: 48px;
+        height: 48px;
+        &::after {
+          font-size: 0;
+          background-image: url("/images/main/icon_works_next2.svg");
+          background-size: 100% 100%;
+          width: 100%;
+          height: 100%;
+        }
+      }
+      @media only screen and (max-width: 1280px) {
+        .swiper-button-prev {
+          margin-top: -20px;
+          left: 0px;
+          width: 24px;
+          height: 24px;
+        }
+
+        .swiper-button-next {
+          margin-top: -20px;
+          right: 0px;
+          width: 24px;
+          height: 24px;
+        }
+      }
+    }
+    div {
+      &.img-box {
+        width: fit-content;
+        max-width: 1280px;
+        box-sizing: border-box;
+        img {
+        }
+      }
+    }
+    @media (max-width: 1279px) {
+      width: fit-content;
+      max-width: 100%;
+      margin: 60px auto 0;
+      padding: 0 20px;
+      box-sizing: border-box;
     }
   }
 }

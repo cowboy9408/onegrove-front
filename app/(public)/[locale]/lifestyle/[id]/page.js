@@ -45,10 +45,16 @@ const data = {
     },
 
     brandInfo: {
-      call: "02) 1234-5678",
-      address: "원그로브몰 1층 104~107호",
+      call: "02-6106-0070",
+      address: "원그로브몰 BF1",
       web: "https://dlifestyle.co.kr/",
-      sns: [{ name: "instagram", link: "https://dlifestyle.co.kr/" }],
+      sns: [
+        {
+          name: "instagram",
+          link: "https://www.instagram.com/dlifestyle_kitchen/",
+        },
+        { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
+      ],
     },
   },
   2: {
@@ -88,7 +94,10 @@ const data = {
       address: "원그로브 B1F",
       web: "https://www.burgerking.co.kr",
       sns: [
-        { name: "instagram", link: "https://dlifestyle.co.kr/" },
+        {
+          name: "instagram",
+          link: "https://www.instagram.com/burgerkingkorea",
+        },
         {
           name: "facebook",
           link: "https://www.facebook.com/burgerkingkorea",
@@ -192,14 +201,17 @@ const data = {
       address: "원그로브 B1F",
       web: "https://www.oliveyoung.co.kr/",
       sns: [
-        { name: "instagram", link: "https://www.instagram.com/oliveyoung_official?igsh=MXd6aDE4bzFtb3AzcA==" },
+        {
+          name: "instagram",
+          link: "https://www.instagram.com/oliveyoung_official/",
+        },
         {
           name: "facebook",
           link: "https://www.facebook.com/OLIVEYOUNG",
         },
         {
           name: "youtube",
-          link: "hhttps://www.youtube.com/user/cjoliveyoung",
+          link: "https://www.youtube.com/user/cjoliveyoung",
         },
       ],
     },
@@ -239,13 +251,12 @@ const data = {
     brandInfo: {
       call: "02-2226-0970",
       address: "원그로브 B1F",
-      web: " https://www.worldplaytime.com/KO/index.phpa",
+      web: " https://www.worldplaytime.com/KO/index.php",
       sns: [
         {
           name: "instagram",
           link: "https://www.instagram.com/playtime_j_official/",
         },
-        ,
         {
           name: "youtube",
           link: "https://www.youtube.com/channel/UCgG5m3mTQBwUje8dKTJdLLg",
@@ -412,7 +423,7 @@ const data = {
         alt: "lifestyle",
         title: "버거킹, 오픈 기념 쿠폰을 드려요",
         desc: "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다.",
-        url: "/whatson/2",
+        url: "/whatson/1",
       },
       {
         id: 3,

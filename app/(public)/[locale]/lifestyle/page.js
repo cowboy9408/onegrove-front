@@ -90,7 +90,7 @@ const lifeStyleData = {
         alt: "lifestyle",
         title: "버거킹, 오픈 기념 쿠폰을 드려요",
         desc: "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다.",
-        url: "/whatson/2",
+        url: "/whatson/1",
       },
 
       {
@@ -100,7 +100,7 @@ const lifeStyleData = {
         alt: "lifestyle",
         title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
         desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
-        url: "/whatson/6",
+        url: "/whatson/3",
       },
     ],
   },
@@ -142,14 +142,20 @@ export default function LifeStylePage() {
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
-      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-20 box-border">
+      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-20 box-border overflow-hidden">
         <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
           {lifeStyleData.listTitle}
         </h3>
         <p className="text-themeGrey text-center xl:text-[28px]">
           {lifeStyleData.listSubTitle}
         </p>
-        <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 mt-[18px] xl:gap-5 xl:mt-[32px]">
+        <div
+          className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none "
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
+        >
           {lifeStyleData?.flag?.map((item, index) => (
             <div
               className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}
@@ -163,7 +169,7 @@ export default function LifeStylePage() {
           <ListCol4 data={lifeStyleData.list} path={basePath} />
         </div>
       </div>
-      <div className="mt-[78px] xl:mt-[180px] px-[20px]">
+      <div className="mt-[78px] xl:mt-[180px]">
         <BottomList
           data={lifeStyleData.banner}
           title={lifeStyleData.listTitle}

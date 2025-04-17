@@ -1,19 +1,19 @@
 "use client";
 
-import { useids, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Grid, Navigation, Scrollbar, Autoplay } from 'swiper/modules';
-import SwiperCore from 'swiper';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Grid, Navigation, Scrollbar, Autoplay } from "swiper/modules";
+import SwiperCore from "swiper";
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/grid';
-import 'swiper/css/pagination';
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/grid";
+import "swiper/css/pagination";
 import "../../style.scss";
 
 const data = {
@@ -23,18 +23,108 @@ const data = {
     date: "2025. 04. 21",
     image1: {
       src: "/images/whatson/detail/kyobo/img_kyobo1.png",
-      caption: "사람과 책이 만드는 특별한 숲, 교보문고가 원그로브에 옵니다. (이미지 제공: 교보문고)",
+      caption:
+        "사람과 책이 만드는 특별한 숲, 교보문고가 원그로브에 옵니다. (이미지 제공: 교보문고)",
     },
     image2: {
       src1: "/images/whatson/detail/kyobo/img_kyobo21.png",
       caption1: "BOOKSCAPE: 책과 사람이 만드는 풍경 (이미지 제공: 교보문고)",
       src2: "/images/whatson/detail/kyobo/img_kyobo22.png",
-      caption2: "원그로브, 사람과 책이 만드는 특별한 숲 (이미지 제공: 교보문고)",
+      caption2:
+        "원그로브, 사람과 책이 만드는 특별한 숲 (이미지 제공: 교보문고)",
     },
     slideData: [
-      { src: "/images/whatson/detail/kyobo/img_slide1_1.png", alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경", caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경" },
-      { src: "/images/whatson/detail/kyobo/img_slide1_2.png", alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경", caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경" },
-      { src: "/images/whatson/detail/kyobo/img_slide1_3.png", alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경", caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경" },
+      {
+        src: "/images/whatson/detail/kyobo/img_slide1_1.png",
+        alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+        caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+      },
+      {
+        src: "/images/whatson/detail/kyobo/img_slide1_2.png",
+        alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+        caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+      },
+      {
+        src: "/images/whatson/detail/kyobo/img_slide1_3.png",
+        alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+        caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+      },
+    ],
+    editor: (
+      <>
+        <h3 class="text-themeGrey">“사람은 책을 만들고, 책은 사람을 만든다”</h3>
+        <br />
+        <p>
+          컬러TV가 처음 등장하고, 세계 최초 우주 왕복선 콜럼비아호가 발사되는 등
+          사회 경제적으로 급성장하던 1980년대 초반, 교보문고는 ‘사람은 책을
+          만들고 책은 사람을 만든다’는 신용호 창립자의 철학을 바탕으로 광화문에
+          단일층 최대 규모로 첫 서점을 열었습니다.
+        </p>
+        <br />
+        <p>교보문고의 창립 이념은 크게 3가지입니다.</p>
+        <br />
+        <p>
+          1. 국민교육 진흥의 실천적 구현
+          <br />
+          2. 독서인구 저변 확대를 통한 국민정신문화 향상
+          <br />
+          3. 사회교육적 기능을 살린 문화공간 창출
+        </p>
+        <br />
+        <p>
+          단어 하나하나가 묵직하게 들릴 수 있지만, 1981년 광화문점을 개점한 이래
+          40여 년 동안 교보문고가 걸어온 발자취를 보면 이를 잘 구현하는 걸로
+          보입니다. 책 읽는 행위 자체를 새로운 트렌드로 해석한 ‘텍스트힙’이 요즘
+          화두가 되는가 하면, 교보문고에서 전개하는 캠페인을 중심으로 책의
+          사회적 가치가 재조명되고 있기도 하니까요.
+        </p>
+      </>
+    ),
+    logoImage: "/images/whatson/detail/kyobo/img_pattern.png",
+    brandBanner: {
+      banner: {
+        img: "/images/whatson/detail/kyobo/brandBanner.png",
+        moImg: "/images/whatson/detail/02/mo.png",
+        title: "Enhancing Your Work and Life in One Grove",
+        desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
+        url: "/lifestyle/1",
+        button: "Plan your visit",
+      },
+    },
+  },
+
+  magoc: {
+    tag: "원그로브 인사이드",
+    title: "교보문고가 6년 만에 새 서점을 엽니다",
+    date: "2025. 04. 21",
+    image1: {
+      src: "/images/whatson/detail/kyobo/img_kyobo1.png",
+      caption:
+        "사람과 책이 만드는 특별한 숲, 교보문고가 원그로브에 옵니다. (이미지 제공: 교보문고)",
+    },
+    image2: {
+      src1: "/images/whatson/detail/kyobo/img_kyobo21.png",
+      caption1: "BOOKSCAPE: 책과 사람이 만드는 풍경 (이미지 제공: 교보문고)",
+      src2: "/images/whatson/detail/kyobo/img_kyobo22.png",
+      caption2:
+        "원그로브, 사람과 책이 만드는 특별한 숲 (이미지 제공: 교보문고)",
+    },
+    slideData: [
+      {
+        src: "/images/whatson/detail/kyobo/img_slide1_1.png",
+        alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+        caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+      },
+      {
+        src: "/images/whatson/detail/kyobo/img_slide1_2.png",
+        alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+        caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+      },
+      {
+        src: "/images/whatson/detail/kyobo/img_slide1_3.png",
+        alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+        caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
+      },
     ],
     editor: `<h3 class="">“사람은 책을 만들고, 책은 사람을 만든다”</h3><br />
 <p>컬러TV가 처음 등장하고, 세계 최초 우주 왕복선 콜럼비아호가 발사되는 등 사회 경제적으로 급성장하던 1980년대 초반, 교보문고는 ‘사람은 책을 만들고 책은 사람을 만든다’는 신용호 창립자의 철학을 바탕으로 광화문에 단일층 최대 규모로 첫 서점을 열었습니다.</p><br />
@@ -57,7 +147,7 @@ const data = {
   },
 };
 
-const listData ={
+const listData = {
   title: "Walk, shop, eat and drink in One Grove",
   list: [
     {
@@ -88,7 +178,7 @@ const listData ={
       url: "/whatson/4",
     },
   ],
-}
+};
 
 export default function TestDetail() {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
@@ -119,15 +209,22 @@ export default function TestDetail() {
             </p>
           </div>
         </div>
-        
-        <div className="mt-[60px] mx-auto xl:mt-[120px] w-full box-border bg-[url(/images/whatson/detail/kyobo/img_pattern.png)] bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px]"
+
+        <div
+          className="mt-[60px] mx-auto xl:mt-[120px] w-full box-border bg-[url(/images/whatson/detail/kyobo/img_pattern.png)] bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px]"
           style={{
-            backgroundImage : `url(${currentData?.logoImage})`,
-            backgroundSize: "100% 123px"
+            backgroundImage: `url(${currentData?.logoImage})`,
+            backgroundSize: "100% 123px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-auto xl:w-auto xl:h-[124px] overflow:hidden bg-white">
-            <Image src={currentData?.logoImage} alt={"img"} width={1920} height={123} className="block mx-auto max-w-full w-full h-auto xl:w-auto xl:h-[124px] xl:object-cover" />
+            <Image
+              src={currentData?.logoImage}
+              alt={"img"}
+              width={1920}
+              height={123}
+              className="block mx-auto max-w-full w-full h-auto xl:w-auto xl:h-[124px] xl:object-cover"
+            />
           </div>
         </div>
 
@@ -140,7 +237,9 @@ export default function TestDetail() {
             height={1080}
             className="w-fill h-auto block"
           />
-          <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">{currentData?.image1?.caption}</p>
+          <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">
+            {currentData?.image1?.caption}
+          </p>
         </div>
 
         {/* 텍스트 영역 */}
@@ -155,7 +254,7 @@ export default function TestDetail() {
           <Swiper
             loop={true} // 슬라이드 루프
             spaceBetween={8} // 슬라이스 사이 간격
-            slidesPerView={'auto'}
+            slidesPerView={"auto"}
             navigation={true} // prev, next button
             speed={600}
             // autoplay={{
@@ -164,7 +263,7 @@ export default function TestDetail() {
             // }}
             breakpoints={{
               1280: {
-                spaceBetween: 30
+                spaceBetween: 30,
               },
             }}
           >
@@ -179,7 +278,9 @@ export default function TestDetail() {
                     alt={""}
                   />
                 </div>
-                <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">{slide.caption}</p>
+                <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">
+                  {slide.caption}
+                </p>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -195,7 +296,9 @@ export default function TestDetail() {
               height={1080}
               className="w-fill h-auto block"
             />
-            <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">{currentData?.image2?.caption1}</p>
+            <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">
+              {currentData?.image2?.caption1}
+            </p>
           </div>
           <div>
             <Image
@@ -205,26 +308,32 @@ export default function TestDetail() {
               height={1080}
               className="w-fill h-auto block"
             />
-            <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">{currentData?.image2?.caption2}</p>
+            <p className="text-[#666] text-[12px] xl:text-[24px] font-normal mt-[6px] xl:mt-[28px] leading-[150%]">
+              {currentData?.image2?.caption2}
+            </p>
           </div>
         </div>
 
-        <div className="mt-[60px] mx-auto xl:mt-[120px] w-full box-border bg-[url(/images/whatson/detail/kyobo/img_pattern.png)] bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px]"
+        <div
+          className="mt-[60px] mx-auto xl:mt-[120px] w-full box-border bg-[url(/images/whatson/detail/kyobo/img_pattern.png)] bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px]"
           style={{
-            backgroundImage : `url(${currentData?.logoImage})`,
-            backgroundSize: "100% 123px"
+            backgroundImage: `url(${currentData?.logoImage})`,
+            backgroundSize: "100% 123px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-auto xl:w-auto xl:h-[124px] overflow:hidden bg-white">
-            <Image src={currentData?.logoImage} alt={"img"} width={1920} height={123} className="block mx-auto max-w-full w-full h-auto xl:w-auto xl:h-[124px] xl:object-cover" />
+            <Image
+              src={currentData?.logoImage}
+              alt={"img"}
+              width={1920}
+              height={123}
+              className="block mx-auto max-w-full w-full h-auto xl:w-auto xl:h-[124px] xl:object-cover"
+            />
           </div>
         </div>
       </div>
       <div className="mt-[120px]">
-        <BottomList
-          data={listData}
-          title={listData?.listTitle}
-        />
+        <BottomList data={listData} title={listData?.listTitle} />
       </div>
       {currentData?.brandBanner?.banner && (
         <div className="relative flex items-center justify-center mt-[60px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[544px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
@@ -240,7 +349,9 @@ export default function TestDetail() {
             href={currentData?.brandBanner.banner.url}
             className="mt-5 button-basic bg-themeLGrey z-10 xl:mt-0"
           >
-            <p className="txt leading-[18px]">{currentData?.brandBanner.banner.button}</p>
+            <p className="txt leading-[18px]">
+              {currentData?.brandBanner.banner.button}
+            </p>
           </Link>
           <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <Image

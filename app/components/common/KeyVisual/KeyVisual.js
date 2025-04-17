@@ -1,26 +1,92 @@
+"use client";
 import Image from "next/image";
+import React, { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
+  const container = useRef();
+  const textbox = useRef();
+  const textbox2 = useRef();
+  const textbox2in = useRef();
+  const imageBox = useRef();
+
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const timeline = gsap.timeline({
+        ease: "none",
+        scrollTrigger: {
+          trigger: container.current,
+          start: "top top",
+          end: () => `+=${container.current.scrollHeight / 2}`,
+          pin: true,
+          scrub: 0.3,
+          // markers: true,
+          pinType: "fixed",
+          // stagger: {
+          //   each: 0.02,
+          //   from: 'random'
+          // },
+          // pinSpacing: true,
+          // snap: {
+          //   duration: 0.3,
+          //   ease: "power1.out",
+          // },
+          // anticipatePin: 1,
+        },
+      });
+
+      const boxes = gsap.utils.toArray('.textboxes span');
+      
+      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 13.5, ease: 'power3.out'})
+
+      timeline
+        .from(textbox.current, { opacity: 1, y: 0, ease: 'power3.inOut'})
+        .from(textbox2.current, { opacity: 1, y: 0 })
+        // .to(mainbox.current, { marginTop: (window.innerHeight / 4) , duration: 5.0, ease: 'power1.in'})
+        .to(
+          textbox.current,
+          { y: '-160%', autoAlpha: 0, duration: 3.8, 
+            // stagger: {
+            //   each: 0.7,
+            //   from: 'random'
+            // },
+            delay: 0
+          },
+          "<"
+        )
+        .to(textbox2.current, { y: '-600%', duration: 3.9, autoAlpha: 0, delay: 0.2 }, "<")
+    });
+    return () => ctx.revert();
+  }, []);
+
+
+
   return (
-    <div className="key-visual">
-      <div className="text-area">
-        <h1 className="text-[32px] xl:text-[56px] opacity-70 font-chap ">
-          {data?.img?.title}
-        </h1>
-        <h2 className="text-[14px] xl:text-[22px] xl:mt-2.5">
-          {data?.img?.subtitle}
-        </h2>
-        {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}
-        {/*  {data?.img?.MoSubtitle}*/}
-        {/*</h2>*/}
+    <div className="relative h-svh overflow-hidden z-[-1]">
+      <div className="key-visual" ref={container}>
+        <div className="text-area">
+          <h1 className="text-[32px] xl:text-[56px] opacity-70 font-chap textboxes" ref={textbox}>
+            <span>{data?.img?.title}</span>
+          </h1>
+          <h2 className="text-[14px] xl:text-[22px] xl:mt-2.5" ref={textbox2}>
+            <div ref={textbox2in}>{data?.img?.subtitle}</div>
+          </h2>
+          {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}
+          {/*  {data?.img?.MoSubtitle}*/}
+          {/*</h2>*/}
+        </div>
+        <Image
+          src={data?.img?.src}
+          alt={data?.img?.alt || ""}
+          width={1920}
+          height={958}
+          ref={imageBox}
+        />
       </div>
-      <Image
-        src={data?.img?.src}
-        alt={data?.img?.alt || ""}
-        width={1920}
-        height={958}
-      />
     </div>
   );
 }

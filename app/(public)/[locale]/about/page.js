@@ -162,14 +162,14 @@ export default async function aboutPage({ params }) {
   return (
     <div className="mx-auto">
       <KeyVisual data={aboutData} />
-      <div>
+      <div className="bg-white">
         <Tab tabData={tabData}></Tab>
-      </div>
-      {/* <div className="mt-[78px] xl:mt-[180px] px-[20px]">
-        <BottomList data={aboutData.banner} title={aboutData.listTitle} />
-      </div> */}
-      <div className="mt-[60px] xl:mt-[180px]">
-        <LineBanner data={aboutData.lineBanner} />
+        {/* <div className="mt-[78px] xl:mt-[180px] px-[20px]">
+          <BottomList data={aboutData.banner} title={aboutData.listTitle} />
+        </div> */}
+        <div className="mt-[60px] xl:mt-[180px]">
+          <LineBanner data={aboutData.lineBanner} />
+        </div>
       </div>
     </div>
   );

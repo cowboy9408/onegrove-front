@@ -15,7 +15,7 @@ export default function Header() {
   const [isMobile, setIsMobile] = useState(true);
   const [isActive, setIsActive] = useState(false);
   const [isScrollUp, setIsScrollUp] = useState(false);
-  const [isCurrentPage, setIsCurrentPage] = useState(false);
+  const [isCurrentDetail, setIsCurrentDetail] = useState(false);
   const [currentPage, setCurrentPage] = useState('');
   const pathname = usePathname();
   const router = useRouter();
@@ -74,9 +74,9 @@ export default function Header() {
   useEffect(() => {
     // console.log(pathname);
     if( pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
-      setIsCurrentPage(true);
+      setIsCurrentDetail(true);
     } else {
-      setIsCurrentPage(false);
+      setIsCurrentDetail(false);
     }
 
     if(pathname?.includes("whatson")) {
@@ -96,9 +96,9 @@ export default function Header() {
     <header
       className={`
         header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-white before::z-[-1]
-        transition-top ease-in-out before:transition-top before:duration-300 before:ease-in-out before:delay-0 z-50
+        transition-top ease-in-out before:transition-opacity before:duration-300 before:ease-in-out before:delay-0 z-50
         ${isScrollUp ? "xl:top-[-121px]" : "xl:top-0"}
-        ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage) ? "border-b border-b-themeGrayCC before:top-0 duration-200 delay-300" : "before:top-[-100%] delay-0 duration-0"}
+        ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail) ? "border-b border-b-themeGrayCC before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
       `}
     >
       <nav className="relative flex justify-between mx-[20px] h-[50px] xl:mx-[100px] xl:h-[120px] z-1">
@@ -109,7 +109,7 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
-                  isCurrentPage
+                  isCurrentDetail
                     ? "/images/logo_black.svg"
                     : "/images/logo_white.svg"
                 }
@@ -128,10 +128,10 @@ export default function Header() {
                 className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "whatson" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "whatson" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
+                  ${ (currentPage === "whatson" && lastScrollTop >= 5) || (currentPage === "whatson" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${ currentPage === "whatson" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/whatson"
                 onClick={() => setIsActive(false)}
               >
@@ -143,10 +143,10 @@ export default function Header() {
                 className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "lifestyle" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "lifestyle" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
+                  ${ (currentPage === "lifestyle" && lastScrollTop >= 5) || (currentPage === "lifestyle" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${ currentPage === "lifestyle" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/lifestyle"
                 onClick={() => setIsActive(false)}
               >
@@ -154,14 +154,14 @@ export default function Header() {
               </Link>
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
-              <Link
+            <Link
                 className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "work" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "work" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
+                  ${ (currentPage === "work" && lastScrollTop >= 5) || (currentPage === "work" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${ currentPage === "work" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/work"
                 onClick={() => setIsActive(false)}
               >
@@ -169,14 +169,14 @@ export default function Header() {
               </Link>
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
-              <Link
+            <Link
                 className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentPage ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "about" && lastScrollTop >= 5 ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "about" && lastScrollTop < 5 ? "xl:before:w-full before:bg-white" : ""}`}
+                  ${ (currentPage === "about" && lastScrollTop >= 5) || (currentPage === "about" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${ currentPage === "about" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/about"
                 onClick={() => setIsActive(false)}
               >
@@ -235,7 +235,7 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
-                  isCurrentPage
+                  isCurrentDetail
                     ? "/images/icon/icon_place_black.svg"
                     : "/images/icon/icon_place_white.svg"
                 }
@@ -258,7 +258,7 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
-                  isCurrentPage
+                  isCurrentDetail
                     ? "/images/icon/icon_menu_black.svg"
                     : "/images/icon/icon_menu.svg"
                 }

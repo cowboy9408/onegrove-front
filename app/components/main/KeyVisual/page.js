@@ -46,11 +46,11 @@ export default function KeyVisual({ data }) {
 
       const boxes = gsap.utils.toArray('.textboxes li img');
       
-      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 11.5, ease: 'power3.out'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, duration: 1.3, delay: 0.3, ease: 'power1.inOut'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.7, ease: 'power1.inOut'});
-      gsap.to(textbox2in.current, { opacity: 0.8, scale: 1, duration: 1.3, delay: 0.7, ease: 'power1.inOut'})
-      gsap.to(textbox2in.current, { opacity: 0.8, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.9, ease: 'power1.inOut'});
+      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 13.5, ease: 'power3.out'})
+      // gsap.to(textbox.current, { opacity: 1, scale: 1, duration: 1.3, delay: 0.3, ease: 'power1.inOut'})
+      // gsap.to(textbox.current, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.7, ease: 'power1.inOut'});
+      // gsap.to(textbox2in.current, { opacity: 0.8, scale: 1, duration: 1.3, delay: 0.7, ease: 'power1.inOut'})
+      // gsap.to(textbox2in.current, { opacity: 0.8, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.9, ease: 'power1.inOut'});
 
       timeline
         .from(boxes, { opacity: 1, y: 0, ease: 'power3.inOut'})
@@ -58,23 +58,23 @@ export default function KeyVisual({ data }) {
         // .to(mainbox.current, { marginTop: (window.innerHeight / 4) , duration: 5.0, ease: 'power1.in'})
         .to(
           boxes,
-          { scale: 1.22, autoAlpha: 0, duration: 4.5, 
+          { y: '-100%', autoAlpha: 0, duration: 5.9, 
             stagger: {
-              each: 0.12,
+              each: 0.7,
               from: 'random'
             },
-            delay: 0
+            delay: 0.3
           },
           "<"
         )
         .to(
           textbox2.current,
-          { duration: 2.8, y: '-100%', delay: 3.5 },
+          { y: '-150%', duration: 6.5, delay: 7.5 },
           "<"
         )
         .to(
           textbox2.current,
-          { scale: 1, autoAlpha: 0, duration: 5.5 },
+          { scale: 1, autoAlpha: 0, duration: 5.8, delay: 4.1 },
           "<"
         );
     });
@@ -82,10 +82,10 @@ export default function KeyVisual({ data }) {
   }, []);
 
   return (
-    <div ref={container} className="relative h-screen overflow-hidden z-[-1]">
+    <div ref={container} className="relative h-svh overflow-hidden z-[-1]">
       <div className="main-visual" ref={mainbox}>
         <h1>
-          <ul className="flex flex-row items-center textboxes scale-150 opacity-0 blur-xl" ref={textbox}>
+          <ul className="flex flex-row items-center textboxes" ref={textbox}>
             <li className="box mr-[7px] xl:mr-[12px]">
               <Image
                 src={"/images/main/img_visual_logo1.svg"}
@@ -162,7 +162,7 @@ export default function KeyVisual({ data }) {
           </ul>
         </h1>
         <h2 className="mt-[20px] xl:mt-[27px]" ref={textbox2}>
-          <div className="text-body4 xl:text-body3 font-medium scale-150 opacity-0 blur-xl" ref={textbox2in}>{data?.keyvisual?.subtitle}</div>
+          <div className="text-body4 xl:text-body3 font-medium" ref={textbox2in}>{data?.keyvisual?.subtitle}</div>
         </h2>
         <Image
           src={data?.keyvisual?.src}

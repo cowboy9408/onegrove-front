@@ -150,7 +150,7 @@ export default function KeyVisual({ data }) {
           </ul>
         </h1>
         <h2 className="mt-[20px] xl:mt-[27px]" ref={textbox2}>
-          <div className="text-body4 xl:text-body3 font-medium" ref={textbox2in}>{data?.keyvisual?.subtitle}</div>
+          <div className="text-body4 xl:text-[1.375rem] font-medium opacity-60" ref={textbox2in}>{data?.keyvisual?.subtitle}</div>
         </h2>
         <Image
           src={data?.keyvisual?.src}

@@ -130,20 +130,22 @@ export default async function workPage({ params }) {
   return (
     <div className="mx-auto">
       <KeyVisual data={workData} />
-      <div className="w-full mx-auto xl:max-w-[1760px] box-border">
-        <InOnegrove data={workData} />
-      </div>
-      <div>
-        <FullImage data={workData.leasing} />
-      </div>
-      <div>
-        <FullImage data={workData.outdoor} />
-      </div>
-      <div className="mt-[78px] xl:mt-[180px] px-[20px]">
-        <BottomList data={workData.banner} title={workData.listTitle} />
-      </div>
-      <div className="mt-[60px] xl:mt-[180px]">
-        <LineBanner data={workData.lineBanner} />
+      <div className="bg-white">
+        <div className="w-full mx-auto xl:max-w-[1760px] box-border">
+          <InOnegrove data={workData} />
+        </div>
+        <div>
+          <FullImage data={workData.leasing} />
+        </div>
+        <div>
+          <FullImage data={workData.outdoor} />
+        </div>
+        <div className="mt-[78px] xl:mt-[180px] px-[20px]">
+          <BottomList data={workData.banner} title={workData.listTitle} />
+        </div>
+        <div className="mt-[60px] xl:mt-[180px]">
+          <LineBanner data={workData.lineBanner} />
+        </div>
       </div>
     </div>
   );

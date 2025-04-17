@@ -23,64 +23,6 @@ export default function InOnegrove({ data }) {
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();
-  const imageBox = useRef();
-
-  useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        ease: "none",
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: () => `+=${container.current.scrollHeight / 2}`,
-          // pin: true,
-          scrub: 0.1,
-          // markers: true,
-          // pinType: "fixed",
-          // stagger: {
-          //   each: 0.02,
-          //   from: 'random'
-          // },
-          // pinSpacing: true,
-          // snap: {
-          //   duration: 0.3,
-          //   ease: "power1.out",
-          // },
-          // anticipatePin: 1,
-        },
-      });
-
-      const boxes = gsap.utils.toArray('.textboxes li img');
-      
-      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 11.5, ease: 'power3.out'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, duration: 1.3, delay: 0.3, ease: 'power1.inOut'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.7, ease: 'power1.inOut'});
-      timeline
-        .from(boxes, { opacity: 1, y: 0, duration: 0.3, 
-          ease: 'power3.inOut'})
-        .from(textbox2.current, { opacity: 1, y: 0 }, "<")
-        .to(
-          boxes,
-          { scale: 1.30, autoAlpha: 0, duration: 0.7, 
-            stagger: {
-              each: 0.07,
-              from: 'random'
-            }, delay: 0 },
-        )
-        .to(
-          textbox2.current,
-          { duration: 0.6, y: '-100%',delay: 0.6 },
-          "<"
-        )
-        .to(
-          textbox2.current,
-          { scale: 1, autoAlpha: 0, duration: 0.5 }
-        );
-    });
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div ref={container}>

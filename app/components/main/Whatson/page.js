@@ -2,21 +2,26 @@
 
 import Image from "next/image";
 import React, { useLayoutEffect, useEffect, useRef, useState } from "react";
-import { Link } from "@/i18n/routing"
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Grid, Navigation, Scrollbar, Autoplay, EffectCreative } from 'swiper/modules';
+import { Link } from "@/i18n/routing";
+import { Swiper, SwiperSlide } from "swiper/react";
+import {
+  Grid,
+  Navigation,
+  Scrollbar,
+  Autoplay,
+  EffectCreative,
+} from "swiper/modules";
 
-import SwiperCore from 'swiper';
+import SwiperCore from "swiper";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/grid';
-import 'swiper/css/pagination';
-import "swiper/css/effect-creative"
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/grid";
+import "swiper/css/pagination";
+import "swiper/css/effect-creative";
 import "./style.scss";
-
 
 // gsap.registerPlugin(ScrollTrigger);
 
@@ -57,32 +62,44 @@ export default function WhatsOn({ data }) {
         },
       });
 
-      const boxes = gsap.utils.toArray('.textboxes li img');
-      
-      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 11.5, ease: 'power3.out'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, duration: 1.3, delay: 0.3, ease: 'power1.inOut'})
-      gsap.to(textbox.current, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.0, delay: 0.7, ease: 'power1.inOut'});
+      const boxes = gsap.utils.toArray(".textboxes li img");
+
+      gsap.to(imageBox.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 11.5,
+        ease: "power3.out",
+      });
+      gsap.to(textbox.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 1.3,
+        delay: 0.3,
+        ease: "power1.inOut",
+      });
+      gsap.to(textbox.current, {
+        opacity: 1,
+        scale: 1,
+        filter: "blur(0px)",
+        duration: 1.0,
+        delay: 0.7,
+        ease: "power1.inOut",
+      });
       timeline
-        .from(boxes, { opacity: 1, y: 0, duration: 0.3, 
-          ease: 'power3.inOut'})
+        .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
         .from(textbox2.current, { opacity: 1, y: 0 }, "<")
-        .to(
-          boxes,
-          { scale: 1.30, autoAlpha: 0, duration: 0.7, 
-            stagger: {
-              each: 0.07,
-              from: 'random'
-            }, delay: 0 },
-        )
-        .to(
-          textbox2.current,
-          { duration: 0.6, y: '-100%',delay: 0.6 },
-          "<"
-        )
-        .to(
-          textbox2.current,
-          { scale: 1, autoAlpha: 0, duration: 0.5 }
-        );
+        .to(boxes, {
+          scale: 1.3,
+          autoAlpha: 0,
+          duration: 0.7,
+          stagger: {
+            each: 0.07,
+            from: "random",
+          },
+          delay: 0,
+        })
+        .to(textbox2.current, { duration: 0.6, y: "-100%", delay: 0.6 }, "<")
+        .to(textbox2.current, { scale: 1, autoAlpha: 0, duration: 0.5 });
     });
     return () => ctx.revert();
   }, []);
@@ -91,11 +108,24 @@ export default function WhatsOn({ data }) {
   return (
     <div ref={container}>
       <div className="whatson relative pt-[80px] px-[20px] xl:pt-[160px] xl:px-[100px] mx-auto max-w-[1920px]">
-        <h2 className="text-[36px] xl:text-[72px] font-chap font-normal" ref={textbox}>{data?.whatson?.title}</h2>
-        <h3 className="text-[14px] xl:text-[28px] font-medium xl:font-semibold mt-[12px] text-themeGrey whitespace-pre-line" ref={textbox2}>{data?.whatson?.subtitle}</h3>
+        <h2
+          className="text-[36px] xl:text-[72px] font-chap font-normal"
+          ref={textbox}
+        >
+          {data?.whatson?.title}
+        </h2>
+        <h3
+          className="text-[14px] xl:text-[28px] font-medium xl:font-semibold mt-[12px] text-themeGrey whitespace-pre-line"
+          ref={textbox2}
+        >
+          {data?.whatson?.subtitle}
+        </h3>
         <div className="flex justify-between flex-col xl:flex-row mt-[24px] xl:mt-[40px] gap-[24px] xl:gap-[40px]">
           <div className="xl:w-[60%] xl:pt-[20px]">
-            <Link href={"/"} className="block overflow-hidden w-full h-full group">
+            <Link
+              href={"/"}
+              className="block overflow-hidden w-full h-full group"
+            >
               <Image
                 src={data?.whatson?.src}
                 alt={data?.whatson?.alt || ""}
@@ -109,14 +139,14 @@ export default function WhatsOn({ data }) {
             <div className="relative swiper-container h-full">
               <Swiper
                 // loop={true} // 슬라이드 루프
-                effect={'creative'}
+                effect={"creative"}
                 spaceBetween={0} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
                   rows: 2,
                   // fill: "row"
                 }}
-                navigation={false} // prev, next button
+                navigation={true} // prev, next button
                 // navigation={{
                 //   prevEl: "button1",
                 //   nextEl: "button2",
@@ -127,25 +157,26 @@ export default function WhatsOn({ data }) {
                 }}
                 onSlideChange={(e) => setActiveIndex(e.activeIndex)}
                 onSwiper={(swiper) => console.log(swiper)}
-                
                 modules={[Grid, EffectCreative]}
                 creativeEffect={{
-                  "prev": {
-                    "origin": "left center",
-                    "translate": [0, 0, -1],
-                    "opacity": 0
+                  prev: {
+                    origin: "left center",
+                    translate: [0, 0, -1],
+                    opacity: 0,
                   },
-                  "next": {
-                    "origin": "left center",
-                    "translate": [0, 0, 0],
-                    "opacity": 0
-                  }
+                  next: {
+                    origin: "left center",
+                    translate: [0, 0, 0],
+                    opacity: 0,
+                  },
                 }}
               >
                 {data?.whatson?.slideData.map((slide, index) => (
-                  <SwiperSlide key={slide.id} className={`bg-white ${activeIndex === parseInt(index/2) ? '' : ''}`}>
-
-                    {slide.link !== '' ? (
+                  <SwiperSlide
+                    key={slide.id}
+                    className={`bg-white ${activeIndex === parseInt(index / 2) ? "" : ""}`}
+                  >
+                    {slide.link !== "" ? (
                       <Link href={slide.link}>
                         <div className="imagebox overflow-hidden">
                           <Image
@@ -156,9 +187,15 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
-                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">{slide.title}</div>
-                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
+                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">
+                          {slide.tag}
+                        </div>
+                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">
+                          {slide.title}
+                        </div>
+                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">
+                          {slide.text}
+                        </div>
                       </Link>
                     ) : (
                       <div>
@@ -171,9 +208,15 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">{slide.tag}</div>
-                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">{slide.title}</div>
-                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">{slide.text}</div>
+                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">
+                          {slide.tag}
+                        </div>
+                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">
+                          {slide.title}
+                        </div>
+                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">
+                          {slide.text}
+                        </div>
                       </div>
                     )}
                   </SwiperSlide>

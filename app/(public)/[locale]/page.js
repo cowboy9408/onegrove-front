@@ -128,7 +128,7 @@ export default function MainPage({ params }) {
   };
 
   return (
-    <div className="mx-auto xl:min-w-[1280px] xl:px-0 ">
+    <div className="relative mx-auto xl:min-w-[1280px] xl:px-0 ">
       <KeyVisual data={mainData} />
       <div className="bg-white">
         <Whatson data={mainData} />

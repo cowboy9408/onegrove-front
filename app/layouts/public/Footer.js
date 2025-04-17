@@ -18,7 +18,7 @@ export default function Footer() {
     let tempIsVisual = false;
     // 마지막 스크롤 위치 업데이트
     if( pathname === "/" || pathname === "/en" || pathname === "/ko") {
-      if( scrollTop >= window?.innerHeight) {
+      if( scrollTop >= window?.innerHeight / 2) {
         tempIsVisual = true;
       } else {
         tempIsVisual = false;

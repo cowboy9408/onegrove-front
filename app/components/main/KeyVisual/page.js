@@ -24,9 +24,9 @@ export default function KeyVisual({ data }) {
       const timeline = gsap.timeline({
         ease: "none",
         scrollTrigger: {
-          trigger: container.current,
+          trigger: mainbox.current,
           start: "top top",
-          end: () => `+=${container.current.scrollHeight / 2}`,
+          end: () => `+=${mainbox.current.scrollHeight / 2}`,
           pin: true,
           scrub: 0.3,
           // markers: true,

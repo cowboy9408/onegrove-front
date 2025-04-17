@@ -3,7 +3,7 @@ import "./style.scss";
 
 export default function FullImage({ data }) {
   return (
-    <div className="fullimage">
+    <div className="fullimage relative z-[1]">
       <div className="text-area flex flex-col xl:flex-row justify-between content-end items-start xl:items-end">
         <div>
           <h1 className="text-left text-[32px] xl:text-[40px] opacity-70 font-chap ">

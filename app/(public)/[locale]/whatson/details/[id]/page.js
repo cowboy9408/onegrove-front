@@ -501,7 +501,7 @@ const data = {
       banner: {
         color: "white",
         // 추후 이미지 수정
-        img: "/images/whatson/detail/magoc/pc_banner.png",
+        img: "/images/whatson/detail/onegrove/pc_banner.png",
         moImg: "/images/whatson/detail/onegrove/mo_banner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
@@ -619,7 +619,6 @@ export default function TestDetail() {
           </div>
         </div>
         {/*로고 100% 이미지 상단*/}
-        {}
         <div
           className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:mt-[60px] xl:w-full xl:bg-size-[100%_123px] xl:mx-auto `}
           style={{
@@ -973,15 +972,15 @@ export default function TestDetail() {
         <BottomList data={currentData?.list} title={listData?.title} />
       </div>
       {currentData?.brandBanner?.banner && (
-        <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[544px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
+        <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[300px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
           <div className="flex flex-col xl:left-[100px] xl:bottom-[80px] z-10">
             <p
-              className={`font-chap text-body5 font-normal  xl:text-title1 ${currentData?.brandBanner?.banner?.color === "white" ? "text-black" : "text-white"}`}
+              className={`font-chap text-body5 font-normal text-center xl:text-[28px] ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner?.banner.title}
             </p>
             <p
-              className={`whitespace-pre-line xl:mt-2.5 text-[0.75rem] xl:text-[28px] xl:font-medium xl:line-clamp-[1.65] text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-black" : "text-white"}`}
+              className={`whitespace-pre-line  text-[0.75rem] xl:mt-[4px] xl:text-[18px] xl:font-medium xl:line-clamp-[1.65] font-normal  text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner.banner.desc}
             </p>
@@ -999,7 +998,7 @@ export default function TestDetail() {
               src={currentData?.brandBanner?.banner?.img}
               alt={"img"}
               width={1920}
-              height={544}
+              height={300}
               className="w-full h-full object-cover hidden xl:block"
             />{" "}
             <Image

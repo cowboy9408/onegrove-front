@@ -117,7 +117,7 @@ export default async function aboutPage({ params }) {
           badgeColor: "#AA9872",
           title: "마곡나루역에서 원그로브까지 도보 6분",
           subtitle:
-            "9호선 이용 시 여의도역에서 약 20분, 도심공항터미널(삼성역)에서 약 35분 소요",
+            <>9호선 이용 시 여의도역에서 약 20분,<br />도심공항터미널(삼성역)에서 약 35분 소요</>,
         },
         {
           badge: "공항철도",
@@ -153,7 +153,7 @@ export default async function aboutPage({ params }) {
           badgeColor: "#A09673",
           title:
             "원그로브 내 대규모 자전거 스테이션 보유",
-          subtitle: <>자전거 이용객을 위한 전용 보관 장소 마련,<br />개인 시건장치를 이용하여 편리하게 자전거 보관 가능</>,
+          subtitle: <>약 370여 대의 자전거 전용 보관 장소 마련,<br />개인 시건장치를 이용하여 편리하게 자전거 보관 가능</>,
         },
       ],
     },

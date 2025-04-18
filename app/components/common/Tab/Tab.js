@@ -44,7 +44,7 @@ export default function Tab({ tabData }) {
 
   if (!tabData) return;
   return (
-    <section className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[60px] xl:pt-[80px] xl:max-w-[1760px] xl:gap-[28px] box-border" id={"tab-wrap"}>
+    <section className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[60px] xl:pt-[120px] xl:px-[30px] xl:max-w-[1260px] xl:gap-[60px] box-border" id={"tab-wrap"}>
       <div className="tab-menu-area">
 
         <div className="tab-title w-full flex flex-row text-center">
@@ -52,16 +52,16 @@ export default function Tab({ tabData }) {
             <div
               role="button"
               key={id}
-              className={`tab-button w-full h-[34px] leading-[28px] xl:h-[68px] xl:leading-[68px] ${activeTab(tab?.value) ? "border-b-[3px] xl:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
+              className={`tab-button w-full h-[34px] leading-[28px] xl:h-[60px] xl:leading-[60px] ${activeTab(tab?.value) ? "border-b-[3px] xl:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
               onClick={() => onTabClick(tab)}
             >
-              <span className={`tab-txt text-[12px] xl:text-[24px] ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-semibold"}`}>{tab?.title}</span>
+              <span className={`tab-txt text-[12px] xl:text-[16px] ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-medium xl:font-semibold"}`}>{tab?.title}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="tab-content mt-[16px] xl:mt-[120px]">
+      <div className="tab-content mt-[16px] xl:mt-[60px]">
         {tabData?.map((tab, index) => (
           <div
             key={index}
@@ -71,17 +71,17 @@ export default function Tab({ tabData }) {
             <div className="overflow-hidden">
               <Image
                 src={tab?.map}
-                width={716}
-                height={470}
-                className="w-full xl:w-[716px] h-auto"
+                width={600}
+                height={394}
+                className="w-full xl:w-[600px] h-auto"
                 alt={""}
               />
             </div>
-            <div className="overflow-hidden pt-[24px] xl:pt-[80px] xl:pl-[104px] flex flex-col gap-[40px]">
+            <div className="overflow-hidden pt-[24px] xl:pt-[40px] xl:pl-[60px] flex flex-col gap-[32px]">
               {tab?.contents?.map((content, idx) => (
-                <div key={idx} className="flex gap-[8px] xl:gap-[20px]">
+                <div key={idx} className="flex gap-[8px] xl:gap-[12px]">
                   <div
-                    className={`w-[50px] h-[50px] xl:w-[76px] xl:h-[76px] shrink-0 rounded-full flex items-center justify-center text-[12px] xl:text-[16px] font-bold text-white`}
+                    className={`w-[50px] h-[50px] xl:w-[60px] xl:h-[60px] shrink-0 rounded-full flex items-center justify-center text-[12px] xl:text-[14px] font-bold text-white`}
                     style={{backgroundColor: content?.badgeColor}}
                   >
                     { (index === 1 || index === 2) && content?.badge ? (
@@ -90,7 +90,7 @@ export default function Tab({ tabData }) {
                           src={content?.badge}
                           width={36}
                           height={36}
-                          className={` ${index === 2 ? "w-[24px] xl:w-[40px]" : "w-[22px]xl:w-[36px]"}  h-auto`}
+                          className={` ${index === 2 ? "w-[24px] xl:w-[40px]" : "w-[22px] xl:w-[36px]"} h-auto`}
                           alt={""}
                         />
                       </>
@@ -98,8 +98,8 @@ export default function Tab({ tabData }) {
                       <>{content?.badge}</>
                     )}</div>
                   <div className="flex flex-col justify-center">
-                    <div className="font-bold text-[14px] xl:text-[24px] text-[#3C3A34]">{content?.title}</div>
-                    <div className="text-[14px] xl:text-[24px] text-themeGray82">{content?.subtitle}</div>
+                    <div className="font-bold text-[14px] xl:text-[16px] leading-[150%] text-[#3C3A34]">{content?.title}</div>
+                    <div className="text-[14px] xl:text-[16px] leading-[150%] text-themeGray82">{content?.subtitle}</div>
                   </div>
                 </div>
               ))}

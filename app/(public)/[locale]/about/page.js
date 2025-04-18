@@ -90,7 +90,7 @@ export default async function aboutPage({ params }) {
       ],
     },
     lineBanner: {
-      src: "/images/lifestyle/linebanner.png",
+      src: "/images/main/linebanner.png",
       alt: "lifestyle",
       title: "Enhancing Your Work and Life in One Grove",
       desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
@@ -167,7 +167,7 @@ export default async function aboutPage({ params }) {
         {/* <div className="mt-[78px] xl:mt-[180px] px-[20px]">
           <BottomList data={aboutData.banner} title={aboutData.listTitle} />
         </div> */}
-        <div className="mt-[60px] xl:mt-[180px]">
+        <div className="mt-[60px] xl:mt-[120px]">
           <LineBanner data={aboutData.lineBanner} />
         </div>
       </div>

@@ -143,7 +143,7 @@ export default async function workPage({ params }) {
         <div className="mt-[60px] xl:mt-[120px] px-[20px] lg:px-[30px] lg:max-w-[1260px] lg:mx-auto">
           <BottomList data={workData.banner} title={workData.listTitle} />
         </div>
-        <div className="mt-[60px] xl:mt-[180px]">
+        <div className="mt-[60px] xl:mt-[120px]">
           <LineBanner data={workData.lineBanner} />
         </div>
       </div>

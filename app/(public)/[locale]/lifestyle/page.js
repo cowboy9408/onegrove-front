@@ -177,7 +177,7 @@ export default function LifeStylePage() {
             title={lifeStyleData.listTitle}
           />
         </div>
-        <div className="mt-[60px] xl:mt-[180px]">
+        <div className="mt-[60px] xl:mt-[120px]">
           <LineBanner data={lifeStyleData.lineBanner} />
         </div>
       </div>

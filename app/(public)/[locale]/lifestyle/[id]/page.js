@@ -496,7 +496,7 @@ export default function Detail() {
       <div className="mt-[60px] xl:mt-[160px]">
         <BottomList data={data.banner} title={data.listTitle} />
       </div>
-      <div className="mt-[60px] xl:mt-[180px]">
+      <div className="mt-[60px] xl:mt-[120px]">
         <LineBanner data={data.lineBanner} />
       </div>
     </div>

@@ -37,14 +37,14 @@ export default function Tab({ tabData }) {
     const result = `${pathname}${query}`;
     window.history.pushState(null, "", result);
     window.scrollTo({
-      top: contentEle?.getBoundingClientRect().top + window.scrollY - 300,
+      top: contentEle?.getBoundingClientRect().top + window.scrollY - 80,
       behavior: "smooth",
     });
   };
 
   if (!tabData) return;
   return (
-    <section className="tab-wrap mx-auto px-[20px] gap-[32px] mt-[60px] xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] box-border" id={"tab-wrap"}>
+    <section className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[60px] xl:pt-[80px] xl:max-w-[1760px] xl:gap-[28px] box-border" id={"tab-wrap"}>
       <div className="tab-menu-area">
 
         <div className="tab-title w-full flex flex-row text-center">

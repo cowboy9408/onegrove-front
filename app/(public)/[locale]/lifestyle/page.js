@@ -142,41 +142,43 @@ export default function LifeStylePage() {
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
-      <div className="w-full mt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mt-20 box-border overflow-hidden">
-        <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
-          {lifeStyleData.listTitle}
-        </h3>
-        <p className="text-themeGrey text-center xl:text-[28px]">
-          {lifeStyleData.listSubTitle}
-        </p>
-        <div
-          className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none "
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
-        >
-          {lifeStyleData?.flag?.map((item, index) => (
-            <div
-              className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}
-              key={index}
-            >
-              <span className="whitespace-nowrap">{item.name}</span>
-            </div>
-          ))}
+      <div className="bg-white">
+        <div className="w-full pt-[60px] px-[20px] mx-auto xl:max-w-[1760px]  xl:mp-20 box-border overflow-hidden">
+          <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
+            {lifeStyleData.listTitle}
+          </h3>
+          <p className="text-themeGrey text-center xl:text-[28px]">
+            {lifeStyleData.listSubTitle}
+          </p>
+          <div
+            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] xl:gap-5 xl:mt-[32px] scrollbar-none "
+            style={{
+              scrollbarWidth: "none",
+              msOverflowStyle: "none",
+            }}
+          >
+            {lifeStyleData?.flag?.map((item, index) => (
+              <div
+                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[52px] xl:p-[13px_22px] xl:text-[20px]`}
+                key={index}
+              >
+                <span className="whitespace-nowrap">{item.name}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-[40px] mx-auto xl:mt-[80px]">
+            <ListCol4 data={lifeStyleData.list} path={basePath} />
+          </div>
         </div>
-        <div className="mt-[40px] mx-auto xl:mt-[80px]">
-          <ListCol4 data={lifeStyleData.list} path={basePath} />
+        <div className="mt-[78px] xl:mt-[180px]">
+          <BottomList
+            data={lifeStyleData.banner}
+            title={lifeStyleData.listTitle}
+          />
         </div>
-      </div>
-      <div className="mt-[78px] xl:mt-[180px]">
-        <BottomList
-          data={lifeStyleData.banner}
-          title={lifeStyleData.listTitle}
-        />
-      </div>
-      <div className="mt-[60px] xl:mt-[180px]">
-        <LineBanner data={lifeStyleData.lineBanner} />
+        <div className="mt-[60px] xl:mt-[180px]">
+          <LineBanner data={lifeStyleData.lineBanner} />
+        </div>
       </div>
     </div>
   );

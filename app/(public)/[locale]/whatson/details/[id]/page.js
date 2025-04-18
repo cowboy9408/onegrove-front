@@ -157,7 +157,7 @@ const data = {
     moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom.svg",
     brandBanner: {
       banner: {
-        img: "/images/whatson/detail/kyobo/brandBanner.png",
+        img: "/images/whatson/detail/kyobo/brandBanner_.png",
         moImg: "/images/whatson/detail/02/mo.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,

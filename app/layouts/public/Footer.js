@@ -9,29 +9,44 @@ import { useTranslations } from "next-intl";
 
 export default function Footer() {
   const t = useTranslations();
-  const [isVisual, setIsVisual] = useState(false);
+  const [isVisual, setIsVisual] = useState(40);
   const [lastScrollTop, setLastScrollTop] = useState(0);
   const pathname = usePathname();
 
   const headerScrollUpDown = (e) => {
     const scrollTop = window?.scrollY;
     let tempIsVisual = false;
-    // 마지막 스크롤 위치 업데이트
-    if( pathname === "/" || pathname === "/en" || pathname === "/ko") {
-      if( scrollTop >= window?.innerHeight / 2) {
-        tempIsVisual = true;
+
+    const footerEle = document.getElementById("footer");
+
+    if( window.innerWidth < 1280 ) {
+      if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
+        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 20;
       } else {
-        tempIsVisual = false;
+        tempIsVisual = 20;
       }
-    } else if (pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
-      tempIsVisual = true;
     } else {
-      if( scrollTop >= window?.innerHeight / 2) {
-        tempIsVisual = true;
+      if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
+        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 40;
       } else {
-        tempIsVisual = false;
+        tempIsVisual = 40;
       }
     }
+
+    // console.log(tempIsVisual, footerEle?.getBoundingClientRect().top - window.innerHeight)
+
+    // 마지막 스크롤 위치 업데이트
+    // if( pathname === "/" || pathname === "/en" || pathname === "/ko") {
+      
+    // } else if (pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
+    //   tempIsVisual = true;
+    // } else {
+    //   if( scrollTop >= window?.innerHeight / 2) {
+    //     tempIsVisual = true;
+    //   } else {
+    //     tempIsVisual = false;
+    //   }
+    // }
     
     setIsVisual(tempIsVisual);
     setLastScrollTop(scrollTop);
@@ -51,24 +66,21 @@ export default function Footer() {
     });
   };
   return (
-    <footer className="relative xl:mt-0 px-[20px] xl:px-[106px] py-[40px] xl:pt-[94px] xl:pb-[80px] bg-[#E6E2E1]">
-      <div className={`${lastScrollTop < 5 && 'hidden'} fixed right-[20px] bottom-[50%] xl:right-[40px] translate-y-[-1/2] z-40`}>
+    <footer className="relative xl:mt-0 px-[20px] xl:px-[40px] py-[40px] xl:pt-[60px] xl:pb-[60px] bg-[#E6E2E1]" id={"footer"}>
+      <div className={`${ lastScrollTop < 5 && 'hidden'} fixed right-[20px] xl:right-[40px] z-40`}
+        style={{
+          bottom: `${isVisual}px`,
+        }}  
+      >
         <button
           onClick={() => onScrollTop()}
         >
-          <svg width="42" height="30" viewBox="0 0 42 30" fill="none" xmlns="http://www.w3.org/2000/svg"
-            className="w-[18px] xl:w-[44px] h-auto"
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"
+            className="w-[24px] xl:w-[50px] h-auto"
           >
-            <path d="M19.369 1.29824C20.1662 0.174903 21.8338 0.174906 22.631 1.29825L40.7592 26.8425C41.6991 28.1669 40.7521 30 39.1282 30H2.87182C1.24787 30 0.300947 28.1668 1.2408 26.8425L19.369 1.29824Z" fill={`${isVisual ? 'black' : 'white'}`}
-            />
+            <rect width="50" height="50" rx="4" fill="#3C3A34" />
+            <path d="M15 30L25 20L35 30" stroke="#E6E2E1" strokeWidth="3"/>
           </svg>
-          {/* <Image
-            src="/images/icon/icon_buttontop.svg"
-            width={44}
-            height={31}
-            alt={"topbutton"}
-            className="w-[18px] xl:w-[44px] h-auto"
-          /> */}
         </button>
       </div>
       <div className="flex flex-col gap-[20px] xl:gap-[18px]">
@@ -139,9 +151,9 @@ export default function Footer() {
           </ul> */}
         </div>
 
-        <ul className="flex justify-between gap-[20px] xl:gap-[30px] items-start xl:items-center border-t border-t-[#716B65] pt-[20px] xl:pt-[25px] pb-[16px] flex-col xl:flex-row">
+        <ul className="flex justify-between gap-[20px] xl:gap-[30px] items-start xl:items-center border-t border-t-[#716B65] pt-[20px] xl:pt-[25px] flex-col xl:flex-row">
           <li>
-            <ul className="flex gap-[24px]">
+            <ul className="flex gap-[20px] xl:gap-[32px]">
               <li>
                 <span
                   className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
@@ -182,10 +194,10 @@ export default function Footer() {
                 <Link href="https://www.instagram.com/onegrove_official/" target="_blank">
                   <Image
                     src="/images/icon/icon_footer_instagram.svg"
-                    width={40}
-                    height={40}
+                    width={48}
+                    height={48}
                     alt={"instagram"}
-                    className="w-[24px] xl:w-[40px] h-auto"
+                    className="w-[24px] xl:w-[48px] h-auto"
                   />
                 </Link>
               </li>
@@ -194,10 +206,10 @@ export default function Footer() {
                 <Link href="https://www.youtube.com/@onegrove_seoul" target="_blank">
                   <Image
                     src="/images/icon/icon_footer_youtube.svg"
-                    width={40}
-                    height={40}
+                    width={48}
+                    height={48}
                     alt={"youtube"}
-                    className="w-[24px] xl:w-[40px] h-auto"
+                    className="w-[24px] xl:w-[48px] h-auto"
                   />
                 </Link>
               </li>
@@ -205,18 +217,18 @@ export default function Footer() {
             </ul>
           </li>
         </ul>
-        <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row">
+        <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row mt-[-8px] xl:mt-0">
           <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
             <li>
               <span
-                className="text-[#3D3935] font-medium text-[12px] xl:text-[16px] opacity-50"
+                className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
               >
                 {t("footer.utilmenu.terms")}
               </span>
             </li>
             <li className="relative pl-[9px] xl:pl-[41px] xl:before:content-[''] before:block before:absolute before:left-0 before:top-[9px] xl:before:top-[7px] before:w-[1px] before:h-[10px] before:bg-[#3D3935] before:opacity-50">
               <span
-                className="text-[#3D3935] font-medium text-[12px] xl:text-[16px] opacity-50"
+                className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
               >
                 {t("footer.utilmenu.privacy")}
               </span>
@@ -230,7 +242,7 @@ export default function Footer() {
               </Link>
             </li> */}
           </ul>
-          <p className="text-[#3D3935] text-[10px] xl:text-[14px] opacity-50">
+          <p className="text-[#3D3935] text-[10px] xl:text-[12px] opacity-50">
             {t("footer.utilmenu.copyright")}
           </p>
         </div>

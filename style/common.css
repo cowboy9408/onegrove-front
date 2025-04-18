@@ -346,7 +346,7 @@ h3 {
   background-color: var(--themeWhite);
 }
 .button-basic.bg-themeBlack:hover .txt {
-  color: var(--themeBlack);
+  color: var(--themeblack);
 }
 .button-basic.bg-themeWhite .txt {
   color: var(--themeBlack);
@@ -355,6 +355,15 @@ h3 {
   background-color: var(--themeBlack);
 }
 .button-basic.bg-themeWhite:hover .txt {
+  color: var(--themeWhite);
+}
+.button-basic.bg-themeLGrey .txt {
+  color: var(--themeBlack);
+}
+.button-basic.bg-themeLGrey:before {
+  background-color: var(--themeBlack);
+}
+.button-basic.bg-themeLGrey:hover .txt {
   color: var(--themeWhite);
 }
 .button-basic .txt {

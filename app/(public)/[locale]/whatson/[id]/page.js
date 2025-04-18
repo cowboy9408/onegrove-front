@@ -17,8 +17,9 @@ const data = {
       mo: { src: "/images/whatson/detail/01/mo.png", alt: "mo" },
     },
     editor: `<h3 class="">고기를 직접 불에 구워, 가장 맛있는 햄버거</h3>
-<p>불맛 나는 버거킹, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.
 <br/>
+<p>불맛 나는 버거킹, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.
+<br/><br/>
 프리미엄 QSR(Quick Service Restaurant) 브랜드로 자리매김한 버거킹을 원그로브에서 만나보세요.<br/><br/>
 1984년 종로점을 오픈하며 한국에 진출한 이래, 현재 전국에서 515개 매장을 운영 중인 버거킹은 좋은 품질의 제품(Quality), 친절한 서비스(Service), 청결한 매장(Cleanliness)을 약속합니다.<br/>
 <br/>
@@ -258,7 +259,7 @@ export default function Detail() {
 
   return (
     <div className="mt-[110px] xl:mt-[200px] ">
-      <div className="whatson-detail detail-wrap xl:pb-[160px] box-border">
+      <div className="whatson-detail detail-wrap pb-[120px] box-border">
         <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">
             <h1 className=" px-5 text-[32px] font-bold text-center text-black break-words break-keep xl:text-h3">
@@ -269,29 +270,35 @@ export default function Detail() {
             </p>
           </div>
         </div>
-        <div className="mt-[60px] mx-auto xl:mt-[120px] w-fit px-5 box-border">
-          <Image src={currentData?.img} alt={"img"} width={1280} height={715} />
+        <div className="w-full mt-[60px] mx-auto xl:mt-[80px] px-5 box-border xl:w-[1280px] xl:px-[100px]">
+          <Image
+            src={currentData?.img}
+            alt={"img"}
+            width={1080}
+            height={715}
+            className="xl:w-fit w-full"
+          />
         </div>
 
-        <div className="w-full mx-auto mt-[60px] xl:max-w-[1320px] box-border xl:mt-[120px]">
-          <div className="max-w-[calc(100%-80px)] xl:mt-[140px]  xl:max-w-[1120px] mx-auto">
+        <div className="w-full mx-auto mt-[60px] px-10 xl:max-w-[1280px] box-border xl:mt-[80px]">
+          <div className="w-full xl:max-w-[calc(100%-380px)] xl:mt-[80px] mx-auto">
             <Editor data={currentData?.editor} />
           </div>
         </div>
       </div>
-      <div className="mt-[120px]">
+      <div className="">
         <BottomList
           data={currentData?.listData}
           title={currentData?.listData?.listTitle}
         />
       </div>
       {currentData?.brandBanner?.banner && (
-        <div className="relative flex items-start justify-end  mt-[60px]  flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[544px] xl:mt-[140px]  xl:pb-[80px] ">
+        <div className="relative flex items-start justify-end  mt-[60px]  flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[380px] xl:mt-[120px] xl:px-[80px] xl:pb-[60px] ">
           <div className="flex flex-col xl:left-[100px] xl:bottom-[80px]  z-10">
-            <p className="text-[32px] font-bold text-white xl:text-[64px]">
+            <p className="text-[32px] font-bold text-white xl:text-[44px]">
               {currentData?.brandBanner?.banner.title}
             </p>
-            <p className="mt-2 text-white whitespace-pre-line xl:mt-2.5 xl:text-[22px] xl:line-clamp-[1.65] ">
+            <p className="mt-2 text-white whitespace-pre-line text-[12px] xl:text-[16px] leading-[1.5] ">
               {currentData?.brandBanner.banner.desc}
             </p>
           </div>
@@ -299,14 +306,16 @@ export default function Detail() {
             href={currentData?.brandBanner.banner.url}
             className="mt-5 button-basic bg-themeLGrey z-10 xl:mt-0"
           >
-            <p className="txt leading-[18px]">브랜드 자세히 보기</p>
+            <p className="txt leading-[18px] !font-normal">
+              브랜드 자세히 보기
+            </p>
           </Link>
           <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <Image
               src={currentData?.brandBanner?.banner?.img}
               alt={"img"}
               width={1920}
-              height={544}
+              height={380}
               className="w-full h-full object-cover hidden xl:block"
             />
             <Image

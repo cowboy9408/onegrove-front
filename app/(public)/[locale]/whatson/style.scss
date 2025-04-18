@@ -7,15 +7,15 @@
       margin-top: 0;
       top: 0;
       left: auto;
-      right: 64px;
-      width: 48px;
-      height: 48px;
+      right: 46px;
+      width: 34px;
+      height: 34px;
       &::after {
         font-size: 0;
         background-image: url("~@images/main/icon_whatson_next.svg");
         background-size: 100% 100%;
-        width: 48px;
-        height: 48px;
+        width: 34px;
+        height: 34px;
         transform: rotate(180deg);
       }
       &.disabled {
@@ -25,14 +25,15 @@
     .swiper-button-next {
       margin-top: 0;
       top: 0;
-      width: 48px;
-      height: 48px;
+      right: 0;
+      width: 34px;
+      height: 34px;
       &::after {
         font-size: 0;
         background-image: url("~@images/main/icon_whatson_next.svg");
         background-size: 100% 100%;
-        width: 48px;
-        height: 48px;
+        width: 34px;
+        height: 34px;
       }
     }
     @media only screen and (max-width: 1280px) {

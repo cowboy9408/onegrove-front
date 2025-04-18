@@ -261,10 +261,10 @@ export default function Detail() {
       <div className="whatson-detail detail-wrap xl:pb-[160px] box-border">
         <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">
-            <h1 className=" px-5 text-[32px] font-bold text-center text-black break-words break-keep xl:text-h2">
+            <h1 className=" px-5 text-[32px] font-bold text-center text-black break-words break-keep xl:text-h3">
               {currentData?.title}
             </h1>
-            <p className="mt-[6px] text-[12px] text-black font-normal xl:mt-[14px] xl:text-[24px]">
+            <p className="mt-[6px] text-[12px] text-black font-normal xl:mt-2.5 xl:text-[16px]">
               {currentData?.date}
             </p>
           </div>

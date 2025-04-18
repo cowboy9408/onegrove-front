@@ -165,6 +165,26 @@ const data = {
         button: "Plan your visit",
       },
     },
+    list: [
+      {
+        id: 2,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img01.png",
+        alt: "what's on inside",
+        title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
+        date: "2025. 04. 21",
+        url: "/whatson/details/2",
+      },
+      {
+        id: 3,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img03.png",
+        alt: "what's on inside",
+        title: "당신의 가능성이 자라나는 숲, 원그로브",
+        date: "2025. 04. 21",
+        url: "/whatson/details/3",
+      },
+    ],
   },
   2: {
     tag: "원그로브 인사이드",
@@ -316,6 +336,26 @@ const data = {
         button: "Plan your visit",
       },
     },
+    list: [
+      {
+        id: 1,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img02.png",
+        alt: "what's on inside",
+        title: "교보문고가 6년 만에 새 서점을 엽니다",
+        date: "2025. 04. 21",
+        url: "/whatson/details/1",
+      },
+      {
+        id: 3,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img03.png",
+        alt: "what's on inside",
+        title: "당신의 가능성이 자라나는 숲, 원그로브",
+        date: "2025. 04. 21",
+        url: "/whatson/details/3",
+      },
+    ],
   },
   3: {
     tag: "원그로브 인사이드",
@@ -324,7 +364,7 @@ const data = {
     logoImage: "/images/whatson/detail/onegrove/pattern.svg",
     logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom.svg",
     moLogoImage: "/images/whatson/detail/onegrove/mo-pattern.svg",
-    moLogoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom.svg",
+    moLogoImageBottom: "/images/whatson/detail/onegrove/mo-pattern-bottom.svg",
     image1: {
       img: {
         src: "/images/whatson/detail/onegrove/img1.png",
@@ -459,6 +499,7 @@ const data = {
     },
     brandBanner: {
       banner: {
+        color: "white",
         // 추후 이미지 수정
         img: "/images/whatson/detail/magoc/pc_banner.png",
         moImg: "/images/whatson/detail/onegrove/mo_banner.png",
@@ -468,6 +509,26 @@ const data = {
         button: "Plan your visit",
       },
     },
+    list: [
+      {
+        id: 1,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img02.png",
+        alt: "what's on inside",
+        title: "교보문고가 6년 만에 새 서점을 엽니다",
+        date: "2025. 04. 21",
+        url: "/whatson/details/1",
+      },
+      {
+        id: 2,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img01.png",
+        alt: "what's on inside",
+        title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
+        date: "2025. 04. 21",
+        url: "/whatson/details/2",
+      },
+    ],
   },
 };
 
@@ -477,21 +538,22 @@ const listData = {
     {
       id: 1,
       flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img01.png",
+      src: "/images/whatson/detail/magoc/list-img02.png",
       alt: "what's on inside",
-      title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
+      title: "교보문고가 6년 만에 새 서점을 엽니다",
       date: "2025. 04. 21",
       url: "/whatson/details/1",
     },
     {
       id: 2,
       flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img02.png",
+      src: "/images/whatson/detail/magoc/list-img01.png",
       alt: "what's on inside",
-      title: "교보문고가 6년 만에 새 서점을 엽니다",
+      title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
       date: "2025. 04. 21",
       url: "/whatson/details/2",
     },
+
     {
       id: 3,
       flag: "Stories of One Grove",
@@ -524,33 +586,22 @@ export default function TestDetail() {
   }, [id]);
 
   useEffect(() => {
-    // 600px 이하인지 확인
     const mediaQuery = window.matchMedia("(max-width: 1280px)");
 
-    // 현재 상태 설정
     setIsMobile(mediaQuery.matches);
 
-    // 리사이즈 이벤트 핸들러
     const handleResize = () => {
       setIsMobile(mediaQuery.matches);
     };
 
-    // 이벤트 리스너 추가
     mediaQuery.addEventListener("change", handleResize);
 
-    // cleanup
     return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
 
   if (!currentData) {
     return <></>;
   }
-  console.log(
-    "Background image URL:",
-    isMobile
-      ? `/images/whatson/detail/${name}/mo-pattern-bottom.svg`
-      : `/images/whatson/detail/${name}/pattern-bottom.svg`,
-  );
   return (
     <div className="  overflow-hidden mt-[50px] xl:mt-[220px] ">
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
@@ -590,7 +641,7 @@ export default function TestDetail() {
         </div>
 
         {/* 이미지 1개인 경우 캡션 공통*/}
-        <div className="w-fit max-w-[1280px] mt-[60px] mx-auto px-10 box-border xl:mt-[90px]">
+        <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-5 xl:px-10 box-border xl:mt-[90px]">
           <Image
             src={currentData?.image1?.img?.src}
             alt={"img"}
@@ -668,7 +719,7 @@ export default function TestDetail() {
         )}
         {id === "2" && ( // magoc인 경우 이쪽에 위치함
           <>
-            <div className="w-full mx-[20px] mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
+            <div className="w-full mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
               {/* 슬라이드 영역 */}
               <Swiper
                 loop={true} // 슬라이드 루프
@@ -709,7 +760,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] px-5 box-border xl:px-10 xl:mt-[80px] xl:mx-auto">
+            <div className="w-fit max-w-[1280px] mt-[60px] px-5 box-border xl:px-10 xl:mt-[80px] xl:mx-auto">
               <Image
                 src={currentData?.image2?.img?.src}
                 alt={"img"}
@@ -728,7 +779,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor03} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mx-auto px-10 box-border xl:mt-[80px]">
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto px-10 box-border xl:mt-[80px]">
               <Image
                 src={currentData?.image3?.img?.src}
                 alt={"img"}
@@ -747,7 +798,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor04} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mx-auto px-10 box-border xl:mt-[80px]">
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto px-10 box-border xl:mt-[80px]">
               <Image
                 src={currentData?.image4?.img?.src}
                 alt={"img"}
@@ -787,7 +838,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="w-full mx-[20px] mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
+            <div className="w-full mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
               {/* 슬라이드 영역 */}
               <Swiper
                 loop={true} // 슬라이드 루프
@@ -828,7 +879,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor03} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mx-auto px-10 box-border xl:mt-[80px]">
+            <div className="w-full mt-[60px]  max-w-[1280px] mx-auto xl:px-10 box-border xl:mt-[80px] xl:w-fit">
               <Image
                 src={currentData?.image3?.img?.src}
                 alt={"img"}
@@ -847,7 +898,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor04} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mx-auto px-10 box-border xl:mt-[80px]">
+            <div className="w-full  mt-[60px] max-w-[1280px] mx-auto xl:px-10 box-border xl:mt-[80px] xl:w-fit">
               <Image
                 src={currentData?.image4?.img?.src}
                 alt={"img"}
@@ -865,7 +916,7 @@ export default function TestDetail() {
         )}
 
         <div
-          className={`mt-[60px] w-[calc(100% + 40px)]  xl:mt-[80px] w-full box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px] xl:mx-auto`}
+          className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 xl:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px] xl:mx-auto`}
           style={{
             backgroundImage: isMobile
               ? `url(/images/whatson/detail/${name}/mo-pattern-bottom.svg)`
@@ -918,22 +969,26 @@ export default function TestDetail() {
         {/*로고 이미지 하단*/}
       </div>
 
-      <div className="mt-[120px]">
-        <BottomList data={listData} title={listData?.listTitle} />
+      <div className="mt-[100px] xl:mt-[120px]">
+        <BottomList data={currentData?.list} title={listData?.listTitle} />
       </div>
       {currentData?.brandBanner?.banner && (
-        <div className="relative flex items-center justify-center mt-[60px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[544px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
+        <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[544px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
           <div className="flex flex-col xl:left-[100px] xl:bottom-[80px] z-10">
-            <p className="font-chap text-body5 font-normal text-white xl:text-title1">
+            <p
+              className={`font-chap text-body5 font-normal  xl:text-title1 ${currentData?.brandBanner?.banner?.color === "white" ? "text-black" : "text-white"}`}
+            >
               {currentData?.brandBanner?.banner.title}
             </p>
-            <p className="mt-2 text-white whitespace-pre-line xl:mt-2.5 text-[0.75rem] xl:text-[28px] xl:font-medium xl:line-clamp-[1.65] text-center">
+            <p
+              className={`whitespace-pre-line xl:mt-2.5 text-[0.75rem] xl:text-[28px] xl:font-medium xl:line-clamp-[1.65] text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-black" : "text-white"}`}
+            >
               {currentData?.brandBanner.banner.desc}
             </p>
           </div>
           <Link
             href={currentData?.brandBanner.banner.url}
-            className="mt-5 button-basic bg-themeLGrey z-10 xl:mt-0"
+            className={`mt-4 button-basic  z-10 xl:mt-0 ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "themeLGrey"}`}
           >
             <p className="txt leading-[18px]">
               {currentData?.brandBanner.banner.button}

@@ -148,9 +148,9 @@ h3 {
   align-items: center;
   position: relative;
   width: fit-content;
-  min-width: 180px;
-  height: 68px;
-  padding: 18px 28px;
+  min-width: 102px;
+  height: 41px;
+  padding: 10px 16px;
   border-radius: 4px;
   overflow: hidden;
   transition: all ease-in-out 0.1s;
@@ -210,8 +210,9 @@ h3 {
     }
   }
   .txt {
-    font-size: 25px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 41px;
   }
 
   @media (max-width: 1279px) {

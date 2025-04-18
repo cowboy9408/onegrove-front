@@ -116,7 +116,7 @@ export default function MainPage({ params }) {
       semiTitle: "4월 25일, \n" + "교보문고가 원그로브에 문을 엽니다",
       description:
         '"사람은 책을 만들고, 책은 사람을 만든다"\n 서점 너머 정원이 보이는 교보문고로 초대합니다.',
-      url: "/whatson/details/kyobo",
+      url: "/whatson/details/1",
     },
     lineBanner: {
       src: "/images/main/linebanner.png",
@@ -135,7 +135,7 @@ export default function MainPage({ params }) {
         <InOnegrove data={mainData} />
         <Works data={mainData} />
         <BigBanner data={mainData.banner} />
-        <div className="mt-[60px] xl:mt-[180px]">
+        <div className="mt-[60px] xl:mt-[120px]">
           <LineBanner data={mainData.lineBanner} />
         </div>
       </div>

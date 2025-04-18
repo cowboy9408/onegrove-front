@@ -47,13 +47,14 @@
     height: 100%;
     padding: 0 100px;
     .title {
-      font-size: 36px;
-      line-height: 150%;
+      font-size: 28px;
+      line-height: 120%;
       color: var(--white);
     }
     .desc {
-      font-size: 26px;
+      font-size: 18px;
       line-height: 150%;
+      margin-top: 4px;
       color: var(--white);
     }
     .button-basic {
@@ -80,10 +81,12 @@
       align-items: flex-start;
       .title {
         font-size: 16px;
+        line-height: 150%;
       }
       .desc {
-        margin-top: 4px;
+        margin-top: 0;
         font-size: 12px;
+        line-height: 150%;
       }
       .button-basic {
         margin-top: 16px;

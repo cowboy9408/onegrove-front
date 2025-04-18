@@ -97,13 +97,13 @@ export default function Header() {
       className={`
         header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-white before::z-[-1]
         transition-top ease-in-out before:transition-opacity before:duration-300 before:ease-in-out before:delay-0 z-50
-        ${isScrollUp ? "xl:top-[-121px]" : "xl:top-0"}
+        ${isScrollUp ? "xl:top-[-101px]" : "xl:top-0"}
         ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail) ? "border-b border-b-themeGrayCC before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
       `}
     >
-      <nav className="relative flex justify-between mx-[20px] h-[50px] xl:mx-[100px] xl:h-[120px] z-1">
-        <div className="flex items-center gap-[64px]">
-          <div className="flex h-[50px] xl:h-[120px] items-center shrink-0">
+      <nav className="relative flex justify-between mx-[20px] h-[50px] xl:mx-[40px] xl:h-[100px] xl:pt-[23px] z-1">
+        <div className="flex items-center gap-[50px]">
+          <div className="flex h-[50px] xl:h-[77px] items-center shrink-0">
             <Link href="/" onClick={() => setIsActive(false)}>
               <Image
                 src={
@@ -113,19 +113,19 @@ export default function Header() {
                     ? "/images/logo_black.svg"
                     : "/images/logo_white.svg"
                 }
-                width={119}
-                height={60}
+                width={100}
+                height={28}
                 alt={"logo"}
-                className={`w-[85px] xl:w-[119px] h-auto`}
+                className={`w-[85px] xl:w-[100px] h-auto`}
               />
             </Link>
           </div>
           <ul
             className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[51px] w-full h-full bg-white transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[44px] xl:items-center`}
           >
-            <li className="mx-[20px] h-[58px] xl:h-[38px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0">
+            <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
@@ -138,9 +138,9 @@ export default function Header() {
                 {t("header.menu.whatson")}
               </Link>
             </li>
-            <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
-            <Link
-                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+            <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+              <Link
+                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
@@ -153,9 +153,9 @@ export default function Header() {
                 {t("header.menu.lifestyle")}
               </Link>
             </li>
-            <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
-            <Link
-                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+            <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+              <Link
+                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
@@ -168,9 +168,9 @@ export default function Header() {
                 {t("header.menu.work")}
               </Link>
             </li>
-            <li className="mx-[20px] h-[58px] leading-[58px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto xl:leading-[120px]">
-            <Link
-                className={`relative inline-block font-medium h-[58px] xl:h-[38px] text-[20px] leading-[58px] xl:leading-[38px] xl:px-[10px]
+            <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+              <Link
+                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
@@ -239,10 +239,10 @@ export default function Header() {
                     ? "/images/icon/icon_place_black.svg"
                     : "/images/icon/icon_place_white.svg"
                 }
-                width={23}
-                height={28}
+                width={19}
+                height={24}
                 alt={"icon place"}
-                className={`w-[15px] xl:w-[23px] h-auto`}
+                className={`w-[15px] xl:w-[19px] h-auto`}
               />
             </Link>
             {/* <Link href="/">

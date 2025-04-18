@@ -79,7 +79,7 @@ export default function Footer() {
             className="w-[24px] xl:w-[50px] h-auto"
           >
             <rect width="50" height="50" rx="4" fill="#3C3A34" />
-            <path d="M15 30L25 20L35 30" stroke="#E6E2E1" stroke-width="3"/>
+            <path d="M15 30L25 20L35 30" stroke="#E6E2E1" strokeWidth="3"/>
           </svg>
         </button>
       </div>

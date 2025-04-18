@@ -21,13 +21,13 @@ export default function Footer() {
 
     if( window.innerWidth < 1280 ) {
       if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
-        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 20;
+        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
       } else {
         tempIsVisual = 20;
       }
     } else {
       if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
-        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 40;
+        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 180;
       } else {
         tempIsVisual = 40;
       }
@@ -76,7 +76,7 @@ export default function Footer() {
           onClick={() => onScrollTop()}
         >
           <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"
-            className="w-[24px] xl:w-[50px] h-auto"
+            className="w-[36px] xl:w-[50px] h-auto"
           >
             <rect width="50" height="50" rx="4" fill="#3C3A34" />
             <path d="M15 30L25 20L35 30" stroke="#E6E2E1" strokeWidth="3"/>

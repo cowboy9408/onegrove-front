@@ -35,7 +35,7 @@ export default function InOnegrove({ data }) {
   return (
     <div ref={container}>
       <div className="worklist relative py-[60px] px-[20px] xl:py-[120px] xl:px-0">
-        <div className="flex justify-between flex-col xl:flex-row gap-[24px] xl:gap-0 xl:mx-[112px]">
+        <div className="flex justify-between flex-col xl:flex-row gap-[24px] xl:gap-0 xl:px-[30px] xl:max-w-[1260px] xl:mx-auto">
           <div className="relative overflow-hidden swiper-container h-full">
             <Swiper
               // loop={true} // 슬라이드 루프
@@ -53,7 +53,7 @@ export default function InOnegrove({ data }) {
               }}
               onSlideChange={(e) => setActiveIndex(e.activeIndex)}
               //onSwiper={(swiper) => console.log(swiper)}
-
+              speed={1300} 
               modules={[Grid, EffectCreative]}
               creativeEffect={{
                 prev: {
@@ -75,10 +75,10 @@ export default function InOnegrove({ data }) {
                 >
                   <div className="flex justify-between flex-col-reverse xl:flex-row gap-[32px] xl:gap-0">
                     <div className="flex flex-col xl:w-[50%] justify-center items-center">
-                      <div className="font-chap text-themeBlack font-normal text-[20px] xl:text-[44px]">
+                      <div className="font-chap text-themeBlack font-normal text-[20px] xl:text-[30px]">
                         {slide.title}
                       </div>
-                      <div className="mt-[4px] xl:mt-[5px] text-themeGray82 font-mediumtext-[16px] xl:text-[32px] leading-[150%] text-center">
+                      <div className="mt-0 xl:mt-[4px] text-themeGray82 font-medium text-[14px] xl:text-[22px] leading-[150%] text-center">
                         {slide.text}
                       </div>
                     </div>
@@ -88,7 +88,7 @@ export default function InOnegrove({ data }) {
                         width={701}
                         height={253}
                         alt={""}
-                        className="w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                        className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                       />
                     </div>
                   </div>

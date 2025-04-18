@@ -49,7 +49,7 @@ export default function KeyVisual({ data }) {
         // .to(mainbox.current, { marginTop: (window.innerHeight / 4) , duration: 5.0, ease: 'power1.in'})
         .to(
           textbox.current,
-          { y: '-220px', autoAlpha: 0, duration: 3.8, 
+          { y: '-250px', autoAlpha: 0, duration: 3.8, 
             // stagger: {
             //   each: 0.7,
             //   from: 'random'

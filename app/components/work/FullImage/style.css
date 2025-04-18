@@ -7,19 +7,20 @@
   width: 100%;
   box-sizing: border-box;
 }
+
 .fullimage img {
   z-index: -2;
   display: block;
   width: 100%;
   height: auto;
   min-height: 360px;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
+
 .fullimage .text-area {
   z-index: 2;
   position: absolute;
-  bottom: 12%;
+  bottom: 100px;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
@@ -28,20 +29,23 @@
   box-sizing: border-box;
   text-align: center;
 }
+
 .fullimage h1 {
   color: var(--white);
   opacity: 0.7;
 }
+
 .fullimage h2 {
   color: var(--white);
   line-height: 140%;
   white-space: pre-line;
   word-break: keep-all;
 }
+
 @media (max-width: 1279px) {
   .fullimage .text-area {
     bottom: 7.5%;
     width: 100%;
     max-width: 100%;
   }
-}/*# sourceMappingURL=style.css.map */
+}

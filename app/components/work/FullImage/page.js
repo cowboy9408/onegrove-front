@@ -3,19 +3,19 @@ import "./style.scss";
 
 export default function FullImage({ data }) {
   return (
-    <div className="fullimage relative z-[1]">
+    <div className="fullimage relative z-[1] xl:max-h-[800px] overflow-hidden">
       <div className="text-area flex flex-col xl:flex-row justify-between content-end items-start xl:items-end">
         <div>
-          <h1 className="text-left text-[32px] xl:text-[40px] opacity-70 font-chap ">
+          <h1 className="text-left text-[20px] xl:text-[30px] opacity-70 font-chap leading-[120%]">
             {data?.img?.title}
           </h1>
-          <h2 className="text-left text-[14px] font-bold xl:text-[36px] xl:mt-2.5">
+          <h2 className="text-left text-[18px] font-bold xl:text-[26px] mt-[8px] xl:mt-[12px] leading-[150%]">
             {data?.img?.subtitle}
           </h2>
           {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}
           {/*  {data?.img?.MoSubtitle}*/}
           {/*</h2>*/}
-          <h3 className="text-left text-[14px] xl:text-[22px] xl:mt-2.5 text-white whitespace-pre-line">
+          <h3 className="text-left text-[12px] xl:text-[16px] xl:mt-[12px] text-white whitespace-pre-line leading-[150%] break-keep">
             {data?.img?.description}
           </h3>
         </div>
@@ -34,6 +34,7 @@ export default function FullImage({ data }) {
         alt={data?.img?.alt || ""}
         width={1920}
         height={958}
+        className="w-full h-full object-cover"
       />
     </div>
   );

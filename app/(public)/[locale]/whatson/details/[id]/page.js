@@ -157,11 +157,11 @@ const data = {
     moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom.svg",
     brandBanner: {
       banner: {
-        img: "/images/whatson/detail/kyobo/brandBanner_.png",
+        img: "/images/whatson/detail/kyobo/brandBanner-pcc.png",
         moImg: "/images/whatson/detail/02/mo.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1",
+        url: "/about",
         button: "Plan your visit",
       },
     },
@@ -332,7 +332,7 @@ const data = {
         moImg: "/images/whatson/detail/magoc/mo_banner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1", // todo 랜딩 페이지 확인
+        url: "/about", // todo 랜딩 페이지 확인
         button: "Plan your visit",
       },
     },
@@ -505,7 +505,7 @@ const data = {
         moImg: "/images/whatson/detail/onegrove/mo_banner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1", // todo 랜딩 페이지 확인
+        url: "/about", // todo 랜딩 페이지 확인
         button: "Plan your visit",
       },
     },
@@ -987,7 +987,7 @@ export default function TestDetail() {
           </div>
           <Link
             href={currentData?.brandBanner.banner.url}
-            className={`mt-4 button-basic  z-10 xl:mt-0 ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "themeLGrey"}`}
+            className={`mt-4 button-basic  z-10 xl:mt-0 ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "bg-themeLGrey"}`}
           >
             <p className="txt leading-[18px]">
               {currentData?.brandBanner.banner.button}

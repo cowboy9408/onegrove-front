@@ -3,10 +3,10 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
-  console.log(data);
+  console.log(title);
 
   return (
-    <div className={"bottom-list px-5"}>
+    <div className={"bottom-list px-5 w-full xl:max-w-[1280[px] xl:px-10"}>
       <h3 className="font-chap text-center text-[20px]  border-box  xl:text-title1">
         {title || data?.title}
       </h3>
@@ -17,7 +17,7 @@ export default function BottomList({ data, title }) {
             : (data?.list || data).length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
-        } mx-auto gap-[32px] mt-[40px] px-5 box-border xl:mt-[80px] xl:max-w-[1280x] xl:gap-[28px] xl:px-10  `}
+        } mx-auto gap-[32px] mt-[40px]  box-border xl:mt-[80px]  xl:gap-[28px]   `}
       >
         {(data?.list || data).map((item, index) => (
           <Link

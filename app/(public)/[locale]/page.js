@@ -44,7 +44,7 @@ export default function MainPage({ params }) {
             </>
           ),
           img: "/images/main/img_whatson_list_2.png",
-          link: "",
+          link: "/whatson/details/3",
         },
       ],
     },

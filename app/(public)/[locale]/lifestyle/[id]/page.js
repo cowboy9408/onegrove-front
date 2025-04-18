@@ -471,7 +471,7 @@ export default function Detail() {
           <div className="mt-[6px] xl:mt-[12px] font-bold text-[14px] xl:text-[18px] text-center" dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}></div>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[150px] ">
+        <div className="relative w-full h-full min-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[100px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}

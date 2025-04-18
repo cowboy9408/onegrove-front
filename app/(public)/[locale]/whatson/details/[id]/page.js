@@ -970,7 +970,7 @@ export default function TestDetail() {
       </div>
 
       <div className="mt-[100px] xl:mt-[120px]">
-        <BottomList data={currentData?.list} title={listData?.listTitle} />
+        <BottomList data={currentData?.list} title={listData?.title} />
       </div>
       {currentData?.brandBanner?.banner && (
         <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[544px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">

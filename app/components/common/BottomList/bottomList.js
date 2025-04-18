@@ -46,7 +46,7 @@ export default function BottomList({ data, title }) {
             <div className={`mt-[24px] xl:mt-5`}>
               {item?.flag && (
                 <span
-                  className={`block w-fit px-2 py-1 leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px]  xl:p-[3px_7px]  xl:h-6 `}
+                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px]  xl:p-[3px_7px]  xl:h-6 `}
                 >
                   {item?.flag}
                 </span>

@@ -15,7 +15,7 @@ export default function BottomList({ data, title }) {
             : data?.list?.length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
-        } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] `}
+        } mx-auto gap-[32px] mt-[40px] px-5 box-border xl:mt-[80px] xl:max-w-[1280x] xl:gap-[28px] xl:px-10  `}
       >
         {data?.list?.map((item, index) => (
           <Link
@@ -53,15 +53,21 @@ export default function BottomList({ data, title }) {
                   {item?.flag}
                 </span>
               )}
-
               <p
                 className={`mt-2 text-[18px] font-bold text-themeBlack xl:text-title3 break-keep  ${data?.list?.length === 3 ? "xl:mt-[8px]" : "xl:mt-[20px]"}`}
               >
                 {item.title}
               </p>
-              <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 break-keep line-clamp-2 xl:mt-[5px] ">
-                {item.desc}
-              </p>
+              {item?.desc && (
+                <p className="mt-1 text-[16px] xl:text-[18px] text-themeGray82 break-keep line-clamp-2 xl:mt-[5px] ">
+                  {item.desc}
+                </p>
+              )}
+              {item?.date && (
+                <p className="mt-1 text-[12px] xl:text-[14px] text-themeGray82 break-keep line-clamp-2 xl:mt-[5px] ">
+                  {item.date}
+                </p>
+              )}
             </div>
           </Link>
         ))}

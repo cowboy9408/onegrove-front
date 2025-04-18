@@ -3,6 +3,8 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
+  console.log(data);
+
   return (
     <div className={"bottom-list px-5"}>
       <h3 className="font-chap text-center text-[20px]  border-box  xl:text-title1">
@@ -10,14 +12,14 @@ export default function BottomList({ data, title }) {
       </h3>
       <div
         className={`grid grid-cols 1  ${
-          data?.list?.length === 2
+          (data?.list || data).length === 2
             ? "xl:grid-cols-2"
-            : data?.list?.length === 3
+            : (data?.list || data).length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
-        } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[80px] xl:max-w-[1760px] xl:gap-[28px] `}
+        } mx-auto gap-[32px] mt-[40px] px-5 box-border xl:mt-[80px] xl:max-w-[1280x] xl:gap-[28px] xl:px-10  `}
       >
-        {data?.list?.map((item, index) => (
+        {(data?.list || data).map((item, index) => (
           <Link
             key={index}
             href={item?.url}
@@ -26,9 +28,9 @@ export default function BottomList({ data, title }) {
           >
             <div
               className={`${
-                data?.list?.length === 2
+                (data?.list || data).length === 2
                   ? "aspect-[846/560]  xl:max-w-[846px]  xl:max-h-[640px]"
-                  : data?.list?.length === 3
+                  : (data?.list || data).length === 3
                     ? "aspect-[555/372] xl:max-w-[555px]  xl:max-h-[372px]"
                     : "xl:grid-cols-3"
               }
@@ -37,31 +39,35 @@ export default function BottomList({ data, title }) {
               <Image
                 src={item?.src}
                 alt={item?.title}
-                width={data?.list?.length === 2 ? 846 : 555}
-                height={data?.list?.length === 2 ? 560 : 372}
+                width={846}
+                height={560}
                 className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
               />
             </div>
 
-            <div
-              className={`mt-[24px] ${data?.list?.length === 3 ? "xl:mt-[30px]" : "xl:mt-[36px]"}`}
-            >
+            <div className={`mt-[24px] xl:mt-5`}>
               {item?.flag && (
                 <span
-                  className={`block w-fit px-2 py-1 leading-none  bg-themeWhite text-themeGrey box-border text-[12px] xl:text-[20px] xl:p-[8px_12px]`}
+                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px]  xl:p-[3px_7px]  xl:h-6 `}
                 >
                   {item?.flag}
                 </span>
               )}
-
               <p
-                className={`mt-2 text-[18px] font-bold text-themeBlack xl:text-title3 break-keep  ${data?.list?.length === 3 ? "xl:mt-[8px]" : "xl:mt-[20px]"}`}
+                className={`mt-2 text-[18px] font-semibold text-themeBlack xl:text-[22px] break-keep  xl:mt-[8px]`}
               >
                 {item.title}
               </p>
-              <p className="mt-1 text-[16px] xl:text-body1 text-themeGray82 break-keep line-clamp-2 xl:mt-[5px] ">
-                {item.desc}
-              </p>
+              {item?.desc && (
+                <p className="mt-1 text-[16px] xl:text-[18px] text-themeGray82 break-keep line-clamp-2 xl:mt-[5px] ">
+                  {item.desc}
+                </p>
+              )}
+              {item?.date && (
+                <p className="mt-1 text-[12px] xl:text-[14px] text-themeGray82 break-keep line-clamp-2 xl:mt-[2px] ">
+                  {item.date}
+                </p>
+              )}
             </div>
           </Link>
         ))}

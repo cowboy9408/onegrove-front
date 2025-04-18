@@ -125,7 +125,7 @@ export default function Header() {
           >
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
@@ -140,7 +140,7 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
@@ -155,7 +155,7 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
@@ -170,7 +170,7 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}

@@ -15,14 +15,14 @@ const snsIcon = {
 
 export default function BrandInfo({ data }) {
   return (
-    <div className=" mt-[60px] px-5 box-border text-center xl:mt-[160px]">
+    <div className=" mt-[60px] px-5 box-border text-center xl:mt-[120px]">
       {data?.call && (
         <a href={data?.call}>
-          <span className="text-body text-themeGray66 ">{data?.call}</span>
+          <span className="text-[14px] xl:text-[16px] text-themeGray66 ">{data?.call}</span>
         </a>
       )}
       {data?.address && (
-        <address className="mt-1 text-body text-themeGray66 not-italic xl:mt-2  ">
+        <address className="mt-1 text-[14px] xl:text-[16px] text-themeGray66 not-italic xl:mt-2  ">
           {data?.address}
         </address>
       )}
@@ -33,7 +33,7 @@ export default function BrandInfo({ data }) {
           target="_blank"
           className="block w-fit mt-3 xl:mt-5 mx-auto"
         >
-          <span className="text-body text-themeGray66 ">{data?.web}</span>
+          <span className="text-[14px] xl:text-[16px] text-themeGray66 ">{data?.web}</span>
         </a>
       )}
       {data?.sns.length > 0 && (

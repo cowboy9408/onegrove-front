@@ -6,20 +6,20 @@
   grid-column: span 1;
   ul {
     width: 100%;
-    max-width: calc(100% - 80px);
+    max-width: calc(100% - 50px);
   }
   ul > li {
     display: flex;
     justify-content: space-between;
     align-items: center;
     & + li {
-      margin-top: 20px;
+      margin-top: 12px;
     }
     span {
       flex: 1 auto;
       color: var(--white);
       text-align: right;
-      font-size: 20px;
+      font-size: 14px;
       &:first-of-type {
         position: relative;
         flex: 0 1 max(33%, 48px);
@@ -29,7 +29,7 @@
         &:after {
           content: "";
           position: absolute;
-          top: 0;
+          top: 4px;
           right: 0;
           width: 2px;
           height: 14px;

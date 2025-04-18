@@ -11,12 +11,10 @@
 }
 
 .whatson .swiper-wrapper {
-  padding-top: 20px;
   min-height: 350px;
 }
 
 .whatson .swiper-slide {
-  min-height: 400px;
   overflow: hidden;
   transition: opacity 0s ease-out 0s;
 }
@@ -120,7 +118,6 @@
     margin-top: 24px !important;
   }
   .whatson .swiper {
-    padding-top: 24px;
     padding-bottom: 48px;
   }
   .whatson .swiper-button-prev {

@@ -30,20 +30,20 @@ export default function MainPage({ params }) {
           text: (
             <>불맛, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.</>
           ),
-          img: "/images/main/img_whatson_list1.png",
+          img: "/images/main/img_whatson_list_1.png",
           link: "/lifestyle/2",
         },
         {
           id: 2,
-          tag: "Press & Media",
-          title: "원그로브 소식을 가장 빠르게 만나는 법",
+          tag: "Stories of One Grove",
+          title: "당신의 가능성이 자라나는 숲, 원그로브",
           text: (
             <>
-              인스타그램에서도 원그로브의 이야기는 계속됩니다.<br />
-              이 숲에서 일어나는 크고 작은 이벤트를 가장 먼저 만나보세요!
+              서울의 서남부, 마곡에 위치한 원그로브(One Grove)는 국내 최대 
+              규모의 오피스와 리테일, 풍부한 녹지를 아우르는 복합공간이에요.
             </>
           ),
-          img: "/images/main/img_whatson_list2.png",
+          img: "/images/main/img_whatson_list_2.png",
           link: "",
         },
       ],

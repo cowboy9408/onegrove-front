@@ -71,86 +71,20 @@ export default function KeyVisual({ data }) {
 
   return (
     <div className="relative h-svh overflow-hidden z-[-1]">
-      <div className="main-visual" ref={container}>
+      <div className="main-visual h-svh" ref={container}>
         <h1>
-          <ul className="flex flex-row items-center textboxes" ref={textbox}>
-            <li className="box mr-[7px] xl:mr-[12px]">
-              <Image
-                src={"/images/main/img_visual_logo1.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={43}
-                height={45}
-                className="w-[25px] xl:w-[43px] h-auto"
-              />
-            </li>
-            <li className="box mr-[10px] xl:mr-[17px]">
-              <Image
-                src={"/images/main/img_visual_logo2.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={36}
-                height={46}
-                className="w-[21px] xl:w-[36px] h-auto"
-              />
-            </li>
-            <li className="box mr-0 xl:mr-[12px]">
-              <Image
-                src={"/images/main/img_visual_logo3.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={25}
-                height={43}
-                className="w-[14px] xl:w-[25px] h-auto"
-              />
-            </li>
-            <li className="box min-w-[17px]"></li>
-            <li className="box mr-[9px] xl:mr-[16px]">
-              <Image
-                src={"/images/main/img_visual_logo4.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={39}
-                height={45}
-                className="w-[22px] xl:w-[39px] h-auto"
-              />
-            </li>
-            <li className="box mr-[4px] xl:mr-[7px]">
-              <Image
-                src={"/images/main/img_visual_logo5.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={33}
-                height={43}
-                className="w-[19px] xl:w-[33px] h-auto"
-              />
-            </li>
-            <li className="box mr-[4px] xl:mr-[7px]">
-              <Image
-                src={"/images/main/img_visual_logo6.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={43}
-                height={45}
-                className="w-[25px] xl:w-[43px] h-auto"
-              />
-            </li>
-            <li className="box mr-[6px] xl:mr-[11px]">
-              <Image
-                src={"/images/main/img_visual_logo7.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={39}
-                height={44}
-                className="w-[23px] xl:w-[39px] h-auto"
-              />
-            </li>
-            <li>
-              <Image
-                src={"/images/main/img_visual_logo8.svg"}
-                alt={data?.keyvisual?.title || ""}
-                width={25}
-                height={43}
-                className="w-[14px] xl:w-[25px] h-auto"
-              />
-            </li>
-          </ul>
+          <div className="flex flex-row items-center textboxes" ref={textbox}>
+            <Image
+              src={"/images/main/img_visual_logo.svg"}
+              alt={data?.keyvisual?.title || ""}
+              width={366}
+              height={44}
+              className="w-[279px] xl:w-[366px] h-auto"
+            />
+          </div>
         </h1>
-        <h2 className="mt-[20px] xl:mt-[27px]" ref={textbox2}>
-          <div className="text-body4 xl:text-[1.375rem] font-medium opacity-60" ref={textbox2in}>{data?.keyvisual?.subtitle}</div>
+        <h2 className="mt-[12px] xl:mt-[16px]" ref={textbox2}>
+          <div className="text-[1rem] xl:text-[1.375rem] font-medium opacity-60" ref={textbox2in}>{data?.keyvisual?.subtitle}</div>
         </h2>
         <Image
           src={data?.keyvisual?.src}

@@ -67,7 +67,7 @@ export default function KeyVisual({ data }) {
 
   return (
     <div className="relative h-svh overflow-hidden z-[-1]">
-      <div className="key-visual" ref={container}>
+      <div className="key-visual h-svh" ref={container}>
         <div className="text-area">
           <h1 className="text-[32px] xl:text-[56px] textboxes" ref={textbox}>
             <span className="text-[32px] xl:text-[56px] font-chap">{data?.img?.title}</span>

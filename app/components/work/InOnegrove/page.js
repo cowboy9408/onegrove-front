@@ -88,7 +88,7 @@ export default function InOnegrove({ data }) {
                         width={701}
                         height={253}
                         alt={""}
-                        className="w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                        className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                       />
                     </div>
                   </div>

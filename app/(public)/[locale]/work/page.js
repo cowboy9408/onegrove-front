@@ -28,42 +28,42 @@ export default async function workPage({ params }) {
           id: 1,
           tag: "Event & Promotion",
           title: "In One Grove",
-          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
+          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 2,
           tag: "Press & Media",
           title: "In One Grove",
-          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
+          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 3,
           tag: "Press & Media",
           title: "In One Grove",
-          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
+          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 4,
           tag: "Event & Promotion",
           title: "In One Grove",
-          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
+          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 5,
           tag: "Event & Promotion",
           title: "In One Grove",
-          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
+          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
           img: "/images/work/img_listimg1.png",
         },
         {
           id: 6,
           tag: "Press & Media",
           title: "In One Grove",
-          text: <>잔잔한 일상 속, 즐거움이 피어나는 순간</>,
+          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
           img: "/images/work/img_listimg1.png",
         },
       ],
@@ -140,7 +140,7 @@ export default async function workPage({ params }) {
         <div>
           <FullImage data={workData.outdoor} />
         </div>
-        <div className="mt-[78px] xl:mt-[180px] px-[20px]">
+        <div className="mt-[60px] xl:mt-[120px] px-[20px] lg:px-[30px] lg:max-w-[1260px] lg:mx-auto">
           <BottomList data={workData.banner} title={workData.listTitle} />
         </div>
         <div className="mt-[60px] xl:mt-[180px]">

@@ -28,15 +28,15 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="works relative py-[60px] xl:pt-[100px] xl:pb-[120px] text-center overflow-hidden">
+      <div className="works relative py-[60px] xl:pt-[100px] xl:pb-[140px] text-center overflow-hidden">
         <h2
-          className="text-title3 xl:text-[3.75rem] !font-normal text-center xl:px-[100px]"
+          className="text-[24px] xl:text-[44px] !font-normal text-center xl:max-w-[1200px] xl:mx-auto leading-[150%] xl:leading-[120%]"
           ref={textbox}
         >
           {data?.works?.title}
         </h2>
         <h3
-          className="text-body5 xl:text-body1 text-themeWhite xl:!font-normal text-center px-[20px] xl:px-[100px]"
+          className="text-[14px] xl:text-[22px] text-themeWhite xl:!font-normal text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
           ref={textbox2}
         >
           {data?.works?.subtitle}
@@ -50,7 +50,7 @@ export default function InOnegrove({ data }) {
         >
           <span className="txt relative z-1">Read more</span>
         </button> */}
-        <div className="mt-[32px] xl:mt-[80px]">
+        <div className="mt-[32px] xl:mt-[60px]">
           <Swiper
             loop={true} // 슬라이드 루프
             spaceBetween={8} // 슬라이스 사이 간격

@@ -107,24 +107,24 @@ export default function WhatsOn({ data }) {
   if (!data) return <div>loading...</div>;
   return (
     <div ref={container}>
-      <div className="whatson relative pt-[80px] px-[20px] xl:pt-[160px] xl:px-[100px] mx-auto max-w-[1920px]">
+      <div className="whatson relative pt-[60px] px-[20px] xl:pt-[120px] xl:px-[30px] mx-auto max-w-[1260px]">
         <h2
-          className="text-[36px] xl:text-[72px] font-chap font-normal"
+          className="text-[2.25rem] xl:text-[3.25rem] font-chap font-normal"
           ref={textbox}
         >
           {data?.whatson?.title}
         </h2>
         <h3
-          className="text-[14px] xl:text-[28px] font-medium xl:font-semibold mt-[12px] text-themeGrey whitespace-pre-line"
+          className="text-[12px] xl:text-[24px] leading-[150%] font-semibold xl:font-semibold mt-[8px] text-themeBlack whitespace-pre-line"
           ref={textbox2}
         >
           {data?.whatson?.subtitle}
         </h3>
-        <div className="flex justify-between flex-col xl:flex-row mt-[24px] xl:mt-[40px] gap-[24px] xl:gap-[40px]">
-          <div className="xl:w-[60%] xl:pt-[20px]">
+        <div className="flex justify-between flex-col xl:flex-row mt-[24px] xl:mt-[40px] gap-[24px] xl:gap-[30px]">
+          <div className="xl:w-[56.8%] xl:pt-0">
             <Link
-              href={"/"}
-              className="block overflow-hidden w-full h-full group"
+              href={"/whatson"}
+              className="block overflow-hidden w-full aspect-square group"
             >
               <Image
                 src={data?.whatson?.src}
@@ -187,13 +187,13 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-[10px] xl:text-[12px] font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
-                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">
+                        <div className="mt-[8px] text-themeBlack font-semibold text-[20px] xl:text-[22px] leading-[150%]">
                           {slide.title}
                         </div>
-                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">
+                        <div className="mt-0 text-themeGray82 text-[14px] xl:text-[18px] leading-[150%] line-clamp-2 break-keep">
                           {slide.text}
                         </div>
                       </Link>
@@ -208,13 +208,13 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[24px] xl:mt-[32px] bg-[#E6E2E1] text-themeGrey text-[12px] xl:text-[20px] font-medium py-[3px] px-[12px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-[10px] xl:text-[12px] font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
-                        <div className="mt-[8px] text-themeBlack font-bold text-[20px] xl:text-[32px]">
+                        <div className="mt-[8px] text-themeBlack font-semibold text-[20px] xl:text-[22px] leading-[150%]">
                           {slide.title}
                         </div>
-                        <div className="mt-[4px] xl:mt-[5px] text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] line-clamp-2">
+                        <div className="mt-0 text-themeGray82 text-[14px] xl:text-[18px] leading-[150%] line-clamp-2 break-keep">
                           {slide.text}
                         </div>
                       </div>

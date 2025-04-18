@@ -26,10 +26,10 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[100px] xl:pt-[140px] xl:pb-[180px] mx-auto max-w-[1920px]">
-        <h2 className="text-body3 xl:text-h3 text-themeBlack font-normal font-chap text-center px-[20px]" ref={textbox}>{data?.inOnegrove?.title}</h2>
-        <h3 className="text-body5 xl:text-[1.75rem] text-themeGrey xl:font-semibold mt-[12px] text-center px-[20px]" ref={textbox2}>{data?.inOnegrove?.subtitle}</h3>
-        <div className="mt-0 ml-[20px] xl:mt-[-54px] xl:ml-0">
+      <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[100px] xl:pb-[120px] mx-auto max-w-[1260px]">
+        <h2 className="text-[20px] xl:text-[32px] leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]" ref={textbox}>{data?.inOnegrove?.title}</h2>
+        <h3 className="text-[14px] xl:text-[22px] text-themeGrey xl:font-medium mt-[4px] xl:mt-[3px] text-center px-[20px]" ref={textbox2}>{data?.inOnegrove?.subtitle}</h3>
+        <div className="mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
           <Swiper
             // loop={true} // 슬라이드 루프
             spaceBetween={16} // 슬라이스 사이 간격
@@ -45,9 +45,9 @@ export default function InOnegrove({ data }) {
             //   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
             // }}
             breakpoints={{
-              1024: {
+              1280: {
                 slidesPerView: 3,  //브라우저가 1024보다 클 때
-                spaceBetween: 16
+                spaceBetween: 24
               },
             }}
           >
@@ -64,8 +64,8 @@ export default function InOnegrove({ data }) {
                       alt={""}
                     />
                   </div>
-                  <div className="mt-[16px] xl:mt-[32px] w-[210px] xl:w-full text-themeBlack font-bold text-[18px] xl:text-[32px]">{slide.title}</div>
-                  <div className="mt-[4px] xl:mt-[5px] w-[210px] xl:w-full text-themeGray82 text-[16px] xl:text-[26px] leading-[150%] break-keep">{slide.text}</div>
+                  <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-bold text-[18px] xl:text-[22px]">{slide.title}</div>
+                  <div className="mt-[4px] xl:mt-0 w-[210px] xl:w-full text-themeGray82 text-[12px] xl:text-[18px] leading-[150%] break-keep">{slide.text}</div>
                 </Link>
               </SwiperSlide>
             ))}

@@ -3,11 +3,13 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
-  console.log(data);
+  console.log(title);
 
   return (
-    <div className={"bottom-list px-0"}>
-      <h3 className="font-chap text-center text-[20px]  border-box  xl:text-[30px] leading-[120%] break-keep">
+    <div className={"bottom-list px-5 w-full xl:max-w-[1280[px] xl:px-10"}>
+      <h3
+        className={`font-chap text-center text-[20px]  border-box  xl:text-title3 `}
+      >
         {title || data?.title}
       </h3>
       <div
@@ -17,7 +19,7 @@ export default function BottomList({ data, title }) {
             : (data?.list || data).length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
-        } mx-auto gap-[32px] mt-[40px] px-5 box-border xl:mt-[80px] xl:max-w-[1200px] xl:gap-[28px] xl:px-0  `}
+        } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[56px]  xl:gap-[28px]   `}
       >
         {(data?.list || data).map((item, index) => (
           <Link
@@ -48,13 +50,13 @@ export default function BottomList({ data, title }) {
             <div className={`mt-[24px] xl:mt-5`}>
               {item?.flag && (
                 <span
-                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px] xl:p-[3px_7px] xl:h-6 `}
+                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px]  xl:p-[3px_7px]  xl:h-6 `}
                 >
                   {item?.flag}
                 </span>
               )}
               <p
-                className={`mt-2 text-[18px] font-semibold text-themeBlack xl:text-[22px] break-keep leading-[150%] xl:mt-[8px]`}
+                className={`mt-2 text-[18px] font-semibold text-themeBlack xl:text-[22px] break-keep  xl:mt-[8px]`}
               >
                 {item.title}
               </p>

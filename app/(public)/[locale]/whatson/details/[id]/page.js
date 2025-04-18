@@ -151,8 +151,10 @@ const data = {
         </h3>
       </>
     ),
-    logoImage: "/images/whatson/detail/kyobo/pattern.png",
-    logoImageBottom: "/images/whatson/detail/kyobo/pattern_bottom.png",
+    logoImage: "/images/whatson/detail/kyobo/pattern.svg",
+    logoImageBottom: "/images/whatson/detail/kyobo/pattern-bottom.svg",
+    moLogoImage: "/images/whatson/detail/kyobo/mo-pattern.svg",
+    moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom.svg",
     brandBanner: {
       banner: {
         img: "/images/whatson/detail/kyobo/brandBanner.png",
@@ -168,9 +170,10 @@ const data = {
     tag: "원그로브 인사이드",
     title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
     date: "2025. 04. 21",
-    logoImage: "/images/whatson/detail/magoc/pattern.png",
-    logoImageBottom: "/images/whatson/detail/magoc/pattern_bottom.png",
-
+    logoImage: "/images/whatson/detail/magoc/pattern.svg",
+    logoImageBottom: "/images/whatson/detail/magoc/pattern-b.svg",
+    moLogoImage: "/images/whatson/detail/magoc/mo-pattern.svg",
+    moLogoImageBottom: "/images/whatson/detail/magoc/mo-pattern-bottom.svg",
     image1: {
       img: {
         src: "/images/whatson/detail/magoc/img1.png",
@@ -318,8 +321,10 @@ const data = {
     tag: "원그로브 인사이드",
     title: "당신의 가능성이 자라나는 숲, 원그로브",
     date: "2025. 04. 21",
-    logoImage: "/images/whatson/detail/onegrove/pattern.png",
-    logoImageBottom: "/images/whatson/detail/onegrove/pattern_bottom.png",
+    logoImage: "/images/whatson/detail/onegrove/pattern.svg",
+    logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom.svg",
+    moLogoImage: "/images/whatson/detail/onegrove/mo-pattern.svg",
+    moLogoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom.svg",
     image1: {
       img: {
         src: "/images/whatson/detail/onegrove/img1.png",
@@ -499,19 +504,53 @@ const listData = {
   ],
 };
 
+const nameMap = { 1: "kyobo", 2: "magoc", 3: "onegrove" };
+
 export default function TestDetail() {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
   const { id } = useParams();
   const [currentData, setCurrentData] = useState(null);
 
+  const [name, setName] = useState(nameMap[id], "kyobo");
+  const [isMobile, setIsMobile] = useState(false);
+
   useEffect(() => {
     if (id && data[id]) {
       setCurrentData(data[id]);
+      setName(nameMap[id] || "kyobo");
     } else {
       setCurrentData(null);
     }
   }, [id]);
 
+  useEffect(() => {
+    // 600px 이하인지 확인
+    const mediaQuery = window.matchMedia("(max-width: 1280px)");
+
+    // 현재 상태 설정
+    setIsMobile(mediaQuery.matches);
+
+    // 리사이즈 이벤트 핸들러
+    const handleResize = () => {
+      setIsMobile(mediaQuery.matches);
+    };
+
+    // 이벤트 리스너 추가
+    mediaQuery.addEventListener("change", handleResize);
+
+    // cleanup
+    return () => mediaQuery.removeEventListener("change", handleResize);
+  }, []);
+
+  if (!currentData) {
+    return <></>;
+  }
+  console.log(
+    "Background image URL:",
+    isMobile
+      ? `/images/whatson/detail/${name}/mo-pattern-bottom.svg`
+      : `/images/whatson/detail/${name}/pattern-bottom.svg`,
+  );
   return (
     <div className="  overflow-hidden mt-[50px] xl:mt-[220px] ">
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
@@ -531,25 +570,21 @@ export default function TestDetail() {
         {/*로고 100% 이미지 상단*/}
         {}
         <div
-          className={`mt-[40px] mx-auto xl:mt-[60px] w-full box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px]`}
+          className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:mt-[60px] xl:w-full xl:bg-size-[100%_123px] xl:mx-auto `}
           style={{
-            backgroundImage: `url(${
-              id === "1"
-                ? "/images/whatson/detail/kyobo/pattern.png"
-                : id === "2"
-                  ? "/images/whatson/detail/magoc/pattern.png"
-                  : "/images/whatson/detail/onegrove/pattern.png"
-            })`,
-            backgroundSize: "100% 123px",
+            backgroundImage: isMobile
+              ? `/images/whatson/detail/${name}/mo-pattern.svg`
+              : `/images/whatson/detail/${name}/pattern.svg`,
+            backgroundSize: isMobile ? "100% 61px" : "100% 124px",
           }}
         >
-          <div className="block mx-auto w-fit h-auto xl:w-auto xl:h-[124px] overflow-hidden bg-white">
+          <div className="block mx-auto w-full h-[61px] xl:w-auto xl:h-[124px] overflow-hidden ">
             <Image
-              src={currentData?.logoImage}
+              src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
               alt={"img"}
-              width={1920}
-              height={123}
-              className="block mx-auto max-w-full w-full h-auto xl:w-auto xl:h-[124px] xl:object-cover"
+              width={isMobile ? 360 : 1920}
+              height={isMobile ? 61 : 123}
+              className="block mx-auto max-w-full w-full h-[61px] xl:w-auto xl:h-[124px] xl:object-cover"
             />
           </div>
         </div>
@@ -830,19 +865,25 @@ export default function TestDetail() {
         )}
 
         <div
-          className={`mt-[60px] mx-auto xl:mt-[80px] w-full box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px]`}
+          className={`mt-[60px] w-[calc(100% + 40px)]  xl:mt-[80px] w-full box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px] xl:mx-auto`}
           style={{
-            backgroundImage: `url(/images/whatson/detail/magoc/pattern_bottom.png)`,
+            backgroundImage: isMobile
+              ? `url(/images/whatson/detail/${name}/mo-pattern-bottom.svg)`
+              : `url(/images/whatson/detail/${name}/pattern-bottom.svg)`,
             backgroundSize: "100% 1234px",
           }}
         >
-          <div className="block mx-auto w-fit h-auto xl:w-auto xl:h-[124px] overflow-hidden bg-white">
+          <div className="block w-full h-auto xl:w-auto xl:h-[124px] xl:mx-auto overflow-hidden bg-white">
             <Image
-              src={currentData?.logoImageBottom}
+              src={
+                isMobile
+                  ? currentData?.moLogoImageBottom
+                  : currentData?.logoImageBottom
+              }
               alt={"img"}
-              width={1920}
-              height={123}
-              className="block mx-auto max-w-full w-full h-auto xl:w-auto xl:h-[124px] xl:object-cover"
+              width={isMobile ? 360 : 1920}
+              height={isMobile ? 61 : 123}
+              className="block mx-auto max-w-full w-full h-[61px] xl:w-auto xl:h-[124px] xl:object-cover"
             />
           </div>
         </div>

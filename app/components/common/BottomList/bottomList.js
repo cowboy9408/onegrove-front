@@ -3,6 +3,8 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
+  console.log(data);
+
   return (
     <div className={"bottom-list px-5"}>
       <h3 className="font-chap text-center text-[20px]  border-box  xl:text-title1">
@@ -10,14 +12,14 @@ export default function BottomList({ data, title }) {
       </h3>
       <div
         className={`grid grid-cols 1  ${
-          data?.list?.length === 2
+          (data?.list || data).length === 2
             ? "xl:grid-cols-2"
-            : data?.list?.length === 3
+            : (data?.list || data).length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
         } mx-auto gap-[32px] mt-[40px] px-5 box-border xl:mt-[80px] xl:max-w-[1280x] xl:gap-[28px] xl:px-10  `}
       >
-        {data?.list?.map((item, index) => (
+        {(data?.list || data).map((item, index) => (
           <Link
             key={index}
             href={item?.url}
@@ -26,9 +28,9 @@ export default function BottomList({ data, title }) {
           >
             <div
               className={`${
-                data?.list?.length === 2
+                (data?.list || data).length === 2
                   ? "aspect-[846/560]  xl:max-w-[846px]  xl:max-h-[640px]"
-                  : data?.list?.length === 3
+                  : (data?.list || data).length === 3
                     ? "aspect-[555/372] xl:max-w-[555px]  xl:max-h-[372px]"
                     : "xl:grid-cols-3"
               }
@@ -37,8 +39,8 @@ export default function BottomList({ data, title }) {
               <Image
                 src={item?.src}
                 alt={item?.title}
-                width={data?.list?.length === 2 ? 846 : 555}
-                height={data?.list?.length === 2 ? 560 : 372}
+                width={846}
+                height={560}
                 className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
               />
             </div>

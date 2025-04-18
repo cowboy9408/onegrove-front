@@ -10,10 +10,6 @@
   line-height: 140%;
 }
 
-.inonegrove .swiper {
-  padding-top: 114px;
-}
-
 .inonegrove .swiper-button-prev {
   margin-top: 0;
   top: 0;
@@ -50,9 +46,6 @@
 @media only screen and (max-width: 1280px) {
   .inonegrove .swiper-slide {
     width: auto;
-  }
-  .inonegrove .swiper {
-    padding-top: 24px;
   }
   .inonegrove .swiper-button-prev {
     top: auto;

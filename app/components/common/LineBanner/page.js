@@ -11,8 +11,10 @@ export default function lineBanner({ data, large }) {
             <div className="title font-chap ">{data?.title}</div>
             <div className="desc ">{data?.desc}</div>
           </div>
-          <button className="button-basic group bg-themeLGrey hover:bg-themeBlack">
-            <span className="txt text-themeBlack group-hover:text-themeWhite">Plan your visit</span>
+          <button className="button-basic group bg-themeWhite hover:bg-themeBlack">
+            <span className="txt text-themeBlack group-hover:text-themeWhite">
+              Plan your visit
+            </span>
           </button>
         </div>
         <div className="img-area">

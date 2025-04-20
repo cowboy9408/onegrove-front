@@ -3,8 +3,6 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
-  console.log(title);
-
   return (
     <div className={"bottom-list px-5 w-full xl:max-w-[1280px] xl:px-10 xl:mx-auto"}>
       <h3

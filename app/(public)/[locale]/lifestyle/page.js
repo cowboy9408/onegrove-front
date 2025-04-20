@@ -147,7 +147,7 @@ export default function LifeStylePage() {
           <h3 className="text-[20px] xl:text-title1 font-chap font-normal text-center text-themeBlack   ">
             {lifeStyleData.listTitle}
           </h3>
-          <p className="text-themeGrey text-center xl:text-[28px]">
+          <p className="text-themeGray82 text-center xl:text-[28px]">
             {lifeStyleData.listSubTitle}
           </p>
           <div

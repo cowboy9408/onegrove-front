@@ -162,7 +162,7 @@ const data = {
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
         url: "/lifestyle/1",
-        button: "Plan your visit",
+        button: "Plan Your visit ",
       },
     },
     list: [
@@ -333,7 +333,7 @@ const data = {
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
         url: "/lifestyle/1", // todo 랜딩 페이지 확인
-        button: "Plan your visit",
+        button: "Plan Your visit ",
       },
     },
     list: [
@@ -506,7 +506,7 @@ const data = {
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
         url: "/lifestyle/1", // todo 랜딩 페이지 확인
-        button: "Plan your visit",
+        button: "Plan Your visit ",
       },
     },
     list: [

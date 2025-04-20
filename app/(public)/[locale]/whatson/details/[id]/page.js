@@ -193,7 +193,7 @@ const data = {
     title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
     date: "2025. 04. 21",
     logoImage: "/images/whatson/detail/magoc/pattern.svg",
-    logoImageBottom: "/images/whatson/detail/magoc/pattern-b.svg",
+    logoImageBottom: "/images/whatson/detail/magoc/pattern-bottom.svg",
     moLogoImage: "/images/whatson/detail/magoc/mo-pattern.svg",
     moLogoImageBottom: "/images/whatson/detail/magoc/mo-pattern-bottom.svg",
     image1: {

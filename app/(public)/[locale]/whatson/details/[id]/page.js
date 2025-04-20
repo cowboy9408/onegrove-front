@@ -159,7 +159,7 @@ const data = {
     brandBanner: {
       banner: {
         img: "/images/whatson/detail/kyobo/brandBanner.png",
-        moImg: "/images/whatson/detail/02/mo.png",
+        moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
         url: "/lifestyle/1",
@@ -615,12 +615,12 @@ export default function TestDetail() {
   return (
     <div className="  overflow-hidden mt-[50px] xl:mt-[220px] ">
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
-        <div className="h-full relative mx-[20px] px-5 xl:w-full xl:max-w-[940px] xl:mx-auto">
+        <div className="h-full relative xl:w-full xl:max-w-[940px] xl:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGrey text-body5 font-medium xl:text-body3">
               {currentData?.tag}
             </h3>
-            <h1 className="mt-[4px] text-body3 font-bold text-black break-words break-keep xl:text-h3">
+            <h1 className="mt-[4px] text-[32px] font-bold text-black break-words break-keep xl:text-h3">
               {currentData?.title}
             </h1>
             <p className="mt-1 text-[12px] text-themeGray66 font-normal xl:mt-[14px] xl:text-body5 opacity-80">
@@ -786,7 +786,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor03} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto px-10 box-border xl:mt-[80px]">
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-10 box-border xl:mt-[80px]">
               <Image
                 src={currentData?.image3?.img?.src}
                 alt={"img"}
@@ -805,7 +805,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor04} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto px-10 box-border xl:mt-[80px]">
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-10 box-border xl:mt-[80px]">
               <Image
                 src={currentData?.image4?.img?.src}
                 alt={"img"}
@@ -993,7 +993,7 @@ export default function TestDetail() {
           </div>
           <Link
             href={currentData?.brandBanner.banner.url}
-            className={`mt-4 button-basic  z-10 xl:mt-0 ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "themeLGrey"}`}
+            className={`mt-4 button-basic  z-10 xl:mt-0 ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "bg-themeLGrey"}`}
           >
             <p className="txt leading-[18px]">
               {currentData?.brandBanner.banner.button}

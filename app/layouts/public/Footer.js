@@ -19,27 +19,53 @@ export default function Footer() {
 
     const footerEle = document.getElementById("footer");
 
-    if( window.innerWidth < 1280 ) {
-      if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
-        if( pathname.includes("whatson/details/") ) {
+
+    if( pathname.includes("whatson/details/") ) {
+      if( window.innerWidth < 1280 ) {
+        if( footerEle?.getBoundingClientRect().top - 192 < window.innerHeight ) {
           tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 192;
         } else {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
+          tempIsVisual = 20;
         }
       } else {
-        tempIsVisual = 20;
-      }
-    } else {
-      if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
-        if( pathname.includes("whatson/details/") ) {
+        if( footerEle?.getBoundingClientRect().top - 340 < window.innerHeight ) {
           tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 340;
         } else {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 180;
+          tempIsVisual = 40;
+        }
+      }
+    } else if( pathname.includes("whatson/") ) {
+      if( window.innerWidth < 1280 ) {
+        if( footerEle?.getBoundingClientRect().top - 430 < window.innerHeight ) {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 430;
+        } else {
+          tempIsVisual = 20;
         }
       } else {
-        tempIsVisual = 40;
+        if( footerEle?.getBoundingClientRect().top - 420 < window.innerHeight ) {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 420;
+        } else {
+          tempIsVisual = 40;
+        }
+      }
+    } else{
+      if( window.innerWidth < 1280 ) {
+        if( footerEle?.getBoundingClientRect().top - 152 < window.innerHeight ) {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
+        } else {
+          tempIsVisual = 20;
+        }
+      } else {
+        if( footerEle?.getBoundingClientRect().top - 180 < window.innerHeight ) {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 180;
+        } else {
+          tempIsVisual = 40;
+        }
       }
     }
+
+    // console.log(tempIsVisual, footerEle?.getBoundingClientRect().top - 420 , window.innerHeight)
+
 
     // console.log(tempIsVisual, footerEle?.getBoundingClientRect().top - window.innerHeight)
 

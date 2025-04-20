@@ -14,9 +14,9 @@ export default async function workPage({ params }) {
       alt: "WORK",
       title: "WORK",
       subtitle:
-        "원그로브만의 웅장함은 마곡지구의 문을 여는 새로운 풍경을 만들어 냅니다.\n 국내 최대 규모의 오피스, 프리미엄 어메니티, 숨과 정원, 쇼핑몰이 어우러진 새로운 오피스 라이프 스타일을 경험할 수 있습니다.",
+        "업무와 휴식의 경계가 자연스럽게 어우러지는 원그로브.\n 일에 몰입하다가 휴식이 필요할 때면, 프리미엄 어메니티 공간에서 상쾌하게 재충전할 수 있어요.",
       MoSubtitle:
-        "원그로브만의 웅장함은 마곡지구의 문을 여는\n 새로운 풍경을 만들어 냅니다.\n 국내 최대 규모의 오피스, 프리미엄 어메니티, 숨과 정원,\n 쇼핑몰이 어우러진 새로운 오피스 라이프 스타일을\n 경험할 수 있습니다.",
+        "업무와 휴식의 경계가 자연스럽게 어우러지는 원그로브.\n 일에 몰입하다가 휴식이 필요할 때면, 프리미엄 어메니티 공간에서 상쾌하게 재충전할 수 있어요.",
     },
     list: {
       src: "/images/main/img_main_whatson.png",
@@ -71,8 +71,8 @@ export default async function workPage({ params }) {
     leasing: {
       img: {
         src: "/images/work/img_leasing_bg.png",
-        alt: "Leasing",
-        title: "Leasing",
+        alt: "LEASING",
+        title: "LEASING",
         subtitle: "프라임 오피스의 새 지평을 열다",
         MoSubtitle: "프라임 오피스의 새 지평을 열다",
         description:

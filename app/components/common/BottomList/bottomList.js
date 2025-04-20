@@ -6,7 +6,7 @@ export default function BottomList({ data, title }) {
   return (
     <div className={"bottom-list px-5 w-full xl:max-w-[1280[px] xl:px-10"}>
       <h3
-        className={`font-chap text-center text-[20px]  border-box  xl:text-title3 `}
+        className={`font-chap text-center text-[20px] border-box xl:text-[30px] `}
       >
         {title || data?.title}
       </h3>
@@ -48,7 +48,7 @@ export default function BottomList({ data, title }) {
             <div className={`mt-[24px] xl:mt-5`}>
               {item?.flag && (
                 <span
-                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px]  xl:p-[3px_7px]  xl:h-6 `}
+                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px]  xl:p-[3px_7px]  xl:h-6 font-medium `}
                 >
                   {item?.flag}
                 </span>

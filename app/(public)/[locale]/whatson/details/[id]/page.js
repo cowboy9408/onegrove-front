@@ -18,6 +18,7 @@ import "../../style.scss";
 
 const data = {
   1: {
+    name: "kyobo",
     tag: "원그로브 인사이드",
     title: "교보문고가 6년 만에 새 서점을 엽니다",
     date: "2025. 04. 21",
@@ -187,6 +188,7 @@ const data = {
     ],
   },
   2: {
+    name: "magoc",
     tag: "원그로브 인사이드",
     title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
     date: "2025. 04. 21",
@@ -358,6 +360,7 @@ const data = {
     ],
   },
   3: {
+    name: "onegrove",
     tag: "원그로브 인사이드",
     title: "당신의 가능성이 자라나는 숲, 원그로브",
     date: "2025. 04. 21",
@@ -576,6 +579,13 @@ export default function TestDetail() {
   const [name, setName] = useState(nameMap[id], "kyobo");
   const [isMobile, setIsMobile] = useState(false);
 
+  const imgtop = isMobile
+    ? `/images/whatson/detail/${currentData?.name}/mo-pattern.svg`
+    : `/images/whatson/detail/${currentData?.name}/pattern.svg`;
+  const imgBottom = isMobile
+    ? `url(/images/whatson/detail/${currentData?.name}/mo-pattern-bottom.svg)`
+    : `url(/images/whatson/detail/${currentData?.name}/pattern-bottom.svg)`;
+
   useEffect(() => {
     if (id && data[id]) {
       setCurrentData(data[id]);
@@ -622,19 +632,17 @@ export default function TestDetail() {
         <div
           className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:mt-[60px] xl:w-full xl:bg-size-[100%_123px] xl:mx-auto `}
           style={{
-            backgroundImage: isMobile
-              ? `/images/whatson/detail/${name}/mo-pattern.svg`
-              : `/images/whatson/detail/${name}/pattern.svg`,
-            backgroundSize: isMobile ? "100% 61px" : "100% 124px",
+            backgroundImage: imgtop,
+            backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
-          <div className="block mx-auto w-full h-[61px] xl:w-auto xl:h-[124px] overflow-hidden ">
+          <div className="block mx-auto w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
             <Image
               src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
               alt={"img"}
               width={isMobile ? 360 : 1920}
-              height={isMobile ? 61 : 123}
-              className="block mx-auto max-w-full w-full h-[61px] xl:w-auto xl:h-[124px] xl:object-cover"
+              height={isMobile ? 61 : 86}
+              className="block mx-auto max-w-full w-full h-[61px] xl:w-full xl:h-[86px] xl:object-cover"
             />
           </div>
         </div>
@@ -917,13 +925,11 @@ export default function TestDetail() {
         <div
           className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 xl:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px] xl:mx-auto`}
           style={{
-            backgroundImage: isMobile
-              ? `url(/images/whatson/detail/${name}/mo-pattern-bottom.svg)`
-              : `url(/images/whatson/detail/${name}/pattern-bottom.svg)`,
+            backgroundImage: imgBottom,
             backgroundSize: "100% 1234px",
           }}
         >
-          <div className="block w-full h-auto xl:w-auto xl:h-[124px] xl:mx-auto overflow-hidden bg-white">
+          <div className="block w-full h-auto xl:w-auto xl:h-[86px] xl:mx-auto overflow-hidden bg-white">
             <Image
               src={
                 isMobile
@@ -933,7 +939,7 @@ export default function TestDetail() {
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 123}
-              className="block mx-auto max-w-full w-full h-[61px] xl:w-auto xl:h-[124px] xl:object-cover"
+              className="block mx-auto max-w-full w-full h-[61px] xl:w-full xl:h-[86px] xl:object-cover"
             />
           </div>
         </div>

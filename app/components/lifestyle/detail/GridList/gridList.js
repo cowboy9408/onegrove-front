@@ -33,8 +33,8 @@ export default function GridList({ data }) {
                   <span>{`${item.start} ~ ${item.end}`}</span>
                 </>
               ) : (
-                <div className="mt-[6px] xl:mt-[13px] w-full">
-                  <p className="text-[12px] xl:text-[16px] text-themeLGrey text-center">
+                <div className="mt-[12px] xl:mt-[12px] w-full">
+                  <p className="text-[12px] xl:text-[12px] text-themeLGrey text-center">
                     브레이크타임 {item.breakTime}
                   </p>
                 </div>

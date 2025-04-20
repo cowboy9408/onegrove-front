@@ -21,13 +21,21 @@ export default function Footer() {
 
     if( window.innerWidth < 1280 ) {
       if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
-        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
+        if( pathname.includes("whatson/details/") ) {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 192;
+        } else {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
+        }
       } else {
         tempIsVisual = 20;
       }
     } else {
       if( footerEle?.getBoundingClientRect().top < window.innerHeight ) {
-        tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 180;
+        if( pathname.includes("whatson/details/") ) {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 340;
+        } else {
+          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 180;
+        }
       } else {
         tempIsVisual = 40;
       }
@@ -156,7 +164,7 @@ export default function Footer() {
             <ul className="flex gap-[20px] xl:gap-[32px]">
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/"
                 >
                   {t("footer.etcmenu.sitemap")}
@@ -164,7 +172,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/about"
                 >
                   {t("footer.etcmenu.floor")}
@@ -172,7 +180,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/about"
                 >
                   {t("footer.etcmenu.map")}
@@ -180,7 +188,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[18px]"
+                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/"
                 >
                   {t("footer.etcmenu.service")}
@@ -226,7 +234,7 @@ export default function Footer() {
                 {t("footer.utilmenu.terms")}
               </span>
             </li>
-            <li className="relative pl-[9px] xl:pl-[41px] xl:before:content-[''] before:block before:absolute before:left-0 before:top-[9px] xl:before:top-[7px] before:w-[1px] before:h-[10px] before:bg-[#3D3935] before:opacity-50">
+            <li className="relative pl-[18px] xl:pl-0">
               <span
                 className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
               >

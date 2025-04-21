@@ -152,10 +152,10 @@ const data = {
         </h3>
       </>
     ),
-    logoImage: "/images/whatson/detail/kyobo/pattern.svg",
-    logoImageBottom: "/images/whatson/detail/kyobo/pattern-bottom.svg",
-    moLogoImage: "/images/whatson/detail/kyobo/mo-pattern.svg",
-    moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom.svg",
+    logoImage: "/images/whatson/detail/kyobo/pattern-1.svg",
+    logoImageBottom: "/images/whatson/detail/kyobo/pattern-bottom-1.svg",
+    moLogoImage: "/images/whatson/detail/kyobo/mo-pattern-1.svg",
+    moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom-1.svg",
     brandBanner: {
       banner: {
         img: "/images/whatson/detail/kyobo/brandBanner.png",
@@ -192,10 +192,10 @@ const data = {
     tag: "원그로브 인사이드",
     title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
     date: "2025. 04. 21",
-    logoImage: "/images/whatson/detail/magoc/pattern.svg",
-    logoImageBottom: "/images/whatson/detail/magoc/pattern-bottom.svg",
-    moLogoImage: "/images/whatson/detail/magoc/mo-pattern.svg",
-    moLogoImageBottom: "/images/whatson/detail/magoc/mo-pattern-bottom.svg",
+    logoImage: "/images/whatson/detail/magoc/pattern-1.svg",
+    logoImageBottom: "/images/whatson/detail/magoc/pattern-bottom-1.svg",
+    moLogoImage: "/images/whatson/detail/magoc/mo-pattern-1.svg",
+    moLogoImageBottom: "/images/whatson/detail/magoc/mo-pattern-bottom-1.svg",
     image1: {
       img: {
         src: "/images/whatson/detail/magoc/img1.png",
@@ -364,10 +364,11 @@ const data = {
     tag: "원그로브 인사이드",
     title: "당신의 가능성이 자라나는 숲, 원그로브",
     date: "2025. 04. 21",
-    logoImage: "/images/whatson/detail/onegrove/pattern.svg",
-    logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom.svg",
-    moLogoImage: "/images/whatson/detail/onegrove/mo-pattern.svg",
-    moLogoImageBottom: "/images/whatson/detail/onegrove/mo-pattern-bottom.svg",
+    logoImage: "/images/whatson/detail/onegrove/pattern-1.svg",
+    logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom-1.svg",
+    moLogoImage: "/images/whatson/detail/onegrove/mo-pattern-1.svg",
+    moLogoImageBottom:
+      "/images/whatson/detail/onegrove/mo-pattern-bottom-1.svg",
     image1: {
       img: {
         src: "/images/whatson/detail/onegrove/img1.png",
@@ -580,11 +581,11 @@ export default function TestDetail() {
   const [isMobile, setIsMobile] = useState(false);
 
   const imgtop = isMobile
-    ? `/images/whatson/detail/${currentData?.name}/mo-pattern.svg`
-    : `/images/whatson/detail/${currentData?.name}/pattern.svg`;
+    ? `/images/whatson/detail/${currentData?.name}/mo-pattern-1.svg`
+    : `/images/whatson/detail/${currentData?.name}/pattern-1.svg`;
   const imgBottom = isMobile
-    ? `url(/images/whatson/detail/${currentData?.name}/mo-pattern-bottom.svg)`
-    : `url(/images/whatson/detail/${currentData?.name}/pattern-bottom.svg)`;
+    ? `url(/images/whatson/detail/${currentData?.name}/mo-pattern-bottom-1.svg)`
+    : `url(/images/whatson/detail/${currentData?.name}/pattern-bottom-1.svg)`;
 
   useEffect(() => {
     if (id && data[id]) {

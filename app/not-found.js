@@ -19,7 +19,7 @@ export default function NotFound() {
         {/* <Error statusCode={404} /> */}
           <div style={{color: '#fff', textAlign: 'center', position: 'relative', top: '45%'}}>
             찾으시는 페이지가 없습니다.<br />
-            <Link href="/ko/" style={{color: '#fff'}}>One Grove 메인 가기</Link>
+            <Link href="/ko/" style={{color: '#fff', textDecoration: "undeline"}}>One Grove 메인 가기</Link>
           </div>
       </body>
     </html>

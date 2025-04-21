@@ -276,7 +276,7 @@ export default function Detail() {
             alt={"img"}
             width={1080}
             height={715}
-            className="xl:w-fit w-full"
+            className="w-full"
           />
         </div>
 

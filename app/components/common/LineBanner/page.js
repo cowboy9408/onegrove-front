@@ -13,7 +13,7 @@ export default function lineBanner({ data, large }) {
           </div>
           <button className="button-basic group bg-themeWhite hover:bg-themeBlack">
             <span className="txt text-themeBlack group-hover:text-themeWhite">
-              Plan Your visit
+              Plan Your Visit
             </span>
           </button>
         </div>

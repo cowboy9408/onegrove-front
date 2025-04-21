@@ -62,7 +62,7 @@ const whatsonData = {
   ],
 
   whatsonlist: {
-    listTitle: "Walk, shop, eat and drink\n" + "in One Grove",
+    listTitle: "Event & Promotion",
     listSubTitle:
       "원그로브에서만 경험하실 수 있는 특별한 이벤트와 혜택을 모았어요.",
     list: [
@@ -149,13 +149,13 @@ export default function WhatsonPage() {
                     />
                   </div>
                   <div className="flex-auto xl:pr-[36px] box-border xl:flex-1">
-                    <p className="text-[12px] text-themeGrey xl:text-body5 break-word">
+                    <p className="text-[12px] text-themeGrey xl:text-body5 break-word font-medium">
                       {slide?.subTitle}
                     </p>
                     <h3 className="mt-[2px] text-body3 text-themeBlack break-word break-keep font-bold xl:mt-1 xl:text-[28px] whitespace-pre-line">
                       {slide?.title}
                     </h3>
-                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey xl:mt-6 xl:text-body3 break-keep break-words">
+                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey xl:mt-6 xl:text-body3 break-keep break-words font-medium">
                       {slide?.description}
                     </p>
                     <Link
@@ -172,10 +172,10 @@ export default function WhatsonPage() {
         </div>
 
         <div className="w-full mt-[60px] px-5 mx-auto xl:max-w-[1760px] xl:mt-[120px] box-border overflow-hidden">
-          <h3 className="text-[20px] xl:text-title3 font-chap font-normal text-center text-themeBlack   ">
+          <h3 className="text-[20px] xl:text-title3 font-chap font-normal text-center text-themeBlack">
             {whatsonData?.whatsonlist?.listTitle}
           </h3>
-          <p className="mt-1 text-center text-themeGrey82 xl:text-[22px]">
+          <p className="mt-1 text-center text-themeGrey82 xl:text-[22px] font-medium">
             {whatsonData?.whatsonlist?.listSubTitle}
           </p>
 
@@ -188,11 +188,11 @@ export default function WhatsonPage() {
           >
             {whatsonData?.flag?.map((item, index) => (
               <div
-                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-[14px]`}
+                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-[14px]`}
                 key={index}
               >
                 <p
-                  className={`whitespace-nowrap ${item?.active ? "font-bold" : ""}`}
+                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : ""}`}
                 >
                   {item.name}
                 </p>

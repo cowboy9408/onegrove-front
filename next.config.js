@@ -21,7 +21,15 @@ const nextConfig = {
         ],
       },
     ];
-},
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/',
+        destination: `/ko/`
+      }
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

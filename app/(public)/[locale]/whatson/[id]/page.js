@@ -281,7 +281,7 @@ export default function Detail() {
         </div>
 
         <div className="w-full mx-auto mt-[60px] px-10 xl:max-w-[1280px] box-border xl:mt-[80px]">
-          <div className="w-full xl:max-w-[calc(100%-380px)] xl:mt-[80px] mx-auto">
+          <div className="w-full xl:max-w-[980px] xl:px-10 xl:mt-[80px] mx-auto">
             <Editor data={currentData?.editor} />
           </div>
         </div>
@@ -306,7 +306,7 @@ export default function Detail() {
             href={currentData?.brandBanner.banner.url}
             className="mt-5 button-basic bg-themeLGrey z-10 xl:mt-0"
           >
-            <p className="txt leading-[18px] !font-normal">
+            <p className="txt leading-[18px] !font-semibold">
               브랜드 자세히 보기
             </p>
           </Link>

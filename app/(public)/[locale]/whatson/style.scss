@@ -2,6 +2,7 @@
 .whatson-inside {
   .swiper {
     .swiper-slide {
+      transition: all 0.5s ease-out 0s;
     }
     .swiper-button-prev {
       margin-top: 0;

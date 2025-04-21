@@ -57,7 +57,6 @@ const data = {
     image4: {
       img: {
         src: "/images/whatson/detail/kyobo/img_bottom.png",
-        caption: "2025년 4월 25일, 오픈 준비 중인 교보문고 원그로브점.",
         width: "1080",
         height: "540",
       },

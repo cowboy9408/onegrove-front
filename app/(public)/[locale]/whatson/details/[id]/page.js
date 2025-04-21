@@ -57,7 +57,6 @@ const data = {
     image4: {
       img: {
         src: "/images/whatson/detail/kyobo/img_bottom.png",
-        caption: "2025년 4월 25일, 오픈 준비 중인 교보문고 원그로브점.",
         width: "1080",
         height: "540",
       },
@@ -162,8 +161,8 @@ const data = {
         moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1",
-        button: "Plan Your visit ",
+        url: "/about",
+        button: "Plan Your Visit ",
       },
     },
     list: [
@@ -334,8 +333,8 @@ const data = {
         moImg: "/images/whatson/detail/magoc/mo_banner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1", // todo 랜딩 페이지 확인
-        button: "Plan Your visit ",
+        url: "/about", // todo 랜딩 페이지 확인
+        button: "Plan Your Visit ",
       },
     },
     list: [
@@ -509,8 +508,8 @@ const data = {
         moImg: "/images/whatson/detail/onegrove/mo_banner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1", // todo 랜딩 페이지 확인
-        button: "Plan Your visit ",
+        url: "/about", // todo 랜딩 페이지 확인
+        button: "Plan Your Visit ",
       },
     },
     list: [

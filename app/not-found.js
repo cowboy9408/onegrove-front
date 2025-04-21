@@ -8,11 +8,11 @@ import { usePathname, useRouter } from "next/navigation";
 export default function NotFound() {
   const pathname = usePathname();
   const router = useRouter();
-  useEffect(() => {
-    if( pathname === "/") {
-      router.push("/ko/");
-    }
-  }, [pathname, router]);
+  // useEffect(() => {
+  //   if( pathname === "/") {
+  //     router.push("/ko/");
+  //   }
+  // }, [pathname, router]);
   return (
     <html lang="ko" style={{background: '#000', height: '100%'}}>
       <body style={{background: '#000', height: '100%'}}>

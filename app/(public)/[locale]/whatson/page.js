@@ -175,7 +175,7 @@ export default function WhatsonPage() {
           <h3 className="text-[20px] xl:text-title3 font-chap font-normal text-center text-themeBlack">
             {whatsonData?.whatsonlist?.listTitle}
           </h3>
-          <p className="mt-1 text-center text-themeGrey82 xl:text-[22px] font-medium">
+          <p className="mt-1 text-center text-[#828282] xl:text-[22px] font-medium">
             {whatsonData?.whatsonlist?.listSubTitle}
           </p>
 

@@ -162,7 +162,7 @@ const data = {
         moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1",
+        url: "/about",
         button: "Plan Your visit ",
       },
     },
@@ -334,7 +334,7 @@ const data = {
         moImg: "/images/whatson/detail/magoc/mo_banner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1", // todo 랜딩 페이지 확인
+        url: "/about", // todo 랜딩 페이지 확인
         button: "Plan Your visit ",
       },
     },
@@ -509,7 +509,7 @@ const data = {
         moImg: "/images/whatson/detail/onegrove/mo_banner.png",
         title: "Enhancing Your Work and Life in One Grove",
         desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
-        url: "/lifestyle/1", // todo 랜딩 페이지 확인
+        url: "/about", // todo 랜딩 페이지 확인
         button: "Plan Your visit ",
       },
     },

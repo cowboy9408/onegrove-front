@@ -98,7 +98,7 @@ export default function Header() {
         header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-white before::z-[-1]
         transition-top ease-in-out before:transition-opacity before:duration-300 before:ease-in-out before:delay-0 z-50
         ${isScrollUp ? "xl:top-[-101px]" : "xl:top-0"}
-        ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail) ? "border-b border-b-themeGrayCC before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
+        ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail) ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
       `}
     >
       <nav className="relative flex justify-between mx-[20px] h-[50px] xl:mx-[40px] xl:h-[100px] xl:pt-[23px] z-1">

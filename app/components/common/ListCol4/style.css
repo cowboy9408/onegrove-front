@@ -11,9 +11,10 @@
   padding: 40px 36px;
   box-sizing: border-box;
 }
-
 @media (max-width: 1279px) {
   .dim {
     display: none;
   }
 }
+
+/*# sourceMappingURL=style.css.map */

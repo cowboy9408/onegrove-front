@@ -12,8 +12,11 @@ export async function generateStaticParams() {
 
 export default async function RootLayout({ children, params: { locale } }) {
   // 들어오는 'locale'이 유효한지 확인합니다.
+  // console.log(routing, locale);
   if (!routing.locales.includes(locale)) {
     notFound();
+
+    // console.log(locale);
   }
 
   setRequestLocale(locale);

@@ -5,7 +5,7 @@ import "./style.scss";
 
 export default function GridList({ data }) {
   return (
-    <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-5 box-border xl:mt-[100px] xl:max-w-[1320px] xl:grid-cols-4  xl:gap-6">
+    <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-5 box-border xl:mt-[60px] xl:max-w-[1320px] xl:grid-cols-4  xl:gap-6">
       {data?.smImg?.map((item, i) => (
         <Image
           src={item?.src}

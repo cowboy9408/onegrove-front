@@ -632,17 +632,17 @@ export default function TestDetail() {
         <div
           className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:mt-[60px] xl:w-full xl:bg-size-[100%_123px] xl:mx-auto `}
           style={{
-            backgroundImage: imgtop,
+            backgroundImage: `url(${isMobile ? currentData?.moLogoImage : currentData?.logoImage})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
-          <div className="block mx-auto w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
+          <div className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
             <Image
               src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
-              className="block mx-auto max-w-full w-full h-[61px] xl:w-full xl:h-[86px] xl:object-cover"
+              className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-full xl:h-[86px]"
             />
           </div>
         </div>
@@ -925,21 +925,17 @@ export default function TestDetail() {
         <div
           className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 xl:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px] xl:mx-auto`}
           style={{
-            backgroundImage: imgBottom,
-            backgroundSize: "100% 1234px",
+            backgroundImage: `url(${isMobile ? currentData?.moLogoImage : currentData?.logoImage})`,
+            backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
-          <div className="block w-full h-auto xl:w-auto xl:h-[86px] xl:mx-auto overflow-hidden bg-white">
+          <div className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
             <Image
-              src={
-                isMobile
-                  ? currentData?.moLogoImageBottom
-                  : currentData?.logoImageBottom
-              }
+              src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
               alt={"img"}
               width={isMobile ? 360 : 1920}
-              height={isMobile ? 61 : 123}
-              className="block mx-auto max-w-full w-full h-[61px] xl:w-full xl:h-[86px] xl:object-cover"
+              height={isMobile ? 61 : 86}
+              className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-full xl:h-[86px]"
             />
           </div>
         </div>

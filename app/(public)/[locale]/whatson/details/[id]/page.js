@@ -324,8 +324,8 @@ const data = {
       img: {
         src: "/images/whatson/detail/magoc/img4.png",
         caption: "",
-        width: "1280",
-        height: "640",
+        width: "1080",
+        height: "540",
       },
     },
     brandBanner: {
@@ -623,7 +623,7 @@ export default function TestDetail() {
             <h1 className="mt-[4px] text-[32px] font-bold text-black break-words break-keep xl:text-h3">
               {currentData?.title}
             </h1>
-            <p className="mt-1 text-[12px] text-themeGray66 font-normal xl:mt-[14px] xl:text-body5 opacity-80">
+            <p className="mt-1 text-[12px] text-themeGray66 font-normal xl:mt-[4px] xl:text-body5 opacity-80">
               {currentData?.date}
             </p>
           </div>
@@ -974,7 +974,7 @@ export default function TestDetail() {
         {/*로고 이미지 하단*/}
       </div>
 
-      <div className="mt-[100px] xl:mt-[120px]">
+      <div className="mt-[100px] xl:mt-[120px] mx-auto xl:max-w-[1280px] xl:px-10 box-border">
         <BottomList data={currentData?.list} title={listData?.title} />
       </div>
       {currentData?.brandBanner?.banner && (

@@ -7,7 +7,7 @@ export const metadata = {
   keywords: "원그로브(One Grove),원그로브, onegrove, 마곡 원그로브, 원그로브몰, onegrove mall, one grove,one grove mall",
   images: [
     {
-      url: '/images/share.png',
+      url: 'https://www.onegrove.kr/images/share.png',
       alt: 'One Grove',
     },
   ],
@@ -17,7 +17,7 @@ export const metadata = {
     keywords: "원그로브(One Grove),원그로브, onegrove, 마곡 원그로브, 원그로브몰, onegrove mall, one grove,one grove mall",
     images: [
       {
-        url: '/images/share.png',
+        url: 'https://www.onegrove.kr/images/share.png',
         alt: 'One Grove',
       },
     ],

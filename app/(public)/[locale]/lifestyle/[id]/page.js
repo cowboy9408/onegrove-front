@@ -34,13 +34,13 @@ const data = {
         alt: "imgLg",
       },
       timeTable: [
-        { day: "mon", start: "10:30", end: "21:00" },
-        { day: "tue", start: "10:00", end: "21:00" },
-        { day: "wed", start: "10:00", end: "21:00" },
-        { day: "thu", start: "10:00", end: "21:00" },
-        { day: "fri", start: "10:00", end: "21:00" },
-        { day: "sat", start: "10:00", end: "21:00" },
-        { day: "sun", start: "10:00", end: "21:00" },
+        { day: "mon", start: "10:30", end: "22:00" },
+        { day: "tue", start: "10:30", end: "22:00" },
+        { day: "wed", start: "10:30", end: "22:00" },
+        { day: "thu", start: "10:30", end: "22:00" },
+        { day: "fri", start: "10:30", end: "22:00" },
+        { day: "sat", start: "10:30", end: "22:00" },
+        { day: "sun", start: "10:30", end: "22:00" },
       ],
     },
 
@@ -411,7 +411,7 @@ const data = {
         flag: "Event & Promotion",
         src: "/images/banner/thelifestyle.png",
         alt: "lifestyle",
-        title: "디라이프스타일키친",
+        title: "디-라이프스타일 키친을 자주 즐기는 방법",
         desc: "원그로브 입주사 및 인근 회사원이라면 주목해주세요.",
         url: "/whatson/2",
       },
@@ -487,13 +487,13 @@ export default function Detail() {
             className="w-full h-full object-cover xl:hidden block"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[140px] xl:max-w-[900px] xl:mx-auto">
+        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      <div className="mt-[60px] xl:mt-[160px]">
+      <div className="mt-[60px] xl:mt-[120px]">
         <BottomList data={data.banner} title={data.listTitle} />
       </div>
       <div className="mt-[60px] xl:mt-[120px]">

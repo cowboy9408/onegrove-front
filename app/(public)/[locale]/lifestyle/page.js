@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
@@ -163,7 +163,11 @@ export default function LifeStylePage() {
                 h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-[14px]`}
                 key={index}
               >
-                <span className="whitespace-nowrap">{item.name}</span>
+                <p
+                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : ""}`}
+                >
+                  {item.name}
+                </p>
               </div>
             ))}
           </div>

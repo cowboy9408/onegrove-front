@@ -7,42 +7,35 @@ import BigBanner from "@/app/components/common/BigBanner/page";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
 export default function MainPage({ params }) {
-  const t = useTranslations();
+  const dict = useTranslations();
   const { locale } = params;
 
   const mainData = {
     keyvisual: {
       src: "/images/main/img_main_visual1.png",
-      alt: t("mainPage.keyvisual.title"),
-      title: t("mainPage.keyvisual.title"),
-      subtitle: t("mainPage.keyvisual.subtitle"),
+      alt: dict("mainPage.keyvisual.title"),
+      title: dict("mainPage.keyvisual.title"),
+      subtitle: dict("mainPage.keyvisual.subtitle"),
     },
     whatson: {
       src: "/images/main/img_main_whatson1.png",
-      alt: t("mainPage.keyvisual.title"),
-      title: t("mainPage.whatson.title"),
-      subtitle: <>{t("mainPage.whatson.subtitle")}</>,
+      alt: dict("mainPage.keyvisual.title"),
+      title: dict("mainPage.whatson.title"),
+      subtitle: <>{dict("mainPage.whatson.subtitle")}</>,
       slideData: [
         {
           id: 1,
-          tag: "Event & Promotion",
-          title: "버거킹, 오픈 기념 쿠폰을 드려요",
-          text: (
-            <>불맛, 드디어 마곡 원그로브에 상륙. 버거는 굽는 겁니다.</>
-          ),
+          tag: dict("mainPage.whatson.slideData.1.tag"),
+          title: dict("mainPage.whatson.slideData.1.title"),
+          text: (<>{dict("mainPage.whatson.slideData.1.text")}</>),
           img: "/images/main/img_whatson_list_1.png",
           link: "/lifestyle/2",
         },
         {
           id: 2,
-          tag: "Stories of One Grove",
-          title: "당신의 가능성이 자라나는 숲, 원그로브",
-          text: (
-            <>
-              서울의 서남부, 마곡에 위치한 원그로브(One Grove)는 국내 최대 
-              규모의 오피스와 리테일, 풍부한 녹지를 아우르는 복합공간이에요.
-            </>
-          ),
+          tag: dict("mainPage.whatson.slideData.2.tag"),
+          title: dict("mainPage.whatson.slideData.2.title"),
+          text: (<>{dict("mainPage.whatson.slideData.2.text")}</>),
           img: "/images/main/img_whatson_list_2.png",
           link: "/whatson/details/3",
         },
@@ -50,30 +43,28 @@ export default function MainPage({ params }) {
     },
     inOnegrove: {
       src: "/images/main/img_main_whatson.png",
-      alt: "Walk, shop, eat and drink in One Grove",
-      title: "Walk, shop, eat and drink in One Grove",
-      subtitle: (
-        <>일도 산책도 쇼핑도 함께, 오직 원그로브에서</>
-      ),
+      alt: dict("mainPage.inOnegrove.title"),
+      title: dict("mainPage.inOnegrove.title"),
+      subtitle: (<>{dict("mainPage.inOnegrove.subtitle")}</>),
       slideData: [
         {
           id: 1,
-          title: "빕스",
-          text: <>프리미엄 스테이크 & 시즈널 샐러드 바</>,
+          title: dict("mainPage.inOnegrove.slideData.1.title"),
+          text: <>{dict("mainPage.inOnegrove.slideData.1.text")}</>,
           img: "/images/main/img_inonegrove_list1.png",
           link: "/lifestyle/3",
         },
         {
           id: 2,
-          title: "팀홀튼",
-          text: <>60여 년 동안 사랑받아 온 캐나디안 커피 하우스</>,
+          title: dict("mainPage.inOnegrove.slideData.2.title"),
+          text: <>{dict("mainPage.inOnegrove.slideData.2.text")}</>,
           img: "/images/main/img_inonegrove_list2.png",
           link: "/lifestyle/6",
         },
         {
           id: 3,
-          title: "챔피언더블랙벨트",
-          text: <>와일드한 에너지 가득한 어린이 전용 실내 놀이터</>,
+          title: dict("mainPage.inOnegrove.slideData.3.title"),
+          text: <>{dict("mainPage.inOnegrove.slideData.3.text")}</>,
           img: "/images/main/img_inonegrove_list3.png",
           link: "/lifestyle/5",
         },
@@ -81,11 +72,9 @@ export default function MainPage({ params }) {
     },
     works: {
       src: "/images/main/img_main_whatson.png",
-      alt: "Work in Excellence",
-      title: "Work in Excellence",
-      subtitle: (
-        <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>
-      ),
+      alt: dict("mainPage.works.title"),
+      title: dict("mainPage.works.title"),
+      subtitle: (<>{dict("mainPage.inOnegrove.subtitle")}</>),
       slideData: [
         {
           id: 1,
@@ -111,18 +100,17 @@ export default function MainPage({ params }) {
     },
     banner: {
       src: "/images/main/banner.png",
-      alt: "lifestyle",
-      title: "New to One Grove",
-      semiTitle: "4월 25일, \n" + "교보문고가 원그로브에 문을 엽니다",
-      description:
-        '"사람은 책을 만들고, 책은 사람을 만든다"\n 서점 너머 정원이 보이는 교보문고로 초대합니다.',
+      alt: dict("mainPage.banner.title"),
+      title: dict("mainPage.banner.title"),
+      semiTitle: dict("mainPage.banner.semiTitle"),
+      description: (<>{dict("mainPage.banner.description")}</>),
       url: "/whatson/details/1",
     },
     lineBanner: {
       src: "/images/main/linebanner.png",
-      alt: "lifestyle",
-      title: "Enhancing Your Work and Life in One Grove",
-      desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
+      alt: dict("mainPage.lineBanner.title"),
+      title: dict("mainPage.lineBanner.title"),
+      desc: dict("mainPage.lineBanner.desc"),
       url: "/about",
     },
   };

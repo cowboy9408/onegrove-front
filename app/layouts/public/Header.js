@@ -10,7 +10,7 @@ import LanguageSwitcher from '@/app/components/common/LanguageSwitcher/index.js'
 
 
 export default function Header() {
-  const t = useTranslations();
+  const dict = useTranslations();
   const accessToken = useAuthStore((state) => state.accessToken);
   const [user, setUser] = useState(null);
   const [lastScrollTop, setLastScrollTop] = useState(0);
@@ -137,7 +137,7 @@ export default function Header() {
                 href="/whatson"
                 onClick={() => setIsActive(false)}
               >
-                {t("header.menu.whatson")}
+                {dict("header.menu.whatson")}
               </Link>
             </li>
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
@@ -152,7 +152,7 @@ export default function Header() {
                 href="/lifestyle"
                 onClick={() => setIsActive(false)}
               >
-                {t("header.menu.lifestyle")}
+                {dict("header.menu.lifestyle")}
               </Link>
             </li>
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
@@ -167,7 +167,7 @@ export default function Header() {
                 href="/work"
                 onClick={() => setIsActive(false)}
               >
-                {t("header.menu.work")}
+                {dict("header.menu.work")}
               </Link>
             </li>
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
@@ -182,7 +182,7 @@ export default function Header() {
                 href="/about"
                 onClick={() => setIsActive(false)}
               >
-                {t("header.menu.about")}
+                {dict("header.menu.about")}
               </Link>
             </li>
           </ul>
@@ -209,7 +209,7 @@ export default function Header() {
               hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
             "
             >
-              {t("header.menu.leasing")}
+              {dict("header.menu.leasing")}
             </Link>
             <Link
               href="/guestservice"
@@ -219,7 +219,7 @@ export default function Header() {
               hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
             "
             >
-              {t("header.menu.guestservice")}
+              {dict("header.menu.guestservice")}
             </Link>
           </li>
           <li>
@@ -229,7 +229,7 @@ export default function Header() {
                 <span>{user.email}</span>
               </>
             ) : (
-              <Link href="/login">{t("header.menu.login")}</Link>
+              <Link href="/login">{dict("header.menu.login")}</Link>
             )}
           </li> */}
           <li className="flex gap-[16px] xl:gap-[24px] items-center">

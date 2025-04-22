@@ -1,4 +1,4 @@
-import createNextIntlPlugin from 'next-intl/plugin';
+const createNextIntlPlugin = require('next-intl/plugin');
 const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
@@ -12,11 +12,11 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/images/:path*", // /public/images 폴더 내 모든 이미지 대상
+        source: "/images/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "no-cache", // 캐시 무효화
+            value: "no-cache",
           },
         ],
       },
@@ -32,4 +32,4 @@ const nextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+module.exports = withNextIntl(nextConfig);

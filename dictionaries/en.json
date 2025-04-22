@@ -4,11 +4,54 @@
     "description": "Welcome!",
     "keyvisual" : {
       "title" : "onegrove",
-      "subtitle" : "enjoy your life"
+      "subtitle" : "One Grove, the only forest that will change your day"
     },
     "whatson" : {
       "title" : "What’s On",
-      "subtitle" : "당신의 특별한 하루를 위한 숲, 원그로브가 5월에 열립니다.\n도시 한가운데 숨어있는 이 숲에서 매일 조금씩 즐거워지는 일상을 경험해보세요."
+      "subtitle" : "One Grove, the forest for your special day, is coming soon.\nHidden in the heart of the city, this forest will make every day a little bit more fun.",
+      "slideData": {
+        "1": {
+          "tag": "Event & Promotion",
+          "title": "Burger King is giving away coupons to celebrate the opening",
+          "text": "Flavor, finally landing in Magok One Grove. Burgers are grilling."
+        },
+        "2": {
+          "tag": "Stories of One Grove",
+          "title": "The fastest way to keep up with One Grove",
+          "text": "The One Grove story continues on Instagram.\nBe the first to know about events big and small happening in the forest!"
+        }
+      }
+    },
+    "inOnegrove" : {
+      "title": "Walk, shop, eat and drink in One Grove",
+      "subtitle": "Work, walk, shop, only in One Grove.",
+      "slideData": {
+        "1": {
+          "title": "VIPS",
+          "text": "Premium Steak & Seasonal Salad Bar"
+        },
+        "2": {
+          "title": "Tim Hortons",
+          "text": "A Canadian coffee house favorite for over 60 years"
+        },
+        "3": {
+          "title": "Champion the Black Belt",
+          "text": "An indoor playground for kids full of wild energy"
+        }
+      }
+    },
+    "works": {
+      "title": "Work in Excellence",
+      "subtitle": "A new office lifestyle where work and play go hand in hand"
+    },
+    "banner": {
+      "title": "New to One Grove",
+      "semiTitle": "April 25th,\nKyobo Book Center opens in One Grove",
+      "description":"“People make books, books make people”\nWe invite you to visit our bookstore with a view of the garden beyond. "
+    },
+    "lineBanner": {
+      "title": "Enhancing Your Work and Life in One Grove",
+      "desc": "Make your day special at One Grove, the only forest in the city."
     }
   },
   "lifeStyle" : {
@@ -32,7 +75,7 @@
     "contact": {
       "address": {
         "title": "ADDRESS",
-        "detail": "서울 강서구 공항대로 165"
+        "detail": "165, Gonghang-daero, Gangseo-gu, Seoul"
       },
       "tel": {
         "title": "TEL",
@@ -40,10 +83,10 @@
       }
     },
     "etcmenu": {
-      "sitemap": "사이트맵",
-      "floor": "층별안내",
-      "map": "오시는 길",
-      "service": "고객서비스"
+      "sitemap": "Site Map",
+      "floor": "Floor Map",
+      "map": "Directions",
+      "service": "Customer Service"
     },
     "menu": {
       "whatson": {
@@ -77,8 +120,8 @@
       "contact": "문의하기"
     },
     "utilmenu": {
-      "terms": "이용약관",
-      "privacy": "개인정보처리방침",
+      "terms": "Terms of Use",
+      "privacy": "Privacy Policy",
       "videoterms": "영상정보처리기기 운영관리 방침",
       "copyright": "COPYRIGHT © ONE GROVE. ALL RIGHTS RESERVED."
     }

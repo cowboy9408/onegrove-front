@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 
 
 export default function Footer() {
-  const t = useTranslations();
+  const dict = useTranslations();
   const [isVisual, setIsVisual] = useState(40);
   const [lastScrollTop, setLastScrollTop] = useState(0);
   const pathname = usePathname();
@@ -136,50 +136,50 @@ export default function Footer() {
           <ul className="flex gap-0 xl:gap-[62px] flex-col xl:flex-row">
             <li>
               <p className="font-medium text-[#3D3935] text-[12px] xl:text-[16px] leading-[1.375] xl:mt-[4px]">
-                {t("footer.contact.address.detail")}
+                {dict("footer.contact.address.detail")}
               </p>
             </li>
             {/* <li>
               <p className="font-medium text-[#3D3935] text-[16px] leading-[22px] mt-[4px]">
-                {t("footer.contact.tel.detail")}
+                {dict("footer.contact.tel.detail")}
               </p>
             </li> */}
           </ul>
 
           {/* <ul className="flex gap-[40px]">
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{t("footer.menu.whatson.title")}</Link>
+              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.whatson.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.whatson.event")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.whatson.stories")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.whatson.neighborhood")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.whatson.press")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.event")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.stories")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.neighborhood")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.press")}</Link></li>
               </ul>
             </li>
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{t("footer.menu.lifestyle.title")}</Link>
+              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.lifestyle.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.lifestyle.all")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.lifestyle.shop")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.lifestyle.eat")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.lifestyle.wellness")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.lifestyle.culture")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.all")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.shop")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.eat")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.wellness")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.culture")}</Link></li>
               </ul>
             </li>
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{t("footer.menu.work.title")}</Link>
+              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.work.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.work.lifein")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.work.guest")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.work.leasing")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.lifein")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.guest")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.leasing")}</Link></li>
               </ul>
             </li>
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{t("footer.menu.about.title")}</Link>
+              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.about.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.about.faq")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.about.gettinghere")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{t("footer.menu.about.contact")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.faq")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.gettinghere")}</Link></li>
+                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.contact")}</Link></li>
               </ul>
             </li>
           </ul> */}
@@ -193,7 +193,7 @@ export default function Footer() {
                   className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/"
                 >
-                  {t("footer.etcmenu.sitemap")}
+                  {dict("footer.etcmenu.sitemap")}
                 </span>
               </li>
               <li>
@@ -201,7 +201,7 @@ export default function Footer() {
                   className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/about"
                 >
-                  {t("footer.etcmenu.floor")}
+                  {dict("footer.etcmenu.floor")}
                 </span>
               </li>
               <li>
@@ -209,7 +209,7 @@ export default function Footer() {
                   className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/about"
                 >
-                  {t("footer.etcmenu.map")}
+                  {dict("footer.etcmenu.map")}
                 </Link>
               </li>
               <li>
@@ -217,7 +217,7 @@ export default function Footer() {
                   className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
                   href="/"
                 >
-                  {t("footer.etcmenu.service")}
+                  {dict("footer.etcmenu.service")}
                 </span>
               </li>
             </ul>
@@ -257,14 +257,14 @@ export default function Footer() {
               <span
                 className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
               >
-                {t("footer.utilmenu.terms")}
+                {dict("footer.utilmenu.terms")}
               </span>
             </li>
             <li className="relative pl-[18px] xl:pl-0">
               <span
                 className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
               >
-                {t("footer.utilmenu.privacy")}
+                {dict("footer.utilmenu.privacy")}
               </span>
             </li>
             {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935]">
@@ -272,12 +272,12 @@ export default function Footer() {
                 className="text-[#666] font-medium text-[16px]"
                 href="/"
               >
-                {t("footer.utilmenu.videoterms")}
+                {dict("footer.utilmenu.videoterms")}
               </Link>
             </li> */}
           </ul>
           <p className="text-[#3D3935] text-[10px] xl:text-[12px] opacity-50">
-            {t("footer.utilmenu.copyright")}
+            {dict("footer.utilmenu.copyright")}
           </p>
         </div>
       </div>

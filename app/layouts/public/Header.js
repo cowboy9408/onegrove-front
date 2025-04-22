@@ -6,6 +6,8 @@ import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import LanguageSwitcher from '@/app/components/common/LanguageSwitcher.js';
+
 
 export default function Header() {
   const t = useTranslations();
@@ -114,9 +116,9 @@ export default function Header() {
                     : "/images/logo_white.svg"
                 }
                 width={100}
-                height={28}
+                height={50}
                 alt={"logo"}
-                className={`w-[85px] xl:w-[100px] h-auto`}
+                className={`w-[85px] xl:w-[100px] h-auto xl:h-auto`}
               />
             </Link>
           </div>
@@ -187,16 +189,17 @@ export default function Header() {
         </div>
 
         <ul className="flex leading-[50px] xl:leading-[60px] gap-[16px] xl:gap-[36px] items-center xl:my-[30px]">
-          {/* <li className={`font-medium text-[16px] xl:text-[18px] ${(lastScrollTop >= 5 || (isActive && isMobile)) ? 'text-themeBlack' : 'text-white'}`}>
-            KR
+          <li className={`font-medium text-[16px] xl:text-[18px] ${(lastScrollTop >= 5 || (isActive && isMobile)) ? 'text-themeBlack' : 'text-white'}`}>
+            {/* KR
             <Image
               src={(lastScrollTop >= 5 || (isActive && isMobile)) ? '/images/icon/icon_select_black.svg' : '/images/icon/icon_select_white.svg'}
               width={16}
               height={16}
               alt={"icon select"}
               className="hidden xl:inline-block align-middle xl:ml-[10px]"
-            />
-          </li> */}
+            /> */}
+            <LanguageSwitcher />
+          </li>
           {/* <li className="flex gap-[24px] items-center">
             <Link
               href="/leasing"
@@ -242,6 +245,7 @@ export default function Header() {
                 width={19}
                 height={24}
                 alt={"icon place"}
+                style={{ width: "auto" }}
                 className={`w-[15px] xl:w-[19px] h-auto`}
               />
             </Link>

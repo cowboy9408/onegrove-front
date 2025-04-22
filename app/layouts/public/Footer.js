@@ -125,7 +125,7 @@ export default function Footer() {
                 <Image
                   src="/images/logo_footer.svg"
                   width={180}
-                  height={22}
+                  height={23}
                   alt={"logo"}
                   className="w-[140px] xl:w-[180px] h-auto"
                 />

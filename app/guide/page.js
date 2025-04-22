@@ -1,12 +1,14 @@
-"use client";
-
+import dynamic from "next/dynamic";
 import PageList from "@/app/guide/components/pageList";
 import Guide from "@/app/guide/components/guide";
 import FontGuide from "@/app/guide/components/FontGuide";
 import ExamplesButton from "@/app/guide/components/ExamplesButton";
 import ExamplesBanner from "@/app/guide/components/ExamplesBanner";
 import ListGuide from "@/app/guide/components/ListGuide";
-import Tab from "@/app/guide/components/Tab/Tab";
+// import Tab from "@/app/guide/components/Tab/Tab";
+const Tab = dynamic(() => import('@/app/guide/components/Tab/Tab'), {
+  ssr: false,
+});
 import "./guide.scss";
 const tabData = [
   {

@@ -6,7 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import LanguageSwitcher from '@/app/components/common/LanguageSwitcher/page.js';
+import LanguageSwitcher from '@/app/components/common/LanguageSwitcher/index.js';
 
 
 export default function Header() {
@@ -71,7 +71,7 @@ export default function Header() {
     return () => {
       window?.removeEventListener("scroll", headerScrollUpDown);
     };
-  }, [lastScrollTop, isActive]);
+  }, [lastScrollTop, isActive, headerScrollUpDown]);
 
   useEffect(() => {
     // console.log(pathname);

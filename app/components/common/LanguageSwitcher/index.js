@@ -3,8 +3,8 @@
 import { Select } from 'antd';
 import { usePathname, useRouter } from '@/i18n/routing';
 import { useLocale } from 'next-intl';
-
 const { Option } = Select;
+import "./style.scss";
 
 export default function LanguageSwitcher() {
   const pathname = usePathname(); // 현재 경로 (/about, /en/about 등)
@@ -19,7 +19,7 @@ export default function LanguageSwitcher() {
     <Select
       value={currentLocale}
       onChange={handleChange}
-      className="!bg-transparent"
+      className="headerSwitcher"
     >
       <Option value="ko">KR</Option>
       <Option value="en">EN</Option>

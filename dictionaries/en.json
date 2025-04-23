@@ -67,9 +67,9 @@
       },
       "2": {
         "subTitle": "Inside One Grove",
-        "title": "서울에서 가장 젊고 활력\n 넘치는 땅, 마곡",
+        "title": "Magok, Seoul's youngest and most vibrant neighborhood",
         "description":
-          "<도시의 승리>를 쓴 하버드대학교 경제학과 교수 에드워드 글레이저는 “인류 역사상 가장 위대한 발명품은 도시”라고 주장했습니다. 바퀴, 화약, 금속활자의 발명이 인류 문명에 큰 기여를 한 건 맞지만, 이 모든 배경에는 도시라는 종합 플랫폼이 있었기 때문이죠. "
+          "In Triumph of the City, Harvard economics professor Edward Glaeser argued that `the greatest invention in human history is the city`. While the invention of the wheel, gunpowder and metal writing certainly contributed greatly to human civilisation, it was the comprehensive platform of the city that underpinned them all. "
       }
     },
     "whatsonlist": {
@@ -101,8 +101,139 @@
   },
   "lifeStyle" : {
     "title": "Lifestyle",
-    "subtitle": "편안한 쇼핑과 휴식을 제공하는 복합공간"
+    "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\nfrom essential brands to trendy and sensual retailers.",
+    "MoSubtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\nfrom essential brands to trendy and sensual retailers.",
+    "lifeStyleList":{
+      "listTitle": "Walk, shop, eat and drink in One Grove",
+      "listSubTitle": "Work, walk, shop, eat and drink in One Grove",
+      "list": {
+         "1":{
+          "title": "D-LIFESTYLE KITCHEN ",
+          "description": "Youth-Health-Beauty D-Lifestyle Kitchen"
+        },
+        "2":{
+          "title": "BURGER KING ",
+          "description": "The Most Delicious Burgers, Made with Meat Cooked Over an Open Flame"
+        },
+        "3":{
+          "title": "VIPS",
+          "description": "Premium Steak & Seasonal Salad Bar"
+        },
+        "4":{
+          "title": "OLIVE YOUNG",
+          "description": "A Global Leader in Beauty & Health Trends"
+        },
+        "7":{
+          "title": "Han Wa Dam ",
+          "description": "Premium Korean Beef Dining"
+        },
+        "5":{
+          "title": "CHAMPION THE BLACKBELT ",
+          "description": "A Children's Playground Full of Wild Energy"
+        },
+        "6":{
+          "title": "Tim Hortons ",
+          "description": "Canadian Coffee House"
+        },
+        "8":{
+          "title": "Kyobo Book Center",
+          "description": "People Make Books, Books Make People"
+        } 
+       
+      }
+
+    },
+   "banner":{
+      "list":{
+        "1":{
+          "title":"Burger King is giving away coupons to celebrate their grand opening",
+          "desc":"The flavor of fire has finally landed in One Grove. Burgers are for grilling."
+        },
+        "2":{
+          "title":"Tim Hortons, Closer with Shinhan Card benefits",
+          "desc":"Tim Hortons and Shinhan Card partner to offer discount coupons for donuts."
+        },
+        "3":{
+          "title":"How to enjoy the D-Lifestyle Kitchen more often",
+          "desc":"Attention One Grove workers and nearby office workers."
+        },
+        "4":{
+          "title":"Gifts from Kyobo Book Center are on the way ",
+          "desc":"First-come, first-served giveaways at the bookstore."
+        }
+      }
+    },
+    "lineBanner":{
+      "title":"Enhancing Your Work and Life in One Grove",
+      "desc":"Make your day special at One Grove, the only forest in the city."
+    },
+    "lifeStyleDetail":{
+      "list":{
+        "1":{
+          "title": "D-LIFESTYLE KITCHEN",
+          "subTitle":"Youth-Health-Beauty D-Lifestyle Kitchen”",
+          "editor":
+            "The D-Lifestyle Kitchen, a low-carb, Mediterranean, and phytochemical diet with 0% sugar.\nExperience the sweet life and relaxation of the South of France at D-Lifestyle Kitchen.",
+          "address":"OneGrove B1F"
+        },
+        "2":{
+          "title": "BURGER KING",
+          "subTitle":"The Most Delicious Burgers, Made with Meat Cooked Over an Open Flame",
+          "editor":
+            "Burger King, a premium quick service restaurant (QSR) brand, is now open in One Grove. Since entering Korea in 1984\nwith the opening of its first restaurant in Jongno, and now operating 515 restaurants nationwide,\nBurger King promises quality products, friendly service, and clean restaurants.\nWe will continue to get closer to you with more delicious products and sincere customer service.",
+          "address":"OneGrove B1F"
+        },
+        "3":{
+          "title": "VIPS",
+          "subTitle":"Premium Steak & Seasonal Salad Bar",
+          "editor":
+            "VIPS, Korea's No. 1 family restaurant. VIPS offers customers a unique dining experience with premium steaks\nthat can only be found in high-end steakhouses and a colorful and fresh salad bar that changes with the seasons.\nEnjoy a unique experience in our luxurious and sophisticated premium dining space.",
+          "address":"OneGrove 2F"
+        },
+        "4":{
+          "title": "OLIVE YOUNG",
+          "subTitle":"A Global Leader in Beauty & Health Trends",
+          "editor":
+            "Bringing healthy beauty closer to you. With over 1,370 Olive Young Platforms,\nwe curate the best in beauty & health for our customers. By combining immersive content with commerce,\nwe’re evolving into an engaging branding and marketing channel for our partners.",
+          "address":"OneGrove B1F"
+        },
+        "7":{
+          "title": "Han Wa Dam",
+          "subTitle":"Premium Korean Beef Dining",
+          "editor":
+            "Han Wa Dam is a premium Korean beef dining restaurant that combines the three values of ‘Korean beef,\nwine, and conversation’. More than just a place to grill meat, it aims to be a complete gastronomic experience\nwhere deep flavors and heartfelt communication take place, with carefully selected Korean beef and wine pairings,\nunderstated interiors, and attentive service to complete the experience. At Han Wa Dam, it's all about people.\nBelieving that the most delicious moments always start with a good conversation,\nwe put conversation at the center of all our hospitality and spaces.\nFrom business meetings to family gatherings to special occasion dinners.\nHan Wa Dam is a dining experience that makes you remember the time, and we weave our way into your daily life.",
+          "address":"OneGrove 2F"
+        },
+        "5":{
+          "title": "CHAMPION THE BLACKBELT",
+          "subTitle":"A Children's Playground Full of Wild Energy",
+          "editor":
+            "Champion the Black Belt is the flagship brand of Playtime Central, the world's No. 1 play experience group.\nChampion the Black Belt is a complex experience space that can be enjoyed by toddlers to elementary school children,\nand consists of a variety of facilities that analyze school-age children who are developing their arm muscles\nand exploring the fun of using equipment to guide horizontal and vertical play activities that build muscle strength.\nWe invite children to enter a world of dynamic play in a space of 400 square meters!",
+          "address":"OneGrove B1F"
+        },
+        "6":{
+          "title": "Tim Hortons",
+          "subTitle":"Canadian Coffee House",
+          "editor":
+            "A warm welcome to Tim Hortons, Canada's iconic coffee and culture that has been with Canadians for over 60 years.\nFounded in Canada in 1964, Tim Hortons is the country's No. 1 coffee house with nearly 60 years of coffee expertise.\nWith a menu that includes signature drinks such as the Double Double and the Ice Cap,\nand baked goods such as the Melt Sandwich and the Honey Cruller,\nTim Hortons now operates nearly 6,000 stores in 19 countries around the world,\nincluding the United States, United Kingdom, and Dubai.",
+          "address":"OneGrove 1F"
+        },
+        "8":{
+          "title": "Kyobo Book Center",
+          "subTitle":"People Make Books, Books Make People",
+          "editor":
+            "Kyobo Book Center is the largest bookstore brand in Korea,\nand opened its first store in Gwanghwamun in 1981 based on the philosophy of its late founder,\nShin Yong-ho, that people make books, books make people. Since the opening of the largest single-floor Gwanghwamun store,\nthe brand has become a symbol of knowledge and culture in Korea, with its founding philosophy of “promoting national education,”\n“enhancing the national spirit and culture by expanding the reading population,”\nand “creating cultural spaces that utilize social and educational functions.”\nWe invite you to visit our newest store in One Grove, which has been open for six years.",
+          "address":"OneGrove B1F"
+        }
+        
+      }
+    }
   },
+
+
+
+
+
   "about": {
     "title": "Getting Here",
     "subtitle": "Get directions to One Grove.",

@@ -138,7 +138,7 @@ export default function WhatsonPage({ params }) {
                       alt={"swiperImg"}
                       width={727}
                       height={502}
-                      className=" w-full h-full object-cover"
+                      className="object-cover w-full h-full "
                     />
                   </div>
                   <div className="flex-auto xl:pr-[36px] box-border xl:flex-1">
@@ -153,7 +153,7 @@ export default function WhatsonPage({ params }) {
                     </p>
                     <Link
                       href={slide?.url}
-                      className="mt-6 button-basic bg-themeWhite block xl:mt-8"
+                      className="block mt-6 button-basic bg-themeWhite xl:mt-8"
                     >
                       <span className="txt text-themeBlack ">Read More</span>
                     </Link>

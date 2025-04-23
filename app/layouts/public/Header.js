@@ -6,6 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useLocale } from 'next-intl';
 import LanguageSwitcher from '@/app/components/common/LanguageSwitcher/index.js';
 
 
@@ -21,6 +22,7 @@ export default function Header() {
   const [currentPage, setCurrentPage] = useState('');
   const pathname = usePathname();
   const router = useRouter();
+  const currentLocale = useLocale();
 
   const headerScrollUpDown = (e) => {
     const headerEle = document.querySelector(".header");
@@ -155,21 +157,24 @@ export default function Header() {
                 {dict("header.menu.lifestyle")}
               </Link>
             </li>
-            <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
-              <Link
-                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
-                  before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
-                  before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
-                  ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${ (currentPage === "work" && lastScrollTop >= 5) || (currentPage === "work" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${ currentPage === "work" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
-                href="/work"
-                onClick={() => setIsActive(false)}
-              >
-                {dict("header.menu.work")}
-              </Link>
-            </li>
+
+            { currentLocale !== 'en' && (
+              <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+                <Link
+                  className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                    before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
+                    before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
+                    ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-themeBlack" : "text-themeBlack xl:text-white before:bg-white"}
+                    ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
+                    ${ (currentPage === "work" && lastScrollTop >= 5) || (currentPage === "work" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                    ${ currentPage === "work" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
+                  href="/work"
+                  onClick={() => setIsActive(false)}
+                >
+                  {dict("header.menu.work")}
+                </Link>
+              </li>
+            )}
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
                 className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
@@ -189,7 +194,7 @@ export default function Header() {
         </div>
 
         <ul className="flex leading-[50px] xl:leading-[60px] gap-[16px] xl:gap-[36px] items-center xl:my-[30px]">
-          <li className={`font-medium text-[16px] xl:text-[18px] ${(lastScrollTop >= 5 || (isActive && isMobile)) ? 'text-themeBlack' : 'text-white'}`}>
+          <li className={`font-medium text-[16px] xl:text-[18px] ${(lastScrollTop >= 5 || (isActive && isMobile)) ? 'text-themeBlack fill-themeBlack' : 'text-white fill-white'}`}>
             {/* KR
             <Image
               src={(lastScrollTop >= 5 || (isActive && isMobile)) ? '/images/icon/icon_select_black.svg' : '/images/icon/icon_select_white.svg'}

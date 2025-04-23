@@ -227,35 +227,70 @@
         },
         "2" : {
           "name": "magoc",
-          "tag": "원그로브 인사이드",
-          "title": "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
+          "tag":  "Inside One Grove",
+          "title": "Magok, Seoul's youngest and most vibrant neighborhood",
           "date": "2025. 04. 21",
-          "img1Caption": "1999년에 촬영된 마곡 지역 공항로 (출처: 서울연구데이터서비스)",
-          "img2Caption" : "1996년에 지어진 마곡역. 무려 12년 동안 무정차 구간으로 있다가 2008년부터 정식으로 영업 시작. (출처: 서울연구데이터서비스)",
-          "img3Caption": "서울에서 가장 젊고 활력 넘치는 땅, 마곡 한가운데에 새롭게 탄생한 원그로브",
-          "img4Caption": "원그로브, 사람과 책이 만드는 특별한 숲 (이미지 제공: 교보문고)",
+          "img1Caption": "Magok Regional Airport Road in 1999 (Source: The Seoul Research Data Service)",
+          "img2Caption" : "Magok Urban Development Area (2005), Gayang-dong Apartment Complex and Magok Area (1999), Seoul (Source: The Seoul Research Data Service)",
+          "img3Caption": "Magok Station, built in 1996. It officially opened in 2008 after 12 years of non-stop service. (Source: The Seoul Research Data Service)",
+          "img4Caption": "One Grove, a new neighborhood in the heart of Magok, Seoul's youngest and most vibrant neighborhood.",
           "slideData" : {
             "slide1Caption": "서울 마곡도시개발구역(2005), 가양동 아파트단지와 마곡 지역(1999) (출처: 서울연구데이터서비스)"
           },
           "editor01" : {
-            "p1":" &lt;도시의 승리&gt;를 쓴 하버드대학교 경제학과 교수 에드워드 글레이저는 “인류 역사상 가장 위대한 발명품은 도시”라고 주장했습니다 바퀴, 화약, 금속활자의 발명이 인류 문명에 큰 기여를 한 건 맞지만, 이 모든 배경에는 도시라는 종합 플랫폼이 있었기 때문이죠. 오늘날 인류의\n절반 이상이 살고 있는 도시는 위대한 발명품인 동시에 살아 숨 쉬는 생명체와 같아요. 탄생, 성장, 성숙, 소멸, 재생의 단계를 반복하고 있거든요. 그리고 이를 가장 잘 보여주는 사례가 있어요. 서울\n마곡입니다.\n\n서울의 서남부, 한강을 따라 넓게 펼쳐진 마곡은 예로부터 곡창지로\n유명했던 곳이에요. 동 이름의 유래에서도 엿볼 수 있어요.\n마곡(麻谷)에서는 삼베옷을 만드는 데 필요한 삼(麻)이 많이 났고,\n근처에 있는 화곡(禾谷)은 벼가 익어가는 골짜기 마을을 뜻했다고 해요.\n실제로 마곡은 2000년대 후반까지 벼농사가 이뤄졌던 서울의 마지막\n농경지였습니다."
+            "p":"In Triumph of the City, Harvard economics professor Edward Glaeser argued that \"the greatest invention in human history is the city\". While the invention of the wheel, gunpowder and metal writing certainly contributed greatly to human civilisation, it was the comprehensive platform of the city that underpinned them all. Cities, where more than half of humanity now lives, are not just great inventions, they are living, breathing organisms that go through stages of birth, growth, maturity, death and rebirth. And there is no better example of this than Magok, Seoul.  \n\nA sprawling neighbourhood along the Han River in southwestern Seoul, Magok has long been known as a granary, as its name suggests: Magok (麻谷) produced a lot of hemp for making burlap clothes, and nearby Hwagok (禾谷) was a valley where rice ripened. In fact, Magok was the last agricultural area in Seoul until the late 2000s."
           },
           "editor02" : {
-            "p":"  과거의 마곡이 농경 중심지였다면, 이제는 미래 지향적 첨단산업과 글로벌 기업이 모이는 ‘마곡 비즈니스 지구(Magok Business District)’로 탈바꿈하고 있어요. 지난 수십 년간 도시개발이 진행되면서 교통 접근성이 많이 개선됐고 최신식 프라임 오피스가 생겨나면서 서울 서남권의 새로운 업무 중심지로 떠오르고 있어요. 이미 LG, 롯데, 코오롱 등 국내외 유수의 기업들이 연구시설과 본사를 마곡에 자리 잡았고, 바이오와 IT, 융합기술 등 첨단 산업 분야의 기업들도 마곡에 새로 터를 잡는 추세예요."
+            "p":"Once an agricultural center, Magok is now transforming into the Magok Business District, a hub for cutting-edge high-tech industries and global corporations. The city's development over the past few decades has improved transportation links and created modern, world-class offices, making it a new business center in southwest Seoul. Leading domestic and foreign companies such as LG, Lotte and Kolon have already established their research facilities and headquarters in Magok, and companies in high-tech industries such as biotechnology, IT and convergence technology are also moving in."
           },
           "editor03": {
-            "h4": "마곡의 미래를 원그로브와 함께",
-            "p": " 이쯤 되면 서울에서 가장 젊고 활력 넘치는 땅, 마곡 한가운데에 새롭게 탄생한 원그로브(One Grove)의 미래가 궁금해집니다. \n\n 도시의 가까운 미래는, 그 길을 먼저 가본 다른 도시에서 엿볼 수 있겠죠. 쇠퇴한 설탕 정제 공장이 있던 지역을 업무권역으로 재생시킨 홍콩의 쿼리베이, 요코하마의 미나토미라이, 런던의 카나리 워프, 파리 외곽의 신도시 라데팡스 등은 모두 이미 도심과 조금 떨어져 있지만 주요 업무 권역으로 성공적으로 자리 잡은 사례들이에요. 이들 도시는 신생 업무 지구가 형성되며 기존 도심권보다 현대적이고 쾌적한 환경으로 기업과 직원들에게 큰 호응을 얻고 있어요."
+            "h4": "The future of Magok with One Grove\n",
+            "p": "At this point, it's hard not to wonder about the future of One Grove, a new neighbourhood in the heart of Magok, one of Seoul's youngest and most vibrant districts. \n\nThe city's near future can be seen in other cities that have gone down this path before us. Hong Kong's Quarry Bay, Yokohama's Minatomirai, London's Canary Wharf and the new city of La Défense on the outskirts of Paris are all examples of successful business districts that are located away from the city center but have already established themselves as major business districts. These new business districts are modern and more pleasant than traditional city centers and are proving very popular with businesses and employees."
           },
           "editor04": {
-            "p": "위대한 발명품, 도시도 결국 사람과 시간에 의해 성장하고 성숙되어갑니다. 마곡 비즈니스 지구 역시 글로벌 사례처럼 사람들이 자주찾으면서 새로운 업무 트렌드를 반영한 미래형 비즈니스 중심지로 자리매김할 것으로 기대돼요.",
-            "h3": " 마곡의 역사성과 현대적 발전을 연결하고\n\n도심 속에서 자연을 경험할 수 있는\n\n특별한 공간, 원그로브",
-            "p2":"특히 원그로브는 비옥한 땅이라는 마곡의 역사성과 현대적 발전을 연결하고 도심 속에서 자연을 경험할 수 있는 특별한 공간으로 중요한 역할을 할 거예요. 비즈니스와 일상을 연결하는 가능성의 숲으로 당신을 초대합니다. 도시에서 만나는 유일한 숲, 원그로브에서 당신의 특별한 하루를 보내세요."
+            "p": "Great inventions, like great cities, are nurtured and matured by people and time. Magok Business District is also expected to become a future business center that reflects new work trends as people frequent it like global examples.",
+            "h3": "One Grove is a unique space that connects the historical heritage and modern development of Magok, offering an experience of nature within the heart of the city.",
+            "p2":"In particular, One Grove will play an important role as a special space to connect Magok's history of fertile land with its modern development and experience nature in the city center. We invite you to a forest of possibilities that connects business and everyday life. Make your day special at One Grove, the only forest in the city."
           },
-          "banner": "One Grove, where work and life are naturally connected, not separate",
+          "banner": "일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브",
           "list":{
             "01" :  "교보문고가 6년 만에 새 서점을 엽니다",
-            "02": "당신의 가능성이 자라나는 숲, 원그로브"
+            "02": "One Grove, the Only Forest That Will Change Your Day"
+          }
+        },
+        "3" : {
+          "name": "onegrove",
+          "tag": "Inside One Grove",
+          "title": "One Grove, the Only Forest That Will Change Your Day",
+          "date": "2025. 04. 21",
+          "img1Caption": "One Grove is a combination of the words ONE, meaning one of a kind, and GROVE, meaning forest, which means “the only forest” in the middle of the city.",
+          "img2Caption" : "The central garden consists of guardian grass, blue maple, pulsatilla, white horse chestnut tree, sorghum flowering bridge, and tree hydrangea",
+          "img2_2Caption" : "Public pedestrian pathway connecting Magok Station on Subway Line 5 and Magoknaru Station on Line 9 and Airport Railroad",
+          "img3Caption": "The One Grove complex consists of four buildings, spanning from B7 to the 11th floor above ground. Among them, office spaces are located on the 3rd to 11th floors, while the Won Grove Mall occupies the B2 to 2nd floors.",
+          "img4Caption": "One Grove A retail space nestled in the lower levels, thoughtfully integrated into the architecture.",
+          "slideData" : {
+            "slide1Caption": "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경"
+          },
+          "editor01" : {
+            "h4" : "The only forest in the city",
+            "p":"Located in Magok, southwest of Seoul, One Grove is Korea's largest office, retail and green space complex. With approximately 95,000 square meters of office space and 45,000 square meters of retail space, it is the third largest in Seoul and a landmark in Magok.  \n\nBut it's not all about size - One Grove redefines the concept of workspace by offering not only prime office space, but also world-class business support amenities such as tenant-only lounges, meeting and break rooms, and a combination of forests, gardens and shopping malls."
+          },
+          "editor02" : {
+            "p":"First, the green space is impressive. In keeping with One Grove's brand identity, which is composed of the words \"ONE\" meaning one and \"GROVE\" meaning forest, One Grove has a large central garden in the middle of the four office buildings. Through the central garden, you can experience the seasons in the city and experience nature in your daily life.",
+            "h3": "The central garden offers a seasonal experience in the heart of the city, where nature seamlessly blends into everyday life."
+          },
+          "editor03": {
+            "h4": "Work, stroll and shop together\n",
+            "p": "One Grove Mall, a low-rise retail development, offers more than just shopping. Opening on May 29, 2025, One Grove Mall will be a mixed-use mall offering a variety of shopping, dining and entertainment options. In addition to the current Traders Wholesale Club, trendy fashion, lifestyle and children's brands such as Kyobo Book Center, Uniqlo, MUJI and Tim Holtons are preparing to enter the mall, and service facilities such as fine dining and hospitals are expected to greatly enhance the convenience of life for workers and residents in the Magok district."
+          },
+          "editor04": {
+            "p": "The latest trend in workplaces is to connect work and life rather than separate them, and the workplace at One Grove reflects this trend. When you need to take a break from work, you can refresh and recharge in the world-class amenities available to tenants.",
+            "h3": "Discover a new office lifestyle where work and\n play coexist at One Grove."
+          },
+          "banner": "일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브",
+          "list":{
+            "01" : "교보문고가 6년 만에 새 서점을 엽니다",
+            "02": "Magok, Seoul's youngest and most vibrant neighborhood"
           }
         }
       }

@@ -54,6 +54,51 @@
       "desc": "Make your day special at One Grove, the only forest in the city."
     }
   },
+  "whatson": {
+    "title": "What’s On",
+    "subtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
+    "MoSubtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
+    "swiperData": {
+      "1": {
+        "subTitle": "Inside One Grove",
+        "title": "The only forest in the city.",
+        "description":
+          "Located in Magok, southwest of Seoul, One Grove is the largest office, retail, and green space complex in Korea. With a gross floor area of approximately 95,000 square meters of office space and 45,000 square meters of retail space, it is the third largest in Seoul and a landmark in Magok."
+      },
+      "2": {
+        "subTitle": "Inside One Grove",
+        "title": "서울에서 가장 젊고 활력\n 넘치는 땅, 마곡",
+        "description":
+          "<도시의 승리>를 쓴 하버드대학교 경제학과 교수 에드워드 글레이저는 “인류 역사상 가장 위대한 발명품은 도시”라고 주장했습니다. 바퀴, 화약, 금속활자의 발명이 인류 문명에 큰 기여를 한 건 맞지만, 이 모든 배경에는 도시라는 종합 플랫폼이 있었기 때문이죠. "
+      }
+    },
+    "whatsonlist": {
+      "listTitle": "Event & Promotion",
+      "listSubTitle": "We've collected special events and offers that you can only experience at One Grove.",
+      "list": {
+        "1": {
+          "title": "To celebrate our grand opening, we're giving away Burger King coupons",
+          "date": "2025. 05. 01 - 2025. 06. 30"
+        },
+        "2": {
+          "title": "How to Enjoy Your D-Lifestyle Kitchen More Often ",
+          "date": "2025. 04. 25. - 2025. 12. 31"
+        },
+        "3": {
+          "title": "Tim Hortons, a little closer with Shinhan Card benefits",
+          "date": "2025. 05. 01 - 2025. 05. 11"
+        },
+        "4":{
+          "title": "Kyobo Book Center Opens in One Grove",
+          "date": "2025. 04. 25. - 2025. 05. 25."
+        }
+      }
+    },
+    "lineBanner": {
+      "title": "Enhancing Your Work and Life in One Grove",
+      "desc": "Make your day special at One Grove, the only forest in the city."
+    }
+  },
   "lifeStyle" : {
     "title": "Lifestyle",
     "subtitle": "편안한 쇼핑과 휴식을 제공하는 복합공간"

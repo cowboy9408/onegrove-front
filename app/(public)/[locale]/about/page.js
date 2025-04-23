@@ -7,7 +7,7 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import Tab from "@/app/components/common/Tab/Tab";
 
 export default async function aboutPage({ params }) {
-  const t = await getTranslations();
+  const dict = await getTranslations();
   const { locale } = params;
   const aboutData = {
     img: {

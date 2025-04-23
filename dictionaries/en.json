@@ -58,6 +58,81 @@
     "title": "Lifestyle",
     "subtitle": "편안한 쇼핑과 휴식을 제공하는 복합공간"
   },
+  "about": {
+    "title": "Getting Here",
+    "subtitle": "Get directions to One Grove.",
+    "leasing": {
+      "title": "Leasing",
+      "subtitle": "프라임 오피스의 새 지평을 열다",
+      "description":
+        "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
+      "button": "Download Brochure"
+    },
+    "outdoor": {
+      "title": "OUTDOOR SPACE",
+      "subtitle": "도심 속에서 누리는 편안한 휴식 공간",
+      "description":
+        "약 2,300평 규모의 중앙정원은 이용객에게 휴식공간이 되어주는 동시에 쾌적한 업무환경을 조성하며,\n작은 숲을 모티브로 한 약 700평 규모의 선큰가든은 도심 속 자연을 선사합니다.",
+      "button": "Read more"
+    },
+    "banner": {
+      "title": "New to One Grove",
+      "semiTitle": "April 25th,\nKyobo Book Center opens in One Grove",
+      "description":"“People make books, books make people”\nWe invite you to visit our bookstore with a view of the garden beyond. "
+    },
+    "lineBanner": {
+      "title": "Enhancing Your Work and Life in One Grove",
+      "desc": "Make your day special at One Grove, the only forest in the city."
+    },
+    "tabData": {
+      "1": {
+        "title": "By Subway",
+        "contents": {
+          "1":{
+            "badge": "Line 5",
+            "badgeColor": "#8B50A4",
+            "title":
+              "Directly connected to One Grove via Exits 1 and 2 of Magok Station on Line 5",
+            "subtitle": "About 5 minutes from Gimpo International Airport and 35 minutes from Gwanghwamun Station "
+          },
+          "2":{
+            "badge": "Line 9",
+            "badgeColor": "#AA9872",
+            "title": "6-minute walk to One Grove from Magoknaru Station on Line 9",
+            "subtitle": "About 20 minutes from Yeouido Station on Line 9 or 35 minutes from Seoul City Airport Terminal (Samsung Station) on Line 9"
+          },
+          "3":{
+            "badge": "Airport Railroad",
+            "badgeColor": "#63BEDF",
+            "title": "6-minute walk from Magoknaru Station to One Grove by Airport Railroad ",
+            "subtitle": "Approximately 35 minutes from Incheon International Airport and 26 minutes from Seoul Station by Airport Railroad "
+          }
+        }
+      },
+      "2": {
+        "title": "By Bus",
+        "contents": {
+          "1": {
+            "badge": "/images/about/icon_bus.svg",
+            "badgeColor": "#5B5F46",
+            "title": "10 bus stops within a 500-meter radius for mainline and branch lines  ",
+            "subtitle": "About 20 buses available"
+          }
+        }
+      },
+      "3": {
+        "title": "By Bicycle ",
+        "contents": {
+          "1": {
+            "badge": "/images/about/icon_bicycle.svg",
+            "badgeColor": "#A09673",
+            "title": "About 370 bicycle stations in One Grove Dedicated storage areas for cyclists,",
+            "subtitle": "Personal lockers are available for convenient bike storage"
+          }
+        }
+      }
+    }
+  },
   "header": {
     "logo": "logo",
     "menu": {

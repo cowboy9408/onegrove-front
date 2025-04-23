@@ -1,0 +1,53 @@
+.headerSwitcher {
+  &.ant-select-single {
+    font-size: inherit;
+    color: inherit;
+
+    &.ant-select-open {
+      .ant-select-selection-item {
+        font-size: inherit;
+        color: inherit;
+      }
+    }
+    .ant-select-selector, .ant-select-selector .ant-select-selection-search-input {
+      font-size: inherit;
+      color: inherit;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    
+    .ant-select-arrow {
+      margin-right: -6px;
+      .anticon >svg {
+        margin-left: 5px;
+        width: 16px;
+        height: 16px;
+        background: none !important;
+        fill: inherit;
+        path {
+          fill: inherit;
+        }
+      }
+
+      @media (max-width: 1279px) {
+        display: none;
+      }
+    }
+
+    &.ant-select-show-arrow {
+      .ant-select-selection-item {
+        font-weight: 500;
+      }
+    }
+
+    @media (max-width: 1279px) {
+      margin-right: -12px;
+      &.ant-select-show-arrow {
+        .ant-select-selection-item {
+          padding-inline-end: 8px;
+        }
+      }
+    }
+  }
+}

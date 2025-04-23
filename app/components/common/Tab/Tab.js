@@ -68,7 +68,7 @@ export default function Tab({ tabData }) {
             id={tab?.value}
             className={`${activeTab(tab?.value) ? "active" : "hidden"} flex flex-col xl:flex-row`}
           >
-            <div className="overflow-hidden">
+            <div className="overflow-hidden xl:w-[600px] shrink-0">
               <Image
                 src={tab?.map}
                 width={600}

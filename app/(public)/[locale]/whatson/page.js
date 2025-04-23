@@ -10,14 +10,13 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import ListCol3 from "@/app/components/common/ListCol3/page";
 import { Link } from "@/i18n/routing";
-import {useTranslations} from 'next-intl';
+import { useTranslations } from "next-intl";
 
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
-
 
 export default function WhatsonPage({ params }) {
   const pathname = usePathname();
@@ -39,67 +38,67 @@ export default function WhatsonPage({ params }) {
     ],
     img: {
       src: "/images/whatson/kv.png",
-      alt: dict("whatson.title"),
-      title: dict("whatson.title"),
-      subtitle: <>{dict("whatson.subtitle")}</>,
-      MoSubtitle: <>{dict("whatson.MoSubtitle")}</>,
+      alt: dict("whatsOnSubMain.title"),
+      title: dict("whatsOnSubMain.title"),
+      subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
+      MoSubtitle: <>{dict("whatsOnSubMain.MoSubtitle")}</>,
     },
-  
+
     swiperData: [
       {
         id: "city",
-        subTitle: <>{dict("whatson.swiperData.1.subTitle")}</>,
-        title: <>{dict("whatson.swiperData.1.title")}</>,
-        description: <>{dict("whatson.swiperData.1.description")}</>,
+        subTitle: <>{dict("whatsOnSubMain.swiperData.1.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.1.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.1.description")}</>,
         img: "/images/whatson/swiper-img-01.png",
         url: "/whatson/details/3",
       },
       {
         id: "magoc",
-        subTitle: <>{dict("whatson.swiperData.2.subTitle")}</>,
-        title: <>{dict("whatson.swiperData.2.title")}</>,
-        description: <>{dict("whatson.swiperData.2.description")}</>,
+        subTitle: <>{dict("whatsOnSubMain.swiperData.2.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.2.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.2.description")}</>,
         img: "/images/whatson/swiper-img-02.png",
         url: "/whatson/details/2",
       },
     ],
-  
+
     whatsonlist: {
-      listTitle: dict("whatson.whatsonlist.listTitle"),
-      listSubTitle: <>{dict("whatson.whatsonlist.listSubTitle")}</>,
+      listTitle: dict("whatsOnSubMain.whatsonlist.listTitle"),
+      listSubTitle: <>{dict("whatsOnSubMain.whatsonlist.listSubTitle")}</>,
       list: [
         {
           id: 1,
-          title: <>{dict("whatson.whatsonlist.list.1.title")}</>,
-          date: <>{dict("whatson.whatsonlist.list.1.date")}</>,
+          title: <>{dict("whatsOnSubMain.whatsonlist.list.1.title")}</>,
+          date: <>{dict("whatsOnSubMain.whatsonlist.list.1.date")}</>,
           img: "/images/whatson/list1.png",
         },
         {
           id: 2,
-          title: <>{dict("whatson.whatsonlist.list.2.title")}</>,
-          date: <>{dict("whatson.whatsonlist.list.2.date")}</>,
+          title: <>{dict("whatsOnSubMain.whatsonlist.list.2.title")}</>,
+          date: <>{dict("whatsOnSubMain.whatsonlist.list.2.date")}</>,
           img: "/images/whatson/list2.png",
         },
         {
           id: 3,
-          title: <>{dict("whatson.whatsonlist.list.3.title")}</>,
-          date: <>{dict("whatson.whatsonlist.list.3.date")}</>,
+          title: <>{dict("whatsOnSubMain.whatsonlist.list.3.title")}</>,
+          date: <>{dict("whatsOnSubMain.whatsonlist.list.3.date")}</>,
           img: "/images/whatson/list3.png",
         },
         {
           id: 4,
-          title: <>{dict("whatson.whatsonlist.list.4.title")}</>,
-          date: <>{dict("whatson.whatsonlist.list.4.date")}</>,
+          title: <>{dict("whatsOnSubMain.whatsonlist.list.4.title")}</>,
+          date: <>{dict("whatsOnSubMain.whatsonlist.list.4.date")}</>,
           img: "/images/whatson/list4.png",
         },
       ],
     },
-  
+
     lineBanner: {
       src: "/images/main/linebanner.png",
-      alt: dict("whatson.lineBanner.title"),
-      title: dict("whatson.lineBanner.title"),
-      desc: dict("whatson.lineBanner.desc"),
+      alt: dict("whatsOnSubMain.lineBanner.title"),
+      title: dict("whatsOnSubMain.lineBanner.title"),
+      desc: dict("whatsOnSubMain.lineBanner.desc"),
       url: "/about",
     },
   };

@@ -12,58 +12,10 @@ export default async function aboutPage({ params }) {
   const aboutData = {
     img: {
       src: "/images/about/bg_gettinghere.png",
-      alt: "Getting Here",
-      title: "Getting Here",
-      subtitle: "원그로브로 오시는 길을 안내해드립니다.",
-      MoSubtitle: "원그로브로 오시는 길을 안내해드립니다.",
-    },
-    list: {
-      src: "/images/main/img_main_whatson.png",
-      alt: dict("mainPage.keyvisual.title"),
-      title: dict("mainPage.whatson.title"),
-      subtitle: <>{dict("mainPage.whatson.subtitle")}</>,
-      slideData: [
-        {
-          id: 1,
-          tag: "Event & Promotion",
-          title: "In One Grove",
-          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
-          img: "/images/work/img_listimg1.png",
-        },
-        {
-          id: 2,
-          tag: "Press & Media",
-          title: "In One Grove",
-          text: <>일과 쉼이 공존하는 새로운 오피스 라이프스타일</>,
-          img: "/images/work/img_listimg1.png",
-        },
-      ],
-    },
-    leasing: {
-      img: {
-        src: "/images/work/img_leasing_bg.png",
-        alt: "Leasing",
-        title: "Leasing",
-        subtitle: "프라임 오피스의 새 지평을 열다",
-        MoSubtitle: "프라임 오피스의 새 지평을 열다",
-        description:
-          "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
-        button: "Download Brochure",
-        url: "/",
-      },
-    },
-    outdoor: {
-      img: {
-        src: "/images/work/img_outdoor_bg.png",
-        alt: "OUTDOOR SPACE",
-        title: "OUTDOOR SPACE",
-        subtitle: "도심 속에서 누리는 편안한 휴식 공간",
-        MoSubtitle: "도심 속에서 누리는 편안한 휴식 공간",
-        description:
-          "약 2,300평 규모의 중앙정원은 이용객에게 휴식공간이 되어주는 동시에 쾌적한 업무환경을 조성하며,\n작은 숲을 모티브로 한 약 700평 규모의 선큰가든은 도심 속 자연을 선사합니다.",
-        button: "Read more",
-        url: "/",
-      },
+      alt: dict("about.title"),
+      title: dict("about.title"),
+      subtitle: <>{dict("about.subtitle")}</>,
+      MoSubtitle: <>{dict("about.subtitle")}</>,
     },
     banner: {
       title: "Walk, shop, eat and drink in One Grove",
@@ -91,9 +43,9 @@ export default async function aboutPage({ params }) {
     },
     lineBanner: {
       src: "/images/main/linebanner.png",
-      alt: "lifestyle",
-      title: "Enhancing Your Work and Life in One Grove",
-      desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
+      alt: dict("about.lineBanner.title"),
+      title: dict("about.lineBanner.title"),
+      desc: dict("about.lineBanner.desc"),
       url: "/about",
     },
   };
@@ -102,59 +54,55 @@ export default async function aboutPage({ params }) {
     {
       id: 0,
       value: "subway",
-      title: "지하철",
+      title: dict("about.tabData.1.title"),
       map: "/images/about/img_map_subway.png",
       contents: [
         {
-          badge: "5호선",
-          badgeColor: "#8B50A4",
-          title:
-            "마곡역 1번, 2번 출구를 통해 원그로브와 직접 연결 5호선 이용 시",
-          subtitle: "김포국제공항에서 약 5분, 광화문역에서 약 35분 소요",
+          badge: dict("about.tabData.1.contents.1.badge"),
+          badgeColor: dict("about.tabData.1.contents.1.badgeColor"),
+          title: <>{dict("about.tabData.1.contents.1.title")}</>,
+          subtitle: <>{dict("about.tabData.1.contents.1.subtitle")}</>,
         },
         {
-          badge: "9호선",
-          badgeColor: "#AA9872",
-          title: "마곡나루역에서 원그로브까지 도보 6분",
-          subtitle:
-            <>9호선 이용 시 여의도역에서 약 20분,<br />도심공항터미널(삼성역)에서 약 35분 소요</>,
+          badge: dict("about.tabData.1.contents.2.badge"),
+          badgeColor: dict("about.tabData.1.contents.2.badgeColor"),
+          title: <>{dict("about.tabData.1.contents.2.title")}</>,
+          subtitle: <>{dict("about.tabData.1.contents.2.subtitle")}</>,
         },
         {
-          badge: "공항철도",
-          badgeColor: "#63BEDF",
-          title: "마곡나루역에서 원그로브까지 도보 6분",
-          subtitle:
-            "공항철도 이용 시 인천국제공항에서 약 35분, 서울역에서 약 26분 소요",
+          badge: dict("about.tabData.1.contents.3.badge"),
+          badgeColor: dict("about.tabData.1.contents.3.badgeColor"),
+          title: <>{dict("about.tabData.1.contents.3.title")}</>,
+          subtitle: <>{dict("about.tabData.1.contents.3.subtitle")}</>,
         },
       ],
     },
     {
       id: 1,
       value: "bus",
-      title: "버스",
+      title: dict("about.tabData.2.title"),
       map: "/images/about/img_map_bus.png",
       contents: [
         {
-          badge: "/images/about/icon_bus.svg",
-          badgeColor: "#5B5F46",
-          title: "반경 500m 이내 간선, 지선 버스 정류장 10개 소재",
-          subtitle: "약 20여 대의 버스 이용 가능",
-        },
+          badge: dict("about.tabData.2.contents.1.badge"),
+          badgeColor: dict("about.tabData.2.contents.1.badgeColor"),
+          title: <>{dict("about.tabData.2.contents.1.title")}</>,
+          subtitle: <>{dict("about.tabData.2.contents.1.subtitle")}</>,
+        }
       ],
     },
     {
       id: 2,
       value: "bicycle",
-      title: "자전거",
+      title: dict("about.tabData.3.title"),
       map: "/images/about/img_map_bicycle1.png",
       contents: [
         {
-          badge: "/images/about/icon_bicycle.svg",
-          badgeColor: "#A09673",
-          title:
-            "원그로브 내 대규모 자전거 스테이션 보유",
-          subtitle: <>약 370여 대의 자전거 전용 보관 장소 마련,<br />개인 시건장치를 이용하여 편리하게 자전거 보관 가능</>,
-        },
+          badge: dict("about.tabData.3.contents.1.badge"),
+          badgeColor: dict("about.tabData.3.contents.1.badgeColor"),
+          title: <>{dict("about.tabData.3.contents.1.title")}</>,
+          subtitle: <>{dict("about.tabData.3.contents.1.subtitle")}</>,
+        }
       ],
     },
   ];

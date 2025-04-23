@@ -32,8 +32,8 @@ export default function ListGuide() {
             <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold xl:mt-8 xl:text-title3">
               {guideData?.img?.title}
             </div>
-            <div className="dim opacity-0 font-chap text-themeBlack group-hover:opacity-100 transition ease-in-out duration-700">
-              <p className="font-chap body2 opacity-70 group-hover:opacity-100 transition ease-in-out duration-700">
+            <div className="transition duration-700 ease-in-out opacity-0 dim font-chap text-themeBlack group-hover:opacity-100">
+              <p className="transition duration-700 ease-in-out font-chap body2 opacity-70 group-hover:opacity-100">
                 Zara is a global fashion brand known for its fast-fashion
                 approach, offering trendy and affordable clothing.
               </p>

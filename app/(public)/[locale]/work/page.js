@@ -6,7 +6,7 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
 export default async function workPage({ params }) {
-  const t = await getTranslations();
+  const dict = await getTranslations();
   const { locale } = params;
   const workData = {
     img: {

@@ -67,9 +67,9 @@
       },
       "2": {
         "subTitle": "Inside One Grove",
-        "title": "서울에서 가장 젊고 활력\n 넘치는 땅, 마곡",
+        "title": "Magok, Seoul's youngest and most vibrant neighborhood",
         "description":
-          "<도시의 승리>를 쓴 하버드대학교 경제학과 교수 에드워드 글레이저는 “인류 역사상 가장 위대한 발명품은 도시”라고 주장했습니다. 바퀴, 화약, 금속활자의 발명이 인류 문명에 큰 기여를 한 건 맞지만, 이 모든 배경에는 도시라는 종합 플랫폼이 있었기 때문이죠. "
+          "In Triumph of the City, Harvard economics professor Edward Glaeser argued that `the greatest invention in human history is the city`. While the invention of the wheel, gunpowder and metal writing certainly contributed greatly to human civilisation, it was the comprehensive platform of the city that underpinned them all. "
       }
     },
     "whatsonlist": {
@@ -101,11 +101,11 @@
   },
   "lifeStyle" : {
     "title": "Lifestyle",
-    "subtitle": "원그로브몰에서는 우리의 삶에 자연스레 함께 하고 있는,\n 꼭 필요한 브랜드부터 트렌디하고 감각적인 리테일까지 모두 경험하실 수 있어요.",
-    "MoSubtitle": "asdasdasdasd",
+    "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\nfrom essential brands to trendy and sensual retailers.",
+    "MoSubtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\nfrom essential brands to trendy and sensual retailers.",
     "lifeStyleList":{
       "listTitle": "Walk, shop, eat and drink in One Grove",
-      "listSubTitle": "일도 산책도 쇼핑도 함께, 오직 원그로브에서",
+      "listSubTitle": "Work, walk, shop, eat and drink in One Grove",
       "list": {
          "1":{
           "title": "D-LIFESTYLE KITCHEN ",

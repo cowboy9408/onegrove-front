@@ -6,7 +6,7 @@
       "title" : "onegrove",
       "subtitle" : "One Grove, the only forest that will change your day"
     },
-    "whatson" : {
+    "whatsOn" : {
       "title" : "What’s On",
       "subtitle" : "One Grove, the forest for your special day, is coming soon.\nHidden in the heart of the city, this forest will make every day a little bit more fun.",
       "slideData": {
@@ -54,7 +54,7 @@
       "desc": "Make your day special at One Grove, the only forest in the city."
     }
   },
-  "whatson": {
+  "whatsOnSubMain": {
     "title": "What’s On",
     "subtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
     "MoSubtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
@@ -97,6 +97,107 @@
     "lineBanner": {
       "title": "Enhancing Your Work and Life in One Grove",
       "desc": "Make your day special at One Grove, the only forest in the city."
+    },
+    "details" : {
+      "event" : {
+        "1": {
+          "title": "To celebrate our grand opening, we're giving away Burger King coupons ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "kvImg": {
+            "pc": { "src": "/images/whatson/detail/01/pc.png", "alt": "pc" },
+            "mo": { "src": "/images/whatson/detail/01/mo.png", "alt": "mo" }
+          },
+          "img": "/images/whatson/detail/01/img01.png",
+          "editor": {
+            "title": "Fire-grilled meat, the tastiest burgers you've ever tasted. ",
+            "p1" : "The flavorful Burger King has finally landed in Magok One Grove. Burgers are made to be grilled. \n\nBurger King, a premium quick service restaurant (QSR) brand, is now in One Grove.Since its debut in Korea in 1984 with the opening of the Jongno branch, Burger King now operates 515 restaurants nationwide and promises quality products, friendly service, and cleanliness.\n\nTo celebrate the opening of Burger King Magok One Grove Mall, we are currently holding an event to commemorate the opening of Burger King Magok One Grove Mall.",
+            "sp1" : "All customers will receive a coupon for the Garlic Bulgogi and Popper Combo (KRW ",
+            "lineThrough": "9,600",
+            "lineThrough1": " KRW 5,500)",
+            "sp2" : "if you spend 18,000 won or more, you will receive a Burger King double-cooked and refrigerated eco bag. \n\n",
+            "s3" : "Visit Magok One Grove Mall and Leave a Review\n",
+            "sp3" :"Visit a new location and leave a verified review. For more information, please visit",
+            "sp3_1" : "Burger King's event page.",
+            "sp3_1_link": "https://event.burgerking.co.kr/shop/250201/pc/tt.html"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/01/pc-img.png",
+              "moImg": "/images/whatson/detail/01/mo-img.png",
+              "title": "버거킹",
+              "desc": "고기를 직접 불에 구워, 가장 맛있는 햄버거 프리미엄 QSR(Quick Service Restaurant)로 자리매김한 햄버거 브랜드",
+              "url": "/lifestyle/2"
+            }
+          }
+        },
+        "2": {
+          "title": "How to Enjoy Your D-Lifestyle Kitchen More Often",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "kvImg": {
+            "pc": { "src": "/images/whatson/detail/02/pc.png", "alt": "pc" },
+            "mo": { "src": "/images/whatson/detail/02/mo.png", "alt": "mo" }
+          },
+          "img": "/images/whatson/detail/02/img01.png",
+          "editor": {
+            "title" : "Youth, Health & Beauty The D-Lifestyle Kitchen\n\n",
+            "p1" : "The D-Lifestyle Kitchen: a low-carb, Mediterranean, and phytochemical diet with 0% sugar. Experience the sweet life and relaxation of the South of France at D-Lifestyle Kitchen. \n\n D-Lifestyle Kitchen is currently celebrating its grand opening with a series of generous promotions. \n\n ",
+            "s1" :"One Grove Workers and Magok Neighborhood Office Workers (All-Year Discount) \n",
+            "sp1" : "If you work at One Grove, you will receive 15% off your bill, and if you work in the Magok neighborhood, you will receive 10% off your bill. (Employee ID or business card required, discount rate subject to change upon further notice).\n\n",
+            "s2":"Have you been to Traders Wholesale Club Magok or Seoul Botanical Garden recently? (Anytime discount) \n",
+            "sp2" : "Show your receipt or ticket from a visit to Traders Wholesale Club Magok or Seoul Botanical Garden to receive a 5% discount at any time. \n\n",
+            "s3" : "May Golden Week, Aperitif Promotion at the Table of the South of France (Sat 5/3 ~ Tue 5/6) \n\n",
+            "sp3" :"Open the door and it's like the South of France! Enjoy the culinary culture of the South of France in a colorful restaurant that will make you feel like you've traveled there. Aperitif is the French custom of having a quick appetizer before a meal, and you can enjoy one free alcoholic or non-alcoholic drink per table when you upload a review on social media or your receipt."
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/02/pc.png",
+              "moImg": "/images/whatson/detail/02/mo.png",
+              "title": "디-라이프스타일 키친",
+              "desc": "젊음 · 건강 · 아름다움\n 설탕 0%의 저탄고지 식단, 지중해 식단, 파이토케미컬 식단의 키친",
+              "url": "/lifestyle/1"
+            }
+          }
+        },
+        "3": {
+          "title": "Tim Hortons, a little closer with Shinhan Card benefits ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "editor": {
+            "title": "Tim Hortons, a beloved Canadian coffee house for 60 years ",
+            "p1" : "\nTim Hortons is now available in One Grove.\n\nTim Hortons, Canada's national coffee, opened a new store in One Grove on March 27, and now you can enjoy their signature coffee as well as warm melted sandwiches and sweet honey crawlers. If you're a Shinhan Card user, look for Tim Hortons while walking around One Grove.\n\nThey are currently offering a coupon for 100 won for a honey glazed doughnut, which will be sent via MMS to 3,500 customers who have made a purchase with their Shinhan Card at a nearby coffee shop. The coupon offer is subject to change or run out early, depending on the location."
+          },
+          "img": "/images/whatson/detail/03/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/03/pc.png",
+              "moImg": "/images/whatson/detail/03/mo.png",
+              "title": "팀홀튼",
+              "desc": "캐나디안 커피 하우스\n 60여 년의 시간 동안 캐나다인과 함께한 캐나다의 커피와 문화를 대표하는 카페 브랜드",
+              "url": "/lifestyle/6"
+            }
+          }
+        },
+        "4": {
+          "title": "Kyobo Book Center Opens in One Grove ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "editor": {
+            "title"  : "We've got a special gift for you, and you can get it now \n\n",
+            "p1": "As Korea's largest bookstore brand, we opened our first store in Gwanghwamun in 1981 based on our founder's philosophy that “people make books and books make people.” Since then, we have become a symbol of knowledge and culture in Korea, with the largest single-floor store in Gwanghwamun, based on our founding philosophies of “practical implementation of national education promotion,” “enhancing the national spirit and culture by expanding the reading population,” and “creating cultural spaces that utilize social and educational functions.” We invite you to join us at our newest store in One Grove, our first store in six years. \n\n The first 1,000 customers who sign up in advance will receive a special gift to commemorate the opening of the new store. To enter, log in to our website and visit the event page. You can receive your gift on April 25, after the store opens, or on May 25, after the store closes. \n\n For more information, please visit ",
+            "p1_link_title": "the event page. ",
+            "p1_link": "https://event.kyobobook.co.kr/detail/231668",
+            "p2" : ""
+          },
+          "img": "/images/whatson/detail/04/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/04/pc.png",
+              "moImg": "/images/whatson/detail/04/mo.png",
+              "title": "교보문고",
+              "desc": "사람은 책을 만들고, 책은 사람을 만든다.\n한국 최대의 서점 브랜드",
+              "url": "/lifestyle/8"
+            }
+          }
+        }
+      }
     }
   },
   "lifeStyle" : {

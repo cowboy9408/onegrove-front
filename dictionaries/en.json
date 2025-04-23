@@ -109,14 +109,16 @@
           },
           "img": "/images/whatson/detail/01/img01.png",
           "editor": {
-            "title": "Fire-grilled meat, the tastiest burgers you've ever tasted. ",
+            "title": "Fire-grilled meat, the tastiest burgers you've ever tasted. \n\n",
             "p1" : "The flavorful Burger King has finally landed in Magok One Grove. Burgers are made to be grilled. \n\nBurger King, a premium quick service restaurant (QSR) brand, is now in One Grove.Since its debut in Korea in 1984 with the opening of the Jongno branch, Burger King now operates 515 restaurants nationwide and promises quality products, friendly service, and cleanliness.\n\nTo celebrate the opening of Burger King Magok One Grove Mall, we are currently holding an event to commemorate the opening of Burger King Magok One Grove Mall.",
-            "sp1" : "All customers will receive a coupon for the Garlic Bulgogi and Popper Combo (KRW ",
+            "s1" : "\nAll customers will receive a coupon",
+            "sp1" : "For the Garlic Bulgogi and Popper Combo (KRW ",
             "lineThrough": "9,600",
             "lineThrough1": " KRW 5,500)",
-            "sp2" : "if you spend 18,000 won or more, you will receive a Burger King double-cooked and refrigerated eco bag. \n\n",
+            "s2" : "\nif you spend 18,000 won or more,\n",
+            "sp2" : "you will receive a Burger King double-cooked and refrigerated eco bag. \n\n",
             "s3" : "Visit Magok One Grove Mall and Leave a Review\n",
-            "sp3" :"Visit a new location and leave a verified review. For more information, please visit",
+            "sp3" :"Visit a new location and leave a verified review. \n\n For more information, please visit ",
             "sp3_1" : "Burger King's event page.",
             "sp3_1_link": "https://event.burgerking.co.kr/shop/250201/pc/tt.html"
           },
@@ -124,9 +126,10 @@
             "banner": {
               "img": "/images/whatson/detail/01/pc-img.png",
               "moImg": "/images/whatson/detail/01/mo-img.png",
-              "title": "버거킹",
-              "desc": "고기를 직접 불에 구워, 가장 맛있는 햄버거 프리미엄 QSR(Quick Service Restaurant)로 자리매김한 햄버거 브랜드",
-              "url": "/lifestyle/2"
+              "title": "Burger King",
+              "desc": "",
+              "url": "/lifestyle/2",
+              "btn" : ""
             }
           }
         },
@@ -152,9 +155,10 @@
             "banner": {
               "img": "/images/whatson/detail/02/pc.png",
               "moImg": "/images/whatson/detail/02/mo.png",
-              "title": "디-라이프스타일 키친",
-              "desc": "젊음 · 건강 · 아름다움\n 설탕 0%의 저탄고지 식단, 지중해 식단, 파이토케미컬 식단의 키친",
-              "url": "/lifestyle/1"
+              "title": "The D-Lifestyle Kitchen",
+              "desc": "",
+              "url": "/lifestyle/1",
+              "btn" : ""
             }
           }
         },
@@ -170,9 +174,10 @@
             "banner": {
               "img": "/images/whatson/detail/03/pc.png",
               "moImg": "/images/whatson/detail/03/mo.png",
-              "title": "팀홀튼",
-              "desc": "캐나디안 커피 하우스\n 60여 년의 시간 동안 캐나다인과 함께한 캐나다의 커피와 문화를 대표하는 카페 브랜드",
-              "url": "/lifestyle/6"
+              "title": "Tim Hortons",
+              "desc": "",
+              "url": "/lifestyle/6",
+              "btn" : ""
             }
           }
         },
@@ -191,9 +196,10 @@
             "banner": {
               "img": "/images/whatson/detail/04/pc.png",
               "moImg": "/images/whatson/detail/04/mo.png",
-              "title": "교보문고",
-              "desc": "사람은 책을 만들고, 책은 사람을 만든다.\n한국 최대의 서점 브랜드",
-              "url": "/lifestyle/8"
+              "title": "Kyobo Book Center",
+              "desc": "",
+              "url": "/lifestyle/8",
+              "btn" : ""
             }
           }
         }

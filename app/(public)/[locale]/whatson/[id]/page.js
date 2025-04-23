@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/routing";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
@@ -11,10 +11,14 @@ import { useTranslations } from "next-intl";
 export default function Detail() {
   const dict = useTranslations("");
   const { id } = useParams();
+  const pathname = usePathname(); // usePathname 직접 사용
+  const [basePath, setBasePath] = useState(null);
+  const [isReady, setIsReady] = useState(false);
+
   const bottomList = [
     {
       id: 1,
-      flag: <>{dict(`bottomList.listData.list.1.title`)}</>,
+      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/burgerking.png",
       alt: "lifestyle",
       title: <>{dict(`bottomList.listData.list.1.title`)}</>,
@@ -23,7 +27,7 @@ export default function Detail() {
     },
     {
       id: 2,
-      flag: <>{dict(`bottomList.listData.list.1.title`)}</>,
+      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/thelifestyle.png",
       alt: "lifestyle",
       title: <>{dict(`bottomList.listData.list.2.title`)}</>,
@@ -32,7 +36,7 @@ export default function Detail() {
     },
     {
       id: 3,
-      flag: <>{dict(`bottomList.listData.list.1.title`)}</>,
+      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/timhorton.png",
       alt: "lifestyle",
       title: <>{dict(`bottomList.listData.list.3.title`)}</>,
@@ -41,7 +45,7 @@ export default function Detail() {
     },
     {
       id: 4,
-      flag: <>{dict(`bottomList.listData.list.1.title`)}</>,
+      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/kyobobook.png",
       alt: "lifestyle",
       title: <>{dict(`bottomList.listData.list.4.title`)}</>,
@@ -55,6 +59,18 @@ export default function Detail() {
   useEffect(() => {
     setBList(bottomList.filter((item) => item.id !== Number(id)));
   }, [id]);
+
+  useEffect(() => {
+    if (pathname) {
+      const desiredPath = pathname.match(/\/[^/]+$/);
+      if (desiredPath) {
+        setBasePath(desiredPath[0]);
+      } else {
+        setBasePath(pathname);
+      }
+      setIsReady(true);
+    }
+  }, [pathname]);
 
   return (
     <div className="mt-[110px] xl:mt-[200px] ">
@@ -104,7 +120,7 @@ export default function Detail() {
                   </a>
                 )}
                 {dict.has(`whatsOnSubMain.details.event.${id}.editor.p2`) && (
-                  <>dict(`whatsOnSubMain.details.event.${id}.editor.p2`)</>
+                  <>{dict(`whatsOnSubMain.details.event.${id}.editor.p2`)}</>
                 )}
               </p>
               {dict.has(`whatsOnSubMain.details.event.${id}.editor.s1`) && (
@@ -170,11 +186,15 @@ export default function Detail() {
                             )}
                           </span>
                         </a>
-                        <span>
-                          {dict(
-                            `whatsOnSubMain.details.event.${id}.editor.sp3_2`,
-                          )}
-                        </span>
+                        {dict.has(
+                          `whatsOnSubMain.details.event.${id}.editor.sp3_2`,
+                        ) && (
+                          <span>
+                            {dict(
+                              `whatsOnSubMain.details.event.${id}.editor.sp3_2`,
+                            )}
+                          </span>
+                        )}
                       </>
                     ) : (
                       ""
@@ -211,7 +231,7 @@ export default function Detail() {
           className="mt-5 button-basic bg-themeLGrey z-10 xl:mt-0"
         >
           <p className="txt leading-[18px] !font-semibold">
-            브랜드 자세히 보기
+            {dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.btn`)}
           </p>
         </Link>
         <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">

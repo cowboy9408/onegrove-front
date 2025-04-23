@@ -10,6 +10,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import ListCol3 from "@/app/components/common/ListCol3/page";
 import { Link } from "@/i18n/routing";
+import {useTranslations} from 'next-intl';
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -17,98 +18,91 @@ import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
 
-const whatsonData = {
-  flag: [
-    { name: "All", active: true },
-    { name: "Shop" },
-    { name: "Eat & Drink" },
-    { name: "Wellness" },
-    { name: "Culture" },
-    { name: "Kids" },
-    { name: "Green" },
-    { name: "Family" },
-    { name: "Picnic" },
-  ],
-  img: {
-    src: "/images/whatson/kv.png",
-    alt: "What’s On",
-    title: "What’s On",
-    subtitle:
-      "패션, 뷰티, 라이프스타일, 미식까지 원그로브에서 한 번에.\n" +
-      "이곳에서만 열리는 색다른 이벤트와 특별한 프로모션을 확인해 보세요.",
-    MoSubtitle:
-      "인기 브랜드가 모인 원그로브몰에서\n  라이프스타일을 즐겨보세요.\n 럭셔리 브랜드부터 트렌디한 스트리트 패션, 감각적인 액세서리까지 최신 스타일을 경험할 수 있습니다.",
-  },
 
-  swiperData: [
-    {
-      id: "city",
-      subTitle: "원그로브 인사이드",
-      title: "도시에서 만나는 \n" + "유일한 숲",
-      description:
-        "서울의 서남부, 마곡에 위치한 원그로브(One Grove)는 국내 최대 규모의 오피스와 리테일, 풍부한 녹지를 아우르는 복합공간이에요. 연면적 약 9만 5천 평 규모의 업무시설, 약 4만 5천 평 규모의 판매시설로 구성되며 서울에서 세 번째로 큰 규모로 마곡의 랜드마크로 꼽히고 있어요.",
-      img: "/images/whatson/swiper-img-01.png",
-      url: "/whatson/details/3",
-    },
-    {
-      id: "magoc",
-      subTitle: "원그로브 인사이드",
-      title: "서울에서 가장 젊고 활력\n 넘치는 땅, 마곡",
-      description:
-        "<도시의 승리>를 쓴 하버드대학교 경제학과 교수 에드워드 글레이저는 “인류 역사상 가장 위대한 발명품은 도시”라고 주장했습니다. 바퀴, 화약, 금속활자의 발명이 인류 문명에 큰 기여를 한 건 맞지만, 이 모든 배경에는 도시라는 종합 플랫폼이 있었기 때문이죠. ",
-      img: "/images/whatson/swiper-img-02.png",
-      url: "/whatson/details/2",
-    },
-  ],
-
-  whatsonlist: {
-    listTitle: "Event & Promotion",
-    listSubTitle:
-      "원그로브에서만 경험하실 수 있는 특별한 이벤트와 혜택을 모았어요.",
-    list: [
-      {
-        id: 1,
-        title:
-          "불맛, 원그로브에 상륙. 버거는 굽는 겁니다. 오픈 기념, 버거킹 쿠폰도 드려요.",
-        date: "2025. 05. 01 - 2025. 06. 30",
-        img: "/images/whatson/list1.png",
-      },
-      {
-        id: 2,
-        title:
-          "원그로브 근처에서 일하는 직장인이라면,디-라이프스타일 키친 상시 할인",
-        date: "2025. 04. 25. - 2025. 12. 31",
-        img: "/images/whatson/list2.png",
-      },
-      {
-        id: 3,
-        title:
-          "60년 전통의 캐나디안 커피 하우스,팀홀튼을 신한카드 혜택으로 조금 더 가까이.",
-        date: "2025. 05. 01 - 2025. 05. 11",
-        img: "/images/whatson/list3.png",
-      },
-      {
-        id: 4,
-        title: "교보문고에서 특별한 선물을 준비했어요.지금, 미리 신청하세요.",
-        date: "2025. 04. 25. - 2025. 05. 25.",
-        img: "/images/whatson/list4.png",
-      },
-    ],
-  },
-
-  lineBanner: {
-    src: "/images/main/linebanner.png",
-    alt: "whatson",
-    title: "Enhancing Your Work and Life in One Grove",
-    desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
-    url: "/about",
-  },
-};
-
-export default function WhatsonPage() {
+export default function WhatsonPage({ params }) {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
+  const dict = useTranslations();
+
+  const whatsonData = {
+    flag: [
+      { name: "All", active: true },
+      { name: "Shop" },
+      { name: "Eat & Drink" },
+      { name: "Wellness" },
+      { name: "Culture" },
+      { name: "Kids" },
+      { name: "Green" },
+      { name: "Family" },
+      { name: "Picnic" },
+    ],
+    img: {
+      src: "/images/whatson/kv.png",
+      alt: dict("whatson.title"),
+      title: dict("whatson.title"),
+      subtitle: <>{dict("whatson.subtitle")}</>,
+      MoSubtitle: <>{dict("whatson.MoSubtitle")}</>,
+    },
+  
+    swiperData: [
+      {
+        id: "city",
+        subTitle: <>{dict("whatson.swiperData.1.subTitle")}</>,
+        title: <>{dict("whatson.swiperData.1.title")}</>,
+        description: <>{dict("whatson.swiperData.1.description")}</>,
+        img: "/images/whatson/swiper-img-01.png",
+        url: "/whatson/details/3",
+      },
+      {
+        id: "magoc",
+        subTitle: <>{dict("whatson.swiperData.2.subTitle")}</>,
+        title: <>{dict("whatson.swiperData.2.title")}</>,
+        description: <>{dict("whatson.swiperData.2.description")}</>,
+        img: "/images/whatson/swiper-img-02.png",
+        url: "/whatson/details/2",
+      },
+    ],
+  
+    whatsonlist: {
+      listTitle: dict("whatson.whatsonlist.listTitle"),
+      listSubTitle: <>{dict("whatson.whatsonlist.listSubTitle")}</>,
+      list: [
+        {
+          id: 1,
+          title: <>{dict("whatson.whatsonlist.list.1.title")}</>,
+          date: <>{dict("whatson.whatsonlist.list.1.date")}</>,
+          img: "/images/whatson/list1.png",
+        },
+        {
+          id: 2,
+          title: <>{dict("whatson.whatsonlist.list.2.title")}</>,
+          date: <>{dict("whatson.whatsonlist.list.2.date")}</>,
+          img: "/images/whatson/list2.png",
+        },
+        {
+          id: 3,
+          title: <>{dict("whatson.whatsonlist.list.3.title")}</>,
+          date: <>{dict("whatson.whatsonlist.list.3.date")}</>,
+          img: "/images/whatson/list3.png",
+        },
+        {
+          id: 4,
+          title: <>{dict("whatson.whatsonlist.list.4.title")}</>,
+          date: <>{dict("whatson.whatsonlist.list.4.date")}</>,
+          img: "/images/whatson/list4.png",
+        },
+      ],
+    },
+  
+    lineBanner: {
+      src: "/images/main/linebanner.png",
+      alt: dict("whatson.lineBanner.title"),
+      title: dict("whatson.lineBanner.title"),
+      desc: dict("whatson.lineBanner.desc"),
+      url: "/about",
+    },
+  };
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 

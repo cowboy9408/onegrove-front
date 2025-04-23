@@ -81,7 +81,7 @@ export default function Tab({ tabData }) {
               {tab?.contents?.map((content, idx) => (
                 <div key={idx} className="flex gap-[8px] xl:gap-[12px]">
                   <div
-                    className={`w-[50px] h-[50px] xl:w-[60px] xl:h-[60px] shrink-0 rounded-full flex items-center justify-center text-[12px] xl:text-[14px] font-bold text-white`}
+                    className={`w-[50px] h-[50px] xl:w-[60px] xl:h-[60px] shrink-0 rounded-full flex items-center justify-center text-[12px] xl:text-[14px] font-bold text-white text-center`}
                     style={{backgroundColor: content?.badgeColor}}
                   >
                     { (index === 1 || index === 2) && content?.badge ? (

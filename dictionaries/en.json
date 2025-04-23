@@ -376,5 +376,36 @@
       "videoterms": "영상정보처리기기 운영관리 방침",
       "copyright": "COPYRIGHT © ONE GROVE. ALL RIGHTS RESERVED."
     }
+  },
+  "bottomList" : {
+    "listData": {
+      "listTitle": "Walk, shop, eat and drink in One Grove",
+      "list":{
+        "1" :{
+          "id": 1,
+          "flag": "Event & Promotion",
+          "title": "Burger King is giving away coupons to celebrate their grand opening ",
+          "desc": "The flavor of fire has finally landed in One Grove. Burgers are for grilling."
+        },
+        "2" : {
+          "id": 2,
+          "flag": "Event & Promotion",
+          "title": "How to enjoy the D-Lifestyle Kitchen more often ",
+          "desc": "Attention One Grove workers and nearby office workers. "
+        },
+        "3" : {
+          "id": 3,
+          "flag": "Event & Promotion",
+          "title": "Tim Hortons, Closer with Shinhan Card benefits ",
+          "desc": "Tim Hortons and Shinhan Card partner to offer discount coupons for donuts. "
+        },
+        "4" : {
+          "id": 4,
+          "flag": "Event & Promotion",
+          "title": "Gifts from Kyobo Book Center are on the way ",
+          "desc": "First-come, first-served giveaways at the bookstore."
+        }
+      }
+    }
   }
 }

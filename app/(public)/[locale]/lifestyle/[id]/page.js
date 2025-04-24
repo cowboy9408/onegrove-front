@@ -9,10 +9,7 @@ import GridList from "@/app/components/lifestyle/detail/GridList/gridList";
 import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import {useTranslations} from 'next-intl';
-
-
-
+import { useTranslations } from "next-intl";
 
 export default function Detail() {
   const { id } = useParams();
@@ -49,7 +46,7 @@ export default function Detail() {
           { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "02-6106-0070",
         address: dict("lifeStyle.lifeStyleDetail.list.1.address"),
@@ -92,7 +89,7 @@ export default function Detail() {
           { day: "sun", start: "10:00", end: "22:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "070-7459-7517",
         address: dict("lifeStyle.lifeStyleDetail.list.2.address"),
@@ -146,7 +143,7 @@ export default function Detail() {
           { day: "sun", start: "10:00", end: "22:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "02-3661-1997",
         address: dict("lifeStyle.lifeStyleDetail.list.3.address"),
@@ -193,7 +190,7 @@ export default function Detail() {
           { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "02-3661-1997",
         address: dict("lifeStyle.lifeStyleDetail.list.4.address"),
@@ -243,7 +240,7 @@ export default function Detail() {
           { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "02-2226-0970",
         address: dict("lifeStyle.lifeStyleDetail.list.5.address"),
@@ -266,7 +263,7 @@ export default function Detail() {
         pc: { src: "/images/lifestyle/detail/06/pc-img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/06/mo-img.png", alt: "mo" },
       },
-  
+
       subTitle: dict("lifeStyle.lifeStyleDetail.list.6.subTitle"),
       editor: dict("lifeStyle.lifeStyleDetail.list.6.editor"),
       gridList: {
@@ -290,7 +287,7 @@ export default function Detail() {
           { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "1599-0505",
         address: dict("lifeStyle.lifeStyleDetail.list.6.address"),
@@ -313,7 +310,7 @@ export default function Detail() {
         pc: { src: "/images/lifestyle/detail/07/pc-img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/07/mo-img.png", alt: "mo" },
       },
-  
+
       subTitle: dict("lifeStyle.lifeStyleDetail.list.7.subTitle"),
       editor: dict("lifeStyle.lifeStyleDetail.list.7.editor"),
       gridList: {
@@ -338,7 +335,7 @@ export default function Detail() {
           { breakTime: "15:00 ~ 17:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "02-3409-2987",
         address: dict("lifeStyle.lifeStyleDetail.list.7.address"),
@@ -352,7 +349,7 @@ export default function Detail() {
         pc: { src: "/images/lifestyle/detail/08/pc-img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/08/mo-img.png", alt: "mo" },
       },
-  
+
       subTitle: dict("lifeStyle.lifeStyleDetail.list.8.subTitle"),
       editor: dict("lifeStyle.lifeStyleDetail.list.8.editor"),
       gridList: {
@@ -376,7 +373,7 @@ export default function Detail() {
           { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
-  
+
       brandInfo: {
         call: "1544-1900",
         address: dict("lifeStyle.lifeStyleDetail.list.8.address"),
@@ -397,7 +394,7 @@ export default function Detail() {
         ],
       },
     },
-  
+
     banner: {
       list: [
         {
@@ -409,7 +406,7 @@ export default function Detail() {
           desc: dict("lifeStyle.banner.list.3.desc"),
           url: "/whatson/2",
         },
-  
+
         {
           id: 2,
           flag: "Event & Promotion",
@@ -439,7 +436,6 @@ export default function Detail() {
     },
     listTitle: "Walk, shop, eat and drink in One Grove",
   };
-  
 
   useEffect(() => {
     if (id) {
@@ -460,7 +456,10 @@ export default function Detail() {
           <h1 className="text-[32px] font-bold text-center xl:text-[44px]">
             {currentData?.title}
           </h1>
-          <div className="mt-[6px] xl:mt-[12px] font-bold text-[14px] xl:text-[18px] text-center" dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}></div>
+          <div
+            className="mt-[6px] xl:mt-[12px] font-bold text-[14px] xl:text-[18px] text-center"
+            dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}
+          ></div>
         </div>
 
         <div className="relative w-full h-full min-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[100px] ">
@@ -479,7 +478,7 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center 이수현바보">
+        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} />

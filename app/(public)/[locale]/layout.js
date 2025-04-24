@@ -63,11 +63,13 @@ export async function generateMetadata({ params: { locale } }) {
 export default async function RootLayout({ children, params: { locale } }) {
   const messages = await getMessages();
 
+  setRequestLocale(locale);
+
   if (!routing.locales.includes(locale)) {
     notFound();
   }
 
-  setRequestLocale(locale);
+  
 
   return (
     <html lang={locale}>

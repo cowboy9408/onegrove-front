@@ -86,6 +86,42 @@ const dict = useTranslations();
         img: "/images/lifestyle/list-thumb-08.png",
         description: dict("lifeStyle.lifeStyleList.list.8.description"),
       },
+      {
+        id: 9,
+        title: dict("lifeStyle.lifeStyleList.list.9.title"),
+        img: "/images/lifestyle/list-thumb-09.png",
+        description: dict("lifeStyle.lifeStyleList.list.9.description"),
+      },
+      {
+        id: 10,
+        title: dict("lifeStyle.lifeStyleList.list.10.title"),
+        img: "/images/lifestyle/list-thumb-10.png",
+        description: dict("lifeStyle.lifeStyleList.list.10.description"),
+      },
+      {
+        id: 11,
+        title: dict("lifeStyle.lifeStyleList.list.11.title"),
+        img: "/images/lifestyle/list-thumb-11.png",
+        description: dict("lifeStyle.lifeStyleList.list.11.description"),
+      },
+      {
+        id: 12,
+        title: dict("lifeStyle.lifeStyleList.list.12.title"),
+        img: "/images/lifestyle/list-thumb-12.png",
+        description: dict("lifeStyle.lifeStyleList.list.12.description"),
+      },
+      {
+        id: 13,
+        title: dict("lifeStyle.lifeStyleList.list.13.title"),
+        img: "/images/lifestyle/list-thumb-13.png",
+        description: dict("lifeStyle.lifeStyleList.list.13.description"),
+      },
+      {
+        id: 14,
+        title: dict("lifeStyle.lifeStyleList.list.14.title"),
+        img: "/images/lifestyle/list-thumb-14.png",
+        description: dict("lifeStyle.lifeStyleList.list.14.description"),
+      },
     ],
     banner: {
       list: [

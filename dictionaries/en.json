@@ -320,11 +320,11 @@
   },
   "lifeStyle" : {
     "title": "Lifestyle",
-    "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\nfrom essential brands to trendy and sensual retailers.",
-    "MoSubtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\nfrom essential brands to trendy and sensual retailers.",
+    "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\n from essential brands to trendy and sensual retailers. ",
+    "MoSubtitle": "asdasdasdasd",
     "lifeStyleList":{
       "listTitle": "Walk, shop, eat and drink in One Grove",
-      "listSubTitle": "Work, walk, shop, eat and drink in One Grove",
+      "listSubTitle": "Work, walk, shop, eat and drink in One Grove  ",
       "list": {
          "1":{
           "title": "D-LIFESTYLE KITCHEN ",
@@ -357,7 +357,31 @@
         "8":{
           "title": "Kyobo Book Center",
           "description": "People Make Books, Books Make People"
-        } 
+        },
+        "9":{
+          "title": "Forest Pharmacy",
+          "description": "Where Trust and Care Meet"
+        },
+        "10":{
+          "title": "Yonsei Weshe Dentistry",
+          "description": "Your smile is naturally more beautiful. With weshe"
+        },
+        "11":{
+          "title": "Younghwarown Women’s Clinic",
+          "description": "A women's clinic that shares your life with comfortable care for a movie-like day and a better tomorrow"
+        },
+        "12":{
+          "title": "Weeny Beeny",
+          "description": "No.1 Pick & Mix Confectionery Store. Weeny Beeny, a space for pleasure"
+        },
+        "13":{
+          "title": "The House of Pine Nuts Hodugwaja",
+          "description": "Luxury walnut confectionery made 100% by hand by a confectionery master"
+        },
+        "14":{
+          "title": "Highline Dermatology",
+          "description": "High standard in beauty. High standard in beauty, HIGH LINE"
+        }  
        
       }
 
@@ -443,6 +467,42 @@
           "editor":
             "Kyobo Book Center is the largest bookstore brand in Korea,\nand opened its first store in Gwanghwamun in 1981 based on the philosophy of its late founder,\nShin Yong-ho, that people make books, books make people. Since the opening of the largest single-floor Gwanghwamun store,\nthe brand has become a symbol of knowledge and culture in Korea, with its founding philosophy of “promoting national education,”\n“enhancing the national spirit and culture by expanding the reading population,”\nand “creating cultural spaces that utilize social and educational functions.”\nWe invite you to visit our newest store in One Grove, which has been open for six years.",
           "address":"OneGrove B1F"
+        },
+        "9":{
+          "title": "Forest Pharmacy ",
+          "subTitle":"Where Trust and Care Meet",
+          "editor":"From prescriptions to over-the-counter medications to supplements.\nWe're the personalized pharmacy in One Grove that cares about the health of our guests and residents.\nForest Pharmacy is a pharmacy operated by a representative pharmacist with a professional pharmacist license.\nIt is affiliated with various hospitals in One Grove such as ENT, orthopedics, obstetrics and gynecology,\ndermatology, and dentistry to provide patients with comfortable and pleasant pharmaceutical services.\nWe provide personalized health counseling for visitors and residents, and have a wide range of over-the-counter medicines,\n nutritional supplements, and functional foods.",
+          "address":"원그로브몰 B1F"
+        },
+        "10":{
+          "title": "Yonsei Weshe Dentistry",
+          "subTitle":"Your smile is naturally more beautiful. With weshe",
+          "editor":"Yonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE.\nA dental clinic that welcomes everyone. We aim to be a dental clinic that makes everyone's smile beautiful.\n It also has the same sound as 'wish', which means wish.\n We chose the name “WESHE” because we want to be a dental clinic that solves everyone's wishes together.\nAt Yonsei Weshe Dentistry, we want our patients to experience the best dental care possible and realize that\neveryone's smile is beautiful with the best materials, tools, and techniques without compromise. ",
+          "address":"원그로브몰 B1F"
+        },
+        "11":{
+          "title": "Younghwarown Women’s Clinic",
+          "subTitle":"A women's clinic that shares your life with comfortable care for a movie-like day and a better tomorrow",
+          "editor":"Younghwarown Women's Clinic is a women's hospital that pursues care for comfort and treatment for trust.\nOur hospital has four main values.\nFor Voice - A hospital that listens to patients' voices and empathizes with them.\nFor Veracity - A hospital that provides accurate care you can trust\nFor Voyage - a hospital that accompanies women through their entire life cycle\n For Velvet Comfort - a hospital that provides a soft, comfortable environment for your care ",
+          "address":"원그로브몰 B1F"
+        },
+        "12":{
+          "title": "Weeny Beeny",
+          "subTitle":"No.1 Pick & Mix Confectionery Store. Weeny Beeny, a space for pleasure",
+          "editor":"Weeny Beeny is Korea's first pick-and-mix brand specializing in chocolates,\njellies, candies, and other imported treats, with about 250 varieties to choose from.\nSince its launch in 2002, Winnie the Pooh has operated more than 70 stores in various distribution channels,\nincluding theme parks, department stores, and shopping malls, creating sweet moments in customers' daily lives.\nWe directly import carefully selected premium products from Europe and the Americas,\nand always provide fresh products based on our thorough quality control know-how and specialized delivery system.\nWith new seasonal products and a variety of new products introduced every season, the brand provides a delightful experience 365 days a year. ",
+          "address":"원그로브몰 B1F"
+        },
+        "13":{
+          "title": "The House of Pine Nuts Hodugwaja",
+          "subTitle":"Luxury walnut confectionery made 100% by hand by a confectionery master",
+          "editor":"Made with 100% domestic rice dough, these walnut sweets are more flavorful than\n traditional walnut sweets and can be easily enjoyed by customers. A nutritious snack for kids.\nPine nut snacks made with rice. ",
+          "address":"원그로브몰 B1F"
+        },
+        "14":{
+          "title": "Highline Dermatology",
+          "subTitle":"High standard in beauty. High standard in beauty, HIGH LINE",
+          "editor":"The High Line symbolizes an innovative and fascinating urban revitalization in New York City,\nUSA, where an elevated freight rail line was planted with flowers and trees and repurposed as a park. \n At Highline Dermatology, we want to be a place where you can feel revitalized\n and rejuvenated by the care of a trusted dermatologist.\n Beyond simply treating skin conditions, our core value is to naturally maximize each patient's unique beauty. \n All procedures adhere to strict safety standards, and only proven equipment and genuine ingredients are used.\nHealthy skin is the most honest expression of your inner confidence and beauty. \n We will be a dermatology clinic that will be with you for a long time through honest and delicate care,\nconstantly researching so that you can trust and feel safe. ",
+          "address":"원그로브몰 B1F"
         }
         
       }

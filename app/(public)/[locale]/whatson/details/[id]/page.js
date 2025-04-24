@@ -17,40 +17,6 @@ import "swiper/css/pagination";
 import "../../style.scss";
 import { useTranslations } from "next-intl";
 
-const listData = {
-  title: "Where everyday moments become stories",
-  list: [
-    {
-      id: 1,
-      flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img02.png",
-      alt: "what's on inside",
-      title: "교보문고가 6년 만에 새 서점을 엽니다",
-      date: "2025. 04. 21",
-      url: "/whatson/details/1",
-    },
-    {
-      id: 2,
-      flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img01.png",
-      alt: "what's on inside",
-      title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
-      date: "2025. 04. 21",
-      url: "/whatson/details/2",
-    },
-
-    {
-      id: 3,
-      flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img03.png",
-      alt: "what's on inside",
-      title: "당신의 가능성이 자라나는 숲, 원그로브",
-      date: "2025. 04. 21",
-      url: "/whatson/details/3",
-    },
-  ],
-};
-
 const nameMap = { 1: "kyobo", 2: "magoc", 3: "onegrove" };
 
 export default function TestDetail() {
@@ -67,18 +33,52 @@ export default function TestDetail() {
   const imgBottom = isMobile
     ? `url(/images/whatson/detail/${currentData?.name}/mo-pattern-bottom-1.svg)`
     : `url(/images/whatson/detail/${currentData?.name}/pattern-bottom-1.svg)`;
+  const listData = {
+    title: "Where everyday moments become stories",
+    list: [
+      {
+        id: 1,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img02.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.1.title`)}</>,
+        date: "2025. 04. 21",
+        url: "/whatson/details/1",
+      },
+      {
+        id: 2,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img01.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
+        date: "2025. 04. 21",
+        url: "/whatson/details/2",
+      },
+
+      {
+        id: 3,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img03.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
+        date: "2025. 04. 21",
+        url: "/whatson/details/3",
+      },
+    ],
+  };
 
   const data = {
     1: {
-      name: "kyobo",
-      tag: "원그로브 인사이드",
-      title: "교보문고가 6년 만에 새 서점을 엽니다",
+      name: <>{dict(`whatsOnSubMain.details.inside.${id}.name`)}</>,
+      tag: <>{dict(`whatsOnSubMain.details.inside.${id}.tag`)}</>,
+      title: <>{dict(`whatsOnSubMain.details.inside.${id}.title`)}</>,
       date: "2025. 04. 21",
       image1: {
         img: {
           src: "/images/whatson/detail/kyobo/img_kyobo1.png",
-          caption:
-            "사람과 책이 만드는 특별한 숲, 교보문고가 원그로브에 옵니다. (이미지 제공: 교보문고)",
+          caption: (
+            <>{dict(`whatsOnSubMain.details.inside.${id}.img1Caption`)}</>
+          ),
           width: "1200",
           height: "753",
         },
@@ -86,7 +86,9 @@ export default function TestDetail() {
       image2: {
         img: {
           src: "/images/whatson/detail/kyobo/img_kyobo2.png",
-          caption: "2025년 4월 25일, 오픈 준비 중인 교보문고 원그로브점.",
+          caption: (
+            <>{dict(`whatsOnSubMain.details.inside.${id}.img2Caption`)}</>
+          ),
           width: "1080",
           height: "540",
         },
@@ -94,14 +96,17 @@ export default function TestDetail() {
       image3: [
         {
           src: "/images/whatson/detail/kyobo/img_kyobo21.png",
-          caption: "BOOKSCAPE: 책과 사람이 만드는 풍경 (이미지 제공: 교보문고)",
+          caption: (
+            <>{dict(`whatsOnSubMain.details.inside.${id}.img3Caption`)}</>
+          ),
           width: "1080",
           height: "540",
         },
         {
           src: "/images/whatson/detail/kyobo/img_kyobo22.png",
-          caption:
-            "원그로브, 사람과 책이 만드는 특별한 숲 (이미지 제공: 교보문고)",
+          caption: (
+            <>{dict(`whatsOnSubMain.details.inside.${id}.img4Caption`)}</>
+          ),
           width: "1080",
           height: "540",
         },
@@ -113,95 +118,35 @@ export default function TestDetail() {
           height: "540",
         },
       },
-      slideData: [
-        {
-          src: "/images/whatson/detail/kyobo/img_slide1_1.png",
-          alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
-          caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
-        },
-        {
-          src: "/images/whatson/detail/kyobo/img_slide1_2.png",
-          alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
-          caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
-        },
-        {
-          src: "/images/whatson/detail/kyobo/img_slide1_3.png",
-          alt: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
-          caption: "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경",
-        },
-      ],
       editor: (
         <>
-          <h3>“사람은 책을 만들고, 책은 사람을 만든다”</h3>
+          <h3>
+            <>{dict(`whatsOnSubMain.details.inside.${id}.editor01.h3`)}</>
+          </h3>
           <br />
           <br />
-          <p>
-            컬러TV가 처음 등장하고, 세계 최초 우주 왕복선 콜럼비아호가 발사되는
-            등 사회 경제적으로 급성장하던 1980년대 초반, 교보문고는 ‘사람은 책을
-            만들고 책은 사람을 만든다’는 신용호 창립자의 철학을 바탕으로
-            광화문에 단일층 최대 규모로 첫 서점을 열었습니다.
-          </p>
+          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p1`)}</p>
           <br />
           <br />
-          <p>교보문고의 창립 이념은 크게 3가지입니다.</p>
+          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p2`)}</p>
           <br />
           <br />
-          <p>
-            1. 국민교육 진흥의 실천적 구현
-            <br />
-            2. 독서인구 저변 확대를 통한 국민정신문화 향상
-            <br />
-            3. 사회교육적 기능을 살린 문화공간 창출
-          </p>
+          <p className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor01.p3`)}</p>
           <br />
-          <p>
-            단어 하나하나가 묵직하게 들릴 수 있지만, 1981년 광화문점을 개점한
-            이래 40여 년 동안 교보문고가 걸어온 발자취를 보면 이를 잘 구현하는
-            걸로 보입니다. 책 읽는 행위 자체를 새로운 트렌드로 해석한
-            ‘텍스트힙’이 요즘 화두가 되는가 하면, 교보문고에서 전개하는 캠페인을
-            중심으로 책의 사회적 가치가 재조명되고 있기도 하니까요.
-          </p>
+          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p4`)}</p>
         </>
       ),
       editor02: (
         <>
-          <h3>
-            창가 너머 정원이 보이는 서점,
-            <br />
-            교보문고가 원그로브에 새로 문을 엽니다
-          </h3>
+          <h3 className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor02.h3`)}</h3>
           <br />
-          <p>
-            교보문고 오프라인 매장의 목표는 ‘오고 싶고 머무르고 싶은
-            서점’인데요. 광화문점이나 강남점을 보면, 점차 점포 내 통로를 넓히고
-            전면 진열을 늘리면서 방문객이 보다 쉽게 책을 접할 수 있도록 하는 걸
-            볼 수 있습니다.
-            <br /> <br />
-            그런 교보문고가 6년 만에 새로운 곳에 서점을 엽니다. 바로 원그로브에
-            말이죠.
-            <br /> <br />
-            교보문고 원그로브점은 어떤 모습일까요? 한 가지 힌트를 드리자면,
-            정원으로 둘러싸인 지하 1층에 위치해 있다는 사실입니다. 또한 교보문고
-            광화문점에 있는 대형 글판을 원그로브점에서도 볼 수 있다고 해요.
-            이번에는 70미터의 새로운 글판으로 된 FLOW TEXT를 선보인다고 하네요.
-            어린이가 좋아하는 복층 공간으로 구성되어 가족이 함께 편안한 독서를
-            즐길 수 있는 올망졸망 키즈존, 책은 물론이고 만화와 음반, 피규어
-            캐릭터 등 나만의 취향을 위한 특화 공간 PLAY AGIT도 준비되어
-            있습니다.
-            <br /> <br />
-            교보문고 원그로브점은 오는 4월 25일 오픈합니다. <br /> <br /> 창가
-            너머 정원이 보이는 서점, 교보문고 원그로브점으로 초대합니다.
-            이곳에서 사람과 책이 만드는 새로운 풍경을 만들어갈 당신을
-            기다립니다.
-          </p>
+          <p className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor02.p`)}</p>
         </>
       ),
       editor03: (
         <>
-          <h3 className="text-[#A09673]">
-            사람과 책이 만드는
-            <br />
-            새로운 풍경을 만들어갈 당신을 기다립니다
+          <h3 className="text-[#A09673] whitespace-pre-line">
+            {dict(`whatsOnSubMain.details.inside.${id}.editor03.h3`)}
           </h3>
         </>
       ),
@@ -225,7 +170,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img01.png",
           alt: "what's on inside",
-          title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
+          title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/2",
         },
@@ -234,7 +179,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img03.png",
           alt: "what's on inside",
-          title: "당신의 가능성이 자라나는 숲, 원그로브",
+          title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/3",
         },

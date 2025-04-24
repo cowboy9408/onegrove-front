@@ -206,25 +206,46 @@
       },
       "inside" : {
         "1":{
-          "name": "kyobo",
-          "tag": "원그로브 인사이드",
-          "title": "교보문고가 6년 만에 새 서점을 엽니다",
+          "name": "Kyobo",
+          "tag": "Inside One Grove",
+          "title": "After six years, Kyobo Book Center opens new bookstore",
           "date": "2025. 04. 21",
-          "img1Caption": "사람과 책이 만드는 특별한 숲, 교보문고가 원그로브에 옵니다. (이미지 제공: 교보문고)",
-          "img2Caption" : "2025년 4월 25일, 오픈 준비 중인 교보문고 원그로브점.",
-          "img3Caption": "BOOKSCAPE: 책과 사람이 만드는 풍경 (이미지 제공: 교보문고)",
-          "img4Caption": "원그로브, 사람과 책이 만드는 특별한 숲 (이미지 제공: 교보문고)",
+          "img1Caption": "A special forest created by people and books, Kyobo Bookstore is coming to One Grove.\n(Image courtesy of Kyobo Bookstore)\n",
+          "img2Caption" : "Kyobo Bookstore One Grove, set to open on April 25, 2025.",
+          "img2_2Caption" : "",
+          "img3Caption": "BOOKSCAPE: A landscape shaped by books and people\n(Image courtesy of Kyobo Bookstore)",
+          "img4Caption": "One Grove, a special forest shaped by people and books.\n(Image courtesy of Kyobo Bookstore)\n",
           "slideData" : {
-            "slide1Caption": "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경"
+            "slide1Caption": ""
           },
           "editor01" : {
-            "h3" :"“사람은 책을 만들고, 책은 사람을 만든다”",
-            "p1":" 컬러TV가 처음 등장하고, 세계 최초 우주 왕복선 콜럼비아호가 발사되는\n등 사회 경제적으로 급성장하던 1980년대 초반, 교보문고는 ‘사람은 책을\n만들고 책은 사람을 만든다’는 신용호 창립자의 철학을 바탕으로\n광화문에 단일층 최대 규모로 첫 서점을 열었습니다.",
-            "p2" : "교보문고의 창립 이념은 크게 3가지입니다.",
-            "p3"  : " 1. 국민교육 진흥의 실천적 구현\n\n2. 독서인구 저변 확대를 통한 국민정신문화 향상\n\n3. 사회교육적 기능을 살린 문화공간 창출",
-            "p4": " 단어 하나하나가 묵직하게 들릴 수 있지만, 1981년 광화문점을 개점한\n이래 40여 년 동안 교보문고가 걸어온 발자취를 보면 이를 잘 구현하는\n걸로 보입니다. 책 읽는 행위 자체를 새로운 트렌드로 해석한\n‘텍스트힙’이 요즘 화두가 되는가 하면, 교보문고에서 전개하는 캠페인을\n중심으로 책의 사회적 가치가 재조명되고 있기도 하니까요."
+            "h3" :"\"People make books, books make people\"",
+            "h4": "",
+            "p": "",
+            "p1":"In the early 1980s, when colour television first appeared and the world's first space shuttle, the Columbia, was launched, Kobo Books opened its first bookstore in Gwanghwamun, the largest single-storey bookstore in Korea, based on founder Shin Yong Ho's philosophy that.",
+            "p2" : " \"people make books and books make people\"",
+            "p3"  : " 1. Practical implementation of national education promotion\n2. Improvement of national intellectual culture by expanding the reading population\n\n3. Creation of cultural spaces with socio-educational functions",
+            "p4": "These words may sound heavy, but looking at Kyobo Book Center's footsteps over the past 40 years since the opening of the Gwanghwamun store in 1981, they seem to have been well realised. While \"text hip\", a new trend in the act of reading, is a hot topic these days, the social value of books is being rediscovered with campaigns centred on Kobo Bookstore."
           },
-          "banner": "One Grove is where work and life are not separated, but naturally connected."
+          "editor02" : {
+            "h3": "A bookstore with garden views beyond the windows,\n Kyobo Bookstore is opening a new location at One Grove",
+            "p":"A bookstore with a view of the garden through the window, Kyobo Book Center opens a new store in One Grove If you look at the stores in Gwanghwamun or Gangnam, you can see that they are gradually widening the aisles and increasing the size of the front display to make it easier for visitors to access books.\n\nAfter six years, Kyobo Book Center is opening a bookstore in a new location. At One Grove.\n\nWhat will the One Grove store look like? Here's a hint: it's on the ground floor, surrounded by gardens. You'll also be able to see the same large text board at the Gwanghwamun store, but this time with a new 70-metre FLOW TEXT board. There's also a children's favourite Duplex room, where families can relax and read together, and PLAY AGIT, a special room for your own tastes, including books, comics, records and figurines.\n\nKyobo Book Center One Grove will open on 25 April.\n\nWe invite you to visit our bookstore with a view of the garden through the window. We are waiting for you to create a new landscape of people and books."
+          },
+          "editor03" : {
+            "h3": "We’re waiting for you to help create a new landscape shaped by people and books.",
+            "h4": "",
+            "p": ""
+          },
+          "editor04" : {
+            "h3": "",
+            "h4": "",
+            "p": ""
+          },
+          "banner": "One Grove is where work and life are not separated, but naturally connected.",
+          "list":{
+            "01" :  "After six years, Kyobo Book Center opens new bookstore",
+            "02": "One Grove, the Only Forest That Will Change Your Day"
+          }
         },
         "2" : {
           "name": "magoc",
@@ -255,7 +276,7 @@
           },
           "banner": "One Grove is where work and life are not separated, but naturally connected.",
           "list":{
-            "01" :  "교보문고가 6년 만에 새 서점을 엽니다",
+            "01" :  "After six years, Kyobo Book Center opens new bookstore",
             "02": "One Grove, the Only Forest That Will Change Your Day"
           }
         },
@@ -290,7 +311,7 @@
           },
           "banner": "One Grove is where work and life are not separated, but naturally connected.",
           "list":{
-            "01" : "교보문고가 6년 만에 새 서점을 엽니다",
+            "01" : "After six years, Kyobo Book Center opens new bookstore",
             "02": "Magok, Seoul's youngest and most vibrant neighborhood"
           }
         }
@@ -369,7 +390,7 @@
       "list":{
         "1":{
           "title": "D-LIFESTYLE KITCHEN",
-          "subTitle":"Youth-Health-Beauty D-Lifestyle Kitchen”",
+          "subTitle":"”Youth-Health-Beauty D-Lifestyle Kitchen”",
           "editor":
             "The D-Lifestyle Kitchen, a low-carb, Mediterranean, and phytochemical diet with 0% sugar.\nExperience the sweet life and relaxation of the South of France at D-Lifestyle Kitchen.",
           "address":"OneGrove B1F"

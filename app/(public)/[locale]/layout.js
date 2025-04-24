@@ -37,7 +37,7 @@ export async function generateMetadata({ params: { locale } }) {
     verification: {
       google: "cPbbtrQOfwsuytFmHTdj2N-cHy-ulOQDo02nrVA4Yn8",
       other: {
-        'naver-site-verification': "d8c8d5fb32b35f427e9aab973484c40b52992ca3",
+        'naver-site-verification': "e2d85209190642cdf921c4c196c323f109eaf058",
       },
     },
     images: [
@@ -63,11 +63,13 @@ export async function generateMetadata({ params: { locale } }) {
 export default async function RootLayout({ children, params: { locale } }) {
   const messages = await getMessages();
 
+  setRequestLocale(locale);
+
   if (!routing.locales.includes(locale)) {
     notFound();
   }
 
-  setRequestLocale(locale);
+  
 
   return (
     <html lang={locale}>

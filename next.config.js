@@ -22,10 +22,14 @@ const nextConfig = {
       },
     ];
   },
-
-  async rewrites() {
-    return [];
-  },
+  // async rewrites() {
+  //   return [
+  //     {
+  //       source: '/',
+  //       destination: `/ko/`
+  //     }
+  //   ];
+  // },
 };
 
 module.exports = withNextIntl(nextConfig);

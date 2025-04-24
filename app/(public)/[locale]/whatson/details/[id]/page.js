@@ -17,40 +17,6 @@ import "swiper/css/pagination";
 import "../../style.scss";
 import { useTranslations } from "next-intl";
 
-const listData = {
-  title: "Where everyday moments become stories",
-  list: [
-    {
-      id: 1,
-      flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img02.png",
-      alt: "what's on inside",
-      title: "교보문고가 6년 만에 새 서점을 엽니다",
-      date: "2025. 04. 21",
-      url: "/whatson/details/1",
-    },
-    {
-      id: 2,
-      flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img01.png",
-      alt: "what's on inside",
-      title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
-      date: "2025. 04. 21",
-      url: "/whatson/details/2",
-    },
-
-    {
-      id: 3,
-      flag: "Stories of One Grove",
-      src: "/images/whatson/detail/magoc/list-img03.png",
-      alt: "what's on inside",
-      title: "당신의 가능성이 자라나는 숲, 원그로브",
-      date: "2025. 04. 21",
-      url: "/whatson/details/3",
-    },
-  ],
-};
-
 const nameMap = { 1: "kyobo", 2: "magoc", 3: "onegrove" };
 
 export default function TestDetail() {
@@ -67,6 +33,39 @@ export default function TestDetail() {
   const imgBottom = isMobile
     ? `url(/images/whatson/detail/${currentData?.name}/mo-pattern-bottom-1.svg)`
     : `url(/images/whatson/detail/${currentData?.name}/pattern-bottom-1.svg)`;
+  const listData = {
+    title: "Where everyday moments become stories",
+    list: [
+      {
+        id: 1,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img02.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.1.title`)}</>,
+        date: "2025. 04. 21",
+        url: "/whatson/details/1",
+      },
+      {
+        id: 2,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img01.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
+        date: "2025. 04. 21",
+        url: "/whatson/details/2",
+      },
+
+      {
+        id: 3,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/magoc/list-img03.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
+        date: "2025. 04. 21",
+        url: "/whatson/details/3",
+      },
+    ],
+  };
 
   const data = {
     1: {
@@ -147,7 +146,7 @@ export default function TestDetail() {
       editor03: (
         <>
           <h3 className="text-[#A09673]">
-            {dict(`whatsOnSubMain.details.inside.${id}.editor03.p`)}
+            {dict(`whatsOnSubMain.details.inside.${id}.editor03.h3`)}
           </h3>
         </>
       ),
@@ -171,7 +170,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img01.png",
           alt: "what's on inside",
-          title: "서울에서 가장 젊고 활력 넘치는 땅, 마곡",
+          title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/2",
         },
@@ -180,7 +179,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img03.png",
           alt: "what's on inside",
-          title: "당신의 가능성이 자라나는 숲, 원그로브",
+          title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/3",
         },

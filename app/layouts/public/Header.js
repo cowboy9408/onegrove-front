@@ -195,14 +195,6 @@ export default function Header() {
 
         <ul className="flex leading-[50px] xl:leading-[60px] gap-[16px] xl:gap-[36px] items-center xl:my-[30px]">
           <li className={`font-medium text-[16px] xl:text-[18px] ${((lastScrollTop >= 5 || (isActive && isMobile)) || isCurrentDetail ) ? 'text-themeBlack fill-themeBlack' : 'text-white fill-white'}`}>
-            {/* KR
-            <Image
-              src={(lastScrollTop >= 5 || (isActive && isMobile)) ? '/images/icon/icon_select_black.svg' : '/images/icon/icon_select_white.svg'}
-              width={16}
-              height={16}
-              alt={"icon select"}
-              className="hidden xl:inline-block align-middle xl:ml-[10px]"
-            /> */}
             <LanguageSwitcher />
           </li>
           {/* <li className="flex gap-[24px] items-center">

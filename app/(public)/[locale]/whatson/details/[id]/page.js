@@ -71,7 +71,7 @@ export default function TestDetail() {
     1: {
       name: <>{dict(`whatsOnSubMain.details.inside.${id}.name`)}</>,
       tag: <>{dict(`whatsOnSubMain.details.inside.${id}.tag`)}</>,
-      title: <>{dict(`whatsOnSubMain.details.inside.${id}.banner`)}</>,
+      title: <>{dict(`whatsOnSubMain.details.inside.${id}.title`)}</>,
       date: "2025. 04. 21",
       image1: {
         img: {

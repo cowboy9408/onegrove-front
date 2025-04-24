@@ -99,7 +99,7 @@ export default function Tab({ tabData }) {
                     )}</div>
                   <div className="flex flex-col justify-center">
                     <div className="font-bold text-[14px] xl:text-[16px] leading-[150%] text-[#3C3A34]">{content?.title}</div>
-                    <div className="text-[14px] xl:text-[16px] leading-[150%] text-themeGray82">{content?.subtitle}</div>
+                    <div className="text-[14px] xl:text-[16px] leading-[150%] text-themeGray82 whitespace-pre-line">{content?.subtitle}</div>
                   </div>
                 </div>
               ))}

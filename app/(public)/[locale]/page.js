@@ -122,10 +122,21 @@ export default function MainPage({ params }) {
         <Whatson data={mainData} />
         <InOnegrove data={mainData} />
         <Works data={mainData} />
-        <BigBanner data={mainData.banner} />
-        <div className="mt-[60px] xl:mt-[120px]">
-          <LineBanner data={mainData.lineBanner} />
-        </div>
+        {locale === 'en' ? (
+          <>
+            <div>
+              <LineBanner data={mainData.lineBanner} />
+            </div>
+          </>
+        ) : (
+          <>
+            <BigBanner data={mainData.banner} />
+            <div className="mt-[60px] xl:mt-[120px]">
+              <LineBanner data={mainData.lineBanner} />
+            </div>
+          </>
+        )}
+        
       </div>
     </div>
   );

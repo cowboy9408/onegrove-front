@@ -148,7 +148,7 @@
             "sp1" : "If you work at One Grove, you will receive 15% off your bill, and if you work in the Magok neighborhood, you will receive 10% off your bill. (Employee ID or business card required, discount rate subject to change upon further notice).\n\n",
             "s2":"Have you been to Traders Wholesale Club Magok or Seoul Botanical Garden recently? (Anytime discount) \n",
             "sp2" : "Show your receipt or ticket from a visit to Traders Wholesale Club Magok or Seoul Botanical Garden to receive a 5% discount at any time. \n\n",
-            "s3" : "May Golden Week, Aperitif Promotion at the Table of the South of France (Sat 5/3 ~ Tue 5/6) \n\n",
+            "s3" : "May Golden Week, Aperitif Promotion at the Table of the South of France (Sat 5/3 ~ Tue 5/6) \n",
             "sp3" :"Open the door and it's like the South of France! Enjoy the culinary culture of the South of France in a colorful restaurant that will make you feel like you've traveled there. Aperitif is the French custom of having a quick appetizer before a meal, and you can enjoy one free alcoholic or non-alcoholic drink per table when you upload a review on social media or your receipt."
           },
           "brandBanner": {
@@ -223,7 +223,8 @@
             "p2" : "교보문고의 창립 이념은 크게 3가지입니다.",
             "p3"  : " 1. 국민교육 진흥의 실천적 구현\n\n2. 독서인구 저변 확대를 통한 국민정신문화 향상\n\n3. 사회교육적 기능을 살린 문화공간 창출",
             "p4": " 단어 하나하나가 묵직하게 들릴 수 있지만, 1981년 광화문점을 개점한\n이래 40여 년 동안 교보문고가 걸어온 발자취를 보면 이를 잘 구현하는\n걸로 보입니다. 책 읽는 행위 자체를 새로운 트렌드로 해석한\n‘텍스트힙’이 요즘 화두가 되는가 하면, 교보문고에서 전개하는 캠페인을\n중심으로 책의 사회적 가치가 재조명되고 있기도 하니까요."
-          }
+          },
+          "banner": "One Grove is where work and life are not separated, but naturally connected."
         },
         "2" : {
           "name": "magoc",
@@ -235,7 +236,7 @@
           "img3Caption": "Magok Station, built in 1996. It officially opened in 2008 after 12 years of non-stop service. (Source: The Seoul Research Data Service)",
           "img4Caption": "One Grove, a new neighborhood in the heart of Magok, Seoul's youngest and most vibrant neighborhood.",
           "slideData" : {
-            "slide1Caption": "서울 마곡도시개발구역(2005), 가양동 아파트단지와 마곡 지역(1999) (출처: 서울연구데이터서비스)"
+            "slide1Caption": "Magok Urban Development Area (2005), Gayang-dong Apartment Complex and Magok Area (1999), Seoul (Source: The Seoul Research Data Service)"
           },
           "editor01" : {
             "p":"In Triumph of the City, Harvard economics professor Edward Glaeser argued that \"the greatest invention in human history is the city\". While the invention of the wheel, gunpowder and metal writing certainly contributed greatly to human civilisation, it was the comprehensive platform of the city that underpinned them all. Cities, where more than half of humanity now lives, are not just great inventions, they are living, breathing organisms that go through stages of birth, growth, maturity, death and rebirth. And there is no better example of this than Magok, Seoul.  \n\nA sprawling neighbourhood along the Han River in southwestern Seoul, Magok has long been known as a granary, as its name suggests: Magok (麻谷) produced a lot of hemp for making burlap clothes, and nearby Hwagok (禾谷) was a valley where rice ripened. In fact, Magok was the last agricultural area in Seoul until the late 2000s."
@@ -252,7 +253,7 @@
             "h3": "One Grove is a unique space that connects the historical heritage and modern development of Magok, offering an experience of nature within the heart of the city.",
             "p2":"In particular, One Grove will play an important role as a special space to connect Magok's history of fertile land with its modern development and experience nature in the city center. We invite you to a forest of possibilities that connects business and everyday life. Make your day special at One Grove, the only forest in the city."
           },
-          "banner": "일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브",
+          "banner": "One Grove is where work and life are not separated, but naturally connected.",
           "list":{
             "01" :  "교보문고가 6년 만에 새 서점을 엽니다",
             "02": "One Grove, the Only Forest That Will Change Your Day"
@@ -269,7 +270,7 @@
           "img3Caption": "The One Grove complex consists of four buildings, spanning from B7 to the 11th floor above ground. Among them, office spaces are located on the 3rd to 11th floors, while the Won Grove Mall occupies the B2 to 2nd floors.",
           "img4Caption": "One Grove A retail space nestled in the lower levels, thoughtfully integrated into the architecture.",
           "slideData" : {
-            "slide1Caption": "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경"
+            "slide1Caption": "The landscape of Magok One Grove is gradually transforming into a lush, green forest."
           },
           "editor01" : {
             "h4" : "The only forest in the city",
@@ -287,7 +288,7 @@
             "p": "The latest trend in workplaces is to connect work and life rather than separate them, and the workplace at One Grove reflects this trend. When you need to take a break from work, you can refresh and recharge in the world-class amenities available to tenants.",
             "h3": "Discover a new office lifestyle where work and\n play coexist at One Grove."
           },
-          "banner": "일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브",
+          "banner": "One Grove is where work and life are not separated, but naturally connected.",
           "list":{
             "01" : "교보문고가 6년 만에 새 서점을 엽니다",
             "02": "Magok, Seoul's youngest and most vibrant neighborhood"

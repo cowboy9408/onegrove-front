@@ -21,8 +21,8 @@ export default async function workPage({ params }) {
     list: {
       src: "/images/main/img_main_whatson.png",
       alt: dict("mainPage.keyvisual.title"),
-      title: dict("mainPage.whatson.title"),
-      subtitle: <>{dict("mainPage.whatson.subtitle")}</>,
+      title: dict("mainPage.whatsOn.title"),
+      subtitle: <>{dict("mainPage.whatsOn.subtitle")}</>,
       slideData: [
         {
           id: 1,

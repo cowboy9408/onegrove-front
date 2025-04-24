@@ -13,9 +13,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params: { locale } }) {
   const messages = await getMessages();
   return {
-    title: "One Grove",
-    description: "당신의 가능성이 자라나는 숲, 원그로브에서 일과 쉼이 공존하는 새로운 라이프스타일을 경험해 보세요.",
-    keywords: "원그로브(One Grove),원그로브, onegrove, 마곡 원그로브, 원그로브몰, onegrove mall, one grove,one grove mall",
+    title: messages("metadata.title"),
+    description: messages("metadata.description"),
+    keywords: messages("metadata.keywords"),
+    verification: {
+      google: "cPbbtrQOfwsuytFmHTdj2N-cHy-ulOQDo02nrVA4Yn8",
+      other: {
+        'naver-site-verification': "d8c8d5fb32b35f427e9aab973484c40b52992ca3",
+      },
+    },
     images: [
       {
         url: 'https://www.onegrove.kr/images/share.png',
@@ -23,9 +29,9 @@ export async function generateMetadata({ params: { locale } }) {
       },
     ],
     openGraph: {
-      title: "One Grove",
-      description: "당신의 가능성이 자라나는 숲, 원그로브에서 일과 쉼이 공존하는 새로운 라이프스타일을 경험해 보세요.",
-      keywords: "원그로브(One Grove),원그로브, onegrove, 마곡 원그로브, 원그로브몰, onegrove mall, one grove,one grove mall",
+      title: messages("metadata.title"),
+      description: messages("metadata.ogdescription"),
+      keywords: messages("metadata.keywords"),
       images: [
         {
           url: 'https://www.onegrove.kr/images/share.png',

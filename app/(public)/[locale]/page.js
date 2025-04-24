@@ -20,22 +20,22 @@ export default function MainPage({ params }) {
     whatson: {
       src: "/images/main/img_main_whatson1.png",
       alt: dict("mainPage.keyvisual.title"),
-      title: dict("mainPage.whatson.title"),
-      subtitle: <>{dict("mainPage.whatson.subtitle")}</>,
+      title: dict("mainPage.whatsOn.title"),
+      subtitle: <>{dict("mainPage.whatsOn.subtitle")}</>,
       slideData: [
         {
           id: 1,
-          tag: dict("mainPage.whatson.slideData.1.tag"),
-          title: dict("mainPage.whatson.slideData.1.title"),
-          text: (<>{dict("mainPage.whatson.slideData.1.text")}</>),
+          tag: dict("mainPage.whatsOn.slideData.1.tag"),
+          title: dict("mainPage.whatsOn.slideData.1.title"),
+          text: <>{dict("mainPage.whatsOn.slideData.1.text")}</>,
           img: "/images/main/img_whatson_list_1.png",
           link: "/lifestyle/2",
         },
         {
           id: 2,
-          tag: dict("mainPage.whatson.slideData.2.tag"),
-          title: dict("mainPage.whatson.slideData.2.title"),
-          text: (<>{dict("mainPage.whatson.slideData.2.text")}</>),
+          tag: dict("mainPage.whatsOn.slideData.2.tag"),
+          title: dict("mainPage.whatsOn.slideData.2.title"),
+          text: <>{dict("mainPage.whatsOn.slideData.2.text")}</>,
           img: "/images/main/img_whatson_list_2.png",
           link: "/whatson/details/3",
         },
@@ -45,7 +45,7 @@ export default function MainPage({ params }) {
       src: "/images/main/img_main_whatson.png",
       alt: dict("mainPage.inOnegrove.title"),
       title: dict("mainPage.inOnegrove.title"),
-      subtitle: (<>{dict("mainPage.inOnegrove.subtitle")}</>),
+      subtitle: <>{dict("mainPage.inOnegrove.subtitle")}</>,
       slideData: [
         {
           id: 1,
@@ -74,7 +74,7 @@ export default function MainPage({ params }) {
       src: "/images/main/img_main_whatson.png",
       alt: dict("mainPage.works.title"),
       title: dict("mainPage.works.title"),
-      subtitle: (<>{dict("mainPage.inOnegrove.subtitle")}</>),
+      subtitle: <>{dict("mainPage.inOnegrove.subtitle")}</>,
       slideData: [
         {
           id: 1,
@@ -103,7 +103,7 @@ export default function MainPage({ params }) {
       alt: dict("mainPage.banner.title"),
       title: dict("mainPage.banner.title"),
       semiTitle: dict("mainPage.banner.semiTitle"),
-      description: (<>{dict("mainPage.banner.description")}</>),
+      description: <>{dict("mainPage.banner.description")}</>,
       url: "/whatson/details/1",
     },
     lineBanner: {

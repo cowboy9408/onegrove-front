@@ -6,7 +6,7 @@
       "title" : "onegrove",
       "subtitle" : "One Grove, the only forest that will change your day"
     },
-    "whatson" : {
+    "whatsOn" : {
       "title" : "What’s On",
       "subtitle" : "One Grove, the forest for your special day, is coming soon.\nHidden in the heart of the city, this forest will make every day a little bit more fun.",
       "slideData": {
@@ -54,7 +54,7 @@
       "desc": "Make your day special at One Grove, the only forest in the city."
     }
   },
-  "whatson": {
+  "whatsOnSubMain": {
     "title": "What’s On",
     "subtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
     "MoSubtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
@@ -97,6 +97,203 @@
     "lineBanner": {
       "title": "Enhancing Your Work and Life in One Grove",
       "desc": "Make your day special at One Grove, the only forest in the city."
+    },
+    "details" : {
+      "event" : {
+        "1": {
+          "title": "To celebrate our grand opening, we're giving away Burger King coupons ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "kvImg": {
+            "pc": { "src": "/images/whatson/detail/01/pc.png", "alt": "pc" },
+            "mo": { "src": "/images/whatson/detail/01/mo.png", "alt": "mo" }
+          },
+          "img": "/images/whatson/detail/01/img01.png",
+          "editor": {
+            "title": "Fire-grilled meat, the tastiest burgers you've ever tasted. \n\n",
+            "p1" : "The flavorful Burger King has finally landed in Magok One Grove. Burgers are made to be grilled. \n\nBurger King, a premium quick service restaurant (QSR) brand, is now in One Grove.Since its debut in Korea in 1984 with the opening of the Jongno branch, Burger King now operates 515 restaurants nationwide and promises quality products, friendly service, and cleanliness.\n\nTo celebrate the opening of Burger King Magok One Grove Mall, we are currently holding an event to commemorate the opening of Burger King Magok One Grove Mall.",
+            "s1" : "\nAll customers will receive a coupon",
+            "sp1" : "For the Garlic Bulgogi and Popper Combo (KRW ",
+            "lineThrough": "9,600",
+            "lineThrough1": " KRW 5,500)",
+            "s2" : "\nif you spend 18,000 won or more,\n",
+            "sp2" : "you will receive a Burger King double-cooked and refrigerated eco bag. \n\n",
+            "s3" : "Visit Magok One Grove Mall and Leave a Review\n",
+            "sp3" :"Visit a new location and leave a verified review. \n\n For more information, please visit ",
+            "sp3_1" : "Burger King's event page.",
+            "sp3_1_link": "https://event.burgerking.co.kr/shop/250201/pc/tt.html"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/01/pc-img.png",
+              "moImg": "/images/whatson/detail/01/mo-img.png",
+              "title": "Burger King",
+              "desc": "“The Most Delicious Burgers, Made with Meat Cooked Over an Open Flame”\nBurger King, a premium quick service restaurant brand",
+              "url": "/lifestyle/2",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "2": {
+          "title": "How to Enjoy Your D-Lifestyle Kitchen More Often",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "kvImg": {
+            "pc": { "src": "/images/whatson/detail/02/pc.png", "alt": "pc" },
+            "mo": { "src": "/images/whatson/detail/02/mo.png", "alt": "mo" }
+          },
+          "img": "/images/whatson/detail/02/img01.png",
+          "editor": {
+            "title" : "Youth, Health & Beauty The D-Lifestyle Kitchen\n\n",
+            "p1" : "The D-Lifestyle Kitchen: a low-carb, Mediterranean, and phytochemical diet with 0% sugar. Experience the sweet life and relaxation of the South of France at D-Lifestyle Kitchen. \n\n D-Lifestyle Kitchen is currently celebrating its grand opening with a series of generous promotions. \n\n ",
+            "s1" :"One Grove Workers and Magok Neighborhood Office Workers (All-Year Discount) \n",
+            "sp1" : "If you work at One Grove, you will receive 15% off your bill, and if you work in the Magok neighborhood, you will receive 10% off your bill. (Employee ID or business card required, discount rate subject to change upon further notice).\n\n",
+            "s2":"Have you been to Traders Wholesale Club Magok or Seoul Botanical Garden recently? (Anytime discount) \n",
+            "sp2" : "Show your receipt or ticket from a visit to Traders Wholesale Club Magok or Seoul Botanical Garden to receive a 5% discount at any time. \n\n",
+            "s3" : "May Golden Week, Aperitif Promotion at the Table of the South of France (Sat 5/3 ~ Tue 5/6) \n\n",
+            "sp3" :"Open the door and it's like the South of France! Enjoy the culinary culture of the South of France in a colorful restaurant that will make you feel like you've traveled there. Aperitif is the French custom of having a quick appetizer before a meal, and you can enjoy one free alcoholic or non-alcoholic drink per table when you upload a review on social media or your receipt."
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/02/pc.png",
+              "moImg": "/images/whatson/detail/02/mo.png",
+              "title": "The D-Lifestyle Kitchen",
+              "desc": "“Youth-Health-Beauty”\nThe D-Lifestyle Kitchen, a low-carb,\n Mediterranean, and phytochemical diet with 0% sugar.",
+              "url": "/lifestyle/1",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "3": {
+          "title": "Tim Hortons, a little closer with Shinhan Card benefits ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "editor": {
+            "title": "Tim Hortons, a beloved Canadian coffee house for 60 years ",
+            "p1" : "\nTim Hortons is now available in One Grove.\n\nTim Hortons, Canada's national coffee, opened a new store in One Grove on March 27, and now you can enjoy their signature coffee as well as warm melted sandwiches and sweet honey crawlers. If you're a Shinhan Card user, look for Tim Hortons while walking around One Grove.\n\nThey are currently offering a coupon for 100 won for a honey glazed doughnut, which will be sent via MMS to 3,500 customers who have made a purchase with their Shinhan Card at a nearby coffee shop. The coupon offer is subject to change or run out early, depending on the location."
+          },
+          "img": "/images/whatson/detail/03/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/03/pc.png",
+              "moImg": "/images/whatson/detail/03/mo.png",
+              "title": "Tim Hortons",
+              "desc": "“Canadian Coffee House”\nA warm welcome to Tim Hortons, Canada's iconic coffee and culture that has been with Canadians for over 60 years.",
+              "url": "/lifestyle/6",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "4": {
+          "title": "Kyobo Book Center Opens in One Grove ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "editor": {
+            "title"  : "We've got a special gift for you, and you can get it now \n\n",
+            "p1": "As Korea's largest bookstore brand, we opened our first store in Gwanghwamun in 1981 based on our founder's philosophy that “people make books and books make people.” Since then, we have become a symbol of knowledge and culture in Korea, with the largest single-floor store in Gwanghwamun, based on our founding philosophies of “practical implementation of national education promotion,” “enhancing the national spirit and culture by expanding the reading population,” and “creating cultural spaces that utilize social and educational functions.” We invite you to join us at our newest store in One Grove, our first store in six years. \n\n The first 1,000 customers who sign up in advance will receive a special gift to commemorate the opening of the new store. To enter, log in to our website and visit the event page. You can receive your gift on April 25, after the store opens, or on May 25, after the store closes. \n\n For more information, please visit ",
+            "p1_link_title": "the event page. ",
+            "p1_link": "https://event.kyobobook.co.kr/detail/231668",
+            "p2" : ""
+          },
+          "img": "/images/whatson/detail/04/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/04/pc.png",
+              "moImg": "/images/whatson/detail/04/mo.png",
+              "title": "Kyobo Book Center",
+              "desc": "“People Make Books, Books Make People”\nKyobo Book Center is the largest bookstore brand in Korea",
+              "url": "/lifestyle/8",
+              "btn" : "View Brand Details"
+            }
+          }
+        }
+      },
+      "inside" : {
+        "1":{
+          "name": "kyobo",
+          "tag": "원그로브 인사이드",
+          "title": "교보문고가 6년 만에 새 서점을 엽니다",
+          "date": "2025. 04. 21",
+          "img1Caption": "사람과 책이 만드는 특별한 숲, 교보문고가 원그로브에 옵니다. (이미지 제공: 교보문고)",
+          "img2Caption" : "2025년 4월 25일, 오픈 준비 중인 교보문고 원그로브점.",
+          "img3Caption": "BOOKSCAPE: 책과 사람이 만드는 풍경 (이미지 제공: 교보문고)",
+          "img4Caption": "원그로브, 사람과 책이 만드는 특별한 숲 (이미지 제공: 교보문고)",
+          "slideData" : {
+            "slide1Caption": "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경"
+          },
+          "editor01" : {
+            "h3" :"“사람은 책을 만들고, 책은 사람을 만든다”",
+            "p1":" 컬러TV가 처음 등장하고, 세계 최초 우주 왕복선 콜럼비아호가 발사되는\n등 사회 경제적으로 급성장하던 1980년대 초반, 교보문고는 ‘사람은 책을\n만들고 책은 사람을 만든다’는 신용호 창립자의 철학을 바탕으로\n광화문에 단일층 최대 규모로 첫 서점을 열었습니다.",
+            "p2" : "교보문고의 창립 이념은 크게 3가지입니다.",
+            "p3"  : " 1. 국민교육 진흥의 실천적 구현\n\n2. 독서인구 저변 확대를 통한 국민정신문화 향상\n\n3. 사회교육적 기능을 살린 문화공간 창출",
+            "p4": " 단어 하나하나가 묵직하게 들릴 수 있지만, 1981년 광화문점을 개점한\n이래 40여 년 동안 교보문고가 걸어온 발자취를 보면 이를 잘 구현하는\n걸로 보입니다. 책 읽는 행위 자체를 새로운 트렌드로 해석한\n‘텍스트힙’이 요즘 화두가 되는가 하면, 교보문고에서 전개하는 캠페인을\n중심으로 책의 사회적 가치가 재조명되고 있기도 하니까요."
+          }
+        },
+        "2" : {
+          "name": "magoc",
+          "tag":  "Inside One Grove",
+          "title": "Magok, Seoul's youngest and most vibrant neighborhood",
+          "date": "2025. 04. 21",
+          "img1Caption": "Magok Regional Airport Road in 1999 (Source: The Seoul Research Data Service)",
+          "img2Caption" : "Magok Urban Development Area (2005), Gayang-dong Apartment Complex and Magok Area (1999), Seoul (Source: The Seoul Research Data Service)",
+          "img3Caption": "Magok Station, built in 1996. It officially opened in 2008 after 12 years of non-stop service. (Source: The Seoul Research Data Service)",
+          "img4Caption": "One Grove, a new neighborhood in the heart of Magok, Seoul's youngest and most vibrant neighborhood.",
+          "slideData" : {
+            "slide1Caption": "서울 마곡도시개발구역(2005), 가양동 아파트단지와 마곡 지역(1999) (출처: 서울연구데이터서비스)"
+          },
+          "editor01" : {
+            "p":"In Triumph of the City, Harvard economics professor Edward Glaeser argued that \"the greatest invention in human history is the city\". While the invention of the wheel, gunpowder and metal writing certainly contributed greatly to human civilisation, it was the comprehensive platform of the city that underpinned them all. Cities, where more than half of humanity now lives, are not just great inventions, they are living, breathing organisms that go through stages of birth, growth, maturity, death and rebirth. And there is no better example of this than Magok, Seoul.  \n\nA sprawling neighbourhood along the Han River in southwestern Seoul, Magok has long been known as a granary, as its name suggests: Magok (麻谷) produced a lot of hemp for making burlap clothes, and nearby Hwagok (禾谷) was a valley where rice ripened. In fact, Magok was the last agricultural area in Seoul until the late 2000s."
+          },
+          "editor02" : {
+            "p":"Once an agricultural center, Magok is now transforming into the Magok Business District, a hub for cutting-edge high-tech industries and global corporations. The city's development over the past few decades has improved transportation links and created modern, world-class offices, making it a new business center in southwest Seoul. Leading domestic and foreign companies such as LG, Lotte and Kolon have already established their research facilities and headquarters in Magok, and companies in high-tech industries such as biotechnology, IT and convergence technology are also moving in."
+          },
+          "editor03": {
+            "h4": "The future of Magok with One Grove\n",
+            "p": "At this point, it's hard not to wonder about the future of One Grove, a new neighbourhood in the heart of Magok, one of Seoul's youngest and most vibrant districts. \n\nThe city's near future can be seen in other cities that have gone down this path before us. Hong Kong's Quarry Bay, Yokohama's Minatomirai, London's Canary Wharf and the new city of La Défense on the outskirts of Paris are all examples of successful business districts that are located away from the city center but have already established themselves as major business districts. These new business districts are modern and more pleasant than traditional city centers and are proving very popular with businesses and employees."
+          },
+          "editor04": {
+            "p": "Great inventions, like great cities, are nurtured and matured by people and time. Magok Business District is also expected to become a future business center that reflects new work trends as people frequent it like global examples.",
+            "h3": "One Grove is a unique space that connects the historical heritage and modern development of Magok, offering an experience of nature within the heart of the city.",
+            "p2":"In particular, One Grove will play an important role as a special space to connect Magok's history of fertile land with its modern development and experience nature in the city center. We invite you to a forest of possibilities that connects business and everyday life. Make your day special at One Grove, the only forest in the city."
+          },
+          "banner": "일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브",
+          "list":{
+            "01" :  "교보문고가 6년 만에 새 서점을 엽니다",
+            "02": "One Grove, the Only Forest That Will Change Your Day"
+          }
+        },
+        "3" : {
+          "name": "onegrove",
+          "tag": "Inside One Grove",
+          "title": "One Grove, the Only Forest That Will Change Your Day",
+          "date": "2025. 04. 21",
+          "img1Caption": "One Grove is a combination of the words ONE, meaning one of a kind, and GROVE, meaning forest, which means “the only forest” in the middle of the city.",
+          "img2Caption" : "The central garden consists of guardian grass, blue maple, pulsatilla, white horse chestnut tree, sorghum flowering bridge, and tree hydrangea",
+          "img2_2Caption" : "Public pedestrian pathway connecting Magok Station on Subway Line 5 and Magoknaru Station on Line 9 and Airport Railroad",
+          "img3Caption": "The One Grove complex consists of four buildings, spanning from B7 to the 11th floor above ground. Among them, office spaces are located on the 3rd to 11th floors, while the Won Grove Mall occupies the B2 to 2nd floors.",
+          "img4Caption": "One Grove A retail space nestled in the lower levels, thoughtfully integrated into the architecture.",
+          "slideData" : {
+            "slide1Caption": "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경"
+          },
+          "editor01" : {
+            "h4" : "The only forest in the city",
+            "p":"Located in Magok, southwest of Seoul, One Grove is Korea's largest office, retail and green space complex. With approximately 95,000 square meters of office space and 45,000 square meters of retail space, it is the third largest in Seoul and a landmark in Magok.  \n\nBut it's not all about size - One Grove redefines the concept of workspace by offering not only prime office space, but also world-class business support amenities such as tenant-only lounges, meeting and break rooms, and a combination of forests, gardens and shopping malls."
+          },
+          "editor02" : {
+            "p":"First, the green space is impressive. In keeping with One Grove's brand identity, which is composed of the words \"ONE\" meaning one and \"GROVE\" meaning forest, One Grove has a large central garden in the middle of the four office buildings. Through the central garden, you can experience the seasons in the city and experience nature in your daily life.",
+            "h3": "The central garden offers a seasonal experience in the heart of the city, where nature seamlessly blends into everyday life."
+          },
+          "editor03": {
+            "h4": "Work, stroll and shop together\n",
+            "p": "One Grove Mall, a low-rise retail development, offers more than just shopping. Opening on May 29, 2025, One Grove Mall will be a mixed-use mall offering a variety of shopping, dining and entertainment options. In addition to the current Traders Wholesale Club, trendy fashion, lifestyle and children's brands such as Kyobo Book Center, Uniqlo, MUJI and Tim Holtons are preparing to enter the mall, and service facilities such as fine dining and hospitals are expected to greatly enhance the convenience of life for workers and residents in the Magok district."
+          },
+          "editor04": {
+            "p": "The latest trend in workplaces is to connect work and life rather than separate them, and the workplace at One Grove reflects this trend. When you need to take a break from work, you can refresh and recharge in the world-class amenities available to tenants.",
+            "h3": "Discover a new office lifestyle where work and\n play coexist at One Grove."
+          },
+          "banner": "일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브",
+          "list":{
+            "01" : "교보문고가 6년 만에 새 서점을 엽니다",
+            "02": "Magok, Seoul's youngest and most vibrant neighborhood"
+          }
+        }
+      }
     }
   },
   "lifeStyle" : {
@@ -376,5 +573,42 @@
       "videoterms": "영상정보처리기기 운영관리 방침",
       "copyright": "COPYRIGHT © ONE GROVE. ALL RIGHTS RESERVED."
     }
+  },
+  "bottomList" : {
+    "listData": {
+      "listTitle": "Walk, shop, eat and drink in One Grove",
+      "list":{
+        "1" :{
+          "id": 1,
+          "flag": "Event & Promotion",
+          "title": "Burger King is giving away coupons to celebrate their grand opening ",
+          "desc": "The flavor of fire has finally landed in One Grove. Burgers are for grilling."
+        },
+        "2" : {
+          "id": 2,
+          "flag": "Event & Promotion",
+          "title": "How to enjoy the D-Lifestyle Kitchen more often ",
+          "desc": "Attention One Grove workers and nearby office workers. "
+        },
+        "3" : {
+          "id": 3,
+          "flag": "Event & Promotion",
+          "title": "Tim Hortons, Closer with Shinhan Card benefits ",
+          "desc": "Tim Hortons and Shinhan Card partner to offer discount coupons for donuts. "
+        },
+        "4" : {
+          "id": 4,
+          "flag": "Event & Promotion",
+          "title": "Gifts from Kyobo Book Center are on the way ",
+          "desc": "First-come, first-served giveaways at the bookstore."
+        }
+      }
+    }
+  },
+  "metadata": {
+    "title": "One Grove",
+    "description": "Discover a new office lifestyle where work and play coexist at One Grove",
+    "keywords": "One Grove, onegrove, Magok One Grove, One Grove Mall, onegrove mall, one grove, one grove mall",
+    "ogdescription": "One Grove, the only forest that will change your day"
   }
 }

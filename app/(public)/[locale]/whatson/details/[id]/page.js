@@ -131,21 +131,21 @@ export default function TestDetail() {
           <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p2`)}</p>
           <br />
           <br />
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p3`)}</p>
+          <p className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor01.p3`)}</p>
           <br />
           <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p4`)}</p>
         </>
       ),
       editor02: (
         <>
-          <h3>{dict(`whatsOnSubMain.details.inside.${id}.editor02.h3`)}</h3>
+          <h3 className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor02.h3`)}</h3>
           <br />
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor02.p`)}</p>
+          <p className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor02.p`)}</p>
         </>
       ),
       editor03: (
         <>
-          <h3 className="text-[#A09673]">
+          <h3 className="text-[#A09673] whitespace-pre-line">
             {dict(`whatsOnSubMain.details.inside.${id}.editor03.h3`)}
           </h3>
         </>

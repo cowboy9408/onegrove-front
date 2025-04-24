@@ -212,6 +212,7 @@
           "date": "2025. 04. 21",
           "img1Caption": "A special forest created by people and books, Kyobo Bookstore is coming to One Grove.\n(Image courtesy of Kyobo Bookstore)\n",
           "img2Caption" : "Kyobo Bookstore One Grove, set to open on April 25, 2025.",
+          "img2_2Caption" : "",
           "img3Caption": "BOOKSCAPE: A landscape shaped by books and people\n(Image courtesy of Kyobo Bookstore)",
           "img4Caption": "One Grove, a special forest shaped by people and books.\n(Image courtesy of Kyobo Bookstore)\n",
           "slideData" : {
@@ -219,6 +220,8 @@
           },
           "editor01" : {
             "h3" :"\"People make books, books make people\"",
+            "h4": "",
+            "p": "",
             "p1":"In the early 1980s, when colour television first appeared and the world's first space shuttle, the Columbia, was launched, Kobo Books opened its first bookstore in Gwanghwamun, the largest single-storey bookstore in Korea, based on founder Shin Yong Ho's philosophy that.",
             "p2" : " \"people make books and books make people\"",
             "p3"  : " 1. Practical implementation of national education promotion\n2. Improvement of national intellectual culture by expanding the reading population\n\n3. Creation of cultural spaces with socio-educational functions",
@@ -229,7 +232,14 @@
             "p":"A bookstore with a view of the garden through the window, Kyobo Book Center opens a new store in One Grove If you look at the stores in Gwanghwamun or Gangnam, you can see that they are gradually widening the aisles and increasing the size of the front display to make it easier for visitors to access books.\n\nAfter six years, Kyobo Book Center is opening a bookstore in a new location. At One Grove.\n\nWhat will the One Grove store look like? Here's a hint: it's on the ground floor, surrounded by gardens. You'll also be able to see the same large text board at the Gwanghwamun store, but this time with a new 70-metre FLOW TEXT board. There's also a children's favourite Duplex room, where families can relax and read together, and PLAY AGIT, a special room for your own tastes, including books, comics, records and figurines.\n\nKyobo Book Center One Grove will open on 25 April.\n\nWe invite you to visit our bookstore with a view of the garden through the window. We are waiting for you to create a new landscape of people and books."
           },
           "editor03" : {
-            "h3": "We’re waiting for you to help create a new landscape shaped by people and books."
+            "h3": "We’re waiting for you to help create a new landscape shaped by people and books.",
+            "h4": "",
+            "p": ""
+          },
+          "editor04" : {
+            "h3": "",
+            "h4": "",
+            "p": ""
           },
           "banner": "One Grove is where work and life are not separated, but naturally connected.",
           "list":{

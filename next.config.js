@@ -22,13 +22,9 @@ const nextConfig = {
       },
     ];
   },
+
   async rewrites() {
-    return [
-      {
-        source: '/',
-        destination: `/ko/`
-      }
-    ];
+    return [];
   },
 };
 

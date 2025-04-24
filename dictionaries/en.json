@@ -611,5 +611,9 @@
     "description": "Discover a new office lifestyle where work and play coexist at One Grove",
     "keywords": "One Grove, onegrove, Magok One Grove, One Grove Mall, onegrove mall, one grove, one grove mall",
     "ogdescription": "One Grove, the only forest that will change your day"
+  },
+  "NotFound": {
+    "title": "The page you’re looking for doesn’t exist or was moved.",
+    "button": "Go to Home"
   }
 }

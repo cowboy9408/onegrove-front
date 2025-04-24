@@ -12,10 +12,28 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params: { locale } }) {
   const messages = await getMessages();
+
+  const metaByLocale = {
+    ko: {
+      title: "One Grove",
+      description: "당신의 가능성이 자라나는 숲, 원그로브에서 일과 쉼이 공존하는 새로운 라이프스타일을 경험해 보세요.",
+      ogdescription: "당신의 가능성이 자라나는 숲, 원그로브에서 일과 쉼이 공존하는 새로운 라이프스타일을 경험해 보세요.",
+      keywords: "원그로브(One Grove),원그로브, onegrove, 마곡 원그로브, 원그로브몰, onegrove mall, one grove,one grove mall",
+    },
+    en: {
+      title: "One Grove",
+      description: "Discover a new office lifestyle where work and play coexist at One Grove",
+      ogdescription: "One Grove, the only forest that will change your day",
+      keywords: "One Grove, onegrove, Magok One Grove, One Grove Mall, onegrove mall, one grove, one grove mall",
+    },
+  };
+
+  const metadata = metaByLocale[locale] || metaByLocale["ko"]; // fallback
+
   return {
-    title: messages("metadata.title"),
-    description: messages("metadata.description"),
-    keywords: messages("metadata.keywords"),
+    title: metadata.title,
+    description: metadata.description,
+    keywords: metadata.keywords,
     verification: {
       google: "cPbbtrQOfwsuytFmHTdj2N-cHy-ulOQDo02nrVA4Yn8",
       other: {
@@ -25,22 +43,22 @@ export async function generateMetadata({ params: { locale } }) {
     images: [
       {
         url: 'https://www.onegrove.kr/images/share.png',
-        alt: 'One Grove',
+        alt: metadata.title,
       },
     ],
     openGraph: {
-      title: messages("metadata.title"),
-      description: messages("metadata.ogdescription"),
-      keywords: messages("metadata.keywords"),
+      title: metadata.title,
+      description: metadata.ogdescription,
+      keywords: metadata.keywords,
       images: [
         {
           url: 'https://www.onegrove.kr/images/share.png',
-          alt: 'One Grove',
+          alt: metadata.title,
         },
       ],
     },
-  }
-};
+  };
+}
 
 export default async function RootLayout({ children, params: { locale } }) {
   const messages = await getMessages();

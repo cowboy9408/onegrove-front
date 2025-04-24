@@ -214,7 +214,7 @@ export default function TestDetail() {
           img: "/images/whatson/detail/kyobo/brandBanner.png",
           moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
           title: "Enhancing Your Work and Life in One Grove",
-          desc: `일과 삶이 분리되지 않고 자연스럽게 연결되는 원그로브`,
+          desc: <>{dict(`whatsOnSubMain.details.inside.${id}.banner`)}</>,
           url: "/about",
           button: "Plan Your Visit ",
         },
@@ -398,7 +398,6 @@ export default function TestDetail() {
         <>
           <h4>{dict(`whatsOnSubMain.details.inside.${id}.editor01.h4`)}</h4>
           <br />
-          <br />
           <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p`)}</p>
         </>
       ),
@@ -469,7 +468,7 @@ export default function TestDetail() {
         img: {
           src: "/images/whatson/detail/onegrove/img3.png",
           caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.editor03.p`)}</>
+            <>{dict(`whatsOnSubMain.details.inside.${id}.img3Caption`)}</>
           ),
           width: "1200",
           height: "758",
@@ -642,7 +641,7 @@ export default function TestDetail() {
                     className="w-fill h-auto block"
                   />
                   <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                    {image?.caption}
+                    {image?.image3?.img?.caption}
                   </p>
                 </div>
               ))}

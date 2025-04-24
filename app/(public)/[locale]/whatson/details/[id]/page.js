@@ -586,7 +586,7 @@ export default function TestDetail() {
                     className="w-fill h-auto block"
                   />
                   <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                    {image?.image3?.img?.caption}
+                    {image?.caption}
                   </p>
                 </div>
               ))}

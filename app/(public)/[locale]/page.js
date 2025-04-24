@@ -29,7 +29,7 @@ export default function MainPage({ params }) {
           title: dict("mainPage.whatsOn.slideData.1.title"),
           text: <>{dict("mainPage.whatsOn.slideData.1.text")}</>,
           img: "/images/main/img_whatson_list_1.png",
-          link: "/lifestyle/2",
+          link: "/whatson/1",
         },
         {
           id: 2,

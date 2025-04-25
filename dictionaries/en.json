@@ -320,6 +320,43 @@
             "01" : "After six years, Kyobo Book Center opens new bookstore",
             "02": "Magok, Seoul's youngest and most vibrant neighborhood"
           }
+        },
+        "4" : {
+          "name": "onegrove",
+          "tag": "원그로브 인사이드",
+          "title": "The first VIPS opens a new chapter at One Grove",
+          "date": "2025. 04. 21",
+          "img1Caption": "‘프리미엄 스테이크 & 시즈널 샐러드 바'의 선두주자이자 가족 외식의 상징, 빕스. (이미지 제공: CJ푸드빌)",
+          "img2Caption" : "빕스 원그로브점 내부 모습 (이미지 제공: CJ푸드빌)",
+          "img3Caption": "1997년, 빕스 1호점으로 개장한 등촌점 전경. 2023년 11월 영업을 종료하고 그해 12월 원그로브점으로 새로 문을 열었습니다. (이미지 제공: CJ푸드빌)",
+
+          "img4Caption": "VIPS’ premium steak (Image courtesy of CJ Foodville)",
+          "img5Caption": "Interior view of VIPS One Grove\n (Image courtesy of CJ Foodville)",
+          "slideData" : {
+            "slide1Caption": "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경"
+          },
+          "editor01" : {
+            "p":"VIPS, which first opened its doors in Seoul's Deungchon-dong in 1997, was Korea's first western-style family restaurant brand. Launched by CJ Group Chairman Lee Jay Hyun through his CheilJedang Food Division (now CJ Foodville), the brand was born with the philosophy of offering a new dining experience that went beyond just eating out.  \n\nThe brand quickly gained popularity by introducing the concept of a 'salad bar' to Korea, offering steaks, sauces and various buffet menus tailored to Korean tastes. Since then, through the 2000s, including the separation from Japanese distributor Skylark and the spin-off of CJ Foodville, VIPS has established itself as an independent brand, continuously developing its menu and renewing its brand identity (BI) with the aim of becoming a premium steakhouse. After more than 20 years and over 200 million guests, VIPS is now the leader in \"premium steak & seasonal salad bars\" and an iconic symbol of family dining."
+          },
+          "editor02" : {
+            "h3": "Why One Grove?",
+            "p":"The first VIPS location in Deungchon-dong had closed in November 2023 and relocated to One Grove. The strategic choice to relocate was based on the location of Magok district, which has emerged as a key hub in southwest Seoul, and the symbolism of One Grove, the city's only forest-based mixed-use development.  \n\nSince opening in December 2023, VIPS One Grove has quickly become the brand's flagship store, ranking first in sales and footfall among all VIPS stores. Customer response has been overwhelmingly positive, with 10,000 visitors within two weeks of opening and 25,000 reservations within two months. The 300 square metre interior, reminiscent of a hotel lounge, with ample parking and a variety of private room configurations from 6 to 26 seats, has attracted not only families, but also corporate dinners and business meetings from nearby companies.  \n\nVIPS has also adapted our operational strategies to the local market, such as serving decaffeinated coffee, offering corporate loyalty programmes and enhancing our kids' menu to create a differentiated dining experience. It's not just a move, it's an upgrade to match the lifestyle of the new area.  \n\nKim Hyun-sung, manager of VIPS One Grove, says: “We've been busy since we opened, but it's very rewarding to see the regulars from Deungchon-dong branch keep coming back and to see how satisfied they are after eating,\" making One Grove the perfect place for the first VIPS to make a fresh start."
+          },
+          "editor03": {
+            "h3": "Short Interview with Kim Hyun-sung, manager of VIPS One Grove",
+            "h4_q1" : "Q. You have been serving customers at the first VIPS branch, Deungchon-dong, for a long time. What was your main focus when you moved to One Grove?",
+            "p_a1": "A. When we moved to Magok District, our main focus was on accessibility and customer convenience. The idea was to create a place where everyone would feel comfortable eating out.",
+            "h4_q2" : "Q. What is the feature of the space that customers respond to the most?",
+            "p_a2":"A. I think people like the 300 square metre interior, the stylish lounge area and the private, exclusive rooms. We're often told that it's like a hotel lounge, and we really do cater for different meeting needs.",
+            "h4_q3": "Q. What's different from the previous location?",
+            "p_a3" : "A. Thanks to the large car park and different types of room configurations, we can now easily accommodate a wide range of customers, from business meetings to housewives' get-togethers. We are very grateful that our regular customers continue to visit us.",
+            "h4_q4" : "Q. Do you have any plans to differentiate One Grove in the future?",
+            "p_a4" : "A. We offer cakes and Polaroids to customers who make anniversary reservations. We also plan to expand our customised services for corporate customers. We are also planning to further enhance our services for family customers, such as the children's menu and the half room."
+          },
+          "editor04": {
+            "p": "The opening of VIPS One Grove is more than just a store relocation, it's an evolution of the brand's direction and spatial experience. While retaining the iconic design of the first location, VIPS has adapted to the neighbourhood and its customers. The next wave of dining culture begins at One Grove."
+          },
+          "banner": "One Grove is where work and life are not separated, but naturally connected."
         }
       }
     }

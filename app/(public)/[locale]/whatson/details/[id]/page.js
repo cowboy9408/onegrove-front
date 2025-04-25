@@ -69,16 +69,14 @@ export default function TestDetail() {
 
   const data = {
     1: {
-      name: <>{dict(`whatsOnSubMain.details.inside.${id}.name`)}</>,
-      tag: <>{dict(`whatsOnSubMain.details.inside.${id}.tag`)}</>,
-      title: <>{dict(`whatsOnSubMain.details.inside.${id}.title`)}</>,
+      name: <>{dict(`whatsOnSubMain.details.inside.1.name`)}</>,
+      tag: <>{dict(`whatsOnSubMain.details.inside.1.tag`)}</>,
+      title: <>{dict(`whatsOnSubMain.details.inside.1.title`)}</>,
       date: "2025. 04. 21",
       image1: {
         img: {
           src: "/images/whatson/detail/kyobo/img_kyobo1.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img1Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.1.img1Caption`)}</>,
           width: "1200",
           height: "753",
         },
@@ -86,9 +84,7 @@ export default function TestDetail() {
       image2: {
         img: {
           src: "/images/whatson/detail/kyobo/img_kyobo2.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img2Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.1.img2Caption`)}</>,
           width: "1080",
           height: "540",
         },
@@ -96,17 +92,13 @@ export default function TestDetail() {
       image3: [
         {
           src: "/images/whatson/detail/kyobo/img_kyobo21.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img3Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.1.img3Caption`)}</>,
           width: "1080",
           height: "540",
         },
         {
           src: "/images/whatson/detail/kyobo/img_kyobo22.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img4Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.1.img4Caption`)}</>,
           width: "1080",
           height: "540",
         },
@@ -121,32 +113,38 @@ export default function TestDetail() {
       editor: (
         <>
           <h3>
-            <>{dict(`whatsOnSubMain.details.inside.${id}.editor01.h3`)}</>
+            <>{dict(`whatsOnSubMain.details.inside.1.editor01.h3`)}</>
           </h3>
           <br />
           <br />
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p1`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.1.editor01.p1`)}</p>
           <br />
           <br />
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p2`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.1.editor01.p2`)}</p>
           <br />
           <br />
-          <p className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor01.p3`)}</p>
+          <p className="whitespace-pre-line">
+            {dict(`whatsOnSubMain.details.inside.1.editor01.p3`)}
+          </p>
           <br />
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p4`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.1.editor01.p4`)}</p>
         </>
       ),
       editor02: (
         <>
-          <h3 className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor02.h3`)}</h3>
+          <h3 className="whitespace-pre-line">
+            {dict(`whatsOnSubMain.details.inside.1.editor02.h3`)}
+          </h3>
           <br />
-          <p className="whitespace-pre-line">{dict(`whatsOnSubMain.details.inside.${id}.editor02.p`)}</p>
+          <p className="whitespace-pre-line">
+            {dict(`whatsOnSubMain.details.inside.1.editor02.p`)}
+          </p>
         </>
       ),
       editor03: (
         <>
           <h3 className="text-[#A09673] whitespace-pre-line">
-            {dict(`whatsOnSubMain.details.inside.${id}.editor03.h3`)}
+            {dict(`whatsOnSubMain.details.inside.1.editor03.h3`)}
           </h3>
         </>
       ),
@@ -159,7 +157,7 @@ export default function TestDetail() {
           img: "/images/whatson/detail/kyobo/brandBanner.png",
           moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
           title: "Enhancing Your Work and Life in One Grove",
-          desc: <>{dict(`whatsOnSubMain.details.inside.${id}.banner`)}</>,
+          desc: <>{dict(`whatsOnSubMain.details.inside.1.banner`)}</>,
           url: "/about",
           button: "Plan Your Visit ",
         },
@@ -186,10 +184,10 @@ export default function TestDetail() {
       ],
     },
     2: {
-      name: "{dict(`whatsOnSubMain.details.inside.${id}.name`)}",
-      tag: <>{dict(`whatsOnSubMain.details.inside.${id}.tag`)}</>,
-      title: <>{dict(`whatsOnSubMain.details.inside.${id}.title`)}</>,
-      date: <>{dict(`whatsOnSubMain.details.inside.${id}.date`)}</>,
+      name: "{dict(`whatsOnSubMain.details.inside.2.name`)}",
+      tag: <>{dict(`whatsOnSubMain.details.inside.2.tag`)}</>,
+      title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
+      date: <>{dict(`whatsOnSubMain.details.inside.2.date`)}</>,
       logoImage: "/images/whatson/detail/magoc/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/magoc/pattern-bottom-1.svg",
       moLogoImage: "/images/whatson/detail/magoc/mo-pattern-1.svg",
@@ -197,25 +195,19 @@ export default function TestDetail() {
       image1: {
         img: {
           src: "/images/whatson/detail/magoc/img1.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img1Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.2.img1Caption`)}</>,
           width: "1720",
           height: "1080",
         },
       },
       editor: (
         <>
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.2.editor01.p`)}</p>
         </>
       ),
       slide: {
         caption: (
-          <>
-            {dict(
-              `whatsOnSubMain.details.inside.${id}.slideData.slide1Caption`,
-            )}
-          </>
+          <>{dict(`whatsOnSubMain.details.inside.2.slideData.slide1Caption`)}</>
         ),
         slideData: [
           {
@@ -235,9 +227,7 @@ export default function TestDetail() {
       image2: {
         img: {
           src: "/images/whatson/detail/magoc/img2.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img2Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.2.img2Caption`)}</>,
           width: "1080",
           height: "540",
         },
@@ -245,36 +235,34 @@ export default function TestDetail() {
       editor02: (
         <>
           <p>
-            <>{dict(`whatsOnSubMain.details.inside.${id}.editor02.p`)}</>
+            <>{dict(`whatsOnSubMain.details.inside.2.editor02.p`)}</>
           </p>
         </>
       ),
       editor03: (
         <>
           <h4>
-            <>{dict(`whatsOnSubMain.details.inside.${id}.editor03.h4`)}</>
+            <>{dict(`whatsOnSubMain.details.inside.2.editor03.h4`)}</>
           </h4>
 
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor03.p`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.2.editor03.p`)}</p>
         </>
       ),
       image3: {
         img: {
           src: "/images/whatson/detail/magoc/img3.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img3Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.2.img3Caption`)}</>,
           width: "1720",
           height: "1080",
         },
       },
       editor04: (
         <>
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor04.p`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.2.editor04.p`)}</p>
           <br />
           <br />
           <h3 className="text-[#A09673] text-center">
-            <>{dict(`whatsOnSubMain.details.inside.${id}.editor04.h3`)}</>
+            <>{dict(`whatsOnSubMain.details.inside.2.editor04.h3`)}</>
           </h3>
           <br />
           <br />
@@ -293,7 +281,7 @@ export default function TestDetail() {
           img: "/images/whatson/detail/magoc/pc_banner.png",
           moImg: "/images/whatson/detail/magoc/mo_banner.png",
           title: "Enhancing Your Work and Life in One Grove",
-          desc: <>{dict(`whatsOnSubMain.details.inside.${id}.banner`)}</>,
+          desc: <>{dict(`whatsOnSubMain.details.inside.2.banner`)}</>,
           url: "/about", // todo 랜딩 페이지 확인
           button: "Plan Your Visit ",
         },
@@ -304,7 +292,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img02.png",
           alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.${id}.list.01`)}</>,
+          title: <>{dict(`whatsOnSubMain.details.inside.2.list.01`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/1",
         },
@@ -313,17 +301,17 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img03.png",
           alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.${id}.list.02`)}</>,
+          title: <>{dict(`whatsOnSubMain.details.inside.2.list.02`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/3",
         },
       ],
     },
     3: {
-      name: <>{dict(`whatsOnSubMain.details.inside.${id}.name`)}</>,
-      tag: <>{dict(`whatsOnSubMain.details.inside.${id}.tag`)}</>,
-      title: <>{dict(`whatsOnSubMain.details.inside.${id}.title`)}</>,
-      date: <>{dict(`whatsOnSubMain.details.inside.${id}.date`)}</>,
+      name: <>{dict(`whatsOnSubMain.details.inside.3.name`)}</>,
+      tag: <>{dict(`whatsOnSubMain.details.inside.3.tag`)}</>,
+      title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
+      date: <>{dict(`whatsOnSubMain.details.inside.3.date`)}</>,
       logoImage: "/images/whatson/detail/onegrove/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom-1.svg",
       moLogoImage: "/images/whatson/detail/onegrove/mo-pattern-1.svg",
@@ -332,35 +320,29 @@ export default function TestDetail() {
       image1: {
         img: {
           src: "/images/whatson/detail/onegrove/img1.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img1Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.3.img1Caption`)}</>,
           width: "1200",
           height: "753",
         },
       },
       editor: (
         <>
-          <h4>{dict(`whatsOnSubMain.details.inside.${id}.editor01.h4`)}</h4>
+          <h4>{dict(`whatsOnSubMain.details.inside.3.editor01.h4`)}</h4>
           <br />
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor01.p`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.3.editor01.p`)}</p>
         </>
       ),
 
       image2: [
         {
           src: "/images/whatson/detail/onegrove/img2.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img2Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.3.img2Caption`)}</>,
           width: "1080",
           height: "540",
         },
         {
           src: "/images/whatson/detail/onegrove/img2-2.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img2_2Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.3.img2_2Caption`)}</>,
           width: "1080",
           height: "540",
         },
@@ -369,22 +351,18 @@ export default function TestDetail() {
       editor02: (
         <>
           <p>
-            <>{dict(`whatsOnSubMain.details.inside.${id}.editor02.p`)}</>
+            <>{dict(`whatsOnSubMain.details.inside.3.editor02.p`)}</>
           </p>
           <br />
           <br />
           <h3 className="text-center text-[#A09673] whitespace-pre-line">
-            <>{dict(`whatsOnSubMain.details.inside.${id}.editor02.h3`)}</>
+            <>{dict(`whatsOnSubMain.details.inside.3.editor02.h3`)}</>
           </h3>
         </>
       ),
       slide: {
         caption: (
-          <>
-            {dict(
-              `whatsOnSubMain.details.inside.${id}.slideData.slide1Caption`,
-            )}
-          </>
+          <>{dict(`whatsOnSubMain.details.inside.3.slideData.slide1Caption`)}</>
         ),
         slideData: [
           {
@@ -403,38 +381,34 @@ export default function TestDetail() {
       },
       editor03: (
         <>
-          <h4>{dict(`whatsOnSubMain.details.inside.${id}.editor03.h4`)}</h4>
+          <h4>{dict(`whatsOnSubMain.details.inside.3.editor03.h4`)}</h4>
           <br />
           <br />
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor03.p`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.3.editor03.p`)}</p>
         </>
       ),
       image3: {
         img: {
           src: "/images/whatson/detail/onegrove/img3.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img3Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.3.img3Caption`)}</>,
           width: "1200",
           height: "758",
         },
       },
       editor04: (
         <>
-          <p>{dict(`whatsOnSubMain.details.inside.${id}.editor04.p`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.3.editor04.p`)}</p>
           <br />
           <br />
           <h3 className="text-[#A09673] text-center whitespace-pre-line">
-            {dict(`whatsOnSubMain.details.inside.${id}.editor04.h3`)}
+            {dict(`whatsOnSubMain.details.inside.3.editor04.h3`)}
           </h3>
         </>
       ),
       image4: {
         img: {
           src: "/images/whatson/detail/onegrove/img4.png",
-          caption: (
-            <>{dict(`whatsOnSubMain.details.inside.${id}.img4Caption`)}</>
-          ),
+          caption: <>{dict(`whatsOnSubMain.details.inside.3.img4Caption`)}</>,
           width: "1080",
           height: "540",
         },
@@ -446,7 +420,7 @@ export default function TestDetail() {
           img: "/images/whatson/detail/onegrove/pc_banner.png",
           moImg: "/images/whatson/detail/onegrove/mo_banner.png",
           title: "Enhancing Your Work and Life in One Grove",
-          desc: <>{dict(`whatsOnSubMain.details.inside.${id}.banner`)}</>,
+          desc: <>{dict(`whatsOnSubMain.details.inside.3.banner`)}</>,
           url: "/about", // todo 랜딩 페이지 확인
           button: "Plan Your Visit ",
         },
@@ -457,7 +431,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img02.png",
           alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.${id}.list.01`)}</>,
+          title: <>{dict(`whatsOnSubMain.details.inside.3.list.01`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/1",
         },
@@ -466,7 +440,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img01.png",
           alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.${id}.list.02`)}</>,
+          title: <>{dict(`whatsOnSubMain.details.inside.3.list.02`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/2",
         },

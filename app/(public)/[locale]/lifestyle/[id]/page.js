@@ -395,6 +395,269 @@ export default function Detail() {
       },
     },
 
+
+  
+    9: {
+      title: dict("lifeStyle.lifeStyleDetail.list.9.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/09/pc-img.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/09/mo-img.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.9.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.9.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/09/thumb-img1.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/09/thumb-img2.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/09/thumb-img3.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/09/thumb-img4.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/09/thumb-img5.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0070",
+        address: dict("lifeStyle.lifeStyleDetail.list.9.address"),
+        web: "https://dlifestyle.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/dlifestyle_kitchen/",
+          },
+          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
+        ],
+      },
+    },
+    10: {
+      title: dict("lifeStyle.lifeStyleDetail.list.10.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/10/pc-img.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/10/mo-img.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.10.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.10.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/10/thumb-img1.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/10/thumb-img2.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/10/thumb-img3.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/10/thumb-img4.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/10/thumb-img5.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0070",
+        address: dict("lifeStyle.lifeStyleDetail.list.10.address"),
+        web: "https://dlifestyle.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/dlifestyle_kitchen/",
+          },
+          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
+        ],
+      },
+    },
+    11: {
+      title: dict("lifeStyle.lifeStyleDetail.list.11.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/11/pc-img.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/11/mo-img.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.11.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.11.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/11/thumb-img1.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/11/thumb-img2.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/11/thumb-img3.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/11/thumb-img4.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/11/thumb-img5.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0070",
+        address: dict("lifeStyle.lifeStyleDetail.list.11.address"),
+        web: "https://dlifestyle.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/dlifestyle_kitchen/",
+          },
+          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
+        ],
+      },
+    },
+    12: {
+      title: dict("lifeStyle.lifeStyleDetail.list.12.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/12/pc-img.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/12/mo-img.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.12.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.12.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/12/thumb-img1.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/thumb-img2.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/thumb-img3.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/thumb-img4.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/12/thumb-img5.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0070",
+        address: dict("lifeStyle.lifeStyleDetail.list.12.address"),
+        web: "https://dlifestyle.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/dlifestyle_kitchen/",
+          },
+          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
+        ],
+      },
+    },
+    13: {
+      title: dict("lifeStyle.lifeStyleDetail.list.13.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/13/pc-img.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/13/mo-img.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.13.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.13.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/13/thumb-img1.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/13/thumb-img2.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/13/thumb-img3.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/13/thumb-img4.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/13/thumb-img5.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0070",
+        address: dict("lifeStyle.lifeStyleDetail.list.13.address"),
+        web: "https://dlifestyle.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/dlifestyle_kitchen/",
+          },
+          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
+        ],
+      },
+    },
+    14: {
+      title: dict("lifeStyle.lifeStyleDetail.list.14.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/14/pc-img.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/14/mo-img.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.14.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.14.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/14/thumb-img1.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/14/thumb-img2.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/14/thumb-img3.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/14/thumb-img4.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/14/thumb-img5.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0070",
+        address: dict("lifeStyle.lifeStyleDetail.list.14.address"),
+        web: "https://dlifestyle.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/dlifestyle_kitchen/",
+          },
+          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
+        ],
+      },
+    },
+
+
+
     banner: {
       list: [
         {

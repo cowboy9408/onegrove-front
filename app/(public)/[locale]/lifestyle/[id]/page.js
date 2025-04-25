@@ -741,7 +741,7 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center">
+        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-[16px] xl:text-[18px] text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} />

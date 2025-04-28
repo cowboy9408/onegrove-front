@@ -192,7 +192,7 @@ export default function Header() {
           </ul>
         </div>
 
-        <ul className="flex leading-[50px] xl:leading-[60px] gap-[18px] xl:gap-[36px] items-center xl:my-[30px]">
+        <ul className="flex leading-[50px] xl:leading-[60px] gap-[18px] xl:gap-[40px] items-center xl:my-[30px]">
           <li className={`font-medium text-[16px] xl:text-[18px] ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ) ? 'text-themeBlack fill-themeBlack' : 'text-white fill-white'}`}>
             <LanguageSwitcher />
           </li>

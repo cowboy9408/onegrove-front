@@ -122,7 +122,7 @@ export default async function workPage({ params }) {
       src: "/images/main/linebanner.png",
       alt: "lifestyle",
       title: "Enhancing Your Work and Life in One Grove",
-      desc: "지금, 원그로브에 일상의 가치를 새롭게 만나보세요!",
+      desc: "지금, 원그로브에서 일상의 가치를 새롭게 만나보세요!",
       url: "/about",
     },
   };

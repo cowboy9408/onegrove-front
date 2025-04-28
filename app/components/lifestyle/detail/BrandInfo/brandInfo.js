@@ -4,7 +4,6 @@ import Image from "next/image";
 import insta from "@images/icon/ic-40-sns-instagram.svg";
 import facebook from "@images/icon/ic-40-sns-facebook.svg";
 import youtube from "@images/icon/ic-40-sns-youtube.svg";
-import blog from "@images/icon/ic-40-sns-youtube.svg";
 import x from "@images/icon/ic-40-sns-x.svg";
 
 const snsIcon = {
@@ -12,7 +11,6 @@ const snsIcon = {
   facebook: facebook,
   youtube: youtube,
   x: x,
-  blog: blog,
 };
 
 export default function BrandInfo({ data }) {

@@ -323,18 +323,14 @@
         },
         "4" : {
           "name": "onegrove",
-          "tag": "원그로브 인사이드",
+          "tag": "Inside One Grove",
           "title": "The first VIPS opens a new chapter at One Grove",
           "date": "2025. 04. 21",
-          "img1Caption": "‘프리미엄 스테이크 & 시즈널 샐러드 바'의 선두주자이자 가족 외식의 상징, 빕스. (이미지 제공: CJ푸드빌)",
-          "img2Caption" : "빕스 원그로브점 내부 모습 (이미지 제공: CJ푸드빌)",
-          "img3Caption": "1997년, 빕스 1호점으로 개장한 등촌점 전경. 2023년 11월 영업을 종료하고 그해 12월 원그로브점으로 새로 문을 열었습니다. (이미지 제공: CJ푸드빌)",
-
+          "img1Caption": "VIPS, the leader in ‘Premium Steak & Seasonal Salad Bar’ and a symbol of family dining. (Image provided by CJ Foodville)",
+          "img2Caption" : "Interior view of VIPS One Grove branch. (Image provided by CJ Foodville)",
+          "img3Caption": "The exterior view of VIPS Deungchon branch, which opened in 1997 as the very first VIPS location. It closed in November 2023 and reopened as the One Grove branch in December of the same year. (Image provided by CJ Foodville)",
           "img4Caption": "VIPS’ premium steak (Image courtesy of CJ Foodville)",
           "img5Caption": "Interior view of VIPS One Grove\n (Image courtesy of CJ Foodville)",
-          "slideData" : {
-            "slide1Caption": "서서히 푸르른 숲으로 자라나는 마곡 원그로브 풍경"
-          },
           "editor01" : {
             "p":"VIPS, which first opened its doors in Seoul's Deungchon-dong in 1997, was Korea's first western-style family restaurant brand. Launched by CJ Group Chairman Lee Jay Hyun through his CheilJedang Food Division (now CJ Foodville), the brand was born with the philosophy of offering a new dining experience that went beyond just eating out.  \n\nThe brand quickly gained popularity by introducing the concept of a 'salad bar' to Korea, offering steaks, sauces and various buffet menus tailored to Korean tastes. Since then, through the 2000s, including the separation from Japanese distributor Skylark and the spin-off of CJ Foodville, VIPS has established itself as an independent brand, continuously developing its menu and renewing its brand identity (BI) with the aim of becoming a premium steakhouse. After more than 20 years and over 200 million guests, VIPS is now the leader in \"premium steak & seasonal salad bars\" and an iconic symbol of family dining."
           },
@@ -515,37 +511,37 @@
           "title": "Forest Pharmacy ",
           "subTitle":"Where Trust and Care Meet",
           "editor":"From prescriptions to over-the-counter medications to supplements.\nWe're the personalized pharmacy in One Grove that cares about the health of our guests and residents.\nForest Pharmacy is a pharmacy operated by a representative pharmacist with a professional pharmacist license.\nIt is affiliated with various hospitals in One Grove such as ENT, orthopedics, obstetrics and gynecology,\ndermatology, and dentistry to provide patients with comfortable and pleasant pharmaceutical services.\nWe provide personalized health counseling for visitors and residents, and have a wide range of over-the-counter medicines,\n nutritional supplements, and functional foods.",
-          "address":"원그로브몰 B1F"
+          "address":"OneGrove 2F"
         },
         "10":{
           "title": "Yonsei Weshe Dentistry",
           "subTitle":"Your smile is naturally more beautiful. With weshe",
           "editor":"Yonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE.\nA dental clinic that welcomes everyone. We aim to be a dental clinic that makes everyone's smile beautiful.\n It also has the same sound as 'wish', which means wish.\n We chose the name “WESHE” because we want to be a dental clinic that solves everyone's wishes together.\nAt Yonsei Weshe Dentistry, we want our patients to experience the best dental care possible and realize that\neveryone's smile is beautiful with the best materials, tools, and techniques without compromise. ",
-          "address":"원그로브몰 B1F"
+          "address":"OneGrove 2F"
         },
         "11":{
           "title": "Younghwarown Women’s Clinic",
           "subTitle":"A women's clinic that shares your life with comfortable care for a movie-like day and a better tomorrow",
           "editor":"Younghwarown Women's Clinic is a women's hospital that pursues care for comfort and treatment for trust.\nOur hospital has four main values.\nFor Voice - A hospital that listens to patients' voices and empathizes with them.\nFor Veracity - A hospital that provides accurate care you can trust\nFor Voyage - a hospital that accompanies women through their entire life cycle\n For Velvet Comfort - a hospital that provides a soft, comfortable environment for your care ",
-          "address":"원그로브몰 B1F"
+          "address":"OneGrove 2F"
         },
         "12":{
           "title": "Weeny Beeny",
           "subTitle":"No.1 Pick & Mix Confectionery Store. Weeny Beeny, a space for pleasure",
           "editor":"Weeny Beeny is Korea's first pick-and-mix brand specializing in chocolates,\njellies, candies, and other imported treats, with about 250 varieties to choose from.\nSince its launch in 2002, Winnie the Pooh has operated more than 70 stores in various distribution channels,\nincluding theme parks, department stores, and shopping malls, creating sweet moments in customers' daily lives.\nWe directly import carefully selected premium products from Europe and the Americas,\nand always provide fresh products based on our thorough quality control know-how and specialized delivery system.\nWith new seasonal products and a variety of new products introduced every season, the brand provides a delightful experience 365 days a year. ",
-          "address":"원그로브몰 B1F"
+          "address":"OneGrove B1F"
         },
         "13":{
           "title": "The House of Pine Nuts Hodugwaja",
           "subTitle":"Luxury walnut confectionery made 100% by hand by a confectionery master",
           "editor":"Made with 100% domestic rice dough, these walnut sweets are more flavorful than\n traditional walnut sweets and can be easily enjoyed by customers. A nutritious snack for kids.\nPine nut snacks made with rice. ",
-          "address":"원그로브몰 B1F"
+          "address":"OneGrove 1F"
         },
         "14":{
           "title": "Highline Dermatology",
           "subTitle":"High standard in beauty. High standard in beauty, HIGH LINE",
           "editor":"The High Line symbolizes an innovative and fascinating urban revitalization in New York City,\nUSA, where an elevated freight rail line was planted with flowers and trees and repurposed as a park. \n At Highline Dermatology, we want to be a place where you can feel revitalized\n and rejuvenated by the care of a trusted dermatologist.\n Beyond simply treating skin conditions, our core value is to naturally maximize each patient's unique beauty. \n All procedures adhere to strict safety standards, and only proven equipment and genuine ingredients are used.\nHealthy skin is the most honest expression of your inner confidence and beauty. \n We will be a dermatology clinic that will be with you for a long time through honest and delicate care,\nconstantly researching so that you can trust and feel safe. ",
-          "address":"원그로브몰 B1F"
+          "address":"OneGrove 2F"
         }
         
       }

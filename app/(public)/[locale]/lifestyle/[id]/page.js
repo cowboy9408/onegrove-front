@@ -395,6 +395,7 @@ export default function Detail() {
     },
 
     9: {
+      // 솔숲약국
       title: dict("lifeStyle.lifeStyleDetail.list.9.title"),
       kvImg: {
         pc: { src: "/images/lifestyle/detail/09/pc-img.png", alt: "pc" },

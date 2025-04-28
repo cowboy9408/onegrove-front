@@ -80,13 +80,13 @@ export default function Detail() {
           alt: "imgLg",
         },
         timeTable: [
-          { day: "mon", start: "10:00", end: "22:00" },
-          { day: "tue", start: "10:00", end: "22:00" },
-          { day: "wed", start: "10:00", end: "22:00" },
-          { day: "thu", start: "10:00", end: "22:00" },
-          { day: "fri", start: "10:00", end: "22:00" },
-          { day: "sat", start: "10:00", end: "22:00" },
-          { day: "sun", start: "10:00", end: "22:00" },
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
 
@@ -139,8 +139,8 @@ export default function Detail() {
           { day: "wed", start: "10:30", end: "22:00" },
           { day: "thu", start: "10:30", end: "22:00" },
           { day: "fri", start: "10:30", end: "22:00" },
-          { day: "sat", start: "10:00", end: "22:00" },
-          { day: "sun", start: "10:00", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
 
@@ -325,14 +325,13 @@ export default function Detail() {
           alt: "imgLg",
         },
         timeTable: [
-          { day: "mon", start: "11:00", end: "22:00" },
-          { day: "tue", start: "11:00", end: "22:00" },
-          { day: "wed", start: "11:00", end: "22:00" },
-          { day: "thu", start: "11:00", end: "22:00" },
-          { day: "fri", start: "11:00", end: "22:00" },
-          { day: "sat", start: "11:00", end: "22:00" },
-          { day: "sun", start: "11:00", end: "22:00" },
-          { breakTime: "15:00 ~ 17:00" },
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
         ],
       },
 
@@ -395,8 +394,6 @@ export default function Detail() {
       },
     },
 
-
-  
     9: {
       title: dict("lifeStyle.lifeStyleDetail.list.9.title"),
       kvImg: {
@@ -655,8 +652,6 @@ export default function Detail() {
         ],
       },
     },
-
-
 
     banner: {
       list: [

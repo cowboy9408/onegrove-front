@@ -551,6 +551,63 @@
     }
 
   },
+  "work": {
+    "title": "WORK",
+    "subtitle":
+      "업무와 휴식의 경계가 자연스럽게 어우러지는 원그로브.\n 일에 몰입하다가 휴식이 필요할 때면, 프리미엄 어메니티 공간에서 상쾌하게 재충전할 수 있어요.",
+    "MoSubtitle":
+      "업무와 휴식의 경계가 자연스럽게 어우러지는 원그로브.\n 일에 몰입하다가 휴식이 필요할 때면, 프리미엄 어메니티 공간에서 상쾌하게 재충전할 수 있어요.",
+    "list": {
+      "1": {
+        "tag": "Event & Promotion",
+        "title": "In One Grove",
+        "text": "일과 쉼이 공존하는 새로운 오피스 라이프스타일"
+      },
+      "2": {
+        "tag": "Event & Promotion",
+        "title": "In One Grove",
+        "text": "일과 쉼이 공존하는 새로운 오피스 라이프스타일"
+      }
+    },
+    "leasing": {
+      "title": "LEASING",
+      "subtitle": "프라임 오피스의 새 지평을 열다",
+      "MoSubtitle": "프라임 오피스의 새 지평을 열다",
+      "description":
+        "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
+      "button": "Download Brochure"
+    },
+    "outdoor": {
+      "title": "OUTDOOR SPACE",
+      "subtitle": "도심 속에서 누리는 편안한 휴식 공간",
+      "MoSubtitle": "도심 속에서 누리는 편안한 휴식 공간",
+      "description":
+        "약 2,300평 규모의 중앙정원은 이용객에게 휴식공간이 되어주는 동시에 쾌적한 업무환경을 조성하며,\n작은 숲을 모티브로 한 약 700평 규모의 선큰가든은 도심 속 자연을 선사합니다.",
+      "button": "Read more"
+    },
+    "banner": {
+      "title": "Walk, shop, eat and drink in One Grove",
+      "list": {
+        "1": {
+          "flag": "Event & Promotion",
+          "alt": "lifestyle",
+          "title": "버거킹, 오픈 기념 쿠폰을 드려요",
+          "desc": "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다."
+        },
+        "2": {
+          "flag": "Event & Promotion",
+          "alt": "lifestyle",
+          "title": "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
+          "desc": "신한카드 제휴, 도넛 할인 쿠폰을 드려요."
+        }
+      }
+    },
+    "lineBanner": {
+      "alt": "lifestyle",
+      "title": "Enhancing Your Work and Life in One Grove",
+      "desc": "지금, 원그로브에서 일상의 가치를 새롭게 만나보세요!"
+    }
+  },
   "about": {
     "title": "Getting Here",
     "subtitle": "원그로브로 오시는 길을 안내해드립니다.",

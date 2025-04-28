@@ -17,30 +17,6 @@ export default async function aboutPage({ params }) {
       subtitle: <>{dict("about.subtitle")}</>,
       MoSubtitle: <>{dict("about.subtitle")}</>,
     },
-    banner: {
-      title: "Walk, shop, eat and drink in One Grove",
-      list: [
-        {
-          id: 1,
-          flag: "Event & Promotion",
-          src: "/images/banner/img_bottomList1.png",
-          alt: "lifestyle",
-          title: "버거킹, 오픈 기념 쿠폰을 드려요",
-          desc: "불맛, 드디어 원그로브에 상륙. 버거는 굽는 겁니다.",
-          url: "/lifestyle/2",
-        },
-
-        {
-          id: 2,
-          flag: "Event & Promotion",
-          src: "/images/banner/img_bottomList2.png",
-          alt: "lifestyle",
-          title: "팀홀튼, 신한카드 혜택으로 조금 더 가까이",
-          desc: "신한카드 제휴, 도넛 할인 쿠폰을 드려요.",
-          url: "/lifestyle/6",
-        },
-      ],
-    },
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: dict("about.lineBanner.title"),

@@ -158,7 +158,7 @@ export default function Header() {
               </Link>
             </li>
 
-            { currentLocale !== 'en' && (
+            {/* { currentLocale !== 'en' && ( */}
               <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
                 <Link
                   className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]
@@ -174,7 +174,7 @@ export default function Header() {
                   {dict("header.menu.work")}
                 </Link>
               </li>
-            )}
+            {/* )} */}
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
                 className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[19px] leading-[37px] xl:leading-[37px] xl:px-[10px]

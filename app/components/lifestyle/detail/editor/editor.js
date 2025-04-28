@@ -3,5 +3,10 @@ export default function Editor({ data }) {
 
   if (typeof data !== "string") return <div className="editor">{data}</div>;
 
-  return <div className="editor" dangerouslySetInnerHTML={{ __html: data }} />;
+  return (
+    <div
+      className="editor whitespace-pre-line"
+      dangerouslySetInnerHTML={{ __html: data }}
+    />
+  );
 }

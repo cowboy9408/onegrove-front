@@ -489,10 +489,10 @@ export default function TestDetail() {
 
       brandBanner: {
         banner: {
-          color: "white",
+          color: "",
           // 추후 이미지 수정
-          img: "/images/whatson/detail/vips/pc_banner.png",
-          moImg: "/images/whatson/detail/vips/mo_banner.png",
+          img: "/images/whatson/detail/kyobo/brandBanner.png",
+          moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
           title: "Enhancing Your Work and Life in One Grove",
           desc: <>{dict(`whatsOnSubMain.details.inside.4.banner`)}</>,
           url: "/about", // todo 랜딩 페이지 확인

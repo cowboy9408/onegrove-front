@@ -552,10 +552,62 @@
     }
   },
 
-
-
-
-
+  "work": {
+    "title": "WORK",
+    "subtitle":
+      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
+    "MoSubtitle":
+      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
+    "list": {
+      "1": {
+        "tag": "Event & Promotion",
+        "title": "In One Grove",
+        "text": "New office lifestyle where work and play coexist "
+      },
+      "2": {
+        "tag": "Event & Promotion",
+        "title": "In One Grove",
+        "text": "New office lifestyle where work and play coexist "
+      }
+    },
+    "leasing": {
+      "title": "LEASING",
+      "subtitle": "Taking the work experience to a new level",
+      "MoSubtitle": "Taking the work experience to a new level",
+      "description": "A unique business cluster in a prime office location \nFind out more about One Grove, a new space offering a unique lifestyle experience.",
+      "button": "Download Brochure"
+    },
+    "outdoor": {
+      "title": "OUTDOOR SPACE",
+      "subtitle": "Relaxing space in the heart of the city",
+      "MoSubtitle": "Relaxing space in the heart of the city",
+      "description":
+        "The 7,600-square-meter central garden offers users a relaxing space and creates a pleasant work environment.\nThe 2,310-square-meter sunken garden features a small forest motif and brings nature to the city center. ",
+      "button": "Read more"
+    },
+    "banner": {
+      "title": "Walk, shop, eat and drink in One Grove",
+      "list": {
+        "1": {
+          "flag": "Event & Promotion",
+          "alt": "lifestyle",
+          "title": "Burger King is giving away coupons to celebrate their grand opening",
+          "desc": "The flavor of fire has finally landed in One Grove. Burgers are for grilling. "
+        },
+        "2": {
+          "flag": "Event & Promotion",
+          "alt": "lifestyle",
+          "title": "Tim Hortons, Closer with Shinhan Card benefits ",
+          "desc": "Tim Hortons and Shinhan Card partner to offer discount coupons for donuts. "
+        }
+      }
+    },
+    "lineBanner": {
+      "alt": "lifestyle",
+      "title": "Enhancing Your Work and Life in One Grove",
+      "desc": "Make your day special at One Grove, the only forest in the city."
+    }
+  },
   "about": {
     "title": "Getting Here",
     "subtitle": "Get directions to One Grove.",

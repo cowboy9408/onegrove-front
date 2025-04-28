@@ -398,20 +398,20 @@ export default function Detail() {
       // 솔숲약국
       title: dict("lifeStyle.lifeStyleDetail.list.9.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/09/pc-img.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/09/mo-img.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/09/pc-img-01.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/09/mo-img-test.png", alt: "mo" },
       },
-      subTitle: dict("lifeStyle.lifeStyleDetail.list.9.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.9.editor")}</>,
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.10.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.10.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/09/thumb-img1.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/09/thumb-img2.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/09/thumb-img3.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/09/thumb-img4.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/09/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/09/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/09/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/09/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/09/thumb-img5.png",
+          src: "/images/lifestyle/detail/09/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -435,20 +435,20 @@ export default function Detail() {
     10: {
       title: dict("lifeStyle.lifeStyleDetail.list.10.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/10/pc-img.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/10/mo-img.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/10/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/10/img-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.10.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.10.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/10/thumb-img1.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/10/thumb-img2.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/10/thumb-img3.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/10/thumb-img4.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/10/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/10/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/10/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/10/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/10/thumb-img5.png",
+          src: "/images/lifestyle/detail/10/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -474,20 +474,20 @@ export default function Detail() {
     11: {
       title: dict("lifeStyle.lifeStyleDetail.list.11.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/11/pc-img.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/11/mo-img.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/11/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/11/img-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.11.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.11.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/11/thumb-img1.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/11/thumb-img2.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/11/thumb-img3.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/11/thumb-img4.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/11/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/11/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/11/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/11/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/11/thumb-img5.png",
+          src: "/images/lifestyle/detail/11/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -511,20 +511,20 @@ export default function Detail() {
     12: {
       title: dict("lifeStyle.lifeStyleDetail.list.12.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/12/pc-img.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/12/mo-img.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/12/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/12/img-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.12.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.12.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/12/thumb-img1.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/12/thumb-img2.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/12/thumb-img3.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/12/thumb-img4.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/12/thumb-img5.png",
+          src: "/images/lifestyle/detail/12/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -545,7 +545,7 @@ export default function Detail() {
         sns: [
           {
             name: "instagram",
-            link: "http://xn--instagram-k392b.com/weenybeeny_shop/",
+            link: "http://xn-instagram-k392b.com/weenybeeny_shop/",
           },
         ],
       },
@@ -553,20 +553,20 @@ export default function Detail() {
     13: {
       title: dict("lifeStyle.lifeStyleDetail.list.13.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/13/pc-img.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/13/mo-img.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/13/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/13/img-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.13.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.13.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/13/thumb-img1.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/13/thumb-img2.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/13/thumb-img3.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/13/thumb-img4.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/13/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/13/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/13/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/13/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/13/thumb-img5.png",
+          src: "/images/lifestyle/detail/13/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -590,20 +590,20 @@ export default function Detail() {
     14: {
       title: dict("lifeStyle.lifeStyleDetail.list.14.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/14/pc-img.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/14/mo-img.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/14/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/14/img-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.14.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.14.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/14/thumb-img1.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/14/thumb-img2.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/14/thumb-img3.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/14/thumb-img4.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/14/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/14/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/14/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/14/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/14/thumb-img5.png",
+          src: "/images/lifestyle/detail/14/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -692,19 +692,19 @@ export default function Detail() {
           ></div>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] mt-[60px] overflow-hidden xl:max-h-[600px] xl:mt-[100px] ">
+        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420]  mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}
             width={1920}
-            height={600}
+            height={420}
             className="hidden object-cover w-full h-full xl:block"
           />
           <Image
             src={currentData?.kvImg.mo.src}
             alt={currentData?.kvImg.mo.alt}
-            width={720}
-            height={320}
+            width={1080}
+            height={480}
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>

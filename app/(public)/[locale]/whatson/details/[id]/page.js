@@ -500,34 +500,14 @@ export default function TestDetail() {
         banner: {
           color: "white",
           // 추후 이미지 수정
-          img: "/images/whatson/detail/vips/pc_banner.png",
-          moImg: "/images/whatson/detail/vips/mo_banner.png",
+          img: "/images/whatson/detail/kyobo/pc_banner.png",
+          moImg: "/images/whatson/detail/kyobo/mo_banner.png",
           title: "Enhancing Your Work and Life in One Grove",
           desc: <>{dict(`whatsOnSubMain.details.inside.4.banner`)}</>,
           url: "/about", // todo 랜딩 페이지 확인
           button: "Plan Your Visit ",
         },
       },
-      list: [
-        {
-          id: 1,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img02.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.4.list.01`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/1",
-        },
-        {
-          id: 2,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img01.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.4.list.02`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/2",
-        },
-      ],
     },
   };
 
@@ -556,7 +536,7 @@ export default function TestDetail() {
   }
 
   return (
-    <div className="  overflow-hidden mt-[50px] xl:mt-[220px] ">
+    <div className="overflow-hidden mt-[50px] xl:mt-[220px] ">
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
         <div className="h-full relative xl:w-full xl:max-w-[940px] xl:mx-auto">
           <div className=" w-full box-border">

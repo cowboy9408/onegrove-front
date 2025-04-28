@@ -385,8 +385,8 @@ export default function TestDetail() {
       tag: <>{dict(`whatsOnSubMain.details.inside.4.tag`)}</>,
       title: <>{dict(`whatsOnSubMain.details.inside.4.title`)}</>,
       date: <>{dict(`whatsOnSubMain.details.inside.4.date`)}</>,
-      logoImage: "/images/whatson/detail/vips/pattern.png",
-      logoImageBottom: "/images/whatson/detail/vips/pattern.png",
+      logoImage: "/images/whatson/detail/vips/pattern.svg",
+      logoImageBottom: "/images/whatson/detail/vips/pattern-bottom.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/vips/img01.png",
@@ -489,10 +489,10 @@ export default function TestDetail() {
 
       brandBanner: {
         banner: {
-          color: "white",
+          color: "",
           // 추후 이미지 수정
-          img: "/images/whatson/detail/vips/pc_banner.png",
-          moImg: "/images/whatson/detail/vips/mo_banner.png",
+          img: "/images/whatson/detail/kyobo/brandBanner.png",
+          moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
           title: "Enhancing Your Work and Life in One Grove",
           desc: <>{dict(`whatsOnSubMain.details.inside.4.banner`)}</>,
           url: "/about", // todo 랜딩 페이지 확인

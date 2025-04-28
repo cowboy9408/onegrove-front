@@ -3,7 +3,7 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title }) {
-  console.log(data);
+  //
   return (
     <div
       className={

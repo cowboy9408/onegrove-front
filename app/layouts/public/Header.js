@@ -126,7 +126,7 @@ export default function Header() {
           <ul
             className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[28px] xl:items-center`}
           >
-            <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+            <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
                 className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -141,7 +141,7 @@ export default function Header() {
                 {dict("header.menu.whatson")}
               </Link>
             </li>
-            <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+            <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
                 className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -158,7 +158,7 @@ export default function Header() {
             </li>
 
             {/* { currentLocale !== 'en' && ( */}
-              <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+              <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
                 <Link
                   className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                     before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -174,7 +174,7 @@ export default function Header() {
                 </Link>
               </li>
             {/* )} */}
-            <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
+            <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
                 className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1

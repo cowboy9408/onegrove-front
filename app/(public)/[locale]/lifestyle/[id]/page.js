@@ -426,15 +426,14 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0070",
+        call: "02-6341-3650",
         address: dict("lifeStyle.lifeStyleDetail.list.9.address"),
-        web: "https://dlifestyle.co.kr/",
+        web: "",
         sns: [
           {
-            name: "instagram",
-            link: "https://www.instagram.com/dlifestyle_kitchen/",
+            name: "",
+            link: "",
           },
-          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
         ],
       },
     },
@@ -469,16 +468,10 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0070",
+        call: "02-6952-2879",
         address: dict("lifeStyle.lifeStyleDetail.list.10.address"),
-        web: "https://dlifestyle.co.kr/",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/dlifestyle_kitchen/",
-          },
-          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
-        ],
+        web: "http://weshedental.com/",
+        sns: [{ name: "insta", link: "https://www.instagram.com/weshedental" }],
       },
     },
     11: {
@@ -514,14 +507,8 @@ export default function Detail() {
       brandInfo: {
         call: "02-6106-0070",
         address: dict("lifeStyle.lifeStyleDetail.list.11.address"),
-        web: "https://dlifestyle.co.kr/",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/dlifestyle_kitchen/",
-          },
-          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
-        ],
+        web: "https://younghwaroun.com",
+        sns: [],
       },
     },
     12: {
@@ -557,13 +544,12 @@ export default function Detail() {
       brandInfo: {
         call: "02-6106-0070",
         address: dict("lifeStyle.lifeStyleDetail.list.12.address"),
-        web: "https://dlifestyle.co.kr/",
+        web: "https://www.weenybeeny.com/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/dlifestyle_kitchen/",
+            link: "http://xn--instagram-k392b.com/weenybeeny_shop/",
           },
-          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
         ],
       },
     },
@@ -600,14 +586,8 @@ export default function Detail() {
       brandInfo: {
         call: "02-6106-0070",
         address: dict("lifeStyle.lifeStyleDetail.list.13.address"),
-        web: "https://dlifestyle.co.kr/",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/dlifestyle_kitchen/",
-          },
-          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
-        ],
+        web: "",
+        sns: [],
       },
     },
     14: {
@@ -641,16 +621,10 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0070",
+        call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.14.address"),
-        web: "https://dlifestyle.co.kr/",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/dlifestyle_kitchen/",
-          },
-          { name: "facebook", link: "https://www.facebook.com/dkitchenseoul/" },
-        ],
+        web: "www.highlineskin.com",
+        sns: [],
       },
     },
 
@@ -716,7 +690,7 @@ export default function Detail() {
             {currentData?.title}
           </h1>
           <div
-            className="mt-[6px] xl:mt-[12px] font-bold text-[14px] xl:text-[18px] text-center"
+            className="mt-[6px] xl:mt-[12px] font-bold text-[14px] xl:text-[18px] text-center whitespace-pre-line"
             dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}
           ></div>
         </div>

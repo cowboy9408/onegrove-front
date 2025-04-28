@@ -17,22 +17,14 @@ import "swiper/css/pagination";
 import "../../style.scss";
 import { useTranslations } from "next-intl";
 
-const nameMap = { 1: "kyobo", 2: "magoc", 3: "onegrove" };
-
 export default function TestDetail() {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
   const { id } = useParams();
   const [currentData, setCurrentData] = useState(null);
-
-  const [name, setName] = useState(nameMap[id], "kyobo");
+  const [bList, setBList] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
   const dict = useTranslations();
-  const imgtop = isMobile
-    ? `/images/whatson/detail/${currentData?.name}/mo-pattern-1.svg`
-    : `/images/whatson/detail/${currentData?.name}/pattern-1.svg`;
-  const imgBottom = isMobile
-    ? `url(/images/whatson/detail/${currentData?.name}/mo-pattern-bottom-1.svg)`
-    : `url(/images/whatson/detail/${currentData?.name}/pattern-bottom-1.svg)`;
+
   const listData = {
     title: "Where everyday moments become stories",
     list: [
@@ -63,6 +55,15 @@ export default function TestDetail() {
         title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
         date: "2025. 04. 21",
         url: "/whatson/details/3",
+      },
+      {
+        id: 4,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/vips/thumbnail.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.4.title`)}</>,
+        date: "2025. 04. 21",
+        url: "/whatson/details/4",
       },
     ],
   };
@@ -150,8 +151,6 @@ export default function TestDetail() {
       ),
       logoImage: "/images/whatson/detail/kyobo/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/kyobo/pattern-bottom-1.svg",
-      moLogoImage: "/images/whatson/detail/kyobo/mo-pattern-1.svg",
-      moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom-1.svg",
       brandBanner: {
         banner: {
           img: "/images/whatson/detail/kyobo/brandBanner.png",
@@ -162,26 +161,6 @@ export default function TestDetail() {
           button: "Plan Your Visit ",
         },
       },
-      list: [
-        {
-          id: 2,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img01.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/2",
-        },
-        {
-          id: 3,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img03.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/3",
-        },
-      ],
     },
     2: {
       name: "{dict(`whatsOnSubMain.details.inside.2.name`)}",
@@ -190,8 +169,6 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.2.date`)}</>,
       logoImage: "/images/whatson/detail/magoc/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/magoc/pattern-bottom-1.svg",
-      moLogoImage: "/images/whatson/detail/magoc/mo-pattern-1.svg",
-      moLogoImageBottom: "/images/whatson/detail/magoc/mo-pattern-bottom-1.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/magoc/img1.png",
@@ -286,26 +263,6 @@ export default function TestDetail() {
           button: "Plan Your Visit ",
         },
       },
-      list: [
-        {
-          id: 1,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img02.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.2.list.01`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/1",
-        },
-        {
-          id: 3,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img03.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.2.list.02`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/3",
-        },
-      ],
     },
     3: {
       name: <>{dict(`whatsOnSubMain.details.inside.3.name`)}</>,
@@ -314,9 +271,6 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.3.date`)}</>,
       logoImage: "/images/whatson/detail/onegrove/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom-1.svg",
-      moLogoImage: "/images/whatson/detail/onegrove/mo-pattern-1.svg",
-      moLogoImageBottom:
-        "/images/whatson/detail/onegrove/mo-pattern-bottom-1.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/onegrove/img1.png",
@@ -425,13 +379,133 @@ export default function TestDetail() {
           button: "Plan Your Visit ",
         },
       },
+    },
+    4: {
+      name: <>{dict(`whatsOnSubMain.details.inside.4.name`)}</>,
+      tag: <>{dict(`whatsOnSubMain.details.inside.4.tag`)}</>,
+      title: <>{dict(`whatsOnSubMain.details.inside.4.title`)}</>,
+      date: <>{dict(`whatsOnSubMain.details.inside.4.date`)}</>,
+      logoImage: "/images/whatson/detail/vips/pattern.png",
+      logoImageBottom: "/images/whatson/detail/vips/pattern.png",
+      image1: {
+        img: {
+          src: "/images/whatson/detail/vips/img01.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.4.img1Caption`)}</>,
+          width: "1200",
+          height: "753",
+        },
+      },
+      editor: (
+        <>
+          <p>{dict(`whatsOnSubMain.details.inside.4.editor01.p`)}</p>
+        </>
+      ),
+
+      image2: {
+        src: "/images/whatson/detail/vips/img02.png",
+        caption: <>{dict(`whatsOnSubMain.details.inside.4.img2Caption`)}</>,
+        width: "1080",
+        height: "540",
+      },
+      editor02: (
+        <>
+          <h3 className="whitespace-pre-line">
+            <>{dict(`whatsOnSubMain.details.inside.4.editor02.h3`)}</>
+          </h3>
+          <br />
+          <p className="whitespace-pre-line">
+            <>{dict(`whatsOnSubMain.details.inside.4.editor02.p`)}</>
+          </p>
+        </>
+      ),
+      image3: {
+        src: "/images/whatson/detail/vips/img03.png",
+        caption: <>{dict(`whatsOnSubMain.details.inside.4.img3Caption`)}</>,
+        width: "1200",
+        height: "758",
+      },
+      editor03: (
+        <>
+          <h3>{dict(`whatsOnSubMain.details.inside.4.editor03.h3`)}</h3>
+          <br />
+          <h4>{dict(`whatsOnSubMain.details.inside.4.editor03.h4_q1`)}</h4>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.4.editor03.p_a1`)}</p>
+          <br />
+          <h4>{dict(`whatsOnSubMain.details.inside.4.editor03.h4_q2`)}</h4>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.4.editor03.p_a2`)}</p>
+          <br />
+          <h4>{dict(`whatsOnSubMain.details.inside.4.editor03.h4_q3`)}</h4>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.4.editor03.p_a3`)}</p>
+          <br />
+          <h4>{dict(`whatsOnSubMain.details.inside.4.editor03.h4_q4`)}</h4>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.4.editor03.p_a4`)}</p>
+          <br />
+        </>
+      ),
+
+      editor04: (
+        <>
+          <p>{dict(`whatsOnSubMain.details.inside.4.editor04.p`)}</p>
+        </>
+      ),
+      // image2: [
+      //   {
+      //     src: "/images/whatson/detail/onegrove/img2.png",
+      //     caption: <>{dict(`whatsOnSubMain.details.inside.3.img2Caption`)}</>,
+      //     width: "1080",
+      //     height: "540",
+      //   },
+      //   {
+      //     src: "/images/whatson/detail/onegrove/img2-2.png",
+      //     caption: <>{dict(`whatsOnSubMain.details.inside.3.img2_2Caption`)}</>,
+      //     width: "1080",
+      //     height: "540",
+      //   },
+      // ],
+      image4: [
+        {
+          src: "/images/whatson/detail/vips/img04-1.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.4.img4Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+        {
+          src: "/images/whatson/detail/vips/img04-2.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.4.img5Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+      ],
+      image5: {
+        src: "/images/whatson/detail/vips/img05.png",
+        caption: "",
+        width: "1080",
+        height: "540",
+      },
+
+      brandBanner: {
+        banner: {
+          color: "white",
+          // 추후 이미지 수정
+          img: "/images/whatson/detail/vips/pc_banner.png",
+          moImg: "/images/whatson/detail/vips/mo_banner.png",
+          title: "Enhancing Your Work and Life in One Grove",
+          desc: <>{dict(`whatsOnSubMain.details.inside.4.banner`)}</>,
+          url: "/about", // todo 랜딩 페이지 확인
+          button: "Plan Your Visit ",
+        },
+      },
       list: [
         {
           id: 1,
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img02.png",
           alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.3.list.01`)}</>,
+          title: <>{dict(`whatsOnSubMain.details.inside.4.list.01`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/1",
         },
@@ -440,7 +514,7 @@ export default function TestDetail() {
           flag: "Stories of One Grove",
           src: "/images/whatson/detail/magoc/list-img01.png",
           alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.3.list.02`)}</>,
+          title: <>{dict(`whatsOnSubMain.details.inside.4.list.02`)}</>,
           date: "2025. 04. 21",
           url: "/whatson/details/2",
         },
@@ -451,22 +525,20 @@ export default function TestDetail() {
   useEffect(() => {
     if (id && data[id]) {
       setCurrentData(data[id]);
-      setName(nameMap[id] || "kyobo");
+      setBList(listData.list.filter((item) => item.id !== Number(id)));
     } else {
       setCurrentData(null);
+      setBList([]);
     }
   }, [id]);
+
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1280px)");
-
     setIsMobile(mediaQuery.matches);
-
     const handleResize = () => {
       setIsMobile(mediaQuery.matches);
     };
-
     mediaQuery.addEventListener("change", handleResize);
-
     return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
 
@@ -494,13 +566,13 @@ export default function TestDetail() {
         <div
           className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:mt-[60px] xl:w-full xl:bg-size-[100%_123px] xl:mx-auto `}
           style={{
-            backgroundImage: `url(${isMobile ? currentData?.moLogoImage : currentData?.logoImage})`,
+            backgroundImage: `url(${currentData?.logoImage})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
             <Image
-              src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
+              src={currentData?.logoImage}
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
@@ -508,7 +580,6 @@ export default function TestDetail() {
             />
           </div>
         </div>
-
         {/* 이미지 1개인 경우 캡션 공통*/}
         <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-5 xl:px-10 box-border xl:mt-[90px]">
           <Image
@@ -518,9 +589,11 @@ export default function TestDetail() {
             height={currentData?.image1?.img?.height}
             className="w-fill h-auto block"
           />
-          <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
-            {currentData?.image1?.img?.caption}
-          </p>
+          {currentData?.image1?.img?.caption && (
+            <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+              {currentData?.image1?.img?.caption}
+            </p>
+          )}
         </div>
         {/* 텍스트 영역 */}
         <div className="w-full mx-auto mt-[60px] box-border xl:max-w-[1280px] xl:px-10 xl:mt-[80px]">
@@ -784,16 +857,84 @@ export default function TestDetail() {
           </>
         )}
 
+        {id === "4" && (
+          ///* 이미지 2개인 경우 캡션 */
+          <>
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-5 xl:px-10 box-border xl:mt-[90px]">
+              <Image
+                src={currentData?.image2?.src}
+                alt={"img"}
+                width={currentData?.image2?.width}
+                height={currentData?.image2?.height}
+                className="w-fill h-auto block"
+              />
+              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+                {currentData?.image2?.caption}
+              </p>
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border xl:max-w-[1280px] xl:px-10 xl:mt-[80px]">
+              <div className="w-fit mx-auto xl:max-w-[900px] whitespace-pre-line">
+                <Editor data={currentData?.editor02} />
+              </div>
+            </div>
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-5 xl:px-10 box-border xl:mt-[90px]">
+              <Image
+                src={currentData?.image3?.src}
+                alt={"img"}
+                width={currentData?.image3?.width}
+                height={currentData?.image3?.height}
+                className="w-fill h-auto block"
+              />
+              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+                {currentData?.image3?.caption}
+              </p>
+            </div>
+
+            <div className="w-full mx-auto mt-[60px] box-border xl:max-w-[1280px] xl:px-10 xl:mt-[80px]">
+              <div className="w-fit mx-auto xl:max-w-[900px]">
+                <Editor data={currentData?.editor03} />
+              </div>
+            </div>
+            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-10 box-border xl:mt-[80px]">
+              {currentData?.image4.map((image, index) => (
+                <div key={index + image.src}>
+                  <Image
+                    src={image?.src}
+                    alt={"img"}
+                    width={image?.width}
+                    height={image?.height}
+                    className="w-fill h-auto block"
+                  />
+                  <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    {image?.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-5 xl:px-10 box-border xl:mt-[90px]">
+              <Image
+                src={currentData?.image5?.src}
+                alt={"img"}
+                width={currentData?.image5?.width}
+                height={currentData?.image5?.height}
+                className="w-fill h-auto block"
+              />
+              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+                {currentData?.image5?.caption}
+              </p>
+            </div>
+          </>
+        )}
         <div
           className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 xl:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px] xl:mx-auto`}
           style={{
-            backgroundImage: `url(${isMobile ? currentData?.moLogoImage : currentData?.logoImage})`,
+            backgroundImage: `url(${currentData?.logoImageBottom})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
             <Image
-              src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
+              src={currentData?.logoImageBottom}
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
@@ -801,7 +942,6 @@ export default function TestDetail() {
             />
           </div>
         </div>
-
         {/* 이미지 2개인 경우 캡션 */}
         {/*<div className="flex flex-row gap-[12px] w-fit max-w-[1280px] px-10 box-border">*/}
         {/*  <div>*/}
@@ -833,7 +973,7 @@ export default function TestDetail() {
       </div>
 
       <div className="mt-[100px] xl:mt-[120px] mx-auto xl:max-w-[1280px] xl:px-10 box-border">
-        <BottomList data={currentData?.list} title={listData?.title} />
+        <BottomList data={bList} title={listData?.title} />
       </div>
       {currentData?.brandBanner?.banner && (
         <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[300px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
@@ -864,7 +1004,7 @@ export default function TestDetail() {
               width={1920}
               height={300}
               className="w-full h-full object-cover hidden xl:block"
-            />{" "}
+            />
             <Image
               src={currentData?.brandBanner?.banner?.moImg}
               alt={"img"}

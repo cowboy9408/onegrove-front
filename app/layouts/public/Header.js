@@ -105,7 +105,7 @@ export default function Header() {
         ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail) ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
       `}
     >
-      <nav className="relative flex justify-between mx-[20px] h-[50px] xl:mx-[40px] xl:h-[100px] xl:pt-[23px] z-1">
+      <nav className="relative flex justify-between mx-[20px] h-[84px] xl:mx-[40px] xl:h-[100px] pt-[22px] xl:pt-[23px] z-1">
         <div className="flex items-center gap-[50px]">
           <div className="flex h-[50px] xl:h-[77px] items-center shrink-0">
             <Link href="/" onClick={() => setIsActive(false)}>
@@ -125,7 +125,7 @@ export default function Header() {
             </Link>
           </div>
           <ul
-            className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[51px] w-full h-full bg-white transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[44px] xl:items-center`}
+            className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-full bg-white transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[44px] xl:items-center`}
           >
             <li className="mx-[20px] h-[50px] leading-[50px] border-b border-b-themeGrayCC xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link

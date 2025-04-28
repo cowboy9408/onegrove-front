@@ -385,8 +385,8 @@ export default function TestDetail() {
       tag: <>{dict(`whatsOnSubMain.details.inside.4.tag`)}</>,
       title: <>{dict(`whatsOnSubMain.details.inside.4.title`)}</>,
       date: <>{dict(`whatsOnSubMain.details.inside.4.date`)}</>,
-      logoImage: "/images/whatson/detail/vips/pattern.svg",
-      logoImageBottom: "/images/whatson/detail/vips/pattern-bottom.svg",
+      logoImage: "/images/whatson/detail/vips/pattern.png",
+      logoImageBottom: "/images/whatson/detail/vips/pattern.png",
       image1: {
         img: {
           src: "/images/whatson/detail/vips/img01.png",

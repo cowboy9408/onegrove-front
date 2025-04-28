@@ -429,12 +429,7 @@ export default function Detail() {
         call: "02-6341-3650",
         address: dict("lifeStyle.lifeStyleDetail.list.9.address"),
         web: "",
-        sns: [
-          {
-            name: "",
-            link: "",
-          },
-        ],
+        sns: [],
       },
     },
     10: {
@@ -471,7 +466,9 @@ export default function Detail() {
         call: "02-6952-2879",
         address: dict("lifeStyle.lifeStyleDetail.list.10.address"),
         web: "http://weshedental.com/",
-        sns: [{ name: "insta", link: "https://www.instagram.com/weshedental" }],
+        sns: [
+          { name: "instagram", link: "https://www.instagram.com/weshedental" },
+        ],
       },
     },
     11: {

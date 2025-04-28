@@ -10,8 +10,8 @@ export default function GridList({ data }) {
         <Image
           src={item?.src}
           alt={item.alt || "small image"}
-          width={302}
-          height={302}
+          width={426}
+          height={426}
           key={i}
           className="w-full h-full"
         />
@@ -19,8 +19,8 @@ export default function GridList({ data }) {
       <Image
         src={data?.lgImg?.src}
         alt={data?.lgImg?.alt || "large image"}
-        width={954}
-        height={459}
+        width={671}
+        height={323}
         className="col-span-2 w-full xl:col-span-3"
       />
       <div className="time-table">

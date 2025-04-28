@@ -1,11 +1,14 @@
 .headerSwitcher.ant-select-single {
   font-size: inherit;
   color: inherit;
+  margin-right: -16px;
 }
+
 .headerSwitcher.ant-select-single.ant-select-open .ant-select-selection-item {
   font-size: inherit;
   color: inherit;
 }
+
 .headerSwitcher.ant-select-single .ant-select-selector, .headerSwitcher.ant-select-single .ant-select-selector .ant-select-selection-search-input {
   font-size: inherit;
   color: inherit;
@@ -13,9 +16,11 @@
   border: 0 !important;
   box-shadow: none !important;
 }
+
 .headerSwitcher.ant-select-single .ant-select-arrow {
-  margin-right: -6px;
+  display: none;
 }
+
 .headerSwitcher.ant-select-single .ant-select-arrow .anticon > svg {
   margin-left: 5px;
   width: 16px;
@@ -23,24 +28,21 @@
   background: none !important;
   fill: inherit;
 }
+
 .headerSwitcher.ant-select-single .ant-select-arrow .anticon > svg path {
   fill: inherit;
 }
-@media (max-width: 1279px) {
-  .headerSwitcher.ant-select-single .ant-select-arrow {
-    display: none;
-  }
-}
+
 .headerSwitcher.ant-select-single.ant-select-show-arrow .ant-select-selection-item {
   font-weight: 500;
+  padding-inline-end: 8px;
 }
+
 @media (max-width: 1279px) {
   .headerSwitcher.ant-select-single {
-    margin-right: -12px;
+    margin-right: -20px;
   }
   .headerSwitcher.ant-select-single.ant-select-show-arrow .ant-select-selection-item {
     padding-inline-end: 8px;
   }
 }
-
-/*# sourceMappingURL=style.css.map */

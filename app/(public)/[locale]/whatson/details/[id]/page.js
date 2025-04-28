@@ -151,8 +151,6 @@ export default function TestDetail() {
       ),
       logoImage: "/images/whatson/detail/kyobo/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/kyobo/pattern-bottom-1.svg",
-      moLogoImage: "/images/whatson/detail/kyobo/mo-pattern-1.svg",
-      moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom-1.svg",
       brandBanner: {
         banner: {
           img: "/images/whatson/detail/kyobo/brandBanner.png",
@@ -171,8 +169,6 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.2.date`)}</>,
       logoImage: "/images/whatson/detail/magoc/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/magoc/pattern-bottom-1.svg",
-      moLogoImage: "/images/whatson/detail/magoc/mo-pattern-1.svg",
-      moLogoImageBottom: "/images/whatson/detail/magoc/mo-pattern-bottom-1.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/magoc/img1.png",
@@ -275,9 +271,6 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.3.date`)}</>,
       logoImage: "/images/whatson/detail/onegrove/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom-1.svg",
-      moLogoImage: "/images/whatson/detail/onegrove/mo-pattern-1.svg",
-      moLogoImageBottom:
-        "/images/whatson/detail/onegrove/mo-pattern-bottom-1.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/onegrove/img1.png",
@@ -394,8 +387,6 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.4.date`)}</>,
       logoImage: "/images/whatson/detail/vips/pattern.svg",
       logoImageBottom: "/images/whatson/detail/vips/pattern-bottom.svg",
-      moLogoImage: "/images/whatson/detail/vips/mo-pattern.svg",
-      moLogoImageBottom: "/images/whatson/detail/vips/mo-pattern-bottom.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/vips/img01.png",
@@ -500,14 +491,34 @@ export default function TestDetail() {
         banner: {
           color: "white",
           // 추후 이미지 수정
-          img: "/images/whatson/detail/kyobo/pc_banner.png",
-          moImg: "/images/whatson/detail/kyobo/mo_banner.png",
+          img: "/images/whatson/detail/vips/pc_banner.png",
+          moImg: "/images/whatson/detail/vips/mo_banner.png",
           title: "Enhancing Your Work and Life in One Grove",
           desc: <>{dict(`whatsOnSubMain.details.inside.4.banner`)}</>,
           url: "/about", // todo 랜딩 페이지 확인
           button: "Plan Your Visit ",
         },
       },
+      list: [
+        {
+          id: 1,
+          flag: "Stories of One Grove",
+          src: "/images/whatson/detail/magoc/list-img02.png",
+          alt: "what's on inside",
+          title: <>{dict(`whatsOnSubMain.details.inside.4.list.01`)}</>,
+          date: "2025. 04. 21",
+          url: "/whatson/details/1",
+        },
+        {
+          id: 2,
+          flag: "Stories of One Grove",
+          src: "/images/whatson/detail/magoc/list-img01.png",
+          alt: "what's on inside",
+          title: <>{dict(`whatsOnSubMain.details.inside.4.list.02`)}</>,
+          date: "2025. 04. 21",
+          url: "/whatson/details/2",
+        },
+      ],
     },
   };
 
@@ -536,7 +547,7 @@ export default function TestDetail() {
   }
 
   return (
-    <div className="overflow-hidden mt-[50px] xl:mt-[220px] ">
+    <div className="  overflow-hidden mt-[50px] xl:mt-[220px] ">
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
         <div className="h-full relative xl:w-full xl:max-w-[940px] xl:mx-auto">
           <div className=" w-full box-border">
@@ -555,13 +566,13 @@ export default function TestDetail() {
         <div
           className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:mt-[60px] xl:w-full xl:bg-size-[100%_123px] xl:mx-auto `}
           style={{
-            backgroundImage: `url(${isMobile ? currentData?.moLogoImage : currentData?.logoImage})`,
+            backgroundImage: `url(${currentData?.logoImage})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
             <Image
-              src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
+              src={currentData?.logoImage}
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
@@ -917,13 +928,13 @@ export default function TestDetail() {
         <div
           className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 xl:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] xl:bg-size-[100%_123px] xl:mx-auto`}
           style={{
-            backgroundImage: `url(${isMobile ? currentData?.moLogoImage : currentData?.logoImage})`,
+            backgroundImage: `url(${currentData?.logoImageBottom})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-[61px] xl:w-auto xl:h-[86px] overflow-hidden ">
             <Image
-              src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
+              src={currentData?.logoImageBottom}
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}

@@ -96,7 +96,7 @@ export default async function workPage({ params }) {
           alt: dict("work.banner.list.1.title"),
           title: dict("work.banner.list.1.title"),
           desc: <>{dict("work.banner.list.1.desc")}</>,
-          url: "/lifestyle/2",
+          url: "/whatson/1",
         },
 
         {
@@ -106,7 +106,7 @@ export default async function workPage({ params }) {
           alt: dict("work.banner.list.2.title"),
           title: dict("work.banner.list.2.title"),
           desc: <>{dict("work.banner.list.2.desc")}</>,
-          url: "/lifestyle/6",
+          url: "/whatson/3",
         },
       ],
     },

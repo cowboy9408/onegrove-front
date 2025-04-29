@@ -401,8 +401,8 @@ export default function Detail() {
         pc: { src: "/images/lifestyle/detail/09/pc-img-01.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/09/mo-img-test.png", alt: "mo" },
       },
-      subTitle: dict("lifeStyle.lifeStyleDetail.list.10.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.10.editor")}</>,
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.9.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.9.editor")}</>,
       gridList: {
         smImg: [
           { src: "/images/lifestyle/detail/09/img01.png", alt: "imgSm" },
@@ -545,7 +545,7 @@ export default function Detail() {
         sns: [
           {
             name: "instagram",
-            link: "http://xn-instagram-k392b.com/weenybeeny_shop/",
+            link: "https://www.instagram.com/weenybeeny_shop/",
           },
         ],
       },
@@ -698,7 +698,7 @@ export default function Detail() {
             alt={currentData?.kvImg.pc.alt}
             width={1920}
             height={420}
-            className="hidden object-cover w-full xl:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="absolute hidden object-cover w-full -translate-x-1/2 -translate-y-1/2 xl:block top-1/2 left-1/2"
           />
           <Image
             src={currentData?.kvImg.mo.src}

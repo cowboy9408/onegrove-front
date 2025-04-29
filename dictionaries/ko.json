@@ -574,7 +574,8 @@
       "MoSubtitle": "프라임 오피스의 새 지평을 열다",
       "description":
         "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
-      "button": "Download Brochure"
+      "button": "Download Brochure",
+      "download" : "/download/onegrove_Brochure_KR.pdf"
     },
     "outdoor": {
       "title": "OUTDOOR SPACE",

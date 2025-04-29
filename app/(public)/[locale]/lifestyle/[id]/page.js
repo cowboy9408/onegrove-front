@@ -511,8 +511,8 @@ export default function Detail() {
     12: {
       title: dict("lifeStyle.lifeStyleDetail.list.12.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/12/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/12/img-mo.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/12/jelly-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/12/jelly-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.12.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.12.editor")}</>,
@@ -692,13 +692,13 @@ export default function Detail() {
           ></div>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420]  mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
+        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}
             width={1920}
             height={420}
-            className="hidden object-cover w-full h-full xl:block"
+            className="hidden object-cover w-full xl:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
           />
           <Image
             src={currentData?.kvImg.mo.src}

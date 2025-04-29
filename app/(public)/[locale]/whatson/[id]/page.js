@@ -14,6 +14,7 @@ export default function Detail() {
   const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
+  const [bList, setBList] = useState([]);
 
   const bottomList = [
     {
@@ -53,11 +54,25 @@ export default function Detail() {
       url: "/whatson/4",
     },
   ];
-  const [bList, setBList] = useState(bottomList);
-  const data = [{}];
 
   useEffect(() => {
     setBList(bottomList.filter((item) => item.id !== Number(id)));
+    // if (bottomList.length < 3) {
+    //   setBList(bottomList.filter((item) => item.id !== Number(id)));
+    // } else {
+    //   setBList(
+    //     bottomList
+    //       .filter((item) => item.id !== Number(id))
+    //       .filter((item) => {
+    //         const n = Number(id);
+    //         let targetId = [n === 1 ? n + 3 : n - 1, n + 1, n + 2];
+    //         console.log(targetId);
+    //         return targetId.includes(item.id) && item.id > 0;
+    //       })
+    //       //.sort((a, b) => b.id - a.id)
+    //       .slice(0, 3),
+    //   );
+    // }
   }, [id]);
 
   useEffect(() => {

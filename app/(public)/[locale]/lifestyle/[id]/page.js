@@ -520,7 +520,7 @@ export default function Detail() {
         smImg: [
           { src: "/images/lifestyle/detail/12/img01.png", alt: "imgSm" },
           { src: "/images/lifestyle/detail/12/img02.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/12/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/12/jelly-03.png", alt: "imgSm" },
           { src: "/images/lifestyle/detail/12/img04.png", alt: "imgSm" },
         ],
         lgImg: {

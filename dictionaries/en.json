@@ -571,7 +571,8 @@
       "subtitle": "Taking the work experience to a new level",
       "MoSubtitle": "Taking the work experience to a new level",
       "description": "A unique business cluster in a prime office location \nFind out more about One Grove, a new space offering a unique lifestyle experience.",
-      "button": "Download Brochure"
+      "button": "Download Brochure",
+      "download" : "/download/onegrove_Brochure_EN.pdf"
     },
     "outdoor": {
       "title": "OUTDOOR SPACE",

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import "./style.scss";
+import Link from "next/link";
 
 export default function FullImage({ data }) {
   return (
@@ -20,12 +21,28 @@ export default function FullImage({ data }) {
           </h3>
         </div>
         <div>
-          <button className="button-basic bg-themeWhite mt-[20px] lg:mt-12 inline-block relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-[3px] !pb-[4px] xl:!pt-[4px] ease-in-out duration-100 transition
-            before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
-            hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
-          ">
-            <span className="txt relative z-1">{data?.img?.button}</span>
-          </button>
+          { data?.img?.title === 'LEASING' ? (
+            <Link
+              className="button-basic bg-themeWhite mt-[20px] lg:mt-12 inline-block relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-[3px] !pb-[4px] xl:!pt-[4px] ease-in-out duration-100 transition
+                before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
+                hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
+              "
+              href={data?.img?.url}
+              target="_blank"
+              download={data?.img?.url}
+              rel="noreferrer"
+            >
+              <span className="txt relative z-1">{data?.img?.button}</span>
+            </Link>
+          ) : (
+            <button className="button-basic bg-themeWhite mt-[20px] lg:mt-12 inline-block relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-[3px] !pb-[4px] xl:!pt-[4px] ease-in-out duration-100 transition
+              before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
+              hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
+            ">
+              <span className="txt relative z-1">{data?.img?.button}</span>
+            </button>
+          )}
+          
         </div>
         
       </div>

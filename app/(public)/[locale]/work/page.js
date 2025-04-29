@@ -71,7 +71,7 @@ export default async function workPage({ params }) {
         MoSubtitle: <>{dict("work.leasing.subtitle")}</>,
         description: <>{dict("work.leasing.description")}</>,
         button: dict("work.leasing.button"),
-        url: "/",
+        url: dict("work.leasing.download"),
       },
     },
     outdoor: {

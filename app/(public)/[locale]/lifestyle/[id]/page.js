@@ -620,7 +620,7 @@ export default function Detail() {
       brandInfo: {
         call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.14.address"),
-        web: "www.highlineskin.com",
+        web: "https://www.highlineskin.com",
         sns: [],
       },
     },

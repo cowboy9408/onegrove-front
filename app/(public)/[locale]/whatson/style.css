@@ -95,6 +95,9 @@
   }
 }
 
+.whatson-inside-detail {
+  min-height: 1500px;
+}
 .whatson-inside-detail.detail-wrap .swiper {
   overflow: visible;
 }

@@ -20,7 +20,7 @@ export default function Detail() {
     1: {
       title: dict("lifeStyle.lifeStyleDetail.list.1.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/01/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/01/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/01/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.1.subTitle"),
@@ -63,7 +63,7 @@ export default function Detail() {
     2: {
       title: dict("lifeStyle.lifeStyleDetail.list.2.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/02/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/02/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/02/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.2.subTitle"),
@@ -117,7 +117,7 @@ export default function Detail() {
     3: {
       title: dict("lifeStyle.lifeStyleDetail.list.3.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/03/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/03/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/03/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.3.subTitle"),
@@ -164,7 +164,7 @@ export default function Detail() {
     4: {
       title: dict("lifeStyle.lifeStyleDetail.list.4.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/04/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/04/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/04/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.4.subTitle"),
@@ -214,7 +214,7 @@ export default function Detail() {
     5: {
       title: dict("lifeStyle.lifeStyleDetail.list.5.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/05/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/05/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/05/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.5.subTitle"),
@@ -260,7 +260,7 @@ export default function Detail() {
     6: {
       title: dict("lifeStyle.lifeStyleDetail.list.6.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/06/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/06/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/06/mo-img.png", alt: "mo" },
       },
 
@@ -307,7 +307,7 @@ export default function Detail() {
     7: {
       title: dict("lifeStyle.lifeStyleDetail.list.7.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/07/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/07/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/07/mo-img.png", alt: "mo" },
       },
 
@@ -345,7 +345,7 @@ export default function Detail() {
     8: {
       title: dict("lifeStyle.lifeStyleDetail.list.8.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/08/pc-img.png", alt: "pc" },
+        pc: { src: "/images/lifestyle/detail/08/pc_img.png", alt: "pc" },
         mo: { src: "/images/lifestyle/detail/08/mo-img.png", alt: "mo" },
       },
 

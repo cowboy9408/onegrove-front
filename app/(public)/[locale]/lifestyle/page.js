@@ -122,6 +122,37 @@ const dict = useTranslations();
         img: "/images/lifestyle/list-thumb_14.png",
         description: dict("lifeStyle.lifeStyleList.list.14.description"),
       },
+      {
+        id: 15,
+        title: dict("lifeStyle.lifeStyleList.list.15.title"),
+        img: "/images/lifestyle/list-thumb_15.png",
+        description: dict("lifeStyle.lifeStyleList.list.15.description"),
+      },
+      {
+        id: 16,
+        title: dict("lifeStyle.lifeStyleList.list.16.title"),
+        img: "/images/lifestyle/list-thumb_16.png",
+        description: dict("lifeStyle.lifeStyleList.list.16.description"),
+      },
+      {
+        id: 17,
+        title: dict("lifeStyle.lifeStyleList.list.17.title"),
+        img: "/images/lifestyle/list-thumb_17.png",
+        description: dict("lifeStyle.lifeStyleList.list.17.description"),
+      },
+      {
+        id: 18,
+        title: dict("lifeStyle.lifeStyleList.list.18.title"),
+        img: "/images/lifestyle/list-thumb_18.png",
+        description: dict("lifeStyle.lifeStyleList.list.18.description"),
+      },
+      {
+        id: 19,
+        title: dict("lifeStyle.lifeStyleList.list.19.title"),
+        img: "/images/lifestyle/list-thumb_19.png",
+        description: dict("lifeStyle.lifeStyleList.list.19.description"),
+      },
+
     ],
     banner: {
       list: [

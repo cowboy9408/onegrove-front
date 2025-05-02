@@ -99,7 +99,7 @@ export default function Detail() {
             <h1 className=" px-5 text-[32px] font-bold text-center text-black break-words break-keep xl:text-h3">
               {dict(`whatsOnSubMain.details.event.${id}.title`)}
             </h1>
-            <p className="mt-[6px] text-[12px] text-black font-normal xl:mt-2.5 xl:text-[16px]">
+            <p className="mt-[6px] text-[12px] text-black font-normal xl:mt-2.5 xl:text-[16px] opacity-80">
               {dict(`whatsOnSubMain.details.event.${id}.date`)}
             </p>
           </div>

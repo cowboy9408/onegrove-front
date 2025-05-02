@@ -13,11 +13,13 @@ export default function ListCol3({ data, path }) {
           <Link
             key={index}
             data-id={item?.id}
-            className="group relative"
+            className={`group relative`}
             href={`${path}/${item.id}`}
           >
             {/*{item.id}*/}
-            <div className="aspect-[552/320]">
+            <div
+              className={`relative aspect-[552/320] ${item.close ? "closed" : ""}`}
+            >
               <Image
                 src={`${item?.img ? item.img : imgUrl}`}
                 alt={`${item?.img ? "img" : "local img"}`}

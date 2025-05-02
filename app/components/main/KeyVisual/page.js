@@ -1,13 +1,11 @@
 "use client";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
-  const dict = useTranslations();
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();
@@ -16,11 +14,11 @@ export default function KeyVisual({ data }) {
   const imageRefs = useRef([]); // array of image refs
 
   const keyvisuals = [
-    { src: "/images/main/img_main_visual_1.png", moSrc: "/images/main/img_main_visual_m1.png", alt: dict("mainPage.keyvisual.title") },
-    { src: "/images/main/img_main_visual_2.png", moSrc: "/images/main/img_main_visual_m2.png", alt: dict("mainPage.keyvisual.title") },
-    { src: "/images/main/img_main_visual_3.png", moSrc: "/images/main/img_main_visual_m3.png", alt: dict("mainPage.keyvisual.title") },
-    { src: "/images/main/img_main_visual_4.png", moSrc: "/images/main/img_main_visual_m4.png", alt: dict("mainPage.keyvisual.title") },
-    { src: "/images/main/img_main_visual_5.png", moSrc: "/images/main/img_main_visual_m5.png", alt: dict("mainPage.keyvisual.title") },
+    { src: "/images/main/img_main_visual_1.png", moSrc: "/images/main/img_main_visual_m1.png", alt: data?.keyvisual?.title },
+    { src: "/images/main/img_main_visual_2.png", moSrc: "/images/main/img_main_visual_m2.png", alt: data?.keyvisual?.title },
+    { src: "/images/main/img_main_visual_3.png", moSrc: "/images/main/img_main_visual_m3.png", alt: data?.keyvisual?.title },
+    { src: "/images/main/img_main_visual_4.png", moSrc: "/images/main/img_main_visual_m4.png", alt: data?.keyvisual?.title },
+    { src: "/images/main/img_main_visual_5.png", moSrc: "/images/main/img_main_visual_m5.png", alt: data?.keyvisual?.title },
   ];
 
   useLayoutEffect(() => {
@@ -76,22 +74,22 @@ export default function KeyVisual({ data }) {
           </div>
         </h2>
 
-        {keyvisuals.map((item, index) => (
+        {keyvisuals?.map((item, index) => (
           <div
             className={`absolute top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0 scale-125"}`}
             key={index}
             ref={(el) => (imageRefs.current[index] = el)}
           >
             <Image
-              src={item.src}
-              alt={item.alt}
+              src={item?.src}
+              alt={item?.alt}
               width={1920}
               height={958}
               className={`absolute top-0 left-0 hidden xl:block w-full h-full object-cover`}
             />
             <Image
-              src={item.moSrc}
-              alt={item.moSrc}
+              src={item?.moSrc}
+              alt={item?.moSrc}
               width={360}
               height={800}
               className={`absolute top-0 left-0 block xl:hidden w-full h-full object-cover`}

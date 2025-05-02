@@ -14,9 +14,11 @@ export default function Detail() {
   const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
+  const [bList, setBList] = useState([]);
 
   const bottomList = [
     {
+      //버거킹
       id: 1,
       flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/burgerking.png",
@@ -26,6 +28,7 @@ export default function Detail() {
       url: "/whatson/1",
     },
     {
+      //디라이프스타일
       id: 2,
       flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/thelifestyle.png",
@@ -35,6 +38,7 @@ export default function Detail() {
       url: "/whatson/2",
     },
     {
+      //팀홀튼
       id: 3,
       flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/timhorton.png",
@@ -44,6 +48,7 @@ export default function Detail() {
       url: "/whatson/3",
     },
     {
+      //교보
       id: 4,
       flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
       src: "/images/banner/kyobobook.png",
@@ -53,11 +58,25 @@ export default function Detail() {
       url: "/whatson/4",
     },
   ];
-  const [bList, setBList] = useState(bottomList);
-  const data = [{}];
 
   useEffect(() => {
-    setBList(bottomList.filter((item) => item.id !== Number(id)));
+    setBList(bottomList.filter((item) => item.id !== Number(id)).slice(-3, 4));
+    // if (bottomList.length < 3) {
+    //   setBList(bottomList.filter((item) => item.id !== Number(id)));
+    // } else {
+    //   setBList(
+    //     bottomList
+    //       .filter((item) => item.id !== Number(id))
+    //       .filter((item) => {
+    //         const n = Number(id);
+    //         let targetId = [n === 1 ? n + 3 : n - 1, n + 1, n + 2];
+    //         console.log(targetId);
+    //         return targetId.includes(item.id) && item.id > 0;
+    //       })
+    //       //.sort((a, b) => b.id - a.id)
+    //       .slice(0, 3),
+    //   );
+    // }
   }, [id]);
 
   useEffect(() => {
@@ -98,7 +117,7 @@ export default function Detail() {
         <div className="w-full mx-auto mt-[60px] px-10 xl:max-w-[1280px] box-border xl:mt-[80px]">
           <div className="w-full xl:max-w-[980px] xl:px-10 xl:mt-[80px] mx-auto">
             <div className="editor whitespace-pre-line">
-              <h3 className="font-700 font-[32px]">
+              <h3 className="font-700 text-[32px]">
                 {dict(`whatsOnSubMain.details.event.${id}.editor.title`)}
               </h3>
               <p>
@@ -205,6 +224,18 @@ export default function Detail() {
             </div>
           </div>
         </div>
+
+        {dict.has(`whatsOnSubMain.details.event.${id}.poster.src`) && (
+          <div className="lg:mt-20 mt-[60px] xl:w-fit xl:h-fit mx-auto w-full px-5">
+            <Image
+              src={dict(`whatsOnSubMain.details.event.${id}.poster.src`)}
+              alt={"img"}
+              width={dict(`whatsOnSubMain.details.event.${id}.poster.w`)}
+              height={dict(`whatsOnSubMain.details.event.${id}.poster.h`)}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
       </div>
       <div className="">
         <BottomList

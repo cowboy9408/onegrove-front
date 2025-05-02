@@ -26,6 +26,7 @@
 .time-table ul > li span:first-of-type {
   position: relative;
   flex: 0 1 48px;
+  min-width: 48px;
   padding-right: 24px;
   color: var(--themeLGrey);
   text-align: left;

@@ -420,8 +420,27 @@
         "14":{
           "title": "Highline Dermatology",
           "description": "High standard in beauty. High standard in beauty, HIGH LINE"
-        }  
-       
+        },
+        "15":{
+          "title": "Africa Eyewear",
+          "description": "Art in eyewear"
+        },
+        "16":{
+          "title": "lounge'x",
+          "description": "The formula for the most delicious coffee"
+        },
+        "17":{
+          "title": "Waffle Shop",
+          "description": "Makes waffles the authentic Belgian way"
+        },
+        "18":{
+          "title": "ID Hair",
+          "description": "Making you happy with a good haircut and a clean salon since 1988"
+        },
+        "19":{
+          "title": "My Little Tiger",
+          "description": "A brand specializing in education and living for children"
+        }
       }
 
     },
@@ -542,8 +561,37 @@
           "subTitle":"High standard in beauty. High standard in beauty, HIGH LINE",
           "editor":"The High Line symbolizes an innovative and fascinating urban revitalization in New York City,\nUSA, where an elevated freight rail line was planted with flowers and trees and repurposed as a park. \n At Highline Dermatology, we want to be a place where you can feel revitalized\n and rejuvenated by the care of a trusted dermatologist.\n Beyond simply treating skin conditions, our core value is to naturally maximize each patient's unique beauty. \n All procedures adhere to strict safety standards, and only proven equipment and genuine ingredients are used.\nHealthy skin is the most honest expression of your inner confidence and beauty. \n We will be a dermatology clinic that will be with you for a long time through honest and delicate care,\nconstantly researching so that you can trust and feel safe. ",
           "address":"OneGrove 2F"
+        },
+        "15":{
+          "title": "Africa Eyewear",
+          "subTitle":"Art in eyewear",
+          "editor":"Africa, the last unexplored corner of the world, where humanity originated.\nAfrica Eyewear, the No. 1 eyewear company, is a pioneer in the market.",
+          "address":"OneGrove 2F"
+        },
+        "16":{
+          "title": "lounge'x",
+          "subTitle":"The formula for the most delicious coffee",
+          "editor":"Lab to cup, cup to lab\nWe're always researching and spreading better coffee.\n For a truly delicious cup, we are creating a new coffee formula by combining a barista champion, a head roaster with 16 years of experience, Dr. from the Kaist, a coffee robot developer, and consumer evaluations.\nlounge'x 24H is the only open, unmanned cafe in Korea that can operate 24 hours without human assistance. \nBarista robots analyze real-time situations with A.I. vision recognition technology to provide stable service.",
+          "address":"OneGrove 2F"
+        },
+        "17":{
+          "title": "Waffle Shop",
+          "subTitle":"Makes waffles the authentic Belgian way",
+          "editor":"Our authentic Liege waffles are rich in flavor and chewy in texture.\n We use the finest pearl sugar, a key secret ingredient in the waffle's hometown of Liege,\n Belgium, and coat the surface with caramel to retain its sweet flavor.",
+          "address":"OneGrove 2F"
+        },
+        "18":{
+          "title": "ID Hair",
+          "subTitle":"Making you happy with a good haircut and a clean salon since 1988",
+          "editor":"Since taking its first steps in 1988, id Hair has set a new standard for sensuality that\n spans generations, and continues its unwavering commitment to beauty today.\nid HAIR One Grove is our 103rd branch.\n We will welcome our customers with the belief of “realizing customer happiness”\n and our unique technical know-how that we have been keeping for the past 38 years.",
+          "address":"OneGrove 2F"
+        },
+        "19":{
+          "title": "My Little Tiger",
+          "subTitle":"A brand specializing in education and living for children",
+          "editor":"My Little Tiger is a brand specializing in education and living for children based on Samsung Publishing\n Company's 70 years of know-how and operates more than 50 offline stores nationwide,\n including shopping malls, department stores, and premium outlets.\nAlong with its own brand products, My Little Tiger offers a fun space for children to experience and purchase\n carefully selected products from famous domestic and international toy brands such as Bosch, Tini Ping, National Geographic, Pinkfong, and Baby Shark.\n In particular, the store offers a wide range of Pinkfong products, which are so popular with children\n that they are known as “Ping President” and are often referred to as\n “the place to go with kids” or “ant hell” among young parents.",
+          "address":"OneGrove 2F"
         }
-        
       }
     }
   },

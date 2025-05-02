@@ -202,7 +202,108 @@
               "btn" : "View Brand Details"
             }
           }
+        },
+        "5": {
+          "title": "First login, first Americano, for 1,000 KRW",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "editor": {
+            "title"  : "“The formula for the most delicious coffee”",
+            "p1": "We're always researching and spreading better coffee. For a truly delicious cup, we are creating a new coffee formula by combining a barista champion, a head roaster with 16 years of experience, Dr. from the Kaist, a coffee robot developer, and consumer evaluations. \nlounge'x 24H is the only open, unmanned cafe in Korea that can operate 24 hours without human assistance.  \nBarista robots analyze real-time situations with A.I. vision recognition technology to provide stable service. ",
+            "s1" : "\nFirst login, first Americano, for 1,000 KRW ",
+            "sp1" : "During the month of May, sign up for the lounge’x mobile app and get your first Americano for 1,000 KRW. \n "
+          },
+          "img": "/images/whatson/detail/05/img01.png",
+
+          "poster" : {
+            "src" : "/images/whatson/detail/05/poster.png",
+            "w" : "740",
+            "h" : "1047"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/05/pc.png",
+              "moImg": "/images/whatson/detail/05/mo.png",
+              "title": "lounge'x",
+              "desc": "“The formula for the most delicious coffee” ",
+              "url": "/lifestyle/16",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "6": {
+          "title": "Play, laugh, one more time. ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "editor": {
+            "title"  : "A Children's Playground Full of Wild Energy",
+            "p1": "\nChampion the Black Belt is the flagship brand of Playtime Central, the world's No. 1 play experience group. Champion the Black Belt is a complex experience space that can be enjoyed by toddlers to elementary school children, and consists of a variety of facilities that analyze school-age children who are developing their arm muscles and exploring the fun of using equipment to guide horizontal and vertical play activities that build muscle strength. We invite children to enter a world of dynamic play in a space of 400 square meters! Play, laugh, one more time. \n\nChampion the Black Belt Open Event (4/18-5/31) \n",
+            "s1"  : "\n1. Free return admission for Play Members when you visit. (Available weekdays only) \n2. Free Minimax jungle vitamin gummies for every child, first come, first served. ",
+            "sp1" : ""
+          },
+          "img": "/images/whatson/detail/06/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/06/pc.png",
+              "moImg": "/images/whatson/detail/06/mo.png",
+              "title": "CHAMPION THE BLACKBELT",
+              "desc": "“A Children's Playground Full of Wild Energy” ",
+              "url": "/lifestyle/5",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "7": {
+          "title": "Africa Eyewear, Gift Seasons ",
+          "date": "2025. 05. 15. - 2025. 06. 30.",
+          "editor": {
+            "title"  : "Art in eyewear",
+            "p1": "\nAfrica, the last unexplored corner of the world, where humanity originated. \nAfrica Eyewear, the No. 1 eyewear company, is a pioneer in the market.\n",
+            "s1" : "\n1. Pick a pair of Rayban sunglasses, get an eco-bag/mini-case. ",
+            "sp1" : "First-come, first-served freebie with Ray-Ban purchase ",
+            "s2" : "\n2. Choose your glasses, choose your lenses. ",
+            "sp2" : "First-come, first-served free lenses worth 30,000 KRW with the purchase of Africa Eyewear ",
+            "s3" : "\n3. Leave a review and receive a bag. ",
+            "sp3" : "Get a reusable bag when you write a review on Naver (~5/18) "
+
+          },
+          "img": "/images/whatson/detail/07/img01.png",
+          "poster" :{
+            "src": "/images/whatson/detail/07/poster.png",
+            "w" : "740",
+            "h" : "1041"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/07/pc.png",
+              "moImg": "/images/whatson/detail/07/mo.png",
+              "title": "Africa Eyewear",
+              "desc": "“Art in eyewear” ",
+              "url": "/lifestyle/15",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "8": {
+          "title": "Every Day is Kids' Day at My Little Tiger ",
+          "date": "2025. 04. 14. - 2025. 05. 11.",
+          "editor": {
+            "title"  : "A brand specializing in education and living for children",
+            "p1": "\nMy Little Tiger is a brand specializing in education and living for children based on Samsung Publishing Company's 70 years of know-how and operates more than 50 offline stores nationwide, including shopping malls, department stores, and premium outlets. \nAlong with its own brand products, My Little Tiger offers a fun space for children to experience and purchase carefully selected products from famous domestic and international toy brands such as Bosch, Tini Ping, National Geographic, Pinkfong, and Baby Shark. In particular, the store offers a wide range of Pinkfong products, which are so popular with children that they are known as “Ping President” and are often referred to as “the place to go with kids” or “ant hell” among young parents. ",
+            "s1" : "\nMy Little Tiger One Grove Exclusive Promotion (4/14-5/11) ",
+            "sp1" : "Up to 53% off of our favorite products \nSee you at My Little Tiger One Grove, a place to play, learn, and grow "
+          },
+          "img": "/images/whatson/detail/08/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/08/pc.png",
+              "moImg": "/images/whatson/detail/08/mo.png",
+              "title": "My Little Tiger ",
+              "desc": "“A brand specializing in education and living for children” ",
+              "url": "/lifestyle/19",
+              "btn" : "View Brand Details"
+            }
+          }
         }
+
       },
       "inside" : {
         "1":{
@@ -420,8 +521,27 @@
         "14":{
           "title": "Highline Dermatology",
           "description": "High standard in beauty. High standard in beauty, HIGH LINE"
-        }  
-       
+        },
+        "15":{
+          "title": "Africa Eyewear",
+          "description": "Art in eyewear"
+        },
+        "16":{
+          "title": "lounge'x",
+          "description": "The formula for the most delicious coffee"
+        },
+        "17":{
+          "title": "Waffle Shop",
+          "description": "Makes waffles the authentic Belgian way"
+        },
+        "18":{
+          "title": "ID Hair",
+          "description": "Making you happy with a good haircut and a clean salon since 1988"
+        },
+        "19":{
+          "title": "My Little Tiger",
+          "description": "A brand specializing in education and living for children"
+        }
       }
 
     },
@@ -542,8 +662,37 @@
           "subTitle":"High standard in beauty. High standard in beauty, HIGH LINE",
           "editor":"The High Line symbolizes an innovative and fascinating urban revitalization in New York City,\nUSA, where an elevated freight rail line was planted with flowers and trees and repurposed as a park. \n At Highline Dermatology, we want to be a place where you can feel revitalized\n and rejuvenated by the care of a trusted dermatologist.\n Beyond simply treating skin conditions, our core value is to naturally maximize each patient's unique beauty. \n All procedures adhere to strict safety standards, and only proven equipment and genuine ingredients are used.\nHealthy skin is the most honest expression of your inner confidence and beauty. \n We will be a dermatology clinic that will be with you for a long time through honest and delicate care,\nconstantly researching so that you can trust and feel safe. ",
           "address":"OneGrove 2F"
+        },
+        "15":{
+          "title": "Africa Eyewear",
+          "subTitle":"Art in eyewear",
+          "editor":"Africa, the last unexplored corner of the world, where humanity originated.\nAfrica Eyewear, the No. 1 eyewear company, is a pioneer in the market.",
+          "address":"OneGrove 2F"
+        },
+        "16":{
+          "title": "lounge'x",
+          "subTitle":"The formula for the most delicious coffee",
+          "editor":"Lab to cup, cup to lab\nWe're always researching and spreading better coffee.\n For a truly delicious cup, we are creating a new coffee formula by combining a barista champion, a head roaster with 16 years of experience, Dr. from the Kaist, a coffee robot developer, and consumer evaluations.\nlounge'x 24H is the only open, unmanned cafe in Korea that can operate 24 hours without human assistance. \nBarista robots analyze real-time situations with A.I. vision recognition technology to provide stable service.",
+          "address":"OneGrove 2F"
+        },
+        "17":{
+          "title": "Waffle Shop",
+          "subTitle":"Makes waffles the authentic Belgian way",
+          "editor":"Our authentic Liege waffles are rich in flavor and chewy in texture.\n We use the finest pearl sugar, a key secret ingredient in the waffle's hometown of Liege,\n Belgium, and coat the surface with caramel to retain its sweet flavor.",
+          "address":"OneGrove 2F"
+        },
+        "18":{
+          "title": "ID Hair",
+          "subTitle":"Making you happy with a good haircut and a clean salon since 1988",
+          "editor":"Since taking its first steps in 1988, id Hair has set a new standard for sensuality that\n spans generations, and continues its unwavering commitment to beauty today.\nid HAIR One Grove is our 103rd branch.\n We will welcome our customers with the belief of “realizing customer happiness”\n and our unique technical know-how that we have been keeping for the past 38 years.",
+          "address":"OneGrove 2F"
+        },
+        "19":{
+          "title": "My Little Tiger",
+          "subTitle":"A brand specializing in education and living for children",
+          "editor":"My Little Tiger is a brand specializing in education and living for children based on Samsung Publishing\n Company's 70 years of know-how and operates more than 50 offline stores nationwide,\n including shopping malls, department stores, and premium outlets.\nAlong with its own brand products, My Little Tiger offers a fun space for children to experience and purchase\n carefully selected products from famous domestic and international toy brands such as Bosch, Tini Ping, National Geographic, Pinkfong, and Baby Shark.\n In particular, the store offers a wide range of Pinkfong products, which are so popular with children\n that they are known as “Ping President” and are often referred to as\n “the place to go with kids” or “ant hell” among young parents.",
+          "address":"OneGrove 2F"
         }
-        
       }
     }
   },

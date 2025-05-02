@@ -506,9 +506,7 @@ export default function Detail() {
         call: "02-6106-0070",
         address: dict("lifeStyle.lifeStyleDetail.list.11.address"),
         web: "https://younghwaroun.com",
-        sns: [
-          { name: "blog", link: "https://blog.naver.com/younghwaroun" },
-        ],
+        sns: [{ name: "blog", link: "https://blog.naver.com/younghwaroun" }],
       },
     },
     12: {
@@ -626,7 +624,6 @@ export default function Detail() {
         web: "https://www.highlineskin.com",
         sns: [],
       },
-
     },
     15: {
       title: dict("lifeStyle.lifeStyleDetail.list.15.title"),
@@ -669,7 +666,6 @@ export default function Detail() {
           },
         ],
       },
-
     },
     16: {
       title: dict("lifeStyle.lifeStyleDetail.list.16.title"),
@@ -712,7 +708,6 @@ export default function Detail() {
           },
         ],
       },
-
     },
     17: {
       title: dict("lifeStyle.lifeStyleDetail.list.17.title"),
@@ -755,7 +750,6 @@ export default function Detail() {
           },
         ],
       },
-
     },
     18: {
       title: dict("lifeStyle.lifeStyleDetail.list.18.title"),
@@ -798,7 +792,6 @@ export default function Detail() {
           },
         ],
       },
-
     },
     19: {
       title: dict("lifeStyle.lifeStyleDetail.list.19.title"),
@@ -841,7 +834,6 @@ export default function Detail() {
           },
         ],
       },
-
     },
 
     banner: {
@@ -911,14 +903,17 @@ export default function Detail() {
           ></div>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
+        <div className="w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}
-            width={1920}
-            height={420}
-            className="absolute hidden object-cover w-full -translate-x-1/2 -translate-y-1/2 xl:block top-1/2 left-1/2"
+            width={3840}
+            height={840}
+            // width={1920}
+            // height={420}
+            className=" hidden object-cover w-full xl:block"
           />
+
           <Image
             src={currentData?.kvImg.mo.src}
             alt={currentData?.kvImg.mo.alt}

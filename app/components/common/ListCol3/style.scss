@@ -1,0 +1,33 @@
+.closed {
+  position: relative;
+  &:before {
+    content: "Closed";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    font-family: ChapRegular, sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: -0.02;
+    opacity: 0.7;
+  }
+  &:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: #000000;
+    opacity: 0.5;
+    z-index: 1;
+  }
+  @media (max-width: 1024px) {
+    &:before {
+      font-size: 24px;
+    }
+  }
+}

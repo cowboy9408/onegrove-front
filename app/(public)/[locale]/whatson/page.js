@@ -62,6 +62,14 @@ export default function WhatsonPage({ params }) {
         img: "/images/whatson/swiper-img-02.png",
         url: "/whatson/details/2",
       },
+      {
+        id: "magoc",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.4.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.4.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.4.description")}</>,
+        img: "/images/whatson/swiper-img-02.png",
+        url: "/whatson/details/4",
+      },
     ],
 
     whatsonlist: {

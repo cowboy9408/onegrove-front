@@ -468,6 +468,7 @@ export default function Detail() {
         web: "http://weshedental.com/",
         sns: [
           { name: "instagram", link: "https://www.instagram.com/weshedental" },
+          { name: "blog", link: "https://blog.naver.com/weshedental" },
         ],
       },
     },
@@ -505,7 +506,9 @@ export default function Detail() {
         call: "02-6106-0070",
         address: dict("lifeStyle.lifeStyleDetail.list.11.address"),
         web: "https://younghwaroun.com",
-        sns: [],
+        sns: [
+          { name: "blog", link: "https://blog.naver.com/younghwaroun" },
+        ],
       },
     },
     12: {
@@ -703,8 +706,8 @@ export default function Detail() {
           <Image
             src={currentData?.kvImg.mo.src}
             alt={currentData?.kvImg.mo.alt}
-            width={1080}
-            height={480}
+            width={720}
+            height={320}
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>

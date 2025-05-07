@@ -109,11 +109,11 @@ export default function Footer() {
         <button
           onClick={() => onScrollTop()}
         >
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
-            className="w-[28px] xl:w-[40px] h-auto"
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"
+            className="w-[36px] xl:w-[50px] h-auto"
           >
-            <rect width="40" height="40" rx="3.2" fill="#3C3A34"/>
-            <path d="M12 24L20 16L28 24" stroke="#E6E2E1" stroke-width="2.4"/>
+            <rect width="50" height="50" rx="4" fill="#3C3A34" />
+            <path d="M15 30L25 20L35 30" stroke="#E6E2E1" strokeWidth="3"/>
           </svg>
         </button>
       </div>

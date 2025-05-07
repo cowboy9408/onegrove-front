@@ -661,7 +661,7 @@ export default function TestDetail() {
         )}
         {id === "2" && ( // magoc인 경우 이쪽에 위치함
           <>
-            <div className="w-full mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
+            <div className="w-full mt-[60px] xl:max-w-full xl:mt-[80px] xl:mx-auto xl:px-20">
               {/* 슬라이드 영역 */}
               <Swiper
                 loop={true} // 슬라이드 루프
@@ -780,7 +780,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="w-full mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
+            <div className="w-full mt-[60px] xl:max-w-full xl:mt-[80px] xl:mx-auto xl:px-20">
               {/* 슬라이드 영역 */}
               <Swiper
                 loop={true} // 슬라이드 루프

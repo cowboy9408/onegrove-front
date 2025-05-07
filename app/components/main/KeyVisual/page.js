@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
+const base64 = 'data:image/jpeg;base64,';
+const blurImg = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mO88B8AAqUB0Y/H4mkAAAAASUVORK5CYII=';
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
@@ -85,6 +87,8 @@ export default function KeyVisual({ data }) {
               alt={item?.alt}
               width={1920}
               height={958}
+              placeholder="blur"
+              blurDataURL={base64 + blurImg}
               className={`absolute top-0 left-0 hidden xl:block w-full h-full object-cover`}
             />
             <Image
@@ -92,6 +96,8 @@ export default function KeyVisual({ data }) {
               alt={item?.moSrc}
               width={360}
               height={800}
+              placeholder="blur"
+              blurDataURL={base64 + blurImg}
               className={`absolute top-0 left-0 block xl:hidden w-full h-full object-cover`}
             />
           </div>

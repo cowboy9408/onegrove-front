@@ -48,10 +48,10 @@ export default function WhatsonPage({ params }) {
     swiperData: [
       {
         id: "city",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.1.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.1.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.1.description")}</>,
-        img: "/images/whatson/swiper-img-01.png",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.3.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.3.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.3.description")}</>,
+        img: "/images/whatson/swiper-img-city.png",
         url: "/whatson/details/3",
       },
       {
@@ -59,16 +59,24 @@ export default function WhatsonPage({ params }) {
         subTitle: <>{dict("whatsOnSubMain.swiperData.2.subTitle")}</>,
         title: <>{dict("whatsOnSubMain.swiperData.2.title")}</>,
         description: <>{dict("whatsOnSubMain.swiperData.2.description")}</>,
-        img: "/images/whatson/swiper-img-02.png",
+        img: "/images/whatson/swiper-img-magoc.png",
         url: "/whatson/details/2",
       },
       {
-        id: "magoc",
+        id: "vips",
         subTitle: <>{dict("whatsOnSubMain.swiperData.4.subTitle")}</>,
         title: <>{dict("whatsOnSubMain.swiperData.4.title")}</>,
         description: <>{dict("whatsOnSubMain.swiperData.4.description")}</>,
-        img: "/images/whatson/swiper-img-02.png",
+        img: "/images/whatson/swiper-img-vips.png",
         url: "/whatson/details/4",
+      },
+      {
+        id: "kyobo",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.1.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.1.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.1.description")}</>,
+        img: "/images/whatson/swiper-img-kyobo.png",
+        url: "/whatson/details/1",
       },
     ],
 

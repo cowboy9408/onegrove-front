@@ -109,11 +109,11 @@ export default function Footer() {
         <button
           onClick={() => onScrollTop()}
         >
-          <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"
-            className="w-[36px] xl:w-[50px] h-auto"
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+            className="w-[28px] xl:w-[40px] h-auto"
           >
-            <rect width="50" height="50" rx="4" fill="#3C3A34" />
-            <path d="M15 30L25 20L35 30" stroke="#E6E2E1" strokeWidth="3"/>
+            <rect width="40" height="40" rx="3.2" fill="#3C3A34"/>
+            <path d="M12 24L20 16L28 24" stroke="#E6E2E1" strokeWidth="2.4"/>
           </svg>
         </button>
       </div>
@@ -186,7 +186,7 @@ export default function Footer() {
         </div>
 
         <ul className="flex justify-between gap-[20px] xl:gap-[30px] items-start xl:items-center border-t border-t-[#D2CDC7] pt-[20px] xl:pt-[25px] flex-col xl:flex-row">
-          <li>
+          <li className="flex flex-col gap-[12px] xl:gap-[28px]">
             <ul className="flex gap-[20px] xl:gap-[32px]">
               <li>
                 <span
@@ -221,8 +221,33 @@ export default function Footer() {
                 </span>
               </li>
             </ul>
+
+            <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
+              <li>
+                <span
+                  className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
+                >
+                  {dict("footer.utilmenu.terms")}
+                </span>
+              </li>
+              <li className="relative pl-[18px] xl:pl-0">
+                <span
+                  className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
+                >
+                  {dict("footer.utilmenu.privacy")}
+                </span>
+              </li>
+              {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935]">
+                <Link
+                  className="text-[#666] font-medium text-[16px]"
+                  href="/"
+                >
+                  {dict("footer.utilmenu.videoterms")}
+                </Link>
+              </li> */}
+            </ul>
           </li>
-          <li>
+          <li className="flex flex-col gap-[20px] xl:gap-[20px] xl:items-end">
             <ul className="flex gap-[20px]">
               <li>
                 <Link href="https://www.instagram.com/onegrove_official/" target="_blank">
@@ -249,36 +274,15 @@ export default function Footer() {
               </li>
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_snsx.svg" width={40} height={40} alt={'x'} /></Link></li> */}
             </ul>
+
+            <p className="text-[#3D3935] text-[10px] xl:text-[12px] opacity-50">
+              {dict("footer.utilmenu.copyright")}
+            </p>
           </li>
         </ul>
         <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row mt-[-8px] xl:mt-0">
-          <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
-            <li>
-              <span
-                className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
-              >
-                {dict("footer.utilmenu.terms")}
-              </span>
-            </li>
-            <li className="relative pl-[18px] xl:pl-0">
-              <span
-                className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
-              >
-                {dict("footer.utilmenu.privacy")}
-              </span>
-            </li>
-            {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935]">
-              <Link
-                className="text-[#666] font-medium text-[16px]"
-                href="/"
-              >
-                {dict("footer.utilmenu.videoterms")}
-              </Link>
-            </li> */}
-          </ul>
-          <p className="text-[#3D3935] text-[10px] xl:text-[12px] opacity-50">
-            {dict("footer.utilmenu.copyright")}
-          </p>
+          
+          
         </div>
       </div>
     </footer>

@@ -76,7 +76,7 @@ export default function TestDetail() {
       date: "2025. 04. 21",
       image1: {
         img: {
-          src: "/images/whatson/detail/kyobo/img_kyobo1.png",
+          src: "/images/whatson/detail/kyobo/kyobo1.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img1Caption`)}</>,
           width: "1200",
           height: "753",
@@ -84,7 +84,7 @@ export default function TestDetail() {
       },
       image2: {
         img: {
-          src: "/images/whatson/detail/kyobo/img_kyobo2.png",
+          src: "/images/whatson/detail/kyobo/kyobo2.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img2Caption`)}</>,
           width: "1080",
           height: "540",
@@ -92,13 +92,13 @@ export default function TestDetail() {
       },
       image3: [
         {
-          src: "/images/whatson/detail/kyobo/img_kyobo21.png",
+          src: "/images/whatson/detail/kyobo/kyobo3.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img3Caption`)}</>,
           width: "1080",
           height: "540",
         },
         {
-          src: "/images/whatson/detail/kyobo/img_kyobo22.png",
+          src: "/images/whatson/detail/kyobo/kyobo4.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img4Caption`)}</>,
           width: "1080",
           height: "540",
@@ -106,7 +106,7 @@ export default function TestDetail() {
       ],
       image4: {
         img: {
-          src: "/images/whatson/detail/kyobo/img_bottom.png",
+          src: "/images/whatson/detail/kyobo/kyobo5.png",
           width: "1080",
           height: "540",
         },

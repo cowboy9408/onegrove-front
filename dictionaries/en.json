@@ -60,18 +60,28 @@
     "MoSubtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
     "swiperData": {
       "1": {
+        "name": "교보",
+        "subTitle": "Inside One Grove",
+        "title": "After six years, Kyobo Book Center opens new bookstore",
+        "description":
+        "In the early 1980s, when colour television first appeared and the world's first space shuttle, the Columbia, was launched, Kobo Books opened its first bookstore in Gwanghwamun, the largest single-storey bookstore in Korea, based on founder Shin Yong Ho's philosophy that."
+      },
+      "2": {
+        "name": "마곡",
+        "subTitle": "Inside One Grove",
+        "title": "Magok, Seoul's youngest and most vibrant neighborhood",
+        "description":
+        "In Triumph of the City, Harvard economics professor Edward Glaeser argued that `the greatest invention in human history is the city`. While the invention of the wheel, gunpowder and metal writing certainly contributed greatly to human civilisation, it was the comprehensive platform of the city that underpinned them all. "
+      },
+      "3": {
+        "name": "시티",
         "subTitle": "Inside One Grove",
         "title": "The only forest in the city.",
         "description":
           "Located in Magok, southwest of Seoul, One Grove is the largest office, retail, and green space complex in Korea. With a gross floor area of approximately 95,000 square meters of office space and 45,000 square meters of retail space, it is the third largest in Seoul and a landmark in Magok."
       },
-      "2": {
-        "subTitle": "Inside One Grove",
-        "title": "Magok, Seoul's youngest and most vibrant neighborhood",
-        "description":
-          "In Triumph of the City, Harvard economics professor Edward Glaeser argued that `the greatest invention in human history is the city`. While the invention of the wheel, gunpowder and metal writing certainly contributed greatly to human civilisation, it was the comprehensive platform of the city that underpinned them all. "
-      },
-      "4": {
+     "4": {
+       "name": "빕스",
         "subTitle": "Inside One Grove",
         "title": "The first VIPS opens a new chapter at One Grove",
         "description":

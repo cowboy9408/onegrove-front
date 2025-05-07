@@ -549,7 +549,7 @@ export default function TestDetail() {
   return (
     <div className="  overflow-hidden mt-[50px] xl:mt-[220px] ">
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
-        <div className="h-full relative xl:w-full xl:max-w-[940px] xl:mx-auto">
+        <div className="h-full relative xl:w-full xl:max-w-[900px] xl:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGrey text-body5 font-medium xl:text-body3">
               {currentData?.tag}
@@ -664,7 +664,7 @@ export default function TestDetail() {
             <div className="w-full mt-[60px] xl:max-w-full xl:mt-[80px] xl:mx-auto xl:px-20">
               {/* 슬라이드 영역 */}
               <Swiper
-                loop={true} // 슬라이드 루프
+                loop={false} // 슬라이드 루프
                 spaceBetween={8} // 슬라이스 사이 간격
                 slidesPerView={"auto"}
                 navigation={true} // prev, next button
@@ -690,12 +690,12 @@ export default function TestDetail() {
                         alt={sl?.alt || "img"}
                       />
                     </div>
+                    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                      {currentData?.slide?.caption}
+                    </p>
                   </SwiperSlide>
                 ))}
               </Swiper>
-              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                {currentData?.slide?.caption}
-              </p>
             </div>
             <div className="w-full mx-auto mt-[60px] box-border xl:max-w-[1280px] xl:px-10 xl:mt-[80px]">
               <div className="w-fit mx-auto xl:max-w-[900px]">
@@ -783,7 +783,7 @@ export default function TestDetail() {
             <div className="w-full mt-[60px] xl:max-w-full xl:mt-[80px] xl:mx-auto xl:px-20">
               {/* 슬라이드 영역 */}
               <Swiper
-                loop={true} // 슬라이드 루프
+                loop={false} // 슬라이드 루프
                 spaceBetween={8} // 슬라이스 사이 간격
                 slidesPerView={"auto"}
                 navigation={true} // prev, next button
@@ -809,12 +809,12 @@ export default function TestDetail() {
                         alt={sl?.alt || "img"}
                       />
                     </div>
+                    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                      {currentData?.slide?.caption}
+                    </p>
                   </SwiperSlide>
                 ))}
               </Swiper>
-              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                {currentData?.slide?.caption}
-              </p>
             </div>
             <div className="w-full mx-auto mt-[60px] box-border xl:max-w-[1280px] xl:px-10 xl:mt-[80px]">
               <div className="w-fit mx-auto xl:max-w-[900px]">

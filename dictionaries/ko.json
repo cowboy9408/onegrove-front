@@ -805,6 +805,7 @@
     "tabData": {
       "1": {
         "title": "지하철",
+        "map": "/images/about/img_map_subway.png",
         "contents": {
           "1":{
             "badge": "5호선",
@@ -830,6 +831,7 @@
       },
       "2": {
         "title": "버스",
+        "map": "/images/about/img_map_bus.png",
         "contents": {
           "1": {
             "badge": "/images/about/icon_bus.svg",
@@ -841,6 +843,7 @@
       },
       "3": {
         "title": "자전거",
+        "map": "/images/about/img_map_bicycle1.png",
         "contents": {
           "1": {
             "badge": "/images/about/icon_bicycle.svg",

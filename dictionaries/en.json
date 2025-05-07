@@ -799,6 +799,7 @@
     "tabData": {
       "1": {
         "title": "By Subway",
+        "map": "/images/about/img_map_subway_en.png",
         "contents": {
           "1":{
             "badge": "Line 5",
@@ -823,6 +824,7 @@
       },
       "2": {
         "title": "By Bus",
+        "map": "/images/about/img_map_bus_en.png",
         "contents": {
           "1": {
             "badge": "/images/about/icon_bus.svg",
@@ -833,7 +835,8 @@
         }
       },
       "3": {
-        "title": "By Bicycle ",
+        "title": "By Bicycle",
+        "map": "/images/about/img_map_bicycle1.png",
         "contents": {
           "1": {
             "badge": "/images/about/icon_bicycle.svg",

@@ -57,6 +57,7 @@ export default function InOnegrove({ data }) {
             slidesPerView={"auto"}
             centeredSlides={true}
             navigation={true} // prev, next button
+            // loopFillGroupWithBlank={true}
             // navigation={{
             //   prevEl: "button1",
             //   nextEl: "button2",
@@ -68,20 +69,20 @@ export default function InOnegrove({ data }) {
             }}
             breakpoints={{
               1024: {
-                slidesPerView: 3, //브라우저가 1024보다 클 때
+                slidesPerView: 'auto', //브라우저가 1024보다 클 때
                 spaceBetween: 16,
-                centeredSlides: false
+                centeredSlides: true
               },
             }}
           >
             {data?.works?.slideData.map((slide) => (
-              <SwiperSlide key={slide.id}>
+              <SwiperSlide key={slide.id} className="min-w-[210px] max-w-[600px] xl:w-[600px]">
                 <div className="overflow-hidden xl:max-w-[100%]">
                   <Image
                     src={slide?.img}
-                    width={720}
-                    height={480}
-                    className="w-[210px] max-w-[720px] xl:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                    width={600}
+                    height={400}
+                    className="min-w-[210px] max-w-[600px] xl:w-[600px] h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                     alt={""}
                   />
                 </div>

@@ -31,7 +31,7 @@ export default async function aboutPage({ params }) {
       id: 0,
       value: "subway",
       title: dict("about.tabData.1.title"),
-      map: "/images/about/img_map_subway.png",
+      map: dict("about.tabData.1.map"),
       contents: [
         {
           badge: dict("about.tabData.1.contents.1.badge"),
@@ -57,7 +57,7 @@ export default async function aboutPage({ params }) {
       id: 1,
       value: "bus",
       title: dict("about.tabData.2.title"),
-      map: "/images/about/img_map_bus.png",
+      map: dict("about.tabData.2.map"),
       contents: [
         {
           badge: dict("about.tabData.2.contents.1.badge"),
@@ -71,7 +71,7 @@ export default async function aboutPage({ params }) {
       id: 2,
       value: "bicycle",
       title: dict("about.tabData.3.title"),
-      map: "/images/about/img_map_bicycle1.png",
+      map: dict("about.tabData.3.map"),
       contents: [
         {
           badge: dict("about.tabData.3.contents.1.badge"),

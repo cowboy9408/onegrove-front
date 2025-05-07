@@ -675,7 +675,7 @@ export default function Detail() {
       title: dict("lifeStyle.lifeStyleDetail.list.16.title"),
       kvImg: {
         pc: { src: "/images/lifestyle/detail/16/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/16/img-mo.png", alt: "mo" },
+        mo: { src: "/images/lifestyle/detail/16/img_mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.16.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.16.editor")}</>,

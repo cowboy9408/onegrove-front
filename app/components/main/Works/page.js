@@ -81,7 +81,7 @@ export default function InOnegrove({ data }) {
                     src={slide?.img}
                     width={720}
                     height={480}
-                    className="w-[210px] xl:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                    className="w-[210px] max-w-[720px] xl:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                     alt={""}
                   />
                 </div>

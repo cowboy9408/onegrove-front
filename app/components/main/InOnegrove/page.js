@@ -53,14 +53,14 @@ export default function InOnegrove({ data }) {
           >
             
             {data?.inOnegrove?.slideData.map((slide) => (
-              <SwiperSlide key={slide.id}>
+              <SwiperSlide key={slide.id} className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]">
                 <Link href={slide.link}>
                   <div className="overflow-hidden">
                     <Image
                       src={slide?.img}
-                      width={701}
-                      height={253}
-                      className="min-w-[210px] max-w-[701px] xl:w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                      width={384}
+                      height={440}
+                      className="min-w-[210px] max-w-full xl:w-[384px] h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                       alt={""}
                     />
                   </div>

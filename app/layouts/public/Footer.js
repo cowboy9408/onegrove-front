@@ -101,7 +101,7 @@ export default function Footer() {
   };
   return (
     <footer className="relative xl:mt-0 px-[20px] xl:px-[40px] py-[40px] xl:pt-[60px] xl:pb-[60px] bg-[#E6E2E1]" id={"footer"}>
-      <div className={`${ lastScrollTop < 5 && 'hidden'} fixed right-[20px] xl:right-[40px] z-40`}
+      <div className={`${ lastScrollTop < 5 && 'hidden'} fixed right-[20px] xl:right-[40px] leading-0 z-40`}
         style={{
           bottom: `${isVisual}px`,
         }}  

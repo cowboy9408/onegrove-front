@@ -50,6 +50,8 @@ export default function Header() {
     const handleResize = () => {
       if (window.innerWidth >= 1280) {
         setIsMobile(false);
+      } else {
+        setIsMobile(true);
       }
     };
 
@@ -99,16 +101,17 @@ export default function Header() {
   return (
     <header
       className={`
-        header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-themeBlack xl:before:bg-white before::z-[-1]
+        header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-themeBlack xl:before:bg-white before:z-[-1]
         transition-top ease-in-out before:transition-opacity before:duration-300 before:ease-in-out before:delay-0 z-50
         ${isScrollUp ? "xl:top-[-101px]" : "xl:top-0"}
         ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) ? "before:bg-white xl:before:bg-white" : "before:bg-themeBlack xl:before:bg-white"}
         ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail) ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
+        ${(isActive && isMobile) ? "before:opacity-100 before:bg-themeBlack xl:before:bg-white" : ""}
       `}
     >
-      <nav className="relative flex justify-between mx-[20px] h-[84px] xl:mx-[40px] xl:h-[100px] pt-[22px] xl:pt-[23px] z-1">
+      <nav className="relative flex justify-between mx-[20px] h-[84px] xl:mx-[40px] xl:h-[100px] pt-[22px] xl:pt-[23px] z-1 delay-0 duration-0">
         <div className="flex items-center gap-[50px]">
-          <div className="flex h-[50px] xl:h-[77px] items-center shrink-0">
+          <div className="flex h-[50px] xl:h-[77px] items-center shrink-0 duration-0 delay-0">
             <Link href="/" onClick={() => setIsActive(false)}>
               <Image
                 src={
@@ -119,12 +122,12 @@ export default function Header() {
                 width={88}
                 height={44}
                 alt={"logo"}
-                className={`w-[85px] xl:w-[88px] h-auto xl:h-auto`}
+                className={`w-[85px] xl:w-[88px] h-auto xl:h-auto duration-0 delay-0`}
               />
             </Link>
           </div>
           <ul
-            className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[28px] xl:items-center`}
+            className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 xl:relative xl:left-auto xl:top-auto xl:bg-transparent xl:duration-0 delay-0 flex flex-col xl:flex-row leading-[120px] xl:gap-[28px] xl:items-center`}
           >
             <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
@@ -192,7 +195,7 @@ export default function Header() {
           </ul>
         </div>
 
-        <ul className="flex leading-[50px] xl:leading-[60px] gap-[18px] xl:gap-[40px] items-center xl:my-[30px]">
+        <ul className="flex leading-[50px] xl:leading-[60px] gap-[18px] xl:gap-[40px] items-center xl:my-[30px] duration-0 delay-0">
           <li className={`font-medium text-[16px] xl:text-[18px] ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ) ? 'text-themeBlack fill-themeBlack' : 'text-white fill-white'}`}>
             <LanguageSwitcher />
           </li>
@@ -240,7 +243,7 @@ export default function Header() {
                 height={24}
                 alt={"icon place"}
                 style={{ width: "auto" }}
-                className={`w-[20px] xl:w-[24px] h-auto`}
+                className={`w-[20px] xl:w-[24px] h-auto duration-0 delay-0`}
               />
             </Link>
             {/* <Link href="/">

@@ -46,8 +46,9 @@ export default function BottomList({ data, title }) {
                 alt={item?.title}
                 width={846}
                 height={560}
-                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
+                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full h-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
               />
+              {/* todo h-full 케이스 제거 리스트 페이지와 하단 리스트 이미지 사이즈가 상이하여 임시로 삽입한 클래스입니다. 추후 제거 예정입니다. 참고 부탁드립니다.*/}
             </div>
 
             <div className={`mt-[24px] xl:mt-5`}>

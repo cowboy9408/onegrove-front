@@ -76,7 +76,7 @@ export default function TestDetail() {
       date: "2025. 04. 21",
       image1: {
         img: {
-          src: "/images/whatson/detail/kyobo/img_kyobo1.png",
+          src: "/images/whatson/detail/kyobo/kyobo1.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img1Caption`)}</>,
           width: "1200",
           height: "753",
@@ -84,7 +84,7 @@ export default function TestDetail() {
       },
       image2: {
         img: {
-          src: "/images/whatson/detail/kyobo/img_kyobo2.png",
+          src: "/images/whatson/detail/kyobo/kyobo2.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img2Caption`)}</>,
           width: "1080",
           height: "540",
@@ -92,13 +92,13 @@ export default function TestDetail() {
       },
       image3: [
         {
-          src: "/images/whatson/detail/kyobo/img_kyobo21.png",
+          src: "/images/whatson/detail/kyobo/kyobo3.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img3Caption`)}</>,
           width: "1080",
           height: "540",
         },
         {
-          src: "/images/whatson/detail/kyobo/img_kyobo22.png",
+          src: "/images/whatson/detail/kyobo/kyobo4.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img4Caption`)}</>,
           width: "1080",
           height: "540",
@@ -106,7 +106,7 @@ export default function TestDetail() {
       ],
       image4: {
         img: {
-          src: "/images/whatson/detail/kyobo/img_bottom.png",
+          src: "/images/whatson/detail/kyobo/kyobo5.png",
           width: "1080",
           height: "540",
         },
@@ -549,7 +549,7 @@ export default function TestDetail() {
   return (
     <div className="  overflow-hidden mt-[50px] xl:mt-[220px] ">
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
-        <div className="h-full relative xl:w-full xl:max-w-[940px] xl:mx-auto">
+        <div className="h-full relative xl:w-full xl:max-w-[900px] xl:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGrey text-body5 font-medium xl:text-body3">
               {currentData?.tag}
@@ -661,10 +661,10 @@ export default function TestDetail() {
         )}
         {id === "2" && ( // magoc인 경우 이쪽에 위치함
           <>
-            <div className="w-full mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
+            <div className="w-full mt-[60px] xl:max-w-full xl:mt-[80px] xl:mx-auto xl:px-20">
               {/* 슬라이드 영역 */}
               <Swiper
-                loop={true} // 슬라이드 루프
+                loop={false} // 슬라이드 루프
                 spaceBetween={8} // 슬라이스 사이 간격
                 slidesPerView={"auto"}
                 navigation={true} // prev, next button
@@ -690,12 +690,12 @@ export default function TestDetail() {
                         alt={sl?.alt || "img"}
                       />
                     </div>
+                    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                      {currentData?.slide?.caption}
+                    </p>
                   </SwiperSlide>
                 ))}
               </Swiper>
-              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                {currentData?.slide?.caption}
-              </p>
             </div>
             <div className="w-full mx-auto mt-[60px] box-border xl:max-w-[1280px] xl:px-10 xl:mt-[80px]">
               <div className="w-fit mx-auto xl:max-w-[900px]">
@@ -780,10 +780,10 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="w-full mt-[60px] xl:max-w-[1280px] xl:mt-[80px] xl:mx-auto">
+            <div className="w-full mt-[60px] xl:max-w-full xl:mt-[80px] xl:mx-auto xl:px-20">
               {/* 슬라이드 영역 */}
               <Swiper
-                loop={true} // 슬라이드 루프
+                loop={false} // 슬라이드 루프
                 spaceBetween={8} // 슬라이스 사이 간격
                 slidesPerView={"auto"}
                 navigation={true} // prev, next button
@@ -809,12 +809,12 @@ export default function TestDetail() {
                         alt={sl?.alt || "img"}
                       />
                     </div>
+                    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                      {currentData?.slide?.caption}
+                    </p>
                   </SwiperSlide>
                 ))}
               </Swiper>
-              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                {currentData?.slide?.caption}
-              </p>
             </div>
             <div className="w-full mx-auto mt-[60px] box-border xl:max-w-[1280px] xl:px-10 xl:mt-[80px]">
               <div className="w-fit mx-auto xl:max-w-[900px]">

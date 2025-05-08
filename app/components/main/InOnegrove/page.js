@@ -65,7 +65,7 @@ export default function InOnegrove({ data }) {
                     />
                   </div>
                   <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-bold text-[18px] xl:text-[22px]">{slide.title}</div>
-                  <div className="mt-[4px] xl:mt-0 w-[210px] xl:w-full text-themeGray82 text-[12px] xl:text-[18px] leading-[150%] break-keep">{slide.text}</div>
+                  <div className="mt-[4px] xl:mt-0 min-w-[210px] xl:w-full text-themeGray82 text-[12px] xl:text-[18px] leading-[150%] break-keep">{slide.text}</div>
                 </Link>
               </SwiperSlide>
             ))}

@@ -31,7 +31,7 @@ export default function TestDetail() {
       {
         id: 1,
         flag: "Stories of One Grove",
-        src: "/images/whatson/detail/magoc/list-img02.png",
+        src: "/images/whatson/detail/kyobo/kyobo.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.1.title`)}</>,
         date: "2025. 04. 21",
@@ -40,7 +40,7 @@ export default function TestDetail() {
       {
         id: 2,
         flag: "Stories of One Grove",
-        src: "/images/whatson/detail/magoc/list-img01.png",
+        src: "/images/whatson/detail/magoc/magoc.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
         date: "2025. 04. 21",
@@ -512,7 +512,7 @@ export default function TestDetail() {
         {
           id: 2,
           flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img01.png",
+          src: "/images/whatson/detail/magoc/magoc.png",
           alt: "what's on inside",
           title: <>{dict(`whatsOnSubMain.details.inside.4.list.02`)}</>,
           date: "2025. 04. 21",

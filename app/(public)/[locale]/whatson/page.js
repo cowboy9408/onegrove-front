@@ -164,7 +164,6 @@ export default function WhatsonPage({ params }) {
       ...whatsonData.whatsonlist.list.filter((item) => !item.close),
       ...whatsonData.whatsonlist.list.filter((item) => item.close),
     ];
-    console.log(bList);
     setEventList(bList);
   }, [whatsonData.list]);
 

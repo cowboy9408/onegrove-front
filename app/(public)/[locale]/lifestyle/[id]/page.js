@@ -837,22 +837,22 @@ export default function Detail() {
       },
     },
     20: {
-      title: dict("lifeStyle.lifeStyleDetail.list.19.title"),
+      title: dict("lifeStyle.lifeStyleDetail.list.20.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/19/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/19/img-mo.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/20/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/20/img-mo.png", alt: "mo" },
       },
-      subTitle: dict("lifeStyle.lifeStyleDetail.list.19.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.19.editor")}</>,
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.20.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.20.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/19/img01.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/19/img02.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/19/img03.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/19/img04.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/20/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/20/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/20/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/20/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/19/img05.png",
+          src: "/images/lifestyle/detail/20/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -868,7 +868,7 @@ export default function Detail() {
 
       brandInfo: {
         call: "02-6106-0084",
-        address: dict("lifeStyle.lifeStyleDetail.list.19.address"),
+        address: dict("lifeStyle.lifeStyleDetail.list.20.address"),
         web: "https://www.mylittletiger.co.kr/",
         sns: [
           {

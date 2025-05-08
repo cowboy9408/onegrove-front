@@ -8,7 +8,7 @@ export default function ListCol4({ data, path }) {
     >
       {data?.map((item, index) => {
         // 임시 이미지
-        const imgUrl = `/images/lifestyle/list-img-0${item.id}.png`;
+        //const imgUrl = `/images/lifestyle/list-img-0${item.id}.png`;
         return (
           <Link
             key={index}
@@ -19,7 +19,7 @@ export default function ListCol4({ data, path }) {
             {/*{item.id}*/}
             <div className="aspect-[407.5/494]">
               <Image
-                src={`${item?.img ? item.img : imgUrl}`}
+                src={`${item?.img}`}
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={407.5}
                 height={494}

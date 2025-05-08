@@ -6,16 +6,13 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import {useTranslations} from 'next-intl';
-
-
-
+import { useTranslations } from "next-intl";
 
 export default function LifeStylePage() {
   const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
-const dict = useTranslations();
+  const dict = useTranslations();
 
   const lifeStyleData = {
     flag: [
@@ -29,9 +26,8 @@ const dict = useTranslations();
       src: "/images/lifestyle/kv.png",
       alt: "lifestyle",
       title: "LIFESTYLE",
-      subtitle: dict("lifeStyle.subtitle"), 
-      MoSubtitle:
-       dict("lifeStyle.MoSubtitle")
+      subtitle: dict("lifeStyle.subtitle"),
+      MoSubtitle: dict("lifeStyle.MoSubtitle"),
     },
     listTitle: "Walk, shop, eat and drink in One Grove",
     listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
@@ -152,6 +148,7 @@ const dict = useTranslations();
         img: "/images/lifestyle/list-thumb_19.png",
         description: dict("lifeStyle.lifeStyleList.list.19.description"),
       },
+
       {
         id: 20,
         title: dict("lifeStyle.lifeStyleList.list.20.title"),
@@ -160,26 +157,28 @@ const dict = useTranslations();
       },
 
     ],
-    banner: {
+    bottomList: {
       list: [
         {
+          //버거킹
           id: 1,
-          flag: "Event & Promotion",
-          src: "/images/banner/lg_burgerking.png",
+          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+          src: "/images/banner/burgerking.png",
           alt: "lifestyle",
-          title: dict("lifeStyle.banner.list.1.title"),
-          desc: dict("lifeStyle.banner.list.1.desc"),
+          title: <>{dict(`bottomList.listData.list.1.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
           url: "/whatson/1",
         },
-  
+
         {
-          id: 2,
-          flag: "Event & Promotion",
-          src: "/images/banner/lg_timhorten.png",
+          // 라운지엑스
+          id: 5,
+          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+          src: "/images/whatson/list5.png",
           alt: "lifestyle",
-          title: dict("lifeStyle.banner.list.2.title"),
-          desc: dict("lifeStyle.banner.list.2.desc"),
-          url: "/whatson/3",
+          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
+          url: "/whatson/5",
         },
       ],
     },
@@ -191,7 +190,6 @@ const dict = useTranslations();
       url: "/about",
     },
   };
-  
 
   useEffect(() => {
     if (pathname) {
@@ -252,7 +250,7 @@ const dict = useTranslations();
         </div>
         <div className="mt-[78px] xl:mt-[180px]">
           <BottomList
-            data={lifeStyleData.banner}
+            data={lifeStyleData.bottomList}
             title={lifeStyleData.listTitle}
           />
         </div>

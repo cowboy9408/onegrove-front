@@ -70,8 +70,8 @@ export default function KeyVisual({ data }) {
             />
           </div>
         </h1>
-        <h2 className="mt-[12px] xl:mt-[16px]" ref={textbox2}>
-          <div className="text-[1rem] xl:text-[1.375rem] font-medium opacity-60" ref={textbox2in}>
+        <h2 className="mt-[12px] xl:mt-[16px] mx-[20px]" ref={textbox2}>
+          <div className="text-[1rem] xl:text-[1.375rem] font-medium opacity-60 text-center" ref={textbox2in}>
             {data?.keyvisual?.subtitle}
           </div>
         </h2>

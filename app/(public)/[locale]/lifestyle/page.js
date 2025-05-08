@@ -6,13 +6,16 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { useTranslations } from "next-intl";
+import {useTranslations} from 'next-intl';
+
+
+
 
 export default function LifeStylePage() {
   const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
-  const dict = useTranslations();
+const dict = useTranslations();
 
   const lifeStyleData = {
     flag: [
@@ -26,8 +29,9 @@ export default function LifeStylePage() {
       src: "/images/lifestyle/kv.png",
       alt: "lifestyle",
       title: "LIFESTYLE",
-      subtitle: dict("lifeStyle.subtitle"),
-      MoSubtitle: dict("lifeStyle.MoSubtitle"),
+      subtitle: dict("lifeStyle.subtitle"), 
+      MoSubtitle:
+       dict("lifeStyle.MoSubtitle")
     },
     listTitle: "Walk, shop, eat and drink in One Grove",
     listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
@@ -118,12 +122,12 @@ export default function LifeStylePage() {
         img: "/images/lifestyle/list-thumb_14.png",
         description: dict("lifeStyle.lifeStyleList.list.14.description"),
       },
-      {
-        id: 15,
-        title: dict("lifeStyle.lifeStyleList.list.15.title"),
-        img: "/images/lifestyle/list-thumb_15.png",
-        description: dict("lifeStyle.lifeStyleList.list.15.description"),
-      },
+      // {
+      //   id: 15,
+      //   title: dict("lifeStyle.lifeStyleList.list.15.title"),
+      //   img: "/images/lifestyle/list-thumb_15.png",
+      //   description: dict("lifeStyle.lifeStyleList.list.15.description"),
+      // },
       {
         id: 16,
         title: dict("lifeStyle.lifeStyleList.list.16.title"),
@@ -148,29 +152,34 @@ export default function LifeStylePage() {
         img: "/images/lifestyle/list-thumb_19.png",
         description: dict("lifeStyle.lifeStyleList.list.19.description"),
       },
+      {
+        id: 20,
+        title: dict("lifeStyle.lifeStyleList.list.20.title"),
+        img: "/images/lifestyle/list-thumb_20.png",
+        description: dict("lifeStyle.lifeStyleList.list.20.description"),
+      },
+
     ],
-    bottomList: {
+    banner: {
       list: [
         {
-          //버거킹
           id: 1,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/banner/burgerking.png",
+          flag: "Event & Promotion",
+          src: "/images/banner/lg_burgerking.png",
           alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.1.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
+          title: dict("lifeStyle.banner.list.1.title"),
+          desc: dict("lifeStyle.banner.list.1.desc"),
           url: "/whatson/1",
         },
-
+  
         {
-          // 라운지엑스
-          id: 5,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list5.png",
+          id: 2,
+          flag: "Event & Promotion",
+          src: "/images/banner/lg_timhorten.png",
           alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/5",
+          title: dict("lifeStyle.banner.list.2.title"),
+          desc: dict("lifeStyle.banner.list.2.desc"),
+          url: "/whatson/3",
         },
       ],
     },
@@ -182,6 +191,7 @@ export default function LifeStylePage() {
       url: "/about",
     },
   };
+  
 
   useEffect(() => {
     if (pathname) {
@@ -242,7 +252,7 @@ export default function LifeStylePage() {
         </div>
         <div className="mt-[78px] xl:mt-[180px]">
           <BottomList
-            data={lifeStyleData.bottomList}
+            data={lifeStyleData.banner}
             title={lifeStyleData.listTitle}
           />
         </div>

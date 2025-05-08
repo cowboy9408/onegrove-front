@@ -72,8 +72,8 @@ export default function KeyVisual({ data }) {
           <h1 className="text-[32px] xl:text-[56px] textboxes" ref={textbox}>
             <span className="text-[32px] xl:text-[56px] font-chap">{data?.img?.title}</span>
           </h1>
-          <h2 className="text-[14px] xl:text-[1.375rem] xl:mt-2.5" ref={textbox2}>
-            <div className="opacity-60" ref={textbox2in}>{data?.img?.subtitle}</div>
+          <h2 className="text-[14px] xl:text-[1.375rem] xl:mt-2.5 mx-[20px]" ref={textbox2}>
+            <div className="opacity-60 text-center" ref={textbox2in}>{data?.img?.subtitle}</div>
           </h2>
           {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}
           {/*  {data?.img?.MoSubtitle}*/}

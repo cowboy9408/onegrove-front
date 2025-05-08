@@ -37,16 +37,7 @@ export default function Detail() {
       desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
       url: "/whatson/2",
     },
-    {
-      //팀홀튼
-      id: 3,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/banner/timhorton.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.3.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.3.desc`)}</>,
-      url: "/whatson/3",
-    },
+
     {
       //교보
       id: 4,
@@ -56,6 +47,16 @@ export default function Detail() {
       title: <>{dict(`bottomList.listData.list.4.title`)}</>,
       desc: <>{dict(`bottomList.listData.list.4.desc`)}</>,
       url: "/whatson/4",
+    },
+    {
+      //팀홀튼 > 라운지 엑스로 변경
+      id: 5,
+      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+      src: "/images/whatson/list5.png",
+      alt: "lifestyle",
+      title: <>{dict(`bottomList.listData.list.5.title`)}</>,
+      desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
+      url: "/whatson/5",
     },
   ];
 
@@ -99,7 +100,7 @@ export default function Detail() {
             <h1 className=" px-5 text-[32px] font-bold text-center text-black break-words break-keep xl:text-h3">
               {dict(`whatsOnSubMain.details.event.${id}.title`)}
             </h1>
-            <p className="mt-[6px] text-[12px] text-black font-normal xl:mt-2.5 xl:text-[16px]">
+            <p className="mt-[6px] text-[12px] text-black font-normal xl:mt-2.5 xl:text-[16px] opacity-80">
               {dict(`whatsOnSubMain.details.event.${id}.date`)}
             </p>
           </div>

@@ -22,6 +22,7 @@ export default function WhatsonPage({ params }) {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
+  const [eventList, setEventList] = useState([]);
   const dict = useTranslations();
 
   const whatsonData = {
@@ -47,10 +48,10 @@ export default function WhatsonPage({ params }) {
     swiperData: [
       {
         id: "city",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.1.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.1.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.1.description")}</>,
-        img: "/images/whatson/swiper-img-01.png",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.3.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.3.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.3.description")}</>,
+        img: "/images/whatson/swiper-img-city.png",
         url: "/whatson/details/3",
       },
       {
@@ -58,8 +59,24 @@ export default function WhatsonPage({ params }) {
         subTitle: <>{dict("whatsOnSubMain.swiperData.2.subTitle")}</>,
         title: <>{dict("whatsOnSubMain.swiperData.2.title")}</>,
         description: <>{dict("whatsOnSubMain.swiperData.2.description")}</>,
-        img: "/images/whatson/swiper-img-02.png",
+        img: "/images/whatson/swiper-img-magoc.png",
         url: "/whatson/details/2",
+      },
+      {
+        id: "vips",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.4.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.4.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.4.description")}</>,
+        img: "/images/whatson/swiper-img-vips.png",
+        url: "/whatson/details/4",
+      },
+      {
+        id: "kyobo",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.1.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.1.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.1.description")}</>,
+        img: "/images/whatson/swiper-img-kyobo.png",
+        url: "/whatson/details/1",
       },
     ],
 
@@ -84,6 +101,7 @@ export default function WhatsonPage({ params }) {
           title: <>{dict("whatsOnSubMain.details.event.3.title")}</>,
           date: <>{dict("whatsOnSubMain.details.event.3.date")}</>,
           img: "/images/whatson/list3.png",
+          close: true,
         },
         {
           id: 4,
@@ -141,12 +159,21 @@ export default function WhatsonPage({ params }) {
     }
   }, [pathname]);
 
+  useEffect(() => {
+    const bList = [
+      ...whatsonData.whatsonlist.list.filter((item) => !item.close),
+      ...whatsonData.whatsonlist.list.filter((item) => item.close),
+    ];
+    console.log(bList);
+    setEventList(bList);
+  }, [whatsonData.list]);
+
   return (
     <div className="mx-auto whatson-inside">
       <KeyVisual data={whatsonData} />
       <div className="bg-white">
         {/*추후 스와이퍼 영역*/}
-        <div className="w-full pt-[60px] mx-auto px-5 box-border xl:max-w-[1200px] xl:px-10 xl:pt-[160px] verflow-hidden ">
+        <div className="w-full pt-[60px] mx-auto px-5 box-border lg:max-w-[1200px] lg:px-10 lg:pt-[160px] verflow-hidden ">
           <Swiper
             slidesPerView={1}
             navigation={true} // prev, next button
@@ -155,8 +182,8 @@ export default function WhatsonPage({ params }) {
           >
             {whatsonData?.swiperData?.map((slide) => (
               <SwiperSlide key={slide.id}>
-                <div className="w-full flex justify-center flex-wrap gap-y-8 pb-[44px] xl:items-center xl:gap-x-[50px] xl:gap-y-0">
-                  <div className="flex-auto aspect-[727/502] overflow-hidden xl:flex-[0_1_65.125%]">
+                <div className="w-full flex justify-center flex-wrap gap-y-8 pb-[44px] lg:items-center lg:gap-x-[50px] lg:gap-y-0">
+                  <div className="flex-auto aspect-[727/502] overflow-hidden lg:flex-[0_1_65.125%]">
                     <Image
                       src={slide?.img}
                       alt={"swiperImg"}
@@ -165,19 +192,19 @@ export default function WhatsonPage({ params }) {
                       className="object-cover w-full h-full "
                     />
                   </div>
-                  <div className="flex-auto xl:pr-[36px] box-border xl:flex-1">
-                    <p className="text-[12px] text-themeGrey xl:text-body5 break-word font-medium">
+                  <div className="flex-auto lg:pr-[36px] box-border lg:flex-1">
+                    <p className="text-[12px] text-themeGrey lg:text-body5 break-word font-medium">
                       {slide?.subTitle}
                     </p>
-                    <h3 className="mt-[2px] text-body3 text-themeBlack break-word break-keep font-bold xl:mt-1 xl:text-[28px] whitespace-pre-line">
+                    <h3 className="mt-[2px] text-body3 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-[28px] whitespace-pre-line">
                       {slide?.title}
                     </h3>
-                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey xl:mt-6 xl:text-body3 break-keep break-words font-medium xl:line-clamp-[7]">
+                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey lg:mt-6 lg:text-body3 break-keep break-words font-medium  line-clamp-[6] lg:line-clamp-[7]">
                       {slide?.description}
                     </p>
                     <Link
                       href={slide?.url}
-                      className="block mt-6 button-basic bg-themeWhite xl:mt-8"
+                      className="block mt-6 button-basic bg-themeWhite lg:mt-8"
                     >
                       <span className="txt text-themeBlack ">Read More</span>
                     </Link>
@@ -188,16 +215,16 @@ export default function WhatsonPage({ params }) {
           </Swiper>
         </div>
 
-        <div className="w-full mt-[60px] px-5 mx-auto xl:max-w-[1760px] xl:mt-[120px] box-border overflow-hidden">
-          <h3 className="text-[20px] xl:text-title3 font-chap font-normal text-center text-themeBlack">
+        <div className="w-full mt-[60px] px-5 mx-auto lg:max-w-[1760px] lg:mt-[120px] box-border overflow-hidden">
+          <h3 className="text-[20px] lg:text-title3 font-chap font-normal text-center text-themeBlack">
             {whatsonData?.whatsonlist?.listTitle}
           </h3>
-          <p className="mt-1 text-center text-themeGray82 xl:text-[22px] font-medium">
+          <p className="mt-1 text-center text-themeGray82 lg:text-[22px] font-medium">
             {whatsonData?.whatsonlist?.listSubTitle}
           </p>
 
           <div
-            className="flex items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] overflow-x-auto xl:gap-4 xl:mt-[32px] scrollbar-none xl:px-5 "
+            className="flex items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] overflow-x-auto lg:gap-4 lg:mt-[32px] scrollbar-none lg:px-5 "
             style={{
               scrollbarWidth: "none",
               msOverflowStyle: "none",
@@ -205,7 +232,7 @@ export default function WhatsonPage({ params }) {
           >
             {whatsonData?.flag?.map((item, index) => (
               <div
-                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-[14px]`}
+                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-[14px]`}
                 key={index}
               >
                 <p
@@ -216,12 +243,12 @@ export default function WhatsonPage({ params }) {
               </div>
             ))}
           </div>
-          <div className="mt-[40px] mx-auto xl:mt-[56px] overflow-hidden xl:max-w-[1280px] xl:px-10 box-border">
-            <ListCol3 data={whatsonData?.whatsonlist?.list} path={basePath} />
+          <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden lg:max-w-[1280px] lg:px-10 box-border">
+            <ListCol3 data={eventList} path={basePath} />
           </div>
         </div>
 
-        <div className="mt-[60px] xl:mt-[120px]">
+        <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner
             data={whatsonData?.lineBanner}
             large={whatsonData?.lineBanner?.large}

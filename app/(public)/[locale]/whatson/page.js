@@ -199,7 +199,7 @@ export default function WhatsonPage({ params }) {
                     <h3 className="mt-[2px] text-body3 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-[28px] whitespace-pre-line">
                       {slide?.title}
                     </h3>
-                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey lg:mt-6 lg:text-body3 break-keep break-words font-medium lg:line-clamp-[7]">
+                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey lg:mt-6 lg:text-body3 break-keep break-words font-medium  line-clamp-[6] lg:line-clamp-[7]">
                       {slide?.description}
                     </p>
                     <Link

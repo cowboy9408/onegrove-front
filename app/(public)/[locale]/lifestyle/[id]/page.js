@@ -506,9 +506,7 @@ export default function Detail() {
         call: "02-6106-0070",
         address: dict("lifeStyle.lifeStyleDetail.list.11.address"),
         web: "https://younghwaroun.com",
-        sns: [
-          { name: "blog", link: "https://blog.naver.com/younghwaroun" },
-        ],
+        sns: [{ name: "blog", link: "https://blog.naver.com/younghwaroun" }],
       },
     },
     12: {
@@ -626,56 +624,55 @@ export default function Detail() {
         web: "https://www.highlineskin.com",
         sns: [],
       },
-
     },
-    15: {
-      title: dict("lifeStyle.lifeStyleDetail.list.15.title"),
-      kvImg: {
-        pc: { src: "/images/lifestyle/detail/15/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/15/img-mo.png", alt: "mo" },
-      },
-      subTitle: dict("lifeStyle.lifeStyleDetail.list.15.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.15.editor")}</>,
-      gridList: {
-        smImg: [
-          { src: "/images/lifestyle/detail/15/img01.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/15/img02.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/15/img03.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/15/img04.png", alt: "imgSm" },
-        ],
-        lgImg: {
-          src: "/images/lifestyle/detail/15/img05.png",
-          alt: "imgLg",
-        },
-        timeTable: [
-          { day: "mon", start: "10:30", end: "22:00" },
-          { day: "tue", start: "10:30", end: "22:00" },
-          { day: "wed", start: "10:30", end: "22:00" },
-          { day: "thu", start: "10:30", end: "22:00" },
-          { day: "fri", start: "10:30", end: "22:00" },
-          { day: "sat", start: "10:30", end: "22:00" },
-          { day: "sun", start: "10:30", end: "22:00" },
-        ],
-      },
-
-      brandInfo: {
-        call: "",
-        address: dict("lifeStyle.lifeStyleDetail.list.15.address"),
-        web: "http://www.africaeye.co.kr/",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/africa_eyewear_official/",
-          },
-        ],
-      },
-
-    },
+    // 15: {
+    //   title: dict("lifeStyle.lifeStyleDetail.list.15.title"),
+    //   kvImg: {
+    //     pc: { src: "/images/lifestyle/detail/15/img-pc.png", alt: "pc" },
+    //     mo: { src: "/images/lifestyle/detail/15/img-mo.png", alt: "mo" },
+    //   },
+    //   subTitle: dict("lifeStyle.lifeStyleDetail.list.15.subTitle"),
+    //   editor: <>{dict("lifeStyle.lifeStyleDetail.list.15.editor")}</>,
+    //   gridList: {
+    //     smImg: [
+    //       { src: "/images/lifestyle/detail/15/img01.png", alt: "imgSm" },
+    //       { src: "/images/lifestyle/detail/15/img02.png", alt: "imgSm" },
+    //       { src: "/images/lifestyle/detail/15/img03.png", alt: "imgSm" },
+    //       { src: "/images/lifestyle/detail/15/img04.png", alt: "imgSm" },
+    //     ],
+    //     lgImg: {
+    //       src: "/images/lifestyle/detail/15/img05.png",
+    //       alt: "imgLg",
+    //     },
+    //     timeTable: [
+    //       { day: "mon", start: "10:30", end: "22:00" },
+    //       { day: "tue", start: "10:30", end: "22:00" },
+    //       { day: "wed", start: "10:30", end: "22:00" },
+    //       { day: "thu", start: "10:30", end: "22:00" },
+    //       { day: "fri", start: "10:30", end: "22:00" },
+    //       { day: "sat", start: "10:30", end: "22:00" },
+    //       { day: "sun", start: "10:30", end: "22:00" },
+    //     ],
+    //   },
+    //
+    //   brandInfo: {
+    //     call: "",
+    //     address: dict("lifeStyle.lifeStyleDetail.list.15.address"),
+    //     web: "http://www.africaeye.co.kr/",
+    //     sns: [
+    //       {
+    //         name: "instagram",
+    //         link: "https://www.instagram.com/africa_eyewear_official/",
+    //       },
+    //     ],
+    //   },
+    //
+    // },
     16: {
       title: dict("lifeStyle.lifeStyleDetail.list.16.title"),
       kvImg: {
         pc: { src: "/images/lifestyle/detail/16/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/16/img_mo.png", alt: "mo" },
+        mo: { src: "/images/lifestyle/detail/16/img-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.16.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.16.editor")}</>,
@@ -702,23 +699,22 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "070-8843-2000",
-        address: dict("lifeStyle.lifeStyleDetail.list.16.address"),
-        web: "https://www.loungex.co.kr/",
+        call: "",
+        address: dict("lifeStyle.lifeStyleDetail.list.17.address"),
+        web: "http://www.africaeye.co.kr/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/loungexcafe/",
+            link: "https://www.instagram.com/africa_eyewear_official/",
           },
         ],
       },
-
     },
     17: {
       title: dict("lifeStyle.lifeStyleDetail.list.17.title"),
       kvImg: {
         pc: { src: "/images/lifestyle/detail/17/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/17/img-mo.png", alt: "mo" },
+        mo: { src: "/images/lifestyle/detail/17/img_mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.17.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.17.editor")}</>,
@@ -745,17 +741,16 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0051",
+        call: "070-8843-2000",
         address: dict("lifeStyle.lifeStyleDetail.list.17.address"),
-        web: "",
+        web: "https://www.loungex.co.kr/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/waffleshop_official/",
+            link: "https://www.instagram.com/loungexcafe/",
           },
         ],
       },
-
     },
     18: {
       title: dict("lifeStyle.lifeStyleDetail.list.18.title"),
@@ -788,8 +783,50 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6734-3303",
+        call: "02-6106-0051",
         address: dict("lifeStyle.lifeStyleDetail.list.18.address"),
+        web: "",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/waffleshop_official/",
+          },
+        ],
+      },
+    },
+    19: {
+      title: dict("lifeStyle.lifeStyleDetail.list.19.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/19/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/19/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.19.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.19.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/19/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/19/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/19/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/19/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/19/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6734-3303",
+        address: dict("lifeStyle.lifeStyleDetail.list.19.address"),
         web: "http://www.idhair.com/",
         sns: [
           {
@@ -798,9 +835,8 @@ export default function Detail() {
           },
         ],
       },
-
     },
-    19: {
+    20: {
       title: dict("lifeStyle.lifeStyleDetail.list.19.title"),
       kvImg: {
         pc: { src: "/images/lifestyle/detail/19/img-pc.png", alt: "pc" },
@@ -841,7 +877,6 @@ export default function Detail() {
           },
         ],
       },
-
     },
 
     banner: {

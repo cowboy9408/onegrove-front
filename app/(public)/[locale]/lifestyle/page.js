@@ -122,12 +122,12 @@ const dict = useTranslations();
         img: "/images/lifestyle/list-thumb_14.png",
         description: dict("lifeStyle.lifeStyleList.list.14.description"),
       },
-      {
-        id: 15,
-        title: dict("lifeStyle.lifeStyleList.list.15.title"),
-        img: "/images/lifestyle/list-thumb_15.png",
-        description: dict("lifeStyle.lifeStyleList.list.15.description"),
-      },
+      // {
+      //   id: 15,
+      //   title: dict("lifeStyle.lifeStyleList.list.15.title"),
+      //   img: "/images/lifestyle/list-thumb_15.png",
+      //   description: dict("lifeStyle.lifeStyleList.list.15.description"),
+      // },
       {
         id: 16,
         title: dict("lifeStyle.lifeStyleList.list.16.title"),
@@ -151,6 +151,12 @@ const dict = useTranslations();
         title: dict("lifeStyle.lifeStyleList.list.19.title"),
         img: "/images/lifestyle/list-thumb_19.png",
         description: dict("lifeStyle.lifeStyleList.list.19.description"),
+      },
+      {
+        id: 20,
+        title: dict("lifeStyle.lifeStyleList.list.20.title"),
+        img: "/images/lifestyle/list-thumb_20.png",
+        description: dict("lifeStyle.lifeStyleList.list.20.description"),
       },
 
     ],

@@ -935,7 +935,7 @@
         "3" : {
           "id": 3,
           "flag": "Event & Promotion",
-          "title": "Tim Hortons, Closer with Shinhan Card benefits ",
+          "title": "Tim Hortons, Closer with Shinhan Card benefdfdsffsdfdsf dsfdsts ",
           "desc": "Tim Hortons and Shinhan Card partner to offer discount coupons for donuts. "
         },
         "4" : {
@@ -943,6 +943,12 @@
           "flag": "Event & Promotion",
           "title": "Gifts from Kyobo Book Center are on the way ",
           "desc": "First-come, first-served giveaways at the bookstore."
+        },
+        "5" : {
+          "id": 5,
+          "flag": "Event & Promotion",
+          "title": "First login, first Americano, for 1,000 KRW",
+          "desc": "We're always researching and spreading better coffee."
         }
       }
     }

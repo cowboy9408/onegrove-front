@@ -56,7 +56,7 @@ export default function Detail() {
       alt: "lifestyle",
       title: <>{dict(`bottomList.listData.list.5.title`)}</>,
       desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-      url: "/whatson/3",
+      url: "/whatson/5",
     },
   ];
 

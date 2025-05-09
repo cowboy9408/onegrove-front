@@ -26,9 +26,9 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[100px] xl:pb-[120px] mx-auto max-w-[1260px]">
-        <h2 className="text-[20px] xl:text-[32px] leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]" ref={textbox}>{data?.inOnegrove?.title}</h2>
-        <h3 className="text-[14px] xl:text-[22px] text-themeGrey xl:font-medium mt-[4px] xl:mt-[3px] text-center px-[20px]" ref={textbox2}>{data?.inOnegrove?.subtitle}</h3>
+      <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[120px] xl:pb-[120px] mx-auto max-w-[1260px]">
+        <h2 className="text-[24px] xl:text-[32px] leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]" ref={textbox}>{data?.inOnegrove?.title}</h2>
+        <h3 className="text-[14px] xl:text-[20px] text-themeBlack xl:font-medium mt-0 text-center px-[20px] leading-[150%]" ref={textbox2}>{data?.inOnegrove?.subtitle}</h3>
         <div className="mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
           <Swiper
             // loop={true} // 슬라이드 루프
@@ -65,7 +65,7 @@ export default function InOnegrove({ data }) {
                     />
                   </div>
                   <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-bold text-[18px] xl:text-[22px]">{slide.title}</div>
-                  <div className="mt-[4px] xl:mt-0 min-w-[210px] xl:w-full text-themeGray82 text-[12px] xl:text-[18px] leading-[150%] break-keep">{slide.text}</div>
+                  <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-[12px] xl:text-[18px] leading-[150%] break-keep">{slide.text}</div>
                 </Link>
               </SwiperSlide>
             ))}

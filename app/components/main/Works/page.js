@@ -17,7 +17,7 @@ import "./style.scss";
 
 // gsap.registerPlugin(ScrollTrigger);
 
-export default function InOnegrove({ data }) {
+export default function Works({ data }) {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   //console.log(data);
@@ -65,13 +65,14 @@ export default function InOnegrove({ data }) {
             speed={600}
             autoplay={{
               delay: 2500,
-              disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
+              disableOnInteraction: false, // 사용자 상호작용시 슬라이더 일시 정지 비활성
             }}
             breakpoints={{
               1024: {
                 slidesPerView: 'auto', //브라우저가 1024보다 클 때
                 spaceBetween: 16,
-                centeredSlides: true
+                centeredSlides: true,
+                loopAdditionalSlides: 5
               },
             }}
           >

@@ -76,7 +76,7 @@ export default async function RootLayout({ children, params: { locale } }) {
       <body>
         <NextIntlClientProvider messages={messages}>
           <Header locale = { locale } />
-          <main className="min-h-[calc(100vh-320px)]">{children}</main>
+          <main className="min-h-[calc(100vh-320px)] overflow-hidden">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>

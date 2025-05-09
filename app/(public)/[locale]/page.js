@@ -96,6 +96,26 @@ export default function MainPage({ params }) {
           id: 5,
           img: "/images/main/img_works_list5.png",
         },
+        {
+          id: 6,
+          img: "/images/main/img_works_list1.png",
+        },
+        {
+          id: 7,
+          img: "/images/main/img_works_list2.png",
+        },
+        {
+          id: 8,
+          img: "/images/main/img_works_list3.png",
+        },
+        {
+          id: 9,
+          img: "/images/main/img_works_list4.png",
+        },
+        {
+          id: 10,
+          img: "/images/main/img_works_list5.png",
+        },
       ],
     },
     banner: {

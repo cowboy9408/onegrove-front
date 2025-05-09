@@ -74,7 +74,7 @@ export default function MainPage({ params }) {
       src: "/images/main/img_main_whatson.png",
       alt: dict("mainPage.works.title"),
       title: dict("mainPage.works.title"),
-      subtitle: <>{dict("mainPage.inOnegrove.subtitle")}</>,
+      subtitle: <>{dict("mainPage.works.subtitle")}</>,
       slideData: [
         {
           id: 1,
@@ -94,6 +94,26 @@ export default function MainPage({ params }) {
         },
         {
           id: 5,
+          img: "/images/main/img_works_list5.png",
+        },
+        {
+          id: 6,
+          img: "/images/main/img_works_list1.png",
+        },
+        {
+          id: 7,
+          img: "/images/main/img_works_list2.png",
+        },
+        {
+          id: 8,
+          img: "/images/main/img_works_list3.png",
+        },
+        {
+          id: 9,
+          img: "/images/main/img_works_list4.png",
+        },
+        {
+          id: 10,
           img: "/images/main/img_works_list5.png",
         },
       ],

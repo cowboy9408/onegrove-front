@@ -19,7 +19,7 @@ export default function BrandInfo({ data }) {
   return (
     <div className=" mt-[60px] px-5 box-border text-center xl:mt-[120px]">
       {data?.call && (
-        <a href={data?.call}>
+        <a href={`tel:${data?.call}`} className="block w-fit mt-3 xl:mt-5 mx-auto" title={data?.call}>
           <span className="text-[14px] xl:text-[16px] text-themeGray66 ">
             {data?.call}
           </span>

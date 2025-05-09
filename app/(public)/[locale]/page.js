@@ -74,7 +74,7 @@ export default function MainPage({ params }) {
       src: "/images/main/img_main_whatson.png",
       alt: dict("mainPage.works.title"),
       title: dict("mainPage.works.title"),
-      subtitle: <>{dict("mainPage.inOnegrove.subtitle")}</>,
+      subtitle: <>{dict("mainPage.works.subtitle")}</>,
       slideData: [
         {
           id: 1,

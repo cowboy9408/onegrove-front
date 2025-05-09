@@ -28,7 +28,7 @@ export default function Works({ data }) {
 
   return (
     <div ref={container}>
-      <div className="works relative py-[60px] xl:pt-[100px] xl:pb-[140px] text-center overflow-hidden">
+      <div className="works relative py-[60px] xl:pt-[90px] xl:pb-[140px] text-center overflow-hidden">
         <h2
           className="text-[24px] xl:text-[44px] !font-normal text-center xl:max-w-[1200px] xl:mx-auto leading-[150%] xl:leading-[120%]"
           ref={textbox}
@@ -36,7 +36,7 @@ export default function Works({ data }) {
           {data?.works?.title}
         </h2>
         <h3
-          className="text-[14px] xl:text-[22px] text-themeWhite xl:!font-normal text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
+          className="text-[14px] xl:text-[20px] text-themeWhite xl:!font-normal text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
           ref={textbox2}
         >
           {data?.works?.subtitle}
@@ -63,6 +63,7 @@ export default function Works({ data }) {
             //   nextEl: "button2",
             // }}
             speed={600}
+            grabCursor={true}
             autoplay={{
               delay: 2500,
               disableOnInteraction: false, // 사용자 상호작용시 슬라이더 일시 정지 비활성
@@ -83,7 +84,7 @@ export default function Works({ data }) {
                     src={slide?.img}
                     width={600}
                     height={400}
-                    className="min-w-[210px] xl:max-w-[600px] w-full h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                    className="min-w-[210px] xl:max-w-[600px] w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                     alt={""}
                   />
                 </div>

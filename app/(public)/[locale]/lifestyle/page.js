@@ -14,6 +14,20 @@ export default function LifeStylePage() {
   const [isReady, setIsReady] = useState(false);
   const dict = useTranslations();
 
+
+  const lifeStyleList = [];
+  for (let i = 1; i <= 20; i++) {
+    if (i === 15) continue; // 15번은 주석처리 되어 있음
+
+    lifeStyleList.push({
+      id: i,
+      title: dict(`lifeStyle.lifeStyleList.list.${i}.title`),
+      img: `/images/lifestyle/list-thumb-${i < 10 ? "0" + i : i}.png`,
+      description: dict(`lifeStyle.lifeStyleList.list.${i}.description`),
+    });
+  }
+  
+
   const lifeStyleData = {
     flag: [
       { name: "All", active: true },
@@ -31,131 +45,7 @@ export default function LifeStylePage() {
     },
     listTitle: "Walk, shop, eat and drink in One Grove",
     listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
-    list: [
-      {
-        id: 1,
-        title: dict("lifeStyle.lifeStyleList.list.1.title"),
-        img: "/images/lifestyle/list-thumb-01.png",
-        description: dict("lifeStyle.lifeStyleList.list.1.description"),
-      },
-      {
-        id: 2,
-        title: dict("lifeStyle.lifeStyleList.list.2.title"),
-        img: "/images/lifestyle/list-thumb-02.png",
-        description: dict("lifeStyle.lifeStyleList.list.2.description"),
-      },
-      {
-        id: 3,
-        title: dict("lifeStyle.lifeStyleList.list.3.title"),
-        img: "/images/lifestyle/list-thumb-03.png",
-        description: dict("lifeStyle.lifeStyleList.list.3.description"),
-      },
-      {
-        id: 4,
-        title: dict("lifeStyle.lifeStyleList.list.4.title"),
-        img: "/images/lifestyle/list-thumb-04.png",
-        description: dict("lifeStyle.lifeStyleList.list.4.description"),
-      },
-      {
-        //5
-        id: 7,
-        title: dict("lifeStyle.lifeStyleList.list.7.title"),
-        img: "/images/lifestyle/list-thumb-05.png",
-        description: dict("lifeStyle.lifeStyleList.list.7.description"),
-      },
-      {
-        //6
-        id: 5,
-        title: dict("lifeStyle.lifeStyleList.list.5.title"),
-        img: "/images/lifestyle/list-thumb-06.png",
-        description: dict("lifeStyle.lifeStyleList.list.5.description"),
-      },
-      {
-        id: 6,
-        title: dict("lifeStyle.lifeStyleList.list.6.title"),
-        img: "/images/lifestyle/list-thumb-07.png",
-        description: dict("lifeStyle.lifeStyleList.list.6.description"),
-      },
-      {
-        id: 8,
-        title: dict("lifeStyle.lifeStyleList.list.8.title"),
-        img: "/images/lifestyle/list-thumb-08.png",
-        description: dict("lifeStyle.lifeStyleList.list.8.description"),
-      },
-      {
-        id: 9,
-        title: dict("lifeStyle.lifeStyleList.list.9.title"),
-        img: "/images/lifestyle/list-thumb_09.png",
-        description: dict("lifeStyle.lifeStyleList.list.9.description"),
-      },
-      {
-        id: 10,
-        title: dict("lifeStyle.lifeStyleList.list.10.title"),
-        img: "/images/lifestyle/list-thumb_10.png",
-        description: dict("lifeStyle.lifeStyleList.list.10.description"),
-      },
-      {
-        id: 11,
-        title: dict("lifeStyle.lifeStyleList.list.11.title"),
-        img: "/images/lifestyle/list-thumb_11.png",
-        description: dict("lifeStyle.lifeStyleList.list.11.description"),
-      },
-      {
-        id: 12,
-        title: dict("lifeStyle.lifeStyleList.list.12.title"),
-        img: "/images/lifestyle/list-thumb_12.png",
-        description: dict("lifeStyle.lifeStyleList.list.12.description"),
-      },
-      {
-        id: 13,
-        title: dict("lifeStyle.lifeStyleList.list.13.title"),
-        img: "/images/lifestyle/list-thumb_13.png",
-        description: dict("lifeStyle.lifeStyleList.list.13.description"),
-      },
-      {
-        id: 14,
-        title: dict("lifeStyle.lifeStyleList.list.14.title"),
-        img: "/images/lifestyle/list-thumb_14.png",
-        description: dict("lifeStyle.lifeStyleList.list.14.description"),
-      },
-      // {
-      //   id: 15,
-      //   title: dict("lifeStyle.lifeStyleList.list.15.title"),
-      //   img: "/images/lifestyle/list-thumb_15.png",
-      //   description: dict("lifeStyle.lifeStyleList.list.15.description"),
-      // },
-      {
-        id: 16,
-        title: dict("lifeStyle.lifeStyleList.list.16.title"),
-        img: "/images/lifestyle/list-thumb-16.png",
-        description: dict("lifeStyle.lifeStyleList.list.16.description"),
-      },
-      {
-        id: 17,
-        title: dict("lifeStyle.lifeStyleList.list.17.title"),
-        img: "/images/lifestyle/list-thumb-17.png",
-        description: dict("lifeStyle.lifeStyleList.list.17.description"),
-      },
-      {
-        id: 18,
-        title: dict("lifeStyle.lifeStyleList.list.18.title"),
-        img: "/images/lifestyle/list-thumb-18.png",
-        description: dict("lifeStyle.lifeStyleList.list.18.description"),
-      },
-      {
-        id: 19,
-        title: dict("lifeStyle.lifeStyleList.list.19.title"),
-        img: "/images/lifestyle/list-thumb-19.png",
-        description: dict("lifeStyle.lifeStyleList.list.19.description"),
-      },
-
-      {
-        id: 20,
-        title: dict("lifeStyle.lifeStyleList.list.20.title"),
-        img: "/images/lifestyle/list-thumb-20.png",
-        description: dict("lifeStyle.lifeStyleList.list.20.description"),
-      },
-    ],
+    list: lifeStyleList,
     bottomList: {
       list: [
         {

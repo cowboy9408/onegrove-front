@@ -122,7 +122,7 @@ export default function Header() {
                 width={88}
                 height={44}
                 alt={"logo"}
-                className={`w-[85px] xl:w-[88px] h-auto xl:h-auto duration-0 delay-0`}
+                className={`w-[85px] xl:w-[88px] h-auto xl:h-auto duration-0 delay-0 ${lastScrollTop < 5 && (!isActive && isMobile) ? "opacity-0" : "opacity-100"} transition-opacity ease-in-out duration-300`}
               />
             </Link>
           </div>

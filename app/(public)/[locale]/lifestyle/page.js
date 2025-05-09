@@ -127,35 +127,34 @@ export default function LifeStylePage() {
       {
         id: 16,
         title: dict("lifeStyle.lifeStyleList.list.16.title"),
-        img: "/images/lifestyle/list-thumb_16.png",
+        img: "/images/lifestyle/list-thumb-16.png",
         description: dict("lifeStyle.lifeStyleList.list.16.description"),
       },
       {
         id: 17,
         title: dict("lifeStyle.lifeStyleList.list.17.title"),
-        img: "/images/lifestyle/list-thumb_17.png",
+        img: "/images/lifestyle/list-thumb-17.png",
         description: dict("lifeStyle.lifeStyleList.list.17.description"),
       },
       {
         id: 18,
         title: dict("lifeStyle.lifeStyleList.list.18.title"),
-        img: "/images/lifestyle/list-thumb_18.png",
+        img: "/images/lifestyle/list-thumb-18.png",
         description: dict("lifeStyle.lifeStyleList.list.18.description"),
       },
       {
         id: 19,
         title: dict("lifeStyle.lifeStyleList.list.19.title"),
-        img: "/images/lifestyle/list-thumb_19.png",
+        img: "/images/lifestyle/list-thumb-19.png",
         description: dict("lifeStyle.lifeStyleList.list.19.description"),
       },
 
       {
         id: 20,
         title: dict("lifeStyle.lifeStyleList.list.20.title"),
-        img: "/images/lifestyle/list-thumb_20.png",
+        img: "/images/lifestyle/list-thumb-20.png",
         description: dict("lifeStyle.lifeStyleList.list.20.description"),
       },
-
     ],
     bottomList: {
       list: [

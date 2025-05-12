@@ -74,8 +74,8 @@
   line-height: 150%;
   word-break: keep-all;
 }
-.detail-wrap.whatson-detail .editor p .text-title1 {
-  font-size: var(--font-size-title1);
+.detail-wrap.whatson-detail .editor p .text-32 {
+  font-size: var(--font-size-32);
 }
 .detail-wrap.whatson-detail .editor .font-bold + .font-bold {
   margin-top: 20px;

@@ -75,10 +75,10 @@ export default function InOnegrove({ data }) {
                 >
                   <div className="flex justify-between flex-col-reverse xl:flex-row gap-[32px] xl:gap-0">
                     <div className="flex flex-col xl:w-[50%] justify-center items-center">
-                      <div className="font-chap text-themeBlack font-normal text-[20px] xl:text-[30px]">
+                      <div className="font-chap text-themeBlack font-normal text-[24px] xl:text-[32px]">
                         {slide.title}
                       </div>
-                      <div className="mt-0 xl:mt-[4px] text-themeGray82 font-medium text-[14px] xl:text-[22px] leading-[150%] text-center">
+                      <div className="mt-0 xl:mt-[4px] text-themeGray82 font-medium text-[16px] xl:text-[22px] leading-[150%] text-center">
                         {slide.text}
                       </div>
                     </div>

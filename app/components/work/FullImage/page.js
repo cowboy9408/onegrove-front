@@ -4,10 +4,10 @@ import Link from "next/link";
 
 export default function FullImage({ data }) {
   return (
-    <div className="fullimage relative z-[1] xl:max-h-[800px] overflow-hidden">
-      <div className="text-area flex flex-col xl:flex-row justify-between content-end items-start xl:items-end">
+    <div className={`fullimage relative z-[1]  xl:max-h-[800px] overflow-hidden bg-[#151418] ${data?.img?.alt === "OUTDOOR SPACE" ? "pb-0" : "pb-[230px] xl:pb-0"}`}>
+      <div className="text-area flex flex-col xl:flex-row justify-between content-end items-start xl:items-end !bottom-[43px] xl:!bottom-[100px]">
         <div>
-          <h1 className="text-left text-[20px] xl:text-[30px] opacity-70 font-chap leading-[120%]">
+          <h1 className="text-left text-[20px] xl:text-[24px] opacity-70 font-chap leading-[120%]">
             {data?.img?.title}
           </h1>
           <h2 className="text-left text-[18px] font-bold xl:text-[26px] mt-[8px] xl:mt-[12px] leading-[150%]">
@@ -44,11 +44,19 @@ export default function FullImage({ data }) {
         
       </div>
       <Image
+        src={data?.img?.src2}
+        alt={data?.img?.alt || ""}
+        width={1920}
+        height={958}
+        className={`w-full xl:h-full xl:min-h-[360px] object-cover xl:hidden block ${data?.img?.alt === "OUTDOOR SPACE" ? "h-[410px] sm:h-[590px] object-top" : "h-[180px] sm:h-[360px] object-center"}`}
+      />
+
+      <Image
         src={data?.img?.src}
         alt={data?.img?.alt || ""}
         width={1920}
         height={958}
-        className="w-full h-full object-cover"
+        className={`w-full h-[180px] sm:h-[360px] xl:h-full xl:min-h-[360px] object-cover xl:block hidden`}
       />
     </div>
   );

@@ -65,11 +65,13 @@ export default async function workPage({ params }) {
     leasing: {
       img: {
         src: "/images/work/img_leasing_bg.png",
+        src2: "/images/work/img_leasing_bg2.png",
         alt: dict("work.leasing.title"),
         title: dict("work.leasing.title"),
         subtitle: <>{dict("work.leasing.subtitle")}</>,
         MoSubtitle: <>{dict("work.leasing.subtitle")}</>,
         description: <>{dict("work.leasing.description")}</>,
+        MoDescription: <>{dict("work.leasing.description")}</>,
         button: dict("work.leasing.button"),
         url: dict("work.leasing.download"),
       },
@@ -77,11 +79,13 @@ export default async function workPage({ params }) {
     outdoor: {
       img: {
         src: "/images/work/img_outdoor_bg.png",
+        src2: "/images/work/img_outdoor_bg2.png",
         alt: dict("work.outdoor.title"),
         title: dict("work.outdoor.title"),
         subtitle: <>{dict("work.outdoor.subtitle")}</>,
         MoSubtitle: <>{dict("work.outdoor.subtitle")}</>,
         description: <>{dict("work.outdoor.description")}</>,
+        MoDescription: <>{dict("work.outdoor.description")}</>,
         button: dict("work.outdoor.button"),
         url: "/",
       },

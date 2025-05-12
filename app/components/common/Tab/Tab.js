@@ -55,7 +55,7 @@ export default function Tab({ tabData }) {
               className={`tab-button w-full h-[34px] leading-[28px] xl:h-[60px] xl:leading-[60px] ${activeTab(tab?.value) ? "border-b-[3px] xl:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
               onClick={() => onTabClick(tab)}
             >
-              <span className={`tab-txt text-[12px] xl:text-[16px] ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-medium xl:font-semibold"}`}>{tab?.title}</span>
+              <span className={`tab-txt text-[14px] xl:text-[16px] ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-medium xl:font-semibold"}`}>{tab?.title}</span>
             </div>
           ))}
         </div>
@@ -98,8 +98,8 @@ export default function Tab({ tabData }) {
                       <>{content?.badge}</>
                     )}</div>
                   <div className="flex flex-col justify-center">
-                    <div className="font-bold text-[14px] xl:text-[16px] leading-[150%] text-[#3C3A34]">{content?.title}</div>
-                    <div className="text-[14px] xl:text-[16px] leading-[150%] text-themeGray82 whitespace-pre-line">{content?.subtitle}</div>
+                    <div className="font-bold text-[14px] xl:text-[18px] leading-[150%] text-[#3C3A34]">{content?.title}</div>
+                    <div className="mt-[4px] text-[14px] xl:text-[16px] leading-[150%] text-themeGray82 whitespace-pre-line">{content?.subtitle}</div>
                   </div>
                 </div>
               ))}

@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
+const base64 = 'data:image/jpeg;base64,';
+const blurImg = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mO88B8AAqUB0Y/H4mkAAAAASUVORK5CYII=';
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
@@ -69,10 +71,10 @@ export default function KeyVisual({ data }) {
     <div className="relative h-svh overflow-hidden z-[-1]">
       <div className="key-visual h-svh" ref={container}>
         <div className="text-area">
-          <h1 className="text-[32px] xl:text-[56px] textboxes" ref={textbox}>
-            <span className="text-[32px] xl:text-[56px] font-chap">{data?.img?.title}</span>
+          <h1 className="text-[30px] xl:text-[44px] textboxes" ref={textbox}>
+            <span className="text-[30px] xl:text-[44px] font-chap">{data?.img?.title}</span>
           </h1>
-          <h2 className="text-[14px] xl:text-[1.375rem] xl:mt-2.5 mx-[20px]" ref={textbox2}>
+          <h2 className="text-[14px] xl:text-[18px] xl:mt-[10px] mx-[20px]" ref={textbox2}>
             <div className="opacity-60 text-center" ref={textbox2in}>{data?.img?.subtitle}</div>
           </h2>
           {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}
@@ -85,6 +87,8 @@ export default function KeyVisual({ data }) {
           width={1920}
           height={958}
           ref={imageBox}
+          placeholder="blur"
+          blurDataURL={base64 + blurImg}
         />
       </div>
     </div>

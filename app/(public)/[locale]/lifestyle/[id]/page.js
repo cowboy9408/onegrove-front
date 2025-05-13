@@ -9,13 +9,13 @@ import GridList from "@/app/components/lifestyle/detail/GridList/gridList";
 import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function Detail() {
   const { id } = useParams();
   const [currentData, setCurrentData] = useState(null);
   const dict = useTranslations();
-
+  const currentLocale = useLocale();
   const data = {
     1: {
       title: dict("lifeStyle.lifeStyleDetail.list.1.title"),
@@ -967,7 +967,7 @@ export default function Detail() {
         <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-[16px] xl:text-[18px] text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
-        <GridList data={currentData?.gridList} />
+        <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
       <div className="mt-[60px] xl:mt-[120px]">

@@ -551,13 +551,13 @@ export default function TestDetail() {
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
         <div className="h-full relative xl:w-full xl:max-w-[900px] xl:mx-auto">
           <div className=" w-full box-border">
-            <h3 className="text-themeGrey text-font18 font-medium xl:text-font22">
+            <h3 className="text-themeGrey text-f18 font-medium xl:text-f22">
               {currentData?.tag}
             </h3>
-            <h1 className="mt-[4px] text-[32px] font-bold text-black break-words break-keep xl:text-h3">
+            <h1 className="mt-[4px] text-f32 font-bold text-black break-words break-keep xl:text-h3">
               {currentData?.title}
             </h1>
-            <p className="mt-1 text-[12px] text-themeGray66 font-normal xl:mt-[4px] xl:text-font18 opacity-80">
+            <p className="mt-1 text-font12 text-themeGray66 font-normal xl:mt-[4px] xl:text-f18 opacity-80">
               {currentData?.date}
             </p>
           </div>
@@ -590,7 +590,7 @@ export default function TestDetail() {
             className="w-fill h-auto block"
           />
           {currentData?.image1?.img?.caption && (
-            <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+            <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
               {currentData?.image1?.img?.caption}
             </p>
           )}
@@ -612,7 +612,7 @@ export default function TestDetail() {
                 className="w-fill h-auto block mx-auto"
               />
               {currentData?.image2?.img?.caption && (
-                <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                   {currentData?.image2?.img?.caption}
                 </p>
               )}
@@ -632,7 +632,7 @@ export default function TestDetail() {
                     height={image?.width}
                     className="w-fill h-auto block"
                   />
-                  <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                  <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                     {image?.caption}
                   </p>
                 </div>
@@ -652,7 +652,7 @@ export default function TestDetail() {
                 className="w-fill h-auto block mx-auto"
               />
               {currentData?.image4?.img?.caption && (
-                <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                   {currentData?.image4?.img?.caption}
                 </p>
               )}
@@ -690,7 +690,7 @@ export default function TestDetail() {
                         alt={sl?.alt || "img"}
                       />
                     </div>
-                    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                       {currentData?.slide?.caption}
                     </p>
                   </SwiperSlide>
@@ -711,7 +711,7 @@ export default function TestDetail() {
                 className="w-fill h-auto block mx-auto"
               />
               {currentData?.image2?.img?.caption && (
-                <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                   {currentData?.image2?.img?.caption}
                 </p>
               )}
@@ -730,7 +730,7 @@ export default function TestDetail() {
                 className="w-fill h-auto block mx-auto"
               />
               {currentData?.image3?.img?.caption && (
-                <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                   {currentData?.image3?.img?.caption}
                 </p>
               )}
@@ -749,7 +749,7 @@ export default function TestDetail() {
                 className="w-fill h-auto block mx-auto"
               />
               {currentData?.image4?.img?.caption && (
-                <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                   {currentData?.image4?.img?.caption}
                 </p>
               )}
@@ -769,7 +769,7 @@ export default function TestDetail() {
                     height={image?.width}
                     className="w-fill h-auto block"
                   />
-                  <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                  <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                     {image?.caption}
                   </p>
                 </div>
@@ -809,7 +809,7 @@ export default function TestDetail() {
                         alt={sl?.alt || "img"}
                       />
                     </div>
-                    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                       {currentData?.slide?.caption}
                     </p>
                   </SwiperSlide>
@@ -830,7 +830,7 @@ export default function TestDetail() {
                 className="w-fill h-auto block mx-auto"
               />
               {currentData?.image3?.img?.caption && (
-                <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                   {currentData?.image3?.img?.caption}
                 </p>
               )}
@@ -849,7 +849,7 @@ export default function TestDetail() {
                 className="w-fill h-auto block mx-auto"
               />
               {currentData?.image4?.img?.caption && (
-                <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                   {currentData?.image4?.img?.caption}
                 </p>
               )}
@@ -868,7 +868,7 @@ export default function TestDetail() {
                 height={currentData?.image2?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
                 {currentData?.image2?.caption}
               </p>
             </div>
@@ -885,7 +885,7 @@ export default function TestDetail() {
                 height={currentData?.image3?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
                 {currentData?.image3?.caption}
               </p>
             </div>
@@ -905,7 +905,7 @@ export default function TestDetail() {
                     height={image?.height}
                     className="w-fill h-auto block"
                   />
-                  <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                  <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
                     {image?.caption}
                   </p>
                 </div>
@@ -919,7 +919,7 @@ export default function TestDetail() {
                 height={currentData?.image5?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
                 {currentData?.image5?.caption}
               </p>
             </div>
@@ -952,7 +952,7 @@ export default function TestDetail() {
         {/*      height={currentData?.image2?.img?.width}*/}
         {/*      className="w-fill h-auto block"*/}
         {/*    />*/}
-        {/*    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">*/}
+        {/*    <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">*/}
         {/*      {currentData?.image2?.img?.caption}*/}
         {/*    </p>*/}
         {/*  </div>*/}
@@ -964,7 +964,7 @@ export default function TestDetail() {
         {/*      height={1080}*/}
         {/*      className="w-fill h-auto block"*/}
         {/*    />*/}
-        {/*    <p className="text-themeGray66 text-[12px] xl:text-[16px] font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">*/}
+        {/*    <p className="text-themeGray66 text-font12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">*/}
         {/*      {currentData?.image2?.caption2}*/}
         {/*    </p>*/}
         {/*  </div>*/}
@@ -979,12 +979,12 @@ export default function TestDetail() {
         <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[300px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
           <div className="flex flex-col xl:left-[100px] xl:bottom-[80px] z-10">
             <p
-              className={`font-chap text-font18 font-normal text-center xl:text-[28px] ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
+              className={`font-chap text-f18 font-normal text-center xl:text-f28 ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner?.banner.title}
             </p>
             <p
-              className={`whitespace-pre-line  text-[0.75rem] xl:mt-[4px] xl:text-[18px] xl:font-medium xl:line-clamp-[1.65] font-normal  text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
+              className={`whitespace-pre-line  text-[0.75rem] xl:mt-[4px] xl:text-f18 xl:font-medium xl:line-clamp-[1.65] font-normal  text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner.banner.desc}
             </p>

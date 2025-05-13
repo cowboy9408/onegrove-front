@@ -221,6 +221,7 @@ a {
   --font-size-18: 1.25em;
   --line-height-18: 150%;
   --letter-spacing-18: 0;
+  --font-size-17: 1.063rem;
   --font-size-16: 1rem;
   --line-height-16: 150%;
   --letter-spacing-16: 0;
@@ -230,6 +231,7 @@ a {
   --font-size-12: 0.75rem;
   --line-height-12: 150%;
   --letter-spacing-12: 0;
+  --font-size-10: 0.625rem;
   --letter-spacing-chap64: -0.08rem;
   --font-word-break: "";
   --themeWhite: #e6e2e1;
@@ -267,54 +269,80 @@ h3 {
   letter-spacing: var(--letter-spacing-36);
 }
 
-.font32 {
+.f32 {
   font-size: var(--font-size-32);
   line-height: var(--line-height-32);
   letter-spacing: var(--letter-spacing-32);
 }
 
-.font30 {
+.f30 {
   font-size: var(--font-size-30);
   line-height: var(--line-height-30);
   letter-spacing: var(--letter-spacing-30);
   font-weight: 700;
 }
 
-.font28 {
+.f28 {
   font-size: var(--font-size-28);
   line-height: var(--line-height-28);
   letter-spacing: var(--letter-spacing-28);
   font-weight: 700;
 }
 
-.font26 {
+.f26 {
   font-size: var(--font-size-26);
   line-height: var(--line-height-26);
   letter-spacing: var(--letter-spacing-26);
 }
 
-.font24 {
+.f24 {
   font-size: var(--font-size-24);
   line-height: var(--line-height-24);
   letter-spacing: var(--letter-spacing-24);
 }
 
-.font22 {
+.f22 {
   font-size: var(--font-size-22);
   line-height: var(--line-height-22);
   letter-spacing: var(--letter-spacing-22);
 }
 
-.font20 {
+.f20 {
   font-size: var(--font-size-20);
   line-height: var(--line-height-20);
   letter-spacing: var(--letter-spacing-20);
 }
 
-.font18 {
+.f18 {
   font-size: var(--font-size-18);
   line-height: var(--line-height-18);
   letter-spacing: var(--letter-spacing-18);
+}
+
+.f17 {
+  font-size: var(--font-size-17);
+}
+
+.f16 {
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-16);
+  letter-spacing: var(--letter-spacing-16);
+}
+
+.f14 {
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-14);
+  letter-spacing: var(--letter-spacing-14);
+}
+
+.f12 {
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-12);
+  letter-spacing: var(--letter-spacing-12);
+}
+
+.f10 {
+  font-size: var(--font-size-10);
 }
 
 .button-basic {

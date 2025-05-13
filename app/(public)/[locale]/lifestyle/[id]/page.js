@@ -939,11 +939,11 @@ export default function Detail() {
     <div>
       <div className="detail-wrap">
         <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border ">
-          <h1 className="text-[32px] font-bold text-center xl:text-[44px]">
+          <h1 className="text-f32 font-bold text-center xl:text-f44">
             {currentData?.title}
           </h1>
           <div
-            className="mt-[6px] xl:mt-[12px] font-bold text-[14px] xl:text-[18px] text-center whitespace-pre-line"
+            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line"
             dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}
           ></div>
         </div>
@@ -964,7 +964,7 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-[16px] xl:text-[18px] text-themeBlack break-keep leading-[150%]">
+        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f18 text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} lang={currentLocale} />

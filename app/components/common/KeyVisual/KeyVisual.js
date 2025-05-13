@@ -3,8 +3,9 @@ import Image from "next/image";
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
-const base64 = 'data:image/jpeg;base64,';
-const blurImg = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mO88B8AAqUB0Y/H4mkAAAAASUVORK5CYII=';
+const base64 = "data:image/jpeg;base64,";
+const blurImg =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mO88B8AAqUB0Y/H4mkAAAAASUVORK5CYII=";
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
@@ -41,43 +42,60 @@ export default function KeyVisual({ data }) {
         },
       });
 
-      const boxes = gsap.utils.toArray('.textboxes span');
-      
-      gsap.to(imageBox.current, { opacity: 1, scale: 1, duration: 13.5, ease: 'power3.out'})
+      const boxes = gsap.utils.toArray(".textboxes span");
+
+      gsap.to(imageBox.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 13.5,
+        ease: "power3.out",
+      });
 
       timeline
-        .from(textbox.current, { opacity: 1, y: 0, ease: 'power3.inOut'})
+        .from(textbox.current, { opacity: 1, y: 0, ease: "power3.inOut" })
         .from(textbox2.current, { opacity: 1, y: 0 })
         // .to(mainbox.current, { marginTop: (window.innerHeight / 4) , duration: 5.0, ease: 'power1.in'})
         .to(
           textbox.current,
-          { y: '-250px', autoAlpha: 0, duration: 3.8, 
+          {
+            y: "-250px",
+            autoAlpha: 0,
+            duration: 3.8,
             // stagger: {
             //   each: 0.7,
             //   from: 'random'
             // },
-            delay: 0
+            delay: 0,
           },
-          "<"
+          "<",
         )
-        .to(textbox2.current, { y: '-280px', duration: 3.9, autoAlpha: 0, delay: 0.1 }, "<")
+        .to(
+          textbox2.current,
+          { y: "-280px", duration: 3.9, autoAlpha: 0, delay: 0.1 },
+          "<",
+        );
     });
     return () => ctx.revert();
   }, []);
-
-
 
   return (
     <div className="relative h-svh overflow-hidden z-[-1]">
       <div className="key-visual h-svh" ref={container}>
         <div className="text-area">
-          <h1 className="text-[30px] xl:text-[44px] textboxes" ref={textbox}>
-            <span className="text-[30px] xl:text-[44px] font-chap">{data?.img?.title}</span>
+          <h1 className="text-[30px] xl:text-f44 textboxes" ref={textbox}>
+            <span className="text-[30px] xl:text-f44 font-chap">
+              {data?.img?.title}
+            </span>
           </h1>
-          <h2 className="text-[14px] xl:text-[18px] xl:mt-[10px] mx-[20px]" ref={textbox2}>
-            <div className="opacity-60 text-center" ref={textbox2in}>{data?.img?.subtitle}</div>
+          <h2
+            className="text-f14 xl:text-f18 xl:mt-[10px] mx-[20px]"
+            ref={textbox2}
+          >
+            <div className="opacity-60 text-center" ref={textbox2in}>
+              {data?.img?.subtitle}
+            </div>
           </h2>
-          {/*<h2 className="text-[14px] lg:text-[22px] lg:mt-2.5 visible lg:hidden">*/}
+          {/*<h2 className="text-f14 lg:text-f22 lg:mt-2.5 visible lg:hidden">*/}
           {/*  {data?.img?.MoSubtitle}*/}
           {/*</h2>*/}
         </div>

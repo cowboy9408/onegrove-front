@@ -8,7 +8,6 @@
   overflow: hidden;
   background-color: #151418;
 }
-
 .main-visual > img {
   z-index: -2;
   display: block;
@@ -20,7 +19,6 @@
   height: 100%;
   object-fit: cover;
 }
-
 .main-visual:after {
   z-index: -1;
   content: "";
@@ -30,12 +28,12 @@
   height: 100%;
   background: rgba(0, 0, 0, 0.24);
 }
-
 .main-visual h1 {
   color: var(--white);
 }
-
 .main-visual h2 {
   color: var(--white);
   line-height: 140%;
 }
+
+/*# sourceMappingURL=style.css.map */

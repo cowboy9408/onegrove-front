@@ -25,18 +25,17 @@ export default function Works({ data }) {
   const textbox = useRef();
   const textbox2 = useRef();
 
-
   return (
     <div ref={container}>
       <div className="works relative py-[60px] xl:pt-[90px] xl:pb-[140px] text-center overflow-hidden">
         <h2
-          className="text-[24px] xl:text-[44px] !font-normal text-center xl:max-w-[1200px] xl:mx-auto leading-[150%] xl:leading-[120%]"
+          className="text-f24 xl:text-f44 !font-normal text-center xl:max-w-[1200px] xl:mx-auto leading-[150%] xl:leading-[120%]"
           ref={textbox}
         >
           {data?.works?.title}
         </h2>
         <h3
-          className="text-[14px] xl:text-[20px] text-themeWhite xl:!font-normal text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
+          className="text-f14 xl:text-f20 text-themeWhite xl:!font-normal text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
           ref={textbox2}
         >
           {data?.works?.subtitle}
@@ -70,15 +69,18 @@ export default function Works({ data }) {
             }}
             breakpoints={{
               1024: {
-                slidesPerView: 'auto', //브라우저가 1024보다 클 때
+                slidesPerView: "auto", //브라우저가 1024보다 클 때
                 spaceBetween: 16,
                 centeredSlides: true,
-                loopAdditionalSlides: 5
+                loopAdditionalSlides: 5,
               },
             }}
           >
             {data?.works?.slideData.map((slide) => (
-              <SwiperSlide key={slide.id} className="min-w-[210px] max-w-[80%] xl:max-w-[600px]">
+              <SwiperSlide
+                key={slide.id}
+                className="min-w-[210px] max-w-[80%] xl:max-w-[600px]"
+              >
                 <div className="overflow-hidden">
                   <Image
                     src={slide?.img}

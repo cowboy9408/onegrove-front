@@ -11,7 +11,7 @@ export default function BottomList({ data, title }) {
       }
     >
       <h3
-        className={`font-chap text-center text-[20px] border-box xl:text-[30px] `}
+        className={`font-chap text-center text-f20 border-box xl:text-[30px] `}
       >
         {title || data?.title}
       </h3>
@@ -54,23 +54,23 @@ export default function BottomList({ data, title }) {
             <div className={`mt-[24px] xl:mt-5`}>
               {item?.flag && (
                 <span
-                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-[12px]  xl:p-[3px_7px]  xl:h-6 font-medium `}
+                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-font12  xl:p-[3px_7px]  xl:h-6 font-medium `}
                 >
                   {item?.flag}
                 </span>
               )}
               <p
-                className={`mt-2 text-[18px] font-semibold text-themeBlack xl:text-[22px] break-keep  xl:mt-[8px]`}
+                className={`mt-2 text-f18 font-semibold text-themeBlack xl:text-f22 break-keep  xl:mt-[8px]`}
               >
                 {item.title}
               </p>
               {item?.desc && (
-                <p className="mt-1 text-[16px] xl:text-[18px] text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[5px] xl:mt-0 ">
+                <p className="mt-1 text-f16 xl:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[5px] xl:mt-0 ">
                   {item.desc}
                 </p>
               )}
               {item?.date && (
-                <p className="mt-1 text-[12px] xl:text-[14px] text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[2px] ">
+                <p className="mt-1 text-font12 xl:text-f14 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[2px] ">
                   {item.date}
                 </p>
               )}

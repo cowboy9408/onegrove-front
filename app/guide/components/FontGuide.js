@@ -22,42 +22,42 @@ export default function FontGuide() {
             </tr>
             <tr>
               <td>
-                <p className="extag">.body1</p>
+                <p className="extag">.f26</p>
               </td>
               <td>
-                <p className="body1">26 / 0% / 150%</p>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p className="extag">.body2</p>
-              </td>
-              <td>
-                <p className="body2">24 / 0% / 150%</p>
+                <p className="f26">26 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
               <td>
-                <p className="extag">.body3</p>
+                <p className="extag">.f24</p>
               </td>
               <td>
-                <p className="body3">20 / 0% / 150%</p>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p className="extag">.body4</p>
-              </td>
-              <td>
-                <p className="body4">18 / 0% / 150%</p>
+                <p className="f24">24 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
               <td>
-                <p className="extag">.body5</p>
+                <p className="extag">.f22</p>
               </td>
               <td>
-                <p className="body5">16 / 0% / 150%</p>
+                <p className="f22">20 / 0% / 150%</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p className="extag">.f20</p>
+              </td>
+              <td>
+                <p className="f20">18 / 0% / 150%</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p className="extag">.f18</p>
+              </td>
+              <td>
+                <p className="f18">16 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
@@ -88,26 +88,26 @@ export default function FontGuide() {
             </tr>
             <tr>
               <td>
-                <p className="extag">.title1</p>
+                <p className="extag">.f32</p>
               </td>
               <td>
-                <p className="title1">44 / 0% / 150%</p>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p className="extag">.title2</p>
-              </td>
-              <td>
-                <p className="title2">36 / 0% / 150%</p>
+                <p className="f32">44 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
               <td>
-                <p className="extag">.title3</p>
+                <p className="extag">.f30</p>
               </td>
               <td>
-                <p className="title3">32 / 0% / 150%</p>
+                <p className="f30">36 / 0% / 150%</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p className="extag">.f28</p>
+              </td>
+              <td>
+                <p className="f28">32 / 0% / 150%</p>
               </td>
             </tr>
           </tbody>

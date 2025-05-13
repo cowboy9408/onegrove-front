@@ -152,26 +152,26 @@ export default function PageList() {
             <tr className={`border-t border-themeGrey text-center`}>
               <th
                 scope="col"
-                className="py-[15px] px-[10px] border-r border-themeGrey bg-themeGrayF2 text-[16px] font-bold"
+                className="py-[15px] px-[10px] border-r border-themeGrey bg-themeGrayF2 text-f16 font-bold"
               >
                 page name
               </th>
               <th
                 scope="col"
-                className="py-[16px] px-[10px]  border-r border-themeGrey bg-themeGrayF2 text-[16px] font-bold"
+                className="py-[16px] px-[10px]  border-r border-themeGrey bg-themeGrayF2 text-f16 font-bold"
               >
                 page url
               </th>
 
               <th
                 scope="col"
-                className="py-[16px] px-[10px] bg-themeGrayF2 text-[16px] font-bold border-r border-themeGrey "
+                className="py-[16px] px-[10px] bg-themeGrayF2 text-f16 font-bold border-r border-themeGrey "
               >
                 진행 여부
               </th>
               <th
                 scope="col"
-                className="py-[16px] px-[10px] bg-themeGrayF2 text-[16px] font-bold"
+                className="py-[16px] px-[10px] bg-themeGrayF2 text-f16 font-bold"
               >
                 etc
               </th>
@@ -184,11 +184,11 @@ export default function PageList() {
                 key={idx}
               >
                 <td
-                  className={`py-[10px]  ${item.bg ? "px-[20px] font-bold" : "px-[40px]"}  border-r border-themeGrey text-[14px] whitespace-break-spaces `}
+                  className={`py-[10px]  ${item.bg ? "px-[20px] font-bold" : "px-[40px]"}  border-r border-themeGrey text-f14 whitespace-break-spaces `}
                 >
                   {item.title}
                 </td>
-                <td className="py-[10px] px-[20px] border-r border-themeGrey text-[14px]">
+                <td className="py-[10px] px-[20px] border-r border-themeGrey text-f14">
                   <Link
                     href={item.url}
                     className=" hover:text-themeGreen whitespace-break-spaces break-all underline underline-offset-3 "
@@ -198,14 +198,14 @@ export default function PageList() {
                   </Link>
                 </td>
 
-                <td className="py-[10px] px-[20px] text-[14px] whitespace-break-spaces border-r border-themeGrey">
+                <td className="py-[10px] px-[20px] text-f14 whitespace-break-spaces border-r border-themeGrey">
                   {item.label !== "" ? (
                     <span className="extag">{item.label}</span>
                   ) : (
                     "-"
                   )}
                 </td>
-                <td className="py-[10px] px-[20px] text-[14px] whitespace-break-spaces ">
+                <td className="py-[10px] px-[20px] text-f14 whitespace-break-spaces ">
                   {item.etc}
                 </td>
               </tr>

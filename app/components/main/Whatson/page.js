@@ -38,10 +38,7 @@ export default function WhatsOn({ data }) {
   gsap.registerPlugin(ScrollTrigger);
 
   useLayoutEffect(() => {
-    
-
     const ctx = gsap.context(() => {
-      
       const timeline = gsap.timeline({
         ease: "none",
         scrollTrigger: {
@@ -64,7 +61,6 @@ export default function WhatsOn({ data }) {
           // anticipatePin: 1,
         },
       });
-
 
       // const boxes = gsap.utils.toArray(".textboxes li img");
 
@@ -119,7 +115,7 @@ export default function WhatsOn({ data }) {
           {data?.whatson?.title}
         </h2>
         <h3
-          className="text-[14px] xl:text-[20px] leading-[150%] font-semibold xl:font-semibold mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
+          className="text-f14 xl:text-f20 leading-[150%] font-semibold xl:font-semibold mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
           ref={textbox2}
         >
           {data?.whatson?.subtitle}
@@ -190,13 +186,13 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] xl:max-h-none object-cover"
                           />
                         </div>
-                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-[10px] xl:text-[12px] font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-font12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
-                        <div className="mt-[8px] text-themeBlack font-semibold text-[18px] xl:text-[20px] leading-[150%]">
+                        <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">
                           {slide.title}
                         </div>
-                        <div className="mt-[2px] text-themeGray82 text-[14px] xl:text-[16px] leading-[150%] line-clamp-2 break-keep">
+                        <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
                           {slide.text}
                         </div>
                       </Link>
@@ -211,13 +207,13 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-[10px] xl:text-[12px] font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-font12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
-                        <div className="mt-[8px] text-themeBlack font-semibold text-[18px] xl:text-[20px] leading-[150%]">
+                        <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">
                           {slide.title}
                         </div>
-                        <div className="mt-[2px] text-themeGray82 text-[14px] xl:text-[16px] leading-[150%] line-clamp-2 break-keep">
+                        <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
                           {slide.text}
                         </div>
                       </div>

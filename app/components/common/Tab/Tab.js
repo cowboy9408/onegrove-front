@@ -44,9 +44,11 @@ export default function Tab({ tabData }) {
 
   if (!tabData) return;
   return (
-    <section className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[60px] xl:pt-[120px] xl:px-[30px] xl:max-w-[1260px] xl:gap-[60px] box-border" id={"tab-wrap"}>
+    <section
+      className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[60px] xl:pt-[120px] xl:px-[30px] xl:max-w-[1260px] xl:gap-[60px] box-border"
+      id={"tab-wrap"}
+    >
       <div className="tab-menu-area">
-
         <div className="tab-title w-full flex flex-row text-center">
           {tabData?.map((tab, id) => (
             <div
@@ -55,7 +57,11 @@ export default function Tab({ tabData }) {
               className={`tab-button w-full h-[34px] leading-[28px] xl:h-[60px] xl:leading-[60px] ${activeTab(tab?.value) ? "border-b-[3px] xl:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
               onClick={() => onTabClick(tab)}
             >
-              <span className={`tab-txt text-[12px] xl:text-[16px] ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-medium xl:font-semibold"}`}>{tab?.title}</span>
+              <span
+                className={`tab-txt text-f14 xl:text-f16 ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-medium xl:font-semibold"}`}
+              >
+                {tab?.title}
+              </span>
             </div>
           ))}
         </div>
@@ -81,10 +87,10 @@ export default function Tab({ tabData }) {
               {tab?.contents?.map((content, idx) => (
                 <div key={idx} className="flex gap-[8px] xl:gap-[12px]">
                   <div
-                    className={`w-[50px] h-[50px] xl:w-[60px] xl:h-[60px] shrink-0 rounded-full flex items-center justify-center text-[12px] xl:text-[14px] font-bold text-white text-center`}
-                    style={{backgroundColor: content?.badgeColor}}
+                    className={`w-[50px] h-[50px] xl:w-[60px] xl:h-[60px] shrink-0 rounded-full flex items-center justify-center text-font12 xl:text-f14 font-bold text-white text-center`}
+                    style={{ backgroundColor: content?.badgeColor }}
                   >
-                    { (index === 1 || index === 2) && content?.badge ? (
+                    {(index === 1 || index === 2) && content?.badge ? (
                       <>
                         <Image
                           src={content?.badge}
@@ -96,10 +102,15 @@ export default function Tab({ tabData }) {
                       </>
                     ) : (
                       <>{content?.badge}</>
-                    )}</div>
+                    )}
+                  </div>
                   <div className="flex flex-col justify-center">
-                    <div className="font-bold text-[14px] xl:text-[16px] leading-[150%] text-[#3C3A34]">{content?.title}</div>
-                    <div className="text-[14px] xl:text-[16px] leading-[150%] text-themeGray82 whitespace-pre-line">{content?.subtitle}</div>
+                    <div className="font-bold text-f14 xl:text-f18 leading-[150%] text-[#3C3A34]">
+                      {content?.title}
+                    </div>
+                    <div className="mt-[4px] text-f14 xl:text-f16 leading-[150%] text-themeGray82 whitespace-pre-line">
+                      {content?.subtitle}
+                    </div>
                   </div>
                 </div>
               ))}

@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-
 export default function Footer() {
   const dict = useTranslations();
   const [isVisual, setIsVisual] = useState(40);
@@ -19,45 +18,50 @@ export default function Footer() {
 
     const footerEle = document.getElementById("footer");
 
-
-    if( pathname.includes("whatson/details/") ) {
-      if( window.innerWidth < 1280 ) {
-        if( footerEle?.getBoundingClientRect().top - 192 < window.innerHeight ) {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 192;
+    if (pathname.includes("whatson/details/")) {
+      if (window.innerWidth < 1280) {
+        if (footerEle?.getBoundingClientRect().top - 192 < window.innerHeight) {
+          tempIsVisual =
+            window.innerHeight - footerEle?.getBoundingClientRect().top + 192;
         } else {
           tempIsVisual = 20;
         }
       } else {
-        if( footerEle?.getBoundingClientRect().top - 340 < window.innerHeight ) {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 340;
+        if (footerEle?.getBoundingClientRect().top - 340 < window.innerHeight) {
+          tempIsVisual =
+            window.innerHeight - footerEle?.getBoundingClientRect().top + 340;
         } else {
           tempIsVisual = 40;
         }
       }
-    } else if( pathname.includes("whatson/") ) {
-      if( window.innerWidth < 1280 ) {
-        if( footerEle?.getBoundingClientRect().top - 430 < window.innerHeight ) {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 430;
+    } else if (pathname.includes("whatson/")) {
+      if (window.innerWidth < 1280) {
+        if (footerEle?.getBoundingClientRect().top - 430 < window.innerHeight) {
+          tempIsVisual =
+            window.innerHeight - footerEle?.getBoundingClientRect().top + 430;
         } else {
           tempIsVisual = 20;
         }
       } else {
-        if( footerEle?.getBoundingClientRect().top - 420 < window.innerHeight ) {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 420;
+        if (footerEle?.getBoundingClientRect().top - 420 < window.innerHeight) {
+          tempIsVisual =
+            window.innerHeight - footerEle?.getBoundingClientRect().top + 420;
         } else {
           tempIsVisual = 40;
         }
       }
-    } else{
-      if( window.innerWidth < 1280 ) {
-        if( footerEle?.getBoundingClientRect().top - 152 < window.innerHeight ) {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
+    } else {
+      if (window.innerWidth < 1280) {
+        if (footerEle?.getBoundingClientRect().top - 152 < window.innerHeight) {
+          tempIsVisual =
+            window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
         } else {
           tempIsVisual = 20;
         }
       } else {
-        if( footerEle?.getBoundingClientRect().top - 180 < window.innerHeight ) {
-          tempIsVisual = window.innerHeight - footerEle?.getBoundingClientRect().top + 180;
+        if (footerEle?.getBoundingClientRect().top - 180 < window.innerHeight) {
+          tempIsVisual =
+            window.innerHeight - footerEle?.getBoundingClientRect().top + 180;
         } else {
           tempIsVisual = 40;
         }
@@ -66,12 +70,11 @@ export default function Footer() {
 
     // console.log(tempIsVisual, footerEle?.getBoundingClientRect().top - 420 , window.innerHeight)
 
-
     // console.log(tempIsVisual, footerEle?.getBoundingClientRect().top - window.innerHeight)
 
     // 마지막 스크롤 위치 업데이트
     // if( pathname === "/" || pathname === "/en" || pathname === "/ko") {
-      
+
     // } else if (pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
     //   tempIsVisual = true;
     // } else {
@@ -81,7 +84,7 @@ export default function Footer() {
     //     tempIsVisual = false;
     //   }
     // }
-    
+
     setIsVisual(tempIsVisual);
     setLastScrollTop(scrollTop);
   };
@@ -100,20 +103,27 @@ export default function Footer() {
     });
   };
   return (
-    <footer className="relative xl:mt-0 px-[20px] xl:px-[40px] py-[40px] xl:pt-[60px] xl:pb-[60px] bg-[#E6E2E1]" id={"footer"}>
-      <div className={`${ lastScrollTop < 5 && 'hidden'} fixed right-[20px] xl:right-[40px] leading-0 z-40`}
+    <footer
+      className="relative xl:mt-0 px-[20px] xl:px-[40px] py-[40px] xl:pt-[60px] xl:pb-[60px] bg-[#E6E2E1]"
+      id={"footer"}
+    >
+      <div
+        className={`${lastScrollTop < 5 && "hidden"} fixed right-[20px] xl:right-[40px] leading-0 z-40`}
         style={{
           bottom: `${isVisual}px`,
-        }}  
+        }}
       >
-        <button
-          onClick={() => onScrollTop()}
-        >
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+        <button onClick={() => onScrollTop()}>
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
             className="w-[28px] xl:w-[40px] h-auto"
           >
-            <rect width="40" height="40" rx="3.2" fill="#3C3A34"/>
-            <path d="M12 24L20 16L28 24" stroke="#E6E2E1" strokeWidth="2.4"/>
+            <rect width="40" height="40" rx="3.2" fill="#3C3A34" />
+            <path d="M12 24L20 16L28 24" stroke="#E6E2E1" strokeWidth="2.4" />
           </svg>
         </button>
       </div>
@@ -135,12 +145,12 @@ export default function Footer() {
 
           <ul className="flex gap-0 xl:gap-[62px] flex-col xl:flex-row">
             <li>
-              <p className="font-medium text-[#3D3935] text-[12px] xl:text-[16px] leading-[1.375] xl:mt-[4px]">
+              <p className="font-medium text-[#3D3935] text-font12 xl:text-f16 leading-[1.375] xl:mt-[4px]">
                 {dict("footer.contact.address.detail")}
               </p>
             </li>
             {/* <li>
-              <p className="font-medium text-[#3D3935] text-[16px] leading-[22px] mt-[4px]">
+              <p className="font-medium text-[#3D3935] text-f16 leading-[22px] mt-[4px]">
                 {dict("footer.contact.tel.detail")}
               </p>
             </li> */}
@@ -148,38 +158,38 @@ export default function Footer() {
 
           {/* <ul className="flex gap-[40px]">
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.whatson.title")}</Link>
+              <Link className="font-semibold text-f24 text-[#333] leading-[34px]" href="/about">{dict("footer.menu.whatson.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.event")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.stories")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.neighborhood")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.press")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.event")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.stories")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.neighborhood")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.whatson.press")}</Link></li>
               </ul>
             </li>
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.lifestyle.title")}</Link>
+              <Link className="font-semibold text-f24 text-[#333] leading-[34px]" href="/about">{dict("footer.menu.lifestyle.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.all")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.shop")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.eat")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.wellness")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.culture")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.all")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.shop")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.eat")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.wellness")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.lifestyle.culture")}</Link></li>
               </ul>
             </li>
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.work.title")}</Link>
+              <Link className="font-semibold text-f24 text-[#333] leading-[34px]" href="/about">{dict("footer.menu.work.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.lifein")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.guest")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.leasing")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.lifein")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.guest")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.work.leasing")}</Link></li>
               </ul>
             </li>
             <li>
-              <Link className="font-semibold text-[24px] text-[#333] leading-[34px]" href="/about">{dict("footer.menu.about.title")}</Link>
+              <Link className="font-semibold text-f24 text-[#333] leading-[34px]" href="/about">{dict("footer.menu.about.title")}</Link>
               <ul className="flex flex-col min-w-[200px] gap-[16px] mt-[24px]">
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.faq")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.gettinghere")}</Link></li>
-                <li><Link className="text-[16px] text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.contact")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.faq")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.gettinghere")}</Link></li>
+                <li><Link className="text-f16 text-[#666] leading-[22px]" href="/about">{dict("footer.menu.about.contact")}</Link></li>
               </ul>
             </li>
           </ul> */}
@@ -190,7 +200,7 @@ export default function Footer() {
             <ul className="flex gap-[20px] xl:gap-[32px]">
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
+                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
                   href="/"
                 >
                   {dict("footer.etcmenu.sitemap")}
@@ -198,7 +208,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
+                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
                   href="/about"
                 >
                   {dict("footer.etcmenu.floor")}
@@ -206,7 +216,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
+                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
                   href="/about"
                 >
                   {dict("footer.etcmenu.map")}
@@ -214,7 +224,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-[14px] xl:text-[16px]"
+                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
                   href="/"
                 >
                   {dict("footer.etcmenu.service")}
@@ -224,22 +234,18 @@ export default function Footer() {
 
             <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
               <li>
-                <span
-                  className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
-                >
+                <span className="text-[#3D3935] font-medium text-font12 xl:text-f14 opacity-50">
                   {dict("footer.utilmenu.terms")}
                 </span>
               </li>
               <li className="relative pl-[18px] xl:pl-0">
-                <span
-                  className="text-[#3D3935] font-medium text-[12px] xl:text-[14px] opacity-50"
-                >
+                <span className="text-[#3D3935] font-medium text-font12 xl:text-f14 opacity-50">
                   {dict("footer.utilmenu.privacy")}
                 </span>
               </li>
               {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935]">
                 <Link
-                  className="text-[#666] font-medium text-[16px]"
+                  className="text-[#666] font-medium text-f16"
                   href="/"
                 >
                   {dict("footer.utilmenu.videoterms")}
@@ -250,7 +256,10 @@ export default function Footer() {
           <li className="flex flex-col gap-[20px] xl:gap-[20px] xl:items-end">
             <ul className="flex gap-[20px]">
               <li>
-                <Link href="https://www.instagram.com/onegrove_official/" target="_blank">
+                <Link
+                  href="https://www.instagram.com/onegrove_official/"
+                  target="_blank"
+                >
                   <Image
                     src="/images/icon/icon_footer_instagram.svg"
                     width={48}
@@ -262,7 +271,10 @@ export default function Footer() {
               </li>
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_facebook.svg" width={40} height={40} alt={'facebook'} /></Link></li> */}
               <li>
-                <Link href="https://www.youtube.com/@onegrove_seoul" target="_blank">
+                <Link
+                  href="https://www.youtube.com/@onegrove_seoul"
+                  target="_blank"
+                >
                   <Image
                     src="/images/icon/icon_footer_youtube.svg"
                     width={48}
@@ -275,15 +287,12 @@ export default function Footer() {
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_snsx.svg" width={40} height={40} alt={'x'} /></Link></li> */}
             </ul>
 
-            <p className="text-[#3D3935] text-[10px] xl:text-[12px] opacity-50">
+            <p className="text-[#3D3935] text-f10 xl:text-font12 opacity-50">
               {dict("footer.utilmenu.copyright")}
             </p>
           </li>
         </ul>
-        <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row mt-[-8px] xl:mt-0">
-          
-          
-        </div>
+        <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row mt-[-8px] xl:mt-0"></div>
       </div>
     </footer>
   );

@@ -9,10 +9,7 @@
 }
 .fullimage img {
   z-index: -2;
-  display: block;
   width: 100%;
-  height: auto;
-  min-height: 360px;
   object-fit: cover;
 }
 .fullimage .text-area {

@@ -9,13 +9,13 @@ import GridList from "@/app/components/lifestyle/detail/GridList/gridList";
 import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function Detail() {
   const { id } = useParams();
   const [currentData, setCurrentData] = useState(null);
   const dict = useTranslations();
-
+  const currentLocale = useLocale();
   const data = {
     1: {
       title: dict("lifeStyle.lifeStyleDetail.list.1.title"),
@@ -1236,11 +1236,11 @@ export default function Detail() {
     <div>
       <div className="detail-wrap">
         <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border ">
-          <h1 className="text-[32px] font-bold text-center xl:text-[44px]">
+          <h1 className="text-f32 font-bold text-center xl:text-f44">
             {currentData?.title}
           </h1>
           <div
-            className="mt-[6px] xl:mt-[12px] font-bold text-[14px] xl:text-[18px] text-center whitespace-pre-line"
+            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line"
             dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}
           ></div>
         </div>
@@ -1261,10 +1261,10 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-[16px] xl:text-[18px] text-themeBlack break-keep leading-[150%]">
+        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f18 text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
-        <GridList data={currentData?.gridList} />
+        <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
       <div className="mt-[60px] xl:mt-[120px]">

@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 import "./style.scss";
 
-export default function GridList({ data }) {
+export default function GridList({ data, lang }) {
   return (
     <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-5   xl:px-0 box-border xl:mt-[60px] xl:max-w-[900px] xl:grid-cols-4  xl:gap-6">
       {data?.smImg?.map((item, i) => (
@@ -37,8 +37,9 @@ export default function GridList({ data }) {
               ) : (
                 <>
                   <div className="mt-[12px] xl:mt-[12px] w-full">
-                    <p className="text-[12px] xl:text-[12px] text-themeLGrey text-center">
-                      브레이크타임 {item.breakTime}
+                    <p className="text-font12 xl:text-font12 text-themeLGrey text-center">
+                      {lang === "en" ? "" : "브레이크타임"}
+                      {item.breakTime}
                     </p>
                   </div>
                 </>

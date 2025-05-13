@@ -29,10 +29,10 @@ export default function ListCol3({ data, path }) {
               />
             </div>
             <div className="mt-2 xl:mt-5">
-              <p className="font-semibold xl:text-[22px] text-themeBlack break-keep">
+              <p className="font-semibold xl:text-f22 text-themeBlack break-keep">
                 {item?.title}
               </p>
-              <p className="text-[12px] xl:mt-1 text-themeGray82 xl:text-[14px]">
+              <p className="text-font12 xl:mt-1 text-themeGray82 xl:text-f14">
                 {item?.date}
               </p>
             </div>

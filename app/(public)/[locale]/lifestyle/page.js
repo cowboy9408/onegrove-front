@@ -14,11 +14,8 @@ export default function LifeStylePage() {
   const [isReady, setIsReady] = useState(false);
   const dict = useTranslations();
 
-
   const lifeStyleList = [];
-  for (let i = 1; i <= 20; i++) {
-    if (i === 15) continue; // 15번은 주석처리 되어 있음
-
+  for (let i = 1; i <= 27; i++) {
     lifeStyleList.push({
       id: i,
       title: dict(`lifeStyle.lifeStyleList.list.${i}.title`),
@@ -26,7 +23,6 @@ export default function LifeStylePage() {
       description: dict(`lifeStyle.lifeStyleList.list.${i}.description`),
     });
   }
-  
 
   const lifeStyleData = {
     flag: [
@@ -106,10 +102,10 @@ export default function LifeStylePage() {
       <KeyVisual data={lifeStyleData} />
       <div className="bg-white">
         <div className="w-full pt-[60px] xl:pt-[120px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
-          <h3 className="text-[20px] xl:text-[32px] leading-[130%] xl:leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px]">
+          <h3 className="text-f20 xl:text-f32 leading-[130%] xl:leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px]">
             {lifeStyleData.listTitle}
           </h3>
-          <p className="text-themeGray82 text-center xl:text-[22px]">
+          <p className="text-themeGray82 text-center xl:text-f22">
             {lifeStyleData.listSubTitle}
           </p>
           <div
@@ -122,7 +118,7 @@ export default function LifeStylePage() {
             {lifeStyleData?.flag?.map((item, index) => (
               <div
                 className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}
-                h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-[12px] text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-[14px]`}
+                h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-font12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
                 key={index}
               >
                 <p

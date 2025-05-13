@@ -6,9 +6,8 @@ import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useLocale } from 'next-intl';
-import LanguageSwitcher from '@/app/components/common/LanguageSwitcher/index.js';
-
+import { useLocale } from "next-intl";
+import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 
 export default function Header() {
   const dict = useTranslations();
@@ -19,7 +18,7 @@ export default function Header() {
   const [isActive, setIsActive] = useState(false);
   const [isScrollUp, setIsScrollUp] = useState(false);
   const [isCurrentDetail, setIsCurrentDetail] = useState(false);
-  const [currentPage, setCurrentPage] = useState('');
+  const [currentPage, setCurrentPage] = useState("");
   const pathname = usePathname();
   const router = useRouter();
   const currentLocale = useLocale();
@@ -79,19 +78,19 @@ export default function Header() {
 
   useEffect(() => {
     // console.log(pathname);
-    if( pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
+    if (pathname?.includes("lifestyle/") || pathname?.includes("whatson/")) {
       setIsCurrentDetail(true);
     } else {
       setIsCurrentDetail(false);
     }
 
-    if(pathname?.includes("whatson")) {
+    if (pathname?.includes("whatson")) {
       setCurrentPage("whatson");
-    } else if(pathname?.includes("lifestyle")) {
+    } else if (pathname?.includes("lifestyle")) {
       setCurrentPage("lifestyle");
-    } else if(pathname?.includes("work")) {
+    } else if (pathname?.includes("work")) {
       setCurrentPage("work");
-    } else if(pathname?.includes("about")) {
+    } else if (pathname?.includes("about")) {
       setCurrentPage("about");
     } else {
       setCurrentPage("");
@@ -104,9 +103,9 @@ export default function Header() {
         header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-themeBlack xl:before:bg-white before:z-[-1]
         transition-top ease-in-out before:transition-opacity before:duration-300 before:ease-in-out before:delay-0 z-50
         ${isScrollUp ? "xl:top-[-101px]" : "xl:top-0"}
-        ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) ? "before:bg-white xl:before:bg-white" : "before:bg-themeBlack xl:before:bg-white"}
-        ${(lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail) ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
-        ${(isActive && isMobile) ? "before:opacity-100 before:bg-themeBlack xl:before:bg-white" : ""}
+        ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "before:bg-white xl:before:bg-white" : "before:bg-themeBlack xl:before:bg-white"}
+        ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
+        ${isActive && isMobile ? "before:opacity-100 before:bg-themeBlack xl:before:bg-white" : ""}
       `}
     >
       <nav className="relative flex justify-between mx-[20px] h-[84px] xl:mx-[40px] xl:h-[100px] pt-[22px] xl:pt-[23px] z-1 delay-0 duration-0">
@@ -115,7 +114,8 @@ export default function Header() {
             <Link href="/" onClick={() => setIsActive(false)}>
               <Image
                 src={
-                  (lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)
+                  (lastScrollTop >= 5 || isCurrentDetail) &&
+                  !(isActive && isMobile)
                     ? "/images/logo_black.svg"
                     : "/images/logo_white.svg"
                 }
@@ -131,13 +131,13 @@ export default function Header() {
           >
             <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-f16 xl:text-f17 leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white xl:text-themeBlack" : "text-white xl:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${ (currentPage === "whatson" && lastScrollTop >= 5) || (currentPage === "whatson" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${ currentPage === "whatson" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
+                  ${(currentPage === "whatson" && lastScrollTop >= 5) || (currentPage === "whatson" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "whatson" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/whatson"
                 onClick={() => setIsActive(false)}
               >
@@ -146,13 +146,13 @@ export default function Header() {
             </li>
             <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-f16 xl:text-f17 leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white xl:text-themeBlack" : "text-white xl:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${ (currentPage === "lifestyle" && lastScrollTop >= 5) || (currentPage === "lifestyle" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${ currentPage === "lifestyle" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
+                  ${(currentPage === "lifestyle" && lastScrollTop >= 5) || (currentPage === "lifestyle" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "lifestyle" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/lifestyle"
                 onClick={() => setIsActive(false)}
               >
@@ -161,31 +161,31 @@ export default function Header() {
             </li>
 
             {/* { currentLocale !== 'en' && ( */}
-              <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
-                <Link
-                  className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+            <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
+              <Link
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-f16 xl:text-f17 leading-[37px] xl:leading-[37px] xl:px-[10px]
                     before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                     before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                     ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white xl:text-themeBlack" : "text-white xl:text-white before:bg-white"}
                     ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                    ${ (currentPage === "work" && lastScrollTop >= 5) || (currentPage === "work" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
-                    ${ currentPage === "work" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
-                  href="/work"
-                  onClick={() => setIsActive(false)}
-                >
-                  {dict("header.menu.work")}
-                </Link>
-              </li>
+                    ${(currentPage === "work" && lastScrollTop >= 5) || (currentPage === "work" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                    ${currentPage === "work" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
+                href="/work"
+                onClick={() => setIsActive(false)}
+              >
+                {dict("header.menu.work")}
+              </Link>
+            </li>
             {/* )} */}
             <li className="mx-[20px] h-[58px] leading-[58px] xl:leading-[50px] border-b border-b-white border-opacity-20 xl:border-b-themeGrayCC xl:border-opacity-100 xl:mx-0 xl:border-b-0 xl:h-auto">
               <Link
-                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-[16px] xl:text-[17px] leading-[37px] xl:leading-[37px] xl:px-[10px]
+                className={`relative w-full xl:w-auto inline-block font-medium h-[37px] xl:h-[37px] text-f16 xl:text-f17 leading-[37px] xl:leading-[37px] xl:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out xl:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white xl:text-themeBlack" : "text-white xl:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "xl:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${ (currentPage === "about" && lastScrollTop >= 5) || (currentPage === "about" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
-                  ${ currentPage === "about" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
+                  ${(currentPage === "about" && lastScrollTop >= 5) || (currentPage === "about" && isCurrentDetail) ? "xl:before:w-full before:bg-themeBlack" : ""}
+                  ${currentPage === "about" && lastScrollTop < 5 && !isCurrentDetail ? "xl:before:w-full before:bg-white" : ""}`}
                 href="/about"
                 onClick={() => setIsActive(false)}
               >
@@ -196,14 +196,16 @@ export default function Header() {
         </div>
 
         <ul className="flex leading-[50px] xl:leading-[60px] gap-[18px] xl:gap-[40px] items-center xl:my-[30px] duration-0 delay-0">
-          <li className={`font-medium text-[16px] xl:text-[18px] ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ) ? 'text-themeBlack fill-themeBlack' : 'text-white fill-white'}`}>
+          <li
+            className={`font-medium text-f16 xl:text-f18 ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+          >
             <LanguageSwitcher />
           </li>
           {/* <li className="flex gap-[24px] items-center">
             <Link
               href="/leasing"
               className="
-              relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-[16px] overflow-hidden
+              relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
               before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
               hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
             "
@@ -213,7 +215,7 @@ export default function Header() {
             <Link
               href="/guestservice"
               className="
-              relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-[16px] overflow-hidden
+              relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
               before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
               hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
             "
@@ -235,7 +237,8 @@ export default function Header() {
             <Link href="/about" onClick={() => setIsActive(false)}>
               <Image
                 src={
-                  (lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)
+                  (lastScrollTop >= 5 || isCurrentDetail) &&
+                  !(isActive && isMobile)
                     ? "/images/icon/icon_place_black2.svg"
                     : "/images/icon/icon_place_white2.svg"
                 }

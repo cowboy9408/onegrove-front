@@ -2,17 +2,17 @@
 
 import Image from "next/image";
 import React, { useLayoutEffect, useEffect, useRef, useState } from "react";
-import { Link } from "@/i18n/routing"
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Grid, Navigation, Scrollbar, Autoplay } from 'swiper/modules';
-import SwiperCore from 'swiper';
+import { Link } from "@/i18n/routing";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Grid, Navigation, Scrollbar, Autoplay } from "swiper/modules";
+import SwiperCore from "swiper";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/grid';
-import 'swiper/css/pagination';
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/grid";
+import "swiper/css/pagination";
 import "./style.scss";
 
 // gsap.registerPlugin(ScrollTrigger);
@@ -27,13 +27,23 @@ export default function InOnegrove({ data }) {
   return (
     <div ref={container}>
       <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[120px] xl:pb-[120px] mx-auto max-w-[1260px]">
-        <h2 className="text-[24px] xl:text-[32px] leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]" ref={textbox}>{data?.inOnegrove?.title}</h2>
-        <h3 className="text-[14px] xl:text-[20px] text-themeBlack xl:font-medium mt-0 text-center px-[20px] leading-[150%]" ref={textbox2}>{data?.inOnegrove?.subtitle}</h3>
+        <h2
+          className="text-f24 xl:text-f32 leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]"
+          ref={textbox}
+        >
+          {data?.inOnegrove?.title}
+        </h2>
+        <h3
+          className="text-f14 xl:text-f20 text-themeBlack xl:font-medium mt-0 text-center px-[20px] leading-[150%]"
+          ref={textbox2}
+        >
+          {data?.inOnegrove?.subtitle}
+        </h3>
         <div className="mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
           <Swiper
             // loop={true} // 슬라이드 루프
             spaceBetween={16} // 슬라이스 사이 간격
-            slidesPerView={'auto'}
+            slidesPerView={"auto"}
             navigation={false} // prev, next button
             // navigation={{
             //   prevEl: "button1",
@@ -46,14 +56,16 @@ export default function InOnegrove({ data }) {
             // }}
             breakpoints={{
               1280: {
-                slidesPerView: 3,  //브라우저가 1024보다 클 때
-                spaceBetween: 24
+                slidesPerView: 3, //브라우저가 1024보다 클 때
+                spaceBetween: 24,
               },
             }}
           >
-            
             {data?.inOnegrove?.slideData.map((slide) => (
-              <SwiperSlide key={slide.id} className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]">
+              <SwiperSlide
+                key={slide.id}
+                className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]"
+              >
                 <Link href={slide.link}>
                   <div className="overflow-hidden">
                     <Image
@@ -64,8 +76,12 @@ export default function InOnegrove({ data }) {
                       alt={""}
                     />
                   </div>
-                  <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-bold text-[18px] xl:text-[22px]">{slide.title}</div>
-                  <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-[12px] xl:text-[18px] leading-[150%] break-keep">{slide.text}</div>
+                  <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-bold text-f18 xl:text-f22">
+                    {slide.title}
+                  </div>
+                  <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-font12 xl:text-f18 leading-[150%] break-keep">
+                    {slide.text}
+                  </div>
                 </Link>
               </SwiperSlide>
             ))}

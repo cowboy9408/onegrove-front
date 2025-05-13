@@ -551,13 +551,13 @@ export default function TestDetail() {
       <div className="whatson-inside-detail whatson-detail detail-wrap xl:pb-[80px] box-border">
         <div className="h-full relative xl:w-full xl:max-w-[900px] xl:mx-auto">
           <div className=" w-full box-border">
-            <h3 className="text-themeGrey text-body5 font-medium xl:text-body3">
+            <h3 className="text-themeGrey text-font18 font-medium xl:text-font22">
               {currentData?.tag}
             </h3>
             <h1 className="mt-[4px] text-[32px] font-bold text-black break-words break-keep xl:text-h3">
               {currentData?.title}
             </h1>
-            <p className="mt-1 text-[12px] text-themeGray66 font-normal xl:mt-[4px] xl:text-body5 opacity-80">
+            <p className="mt-1 text-[12px] text-themeGray66 font-normal xl:mt-[4px] xl:text-font18 opacity-80">
               {currentData?.date}
             </p>
           </div>
@@ -979,7 +979,7 @@ export default function TestDetail() {
         <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border xl:h-[300px] xl:mt-[140px] xl:gap-[40px] overflow-hidden">
           <div className="flex flex-col xl:left-[100px] xl:bottom-[80px] z-10">
             <p
-              className={`font-chap text-body5 font-normal text-center xl:text-[28px] ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
+              className={`font-chap text-font18 font-normal text-center xl:text-[28px] ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner?.banner.title}
             </p>

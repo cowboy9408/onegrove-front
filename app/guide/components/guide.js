@@ -39,15 +39,15 @@ export default function Guide() {
     <>
       <div className="flex-1">
         <dl>
-          <dt className="body1">key Visual</dt>
+          <dt className="font26">key Visual</dt>
           <dd className="mt-2">
             <KeyVisual data={guideData} />
           </dd>
 
-          <dt className="body1 mt-10">Pc : 4열 list / Mo:</dt>
+          <dt className="font26 mt-10">Pc : 4열 list / Mo:</dt>
           <dd className="mt-2"></dd>
 
-          <dt className="body1 mt-10">Pagination</dt>
+          <dt className="font26 mt-10">Pagination</dt>
           <dd className="mt-2"></dd>
         </dl>
       </div>

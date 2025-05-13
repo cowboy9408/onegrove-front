@@ -16,9 +16,9 @@ export default function ListGuide() {
   return (
     <>
       <div className="flex-1">
-        <p className="body1"></p>
+        <p className="font26"></p>
         <dl>
-          <dt className="body1">Pc : 4열 / Mo : 2열</dt>
+          <dt className="font26">Pc : 4열 / Mo : 2열</dt>
           <div>
             <div className="aspect-[407.5/494]">
               {/* <Image
@@ -29,11 +29,11 @@ export default function ListGuide() {
                 className="w-full h-full"
               /> */}
             </div>
-            <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold xl:mt-8 xl:text-title3">
+            <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold xl:mt-8 xl:text-font28">
               {guideData?.img?.title}
             </div>
             <div className="transition duration-700 ease-in-out opacity-0 dim font-chap text-themeBlack group-hover:opacity-100">
-              <p className="transition duration-700 ease-in-out font-chap body2 opacity-70 group-hover:opacity-100">
+              <p className="transition duration-700 ease-in-out font-chap font24 opacity-70 group-hover:opacity-100">
                 Zara is a global fashion brand known for its fast-fashion
                 approach, offering trendy and affordable clothing.
               </p>
@@ -42,7 +42,7 @@ export default function ListGuide() {
           <dd className="mt-2">
             컴포넌트 : <span className="extag">ListCol4</span>
           </dd>
-          <dt className="body1">Pc : 3열 / Mo : 2열</dt>
+          <dt className="font26">Pc : 3열 / Mo : 2열</dt>
           <dd className="mt-2">
             컴포넌트 : <span className="extag">ListCol3</span>
           </dd>

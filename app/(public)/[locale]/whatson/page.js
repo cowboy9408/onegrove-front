@@ -192,13 +192,13 @@ export default function WhatsonPage({ params }) {
                     />
                   </div>
                   <div className="flex-auto lg:pr-[36px] box-border lg:flex-1">
-                    <p className="text-[12px] text-themeGrey lg:text-body5 break-word font-medium">
+                    <p className="text-[12px] text-themeGrey lg:text-font18 break-word font-medium">
                       {slide?.subTitle}
                     </p>
-                    <h3 className="mt-[2px] text-body3 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-[28px] whitespace-pre-line">
+                    <h3 className="mt-[2px] text-font22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-[28px] whitespace-pre-line">
                       {slide?.title}
                     </h3>
-                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey lg:mt-6 lg:text-body3 break-keep break-words font-medium  line-clamp-[6] lg:line-clamp-[7]">
+                    <p className="mt-4 text-[14px] leading-[150%] text-themeGrey lg:mt-6 lg:text-font22 break-keep break-words font-medium  line-clamp-[6] lg:line-clamp-[7]">
                       {slide?.description}
                     </p>
                     <Link
@@ -215,7 +215,7 @@ export default function WhatsonPage({ params }) {
         </div>
 
         <div className="w-full mt-[60px] px-5 mx-auto lg:max-w-[1760px] lg:mt-[120px] box-border overflow-hidden">
-          <h3 className="text-[20px] lg:text-title3 font-chap font-normal text-center text-themeBlack">
+          <h3 className="text-[20px] lg:text-font28 font-chap font-normal text-center text-themeBlack">
             {whatsonData?.whatsonlist?.listTitle}
           </h3>
           <p className="mt-1 text-center text-themeGray82 lg:text-[22px] font-medium">

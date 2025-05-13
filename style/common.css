@@ -185,6 +185,9 @@ a {
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, ChapRegular, Roboto, "Noto Sans KR", "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
   font-size: 16px;
+  --lineheight-base: 1.5;
+  --lineheight-120: 1.2;
+  --lineheight-130: 1.3;
   --font-size-44: 5rem;
   --line-height-44: 150%;
   --letter-spacing-44: 0;
@@ -264,51 +267,51 @@ h3 {
   letter-spacing: var(--letter-spacing-36);
 }
 
-.title1 {
+.font32 {
   font-size: var(--font-size-32);
   line-height: var(--line-height-32);
   letter-spacing: var(--letter-spacing-32);
 }
 
-.title2 {
+.font30 {
   font-size: var(--font-size-30);
   line-height: var(--line-height-30);
   letter-spacing: var(--letter-spacing-30);
   font-weight: 700;
 }
 
-.title3 {
+.font28 {
   font-size: var(--font-size-28);
   line-height: var(--line-height-28);
   letter-spacing: var(--letter-spacing-28);
   font-weight: 700;
 }
 
-.body1 {
+.font26 {
   font-size: var(--font-size-26);
   line-height: var(--line-height-26);
   letter-spacing: var(--letter-spacing-26);
 }
 
-.body2 {
+.font24 {
   font-size: var(--font-size-24);
   line-height: var(--line-height-24);
   letter-spacing: var(--letter-spacing-24);
 }
 
-.body3 {
+.font22 {
   font-size: var(--font-size-22);
   line-height: var(--line-height-22);
   letter-spacing: var(--letter-spacing-22);
 }
 
-.body4 {
+.font20 {
   font-size: var(--font-size-20);
   line-height: var(--line-height-20);
   letter-spacing: var(--letter-spacing-20);
 }
 
-.body5 {
+.font18 {
   font-size: var(--font-size-18);
   line-height: var(--line-height-18);
   letter-spacing: var(--letter-spacing-18);

@@ -22,42 +22,42 @@ export default function FontGuide() {
             </tr>
             <tr>
               <td>
-                <p className="extag">.body1</p>
+                <p className="extag">.font26</p>
               </td>
               <td>
-                <p className="body1">26 / 0% / 150%</p>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p className="extag">.body2</p>
-              </td>
-              <td>
-                <p className="body2">24 / 0% / 150%</p>
+                <p className="font26">26 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
               <td>
-                <p className="extag">.body3</p>
+                <p className="extag">.font24</p>
               </td>
               <td>
-                <p className="body3">20 / 0% / 150%</p>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p className="extag">.body4</p>
-              </td>
-              <td>
-                <p className="body4">18 / 0% / 150%</p>
+                <p className="font24">24 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
               <td>
-                <p className="extag">.body5</p>
+                <p className="extag">.font22</p>
               </td>
               <td>
-                <p className="body5">16 / 0% / 150%</p>
+                <p className="font22">20 / 0% / 150%</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p className="extag">.font20</p>
+              </td>
+              <td>
+                <p className="font20">18 / 0% / 150%</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p className="extag">.font18</p>
+              </td>
+              <td>
+                <p className="font18">16 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
@@ -88,26 +88,26 @@ export default function FontGuide() {
             </tr>
             <tr>
               <td>
-                <p className="extag">.title1</p>
+                <p className="extag">.font32</p>
               </td>
               <td>
-                <p className="title1">44 / 0% / 150%</p>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p className="extag">.title2</p>
-              </td>
-              <td>
-                <p className="title2">36 / 0% / 150%</p>
+                <p className="font32">44 / 0% / 150%</p>
               </td>
             </tr>
             <tr>
               <td>
-                <p className="extag">.title3</p>
+                <p className="extag">.font30</p>
               </td>
               <td>
-                <p className="title3">32 / 0% / 150%</p>
+                <p className="font30">36 / 0% / 150%</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p className="extag">.font28</p>
+              </td>
+              <td>
+                <p className="font28">32 / 0% / 150%</p>
               </td>
             </tr>
           </tbody>

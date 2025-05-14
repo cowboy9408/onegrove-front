@@ -1126,7 +1126,7 @@ export default function Detail() {
       brandInfo: {
         call: "02-6106-0085",
         address: dict("lifeStyle.lifeStyleDetail.list.26.address"),
-        web: "https://topten10.goodwearmall.com/brand/toptenkids?brndCtgryNo=BDMMKBR&adfrom=naver_brand_pc&utm_source=naver&utm_medium=CPM&utm_campaign=250501_BD_TK_CV_NT_brandsearchPC&utm_content=homelink&NaPm=ct%3Dma611hwg%7Cci%3D0zG0003G2vfCV%5Fb0GKXu%7Ctr%3Dbrnd%7Chk%3D2a2271b8fb3890da420b97592e889cfb58e363ad%7Cnacn%3DmWXVBgAqyVLx",
+        web: "https://topten10.goodwearmall.com/display/category/main?dspCtgryNo=SSMA43",
         sns: [
           {
             name: "instagram",
@@ -1269,7 +1269,8 @@ export default function Detail() {
         <BrandInfo data={currentData?.brandInfo} />
       </div>
       <div className="mt-[60px] xl:mt-[120px]">
-        <BottomList data={data.banner}
+        <BottomList
+          data={data.banner}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

@@ -15,9 +15,7 @@ export default function LifeStylePage() {
   const dict = useTranslations();
 
   const lifeStyleList = [];
-  for (let i = 1; i <= 20; i++) {
-    if (i === 15) continue; // 15번은 주석처리 되어 있음
-
+  for (let i = 1; i <= 27; i++) {
     lifeStyleList.push({
       id: i,
       title: dict(`lifeStyle.lifeStyleList.list.${i}.title`),

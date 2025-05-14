@@ -627,49 +627,6 @@ export default function Detail() {
         sns: [],
       },
     },
-    // 15: {
-    //   title: dict("lifeStyle.lifeStyleDetail.list.15.title"),
-    //   kvImg: {
-    //     pc: { src: "/images/lifestyle/detail/15/img-pc.png", alt: "pc" },
-    //     mo: { src: "/images/lifestyle/detail/15/img-mo.png", alt: "mo" },
-    //   },
-    //   subTitle: dict("lifeStyle.lifeStyleDetail.list.15.subTitle"),
-    //   editor: <>{dict("lifeStyle.lifeStyleDetail.list.15.editor")}</>,
-    //   gridList: {
-    //     smImg: [
-    //       { src: "/images/lifestyle/detail/15/img01.png", alt: "imgSm" },
-    //       { src: "/images/lifestyle/detail/15/img02.png", alt: "imgSm" },
-    //       { src: "/images/lifestyle/detail/15/img03.png", alt: "imgSm" },
-    //       { src: "/images/lifestyle/detail/15/img04.png", alt: "imgSm" },
-    //     ],
-    //     lgImg: {
-    //       src: "/images/lifestyle/detail/15/img05.png",
-    //       alt: "imgLg",
-    //     },
-    //     timeTable: [
-    //       { day: "mon", start: "10:30", end: "22:00" },
-    //       { day: "tue", start: "10:30", end: "24:00" },
-    //       { day: "wed", start: "10:30", end: "24:00" },
-    //       { day: "thu", start: "10:30", end: "24:00" },
-    //       { day: "fri", start: "10:30", end: "24:00" },
-    //       { day: "sat", start: "10:30", end: "24:00" },
-    //       { day: "sun", start: "10:30", end: "22:00" },
-    //     ],
-    //   },
-    //
-    //   brandInfo: {
-    //     call: "",
-    //     address: dict("lifeStyle.lifeStyleDetail.list.15.address"),
-    //     web: "http://www.africaeye.co.kr/",
-    //     sns: [
-    //       {
-    //         name: "instagram",
-    //         link: "https://www.instagram.com/africa_eyewear_official/",
-    //       },
-    //     ],
-    //   },
-    //
-    // },
     16: {
       title: dict("lifeStyle.lifeStyleDetail.list.16.title"),
       kvImg: {
@@ -876,6 +833,346 @@ export default function Detail() {
           {
             name: "instagram",
             link: "https://www.instagram.com/mylittletiger_store/",
+          },
+        ],
+      },
+    },
+    21: {
+      title: dict("lifeStyle.lifeStyleDetail.list.21.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/21/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/21/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.21.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.21.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/21/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/21/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/21/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/21/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/21/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "010-8070-6413",
+        address: dict("lifeStyle.lifeStyleDetail.list.21.address"),
+        web: "https://www.mylittletiger.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/vinssion_bar/",
+          },
+        ],
+      },
+    },
+    22: {
+      title: dict("lifeStyle.lifeStyleDetail.list.22.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/22/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/22/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.22.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.22.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/22/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/22/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/22/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/22/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/22/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0084",
+        address: dict("lifeStyle.lifeStyleDetail.list.22.address"),
+        web: "https://www.momoyubu.com/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/momoyubu/",
+          },
+        ],
+      },
+    },
+    23: {
+      title: dict("lifeStyle.lifeStyleDetail.list.23.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/23/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/23/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.23.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.23.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/23/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/23/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/23/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/23/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/23/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "",
+        address: dict("lifeStyle.lifeStyleDetail.list.23.address"),
+        web: "",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/brooklyntheburgerjoint_ad",
+          },
+          {
+            name: "youtube",
+            link: "https://www.youtube.com/@BROOKLYNTHEBURGERJOINT",
+          },
+        ],
+      },
+    },
+    24: {
+      title: dict("lifeStyle.lifeStyleDetail.list.24.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/24/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/24/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.24.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.24.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/24/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/24/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/24/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/24/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/24/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0084",
+        address: dict("lifeStyle.lifeStyleDetail.list.24.address"),
+        web: "https://cueren.com/index.html",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/cueren_official/",
+          },
+        ],
+      },
+    },
+    25: {
+      title: dict("lifeStyle.lifeStyleDetail.list.25.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/25/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/25/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.25.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.25.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/25/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/25/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/25/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/25/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/25/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0061",
+        address: dict("lifeStyle.lifeStyleDetail.list.25.address"),
+        web: "https://naver.me/FPnKRaWA",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/joonganghaejang_official",
+          },
+        ],
+      },
+    },
+    26: {
+      title: dict("lifeStyle.lifeStyleDetail.list.26.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/26/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/26/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.26.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.26.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/26/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/26/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/26/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/26/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/26/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0085",
+        address: dict("lifeStyle.lifeStyleDetail.list.26.address"),
+        web: "https://topten10.goodwearmall.com/brand/toptenkids?brndCtgryNo=BDMMKBR&adfrom=naver_brand_pc&utm_source=naver&utm_medium=CPM&utm_campaign=250501_BD_TK_CV_NT_brandsearchPC&utm_content=homelink&NaPm=ct%3Dma611hwg%7Cci%3D0zG0003G2vfCV%5Fb0GKXu%7Ctr%3Dbrnd%7Chk%3D2a2271b8fb3890da420b97592e889cfb58e363ad%7Cnacn%3DmWXVBgAqyVLx",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/topten10KIDS_OFFICIAL/",
+          },
+        ],
+      },
+    },
+    27: {
+      title: dict("lifeStyle.lifeStyleDetail.list.27.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/27/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/27/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.27.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.27.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/27/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/27/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/27/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/27/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/27/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6347-3030",
+        address: dict("lifeStyle.lifeStyleDetail.list.27.address"),
+        web: "https://blog.naver.com/hello-ent",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/hello_ent_clinic?igsh=Yzh6MGFrcTB3Y3Fj",
+          },
+        ],
+      },
+    },
+    28: {
+      title: dict("lifeStyle.lifeStyleDetail.list.28.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/28/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/28/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.28.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.28.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/28/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/28/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "24:00" },
+          { day: "wed", start: "10:30", end: "24:00" },
+          { day: "thu", start: "10:30", end: "24:00" },
+          { day: "fri", start: "10:30", end: "24:00" },
+          { day: "sat", start: "10:30", end: "24:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "",
+        address: dict("lifeStyle.lifeStyleDetail.list.28.address"),
+        web: "https://www.lavigne.shop/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/lavigne_onegrove/",
           },
         ],
       },

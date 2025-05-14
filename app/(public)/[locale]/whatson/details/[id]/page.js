@@ -236,11 +236,13 @@ export default function TestDetail() {
           <p>{dict(`whatsOnSubMain.details.inside.2.editor04.p`)}</p>
           <br />
           <br />
-          <h3 className="text-[#A09673] text-center">
+          <br />
+          <h4 className=" text-center">
             <>{dict(`whatsOnSubMain.details.inside.2.editor04.h3`)}</>
-          </h3>
+          </h4>
           <br />
           <br />
+          <p>{dict(`whatsOnSubMain.details.inside.2.editor04.p2`)}</p>
         </>
       ),
       bigBottomLogo: {
@@ -639,13 +641,13 @@ export default function TestDetail() {
       <div className="whatson-inside-detail whatson-detail detail-wrap lg:pb-[80px] box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
-            <h3 className="text-themeGrey text-f16 font-medium lg:text-f20 ">
+            <h3 className="text-themeGrey text-f16 font-medium lg:text-f20">
               {currentData?.tag}
             </h3>
-            <h1 className="mt-3 text-f32 font-bold text-black break-words break-keep lg:mt-1 lg:text-h3">
+            <h1 className="mt-3 text-f32 font-bold text-black break-words break-keep lg:mt-1 lg:text-f44">
               {currentData?.title}
             </h1>
-            <p className="mt-1 text-f12 text-themeGray66 font-normal lg:mt-[4px] lg:text-f18 opacity-80">
+            <p className="mt-2 text-f12 text-themeGray66 font-normal lg:mt-1 lg:text-f16 opacity-80">
               {currentData?.date}
             </p>
           </div>
@@ -671,7 +673,7 @@ export default function TestDetail() {
         </div>
 
         {/* 공통 : image1 */}
-        <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[90px]">
+        <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[120px]">
           <Image
             src={currentData?.image1?.img?.src}
             alt={"img"}
@@ -681,7 +683,7 @@ export default function TestDetail() {
           />
           {/* 캡션 영역 */}
           {currentData?.image1?.img?.caption && (
-            <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
+            <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
               {currentData?.image1?.img?.caption}
             </p>
           )}
@@ -736,20 +738,6 @@ export default function TestDetail() {
               <div className="w-fit mx-auto lg:max-w-[900px] text-center">
                 <Editor data={currentData?.editor03} />
               </div>
-            </div>
-            <div className="w-fit max-w-[1280px] mt-[60px] box-border xl:px-10 xl:mt-[80px] xl:mx-auto">
-              <Image
-                src={currentData?.image4?.img?.src}
-                alt={"img"}
-                width={currentData?.image4?.img?.width}
-                height={currentData?.image4?.img?.height}
-                className="w-fill h-auto block mx-auto"
-              />
-              {currentData?.image4?.img?.caption && (
-                <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                  {currentData?.image4?.img?.caption}
-                </p>
-              )}
             </div>
           </>
         )}
@@ -836,20 +824,6 @@ export default function TestDetail() {
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor04} />
               </div>
-            </div>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto xl:px-10 box-border xl:mt-[80px]">
-              <Image
-                src={currentData?.image4?.img?.src}
-                alt={"img"}
-                width={currentData?.image4?.img?.width}
-                height={currentData?.image4?.img?.height}
-                className="w-fill h-auto block mx-auto"
-              />
-              {currentData?.image4?.img?.caption && (
-                <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                  {currentData?.image4?.img?.caption}
-                </p>
-              )}
             </div>
           </>
         )}
@@ -964,7 +938,7 @@ export default function TestDetail() {
                 height={currentData?.image2?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
                 {currentData?.image2?.caption}
               </p>
             </div>
@@ -981,7 +955,7 @@ export default function TestDetail() {
                 height={currentData?.image3?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
                 {currentData?.image3?.caption}
               </p>
             </div>
@@ -1015,7 +989,7 @@ export default function TestDetail() {
                 height={currentData?.image5?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
                 {currentData?.image5?.caption}
               </p>
             </div>
@@ -1032,7 +1006,7 @@ export default function TestDetail() {
                 height={currentData?.image2?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-f12 lg:text-f16 font-normal mt-[12px] lg:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-f12 lg:text-f16 font-normal mt-[12px] lg:mt-5 leading-[150%] opacity-80">
                 {currentData?.image2?.caption}
               </p>
             </div>
@@ -1049,7 +1023,7 @@ export default function TestDetail() {
                 height={currentData?.image3?.height}
                 className="w-fill h-auto block"
               />
-              <p className="text-themeGray66 text-f12 lg:text-f16 font-normal mt-[12px] lg:mt-5 leading-[150%]">
+              <p className="text-themeGray66 text-f12 lg:text-f16 font-normal mt-[12px] lg:mt-5 leading-[150%] opacity-80">
                 {currentData?.image3?.caption}
               </p>
             </div>
@@ -1088,7 +1062,7 @@ export default function TestDetail() {
             className="w-fill h-auto block"
           />
           {currentData?.bigBottomLogo?.caption && (
-            <p className="text-themeGray66 text-f12 lg:text-f16 font-normal mt-[12px] lg:mt-5 leading-[150%]">
+            <p className="text-themeGray66 text-f12 lg:text-f16 font-normal mt-[12px] lg:mt-5 leading-[150%] opacity-80">
               {currentData?.bigBottomLogo?.caption}
             </p>
           )}
@@ -1116,8 +1090,11 @@ export default function TestDetail() {
 
       {/*하단 리스트 영역*/}
       <div className="mt-[100px] lg:mt-[120px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
-        <BottomList data={bList} title={dict(`bottomList.listData.listTitle`)}
-                    subtitle={dict(`bottomList.listData.listSubTitle`)} />
+        <BottomList
+          data={bList}
+          title={dict(`bottomList.listData.listTitle`)}
+          subtitle={dict(`bottomList.listData.listSubTitle`)}
+        />
       </div>
 
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}

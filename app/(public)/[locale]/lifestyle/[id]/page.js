@@ -627,48 +627,6 @@ export default function Detail() {
         sns: [],
       },
     },
-    15: {
-      title: dict("lifeStyle.lifeStyleDetail.list.15.title"),
-      kvImg: {
-        pc: { src: "/images/lifestyle/detail/15/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/15/img-mo.png", alt: "mo" },
-      },
-      subTitle: dict("lifeStyle.lifeStyleDetail.list.15.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.15.editor")}</>,
-      gridList: {
-        smImg: [
-          { src: "/images/lifestyle/detail/15/img01.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/15/img02.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/15/img03.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/15/img04.png", alt: "imgSm" },
-        ],
-        lgImg: {
-          src: "/images/lifestyle/detail/15/img05.png",
-          alt: "imgLg",
-        },
-        timeTable: [
-          { day: "mon", start: "10:30", end: "22:00" },
-          { day: "tue", start: "10:30", end: "24:00" },
-          { day: "wed", start: "10:30", end: "24:00" },
-          { day: "thu", start: "10:30", end: "24:00" },
-          { day: "fri", start: "10:30", end: "24:00" },
-          { day: "sat", start: "10:30", end: "24:00" },
-          { day: "sun", start: "10:30", end: "22:00" },
-        ],
-      },
-
-      brandInfo: {
-        call: "",
-        address: dict("lifeStyle.lifeStyleDetail.list.15.address"),
-        web: "https://www.lavigne.shop/",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/lavigne_onegrove/",
-          },
-        ],
-      },
-    },
     16: {
       title: dict("lifeStyle.lifeStyleDetail.list.16.title"),
       kvImg: {
@@ -1173,6 +1131,48 @@ export default function Detail() {
           {
             name: "instagram",
             link: "https://www.instagram.com/hello_ent_clinic?igsh=Yzh6MGFrcTB3Y3Fj",
+          },
+        ],
+      },
+    },
+    28: {
+      title: dict("lifeStyle.lifeStyleDetail.list.28.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/28/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/28/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.28.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.28.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/28/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/28/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "24:00" },
+          { day: "wed", start: "10:30", end: "24:00" },
+          { day: "thu", start: "10:30", end: "24:00" },
+          { day: "fri", start: "10:30", end: "24:00" },
+          { day: "sat", start: "10:30", end: "24:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "",
+        address: dict("lifeStyle.lifeStyleDetail.list.28.address"),
+        web: "https://www.lavigne.shop/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/lavigne_onegrove/",
           },
         ],
       },

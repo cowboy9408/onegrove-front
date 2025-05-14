@@ -188,7 +188,7 @@ a {
   --lineheight-base: 1.5;
   --lineheight-120: 1.2;
   --lineheight-130: 1.3;
-  --font-size-44: 5rem;
+  --font-size-44: 2.75rem;
   --line-height-44: 150%;
   --letter-spacing-44: 0;
   --font-size-40: 2.5rem;
@@ -215,10 +215,10 @@ a {
   --font-size-22: 1.375rem;
   --line-height-22: 130%;
   --letter-spacing-22: 0;
-  --font-size-20: 1.125rem;
+  --font-size-20: 1.25rem;
   --line-height-20: 150%;
   --letter-spacing-20: 0;
-  --font-size-18: 1.25em;
+  --font-size-18: 1.125em;
   --line-height-18: 150%;
   --letter-spacing-18: 0;
   --font-size-17: 1.063rem;

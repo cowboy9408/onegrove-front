@@ -146,7 +146,6 @@ export default function WhatsonPage({ params }) {
       url: "/about",
     },
   };
-
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   useEffect(() => {
@@ -161,13 +160,25 @@ export default function WhatsonPage({ params }) {
     }
   }, [pathname]);
 
+  const allEvents = [];
+  const closedCheck = [1, 3, 8];
+  for (let i = 1; i <= 11; i++) {
+    allEvents.push({
+      id: i,
+      title: <>{dict(`whatsOnSubMain.details.event.${i}.title`)}</>,
+      date: <>{dict(`whatsOnSubMain.details.event.${i}.date`)}</>,
+      img: `/images/whatson/list${i}.png`,
+      close: closedCheck?.includes(i),
+    });
+  }
+
   useEffect(() => {
     const bList = [
-      ...whatsonData.whatsonlist.list.filter((item) => !item.close),
-      ...whatsonData.whatsonlist.list.filter((item) => item.close),
+      ...allEvents.filter((item) => !item.close),
+      ...allEvents.filter((item) => item.close),
     ];
     setEventList(bList);
-  }, [whatsonData.list]);
+  }, []);
 
   return (
     <div className="mx-auto whatson-inside">

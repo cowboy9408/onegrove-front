@@ -1003,6 +1003,7 @@ export default function TestDetail() {
               alt={"img"}
               width={1920}
               height={300}
+              quality={80}
               className="w-full h-full object-cover hidden xl:block"
             />
             <Image

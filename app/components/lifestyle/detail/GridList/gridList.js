@@ -31,14 +31,18 @@ export default function GridList({ data, lang }) {
                 <>
                   <span>{item.day.toUpperCase()}</span>
                   <span>
-                    {item.closed ? "휴진" : `${item.start} ~ ${item.end}`}
+                    {item.closed
+                      ? lang === "en"
+                        ? "Closed"
+                        : "휴진"
+                      : `${item.start} ~ ${item.end}`}
                   </span>
                 </>
               ) : (
                 <>
                   <div className="mt-[12px] xl:mt-[12px] w-full">
-                    <p className="text-font12 xl:text-font12 text-themeLGrey text-center">
-                      {lang === "en" ? "" : "브레이크타임"}
+                    <p className="text-font10 xl:text-font10 text-themeLGrey text-center">
+                      {lang === "en" ? "BreakTime" : "브레이크타임"}{" "}
                       {item.breakTime}
                     </p>
                   </div>

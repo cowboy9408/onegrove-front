@@ -6,7 +6,7 @@ export default function BigBanner({ data }) {
   // 추후 변경 예정
   return (
     <div className="flex justify-between flex-col xl:flex-row xl:items-center items-center mx-auto px-5 box-border xl:max-w-[1080px] pt-[60px] pb-0 xl:pt-[120px] xl:pb-0 gap-[24px] xl:gap-[120px]">
-      <h2 className="block xl:hidden font-chap tracking-chap64 text-f24 xl:text-f36 leading-[150%] xl:leading-[120%] text-themeBlack">
+      <h2 className="block xl:hidden font-chap text-f24 xl:text-f36 leading-[150%] xl:leading-[120%] text-themeBlack">
         {data?.title}
       </h2>
       <div className="img-area w-full xl:min-w-[465px]">
@@ -16,7 +16,7 @@ export default function BigBanner({ data }) {
         <h2 className="hidden xl:block font-chap tracking-chap64 text-f28 xl:text-f36 leading-[150%] xl:leading-[120%] text-themeBlack">
           {data?.title}
         </h2>
-        <p className="text-f24 xl:text-f18 font-semibold xl:font-bold text-center xl:text-left text-themeBlack mt-[8px] xl:mt-[12px] whitespace-pre-line leading-[150%] xl:leading-[140%]">
+        <p className="text-f18 xl:text-f24 font-semibold xl:font-bold text-center xl:text-left text-themeBlack mt-[8px] xl:mt-[12px] whitespace-pre-line leading-[150%] xl:leading-[140%]">
           {data?.semiTitle}
         </p>
         <p className="text-f14 xl:text-f18 text-themeGray82 mt-[8px] xl:mt-[12px] text-center xl:text-left whitespace-pre-line leading-[150%] xl:leading-[150%]">

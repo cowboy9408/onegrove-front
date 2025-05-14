@@ -89,6 +89,7 @@ export default function WhatsonPage({ params }) {
           title: <>{dict("whatsOnSubMain.details.event.1.title")}</>,
           date: <>{dict("whatsOnSubMain.details.event.1.date")}</>,
           img: "/images/whatson/list1.png",
+          close: true,
         },
         {
           id: 2,
@@ -132,6 +133,7 @@ export default function WhatsonPage({ params }) {
           title: <>{dict("whatsOnSubMain.details.event.8.title")}</>,
           date: <>{dict("whatsOnSubMain.details.event.8.date")}</>,
           img: "/images/whatson/list8.png",
+          close: true,
         },
       ],
     },

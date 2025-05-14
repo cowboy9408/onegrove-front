@@ -35,7 +35,7 @@ export default function Works({ data }) {
           {data?.works?.title}
         </h2>
         <h3
-          className="text-f14 xl:text-f20 text-themeWhite xl:!font-normal text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
+          className="text-f14 xl:text-f20 text-themeWhite font-medium text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
           ref={textbox2}
         >
           {data?.works?.subtitle}

@@ -108,6 +108,21 @@ export default function WhatsOn({ data }) {
   return (
     <div ref={container}>
       <div className="whatson relative pt-[60px] px-[20px] xl:pt-[120px] xl:px-[30px] mx-auto max-w-[1260px]">
+        <div className="xl:hidden block mb-[24px]">
+          <Link
+            href={"/whatson"}
+            className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] xl:max-h-none"
+          >
+            <Image
+              src={data?.whatson?.src}
+              alt={data?.whatson?.alt || ""}
+              width={978}
+              height={978}
+              className="group w-full h-auto scale-100 group-hover:scale-110 transition duration-500 ease-out max-h-[320px] sm:max-h-[640px] xl:max-h-none object-cover"
+            />
+          </Link>
+        </div>
+
         <h2
           className="text-[1.75rem] xl:text-[2.75rem] font-chap font-normal"
           ref={textbox}
@@ -115,13 +130,15 @@ export default function WhatsOn({ data }) {
           {data?.whatson?.title}
         </h2>
         <h3
-          className="text-f14 xl:text-f20 leading-[150%] font-semibold xl:font-semibold mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
+          className="text-f14 xl:text-f20 leading-[150%] font-medium mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
           ref={textbox2}
         >
           {data?.whatson?.subtitle}
         </h3>
+
+        
         <div className="flex justify-between flex-col xl:flex-row mt-[60px] xl:mt-[40px] gap-[24px] xl:gap-[30px]">
-          <div className="xl:w-[56.8%] xl:pt-0">
+          <div className="xl:w-[56.8%] xl:pt-0 xl:block hidden">
             <Link
               href={"/whatson"}
               className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] xl:max-h-none"
@@ -186,7 +203,7 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] xl:max-h-none object-cover"
                           />
                         </div>
-                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-font12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">
@@ -207,7 +224,7 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-font12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">

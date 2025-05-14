@@ -5,7 +5,7 @@ import "./style.scss";
 
 export default function GridList({ data, lang }) {
   return (
-    <div className="grid grid-cols-2 gap-[20px] w-full mt-10 mx-auto px-5   xl:px-0 box-border xl:mt-[60px] xl:max-w-[900px] xl:grid-cols-4  xl:gap-[18px]">
+    <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-5   xl:px-0 box-border xl:mt-[60px] xl:max-w-[900px] xl:grid-cols-4  xl:gap-6">
       {data?.smImg?.map((item, i) => (
         <Image
           src={item?.src}
@@ -31,14 +31,18 @@ export default function GridList({ data, lang }) {
                 <>
                   <span>{item.day.toUpperCase()}</span>
                   <span>
-                    {item.closed ? "휴진" : `${item.start} ~ ${item.end}`}
+                    {item.closed
+                      ? lang === "en"
+                        ? "Closed"
+                        : "휴진"
+                      : `${item.start} ~ ${item.end}`}
                   </span>
                 </>
               ) : (
                 <>
                   <div className="mt-[12px] xl:mt-[12px] w-full">
-                    <p className="text-f12 xl:text-f12 text-themeLGrey text-center">
-                      {lang === "en" ? "" : "브레이크타임"}
+                    <p className="text-font10 xl:text-font10 text-themeLGrey text-center">
+                      {lang === "en" ? "BreakTime" : "브레이크타임"}{" "}
                       {item.breakTime}
                     </p>
                   </div>

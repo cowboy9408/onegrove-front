@@ -627,23 +627,23 @@ export default function Detail() {
         sns: [],
       },
     },
-    16: {
-      title: dict("lifeStyle.lifeStyleDetail.list.16.title"),
+    15: {
+      title: dict("lifeStyle.lifeStyleDetail.list.15.title"),
       kvImg: {
-        pc: { src: "/images/lifestyle/detail/16/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/16/img-mo.png", alt: "mo" },
+        pc: { src: "/images/lifestyle/detail/15/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/15/img-mo.png", alt: "mo" },
       },
-      subTitle: dict("lifeStyle.lifeStyleDetail.list.16.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.16.editor")}</>,
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.15.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.15.editor")}</>,
       gridList: {
         smImg: [
-          { src: "/images/lifestyle/detail/16/img01.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/16/img02.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/16/img03.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/16/img04.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/15/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/15/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/15/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/15/img04.png", alt: "imgSm" },
         ],
         lgImg: {
-          src: "/images/lifestyle/detail/16/img05.png",
+          src: "/images/lifestyle/detail/15/img05.png",
           alt: "imgLg",
         },
         timeTable: [
@@ -659,7 +659,7 @@ export default function Detail() {
 
       brandInfo: {
         call: "",
-        address: dict("lifeStyle.lifeStyleDetail.list.17.address"),
+        address: dict("lifeStyle.lifeStyleDetail.list.15.address"),
         web: "http://www.africaeye.co.kr/",
         sns: [
           {
@@ -669,11 +669,53 @@ export default function Detail() {
         ],
       },
     },
+    16: {
+      title: dict("lifeStyle.lifeStyleDetail.list.16.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/16/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/16/img_mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.16.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.16.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/16/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/16/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/16/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/16/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/16/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "070-8843-2000",
+        address: dict("lifeStyle.lifeStyleDetail.list.16.address"),
+        web: "https://www.loungex.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/loungexcafe/",
+          },
+        ],
+      },
+    },
     17: {
       title: dict("lifeStyle.lifeStyleDetail.list.17.title"),
       kvImg: {
         pc: { src: "/images/lifestyle/detail/17/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/17/img_mo.png", alt: "mo" },
+        mo: { src: "/images/lifestyle/detail/17/img-mo.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.17.subTitle"),
       editor: <>{dict("lifeStyle.lifeStyleDetail.list.17.editor")}</>,
@@ -700,13 +742,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "070-8843-2000",
+        call: "02-6106-0051",
         address: dict("lifeStyle.lifeStyleDetail.list.17.address"),
-        web: "https://www.loungex.co.kr/",
+        web: "",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/loungexcafe/",
+            link: "https://www.instagram.com/waffleshop_official/",
           },
         ],
       },
@@ -742,13 +784,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0051",
+        call: "02-6734-3303",
         address: dict("lifeStyle.lifeStyleDetail.list.18.address"),
-        web: "",
+        web: "http://www.idhair.com/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/waffleshop_official/",
+            link: "https://www.instagram.com/id_onegrove/",
           },
         ],
       },
@@ -784,13 +826,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6734-3303",
+        call: "02-6106-0084",
         address: dict("lifeStyle.lifeStyleDetail.list.19.address"),
-        web: "http://www.idhair.com/",
+        web: "https://www.mylittletiger.co.kr/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/id_onegrove/",
+            link: "https://www.instagram.com/mylittletiger_store/",
           },
         ],
       },
@@ -826,13 +868,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0084",
+        call: "010-8070-6413",
         address: dict("lifeStyle.lifeStyleDetail.list.20.address"),
         web: "https://www.mylittletiger.co.kr/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/mylittletiger_store/",
+            link: "https://www.instagram.com/vinssion_bar/",
           },
         ],
       },
@@ -868,13 +910,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "010-8070-6413",
+        call: "02-6106-0084",
         address: dict("lifeStyle.lifeStyleDetail.list.21.address"),
-        web: "https://www.mylittletiger.co.kr/",
+        web: "https://www.momoyubu.com/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/vinssion_bar/",
+            link: "https://www.instagram.com/momoyubu/",
           },
         ],
       },
@@ -910,13 +952,17 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0084",
+        call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.22.address"),
-        web: "https://www.momoyubu.com/",
+        web: "",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/momoyubu/",
+            link: "https://www.instagram.com/brooklyntheburgerjoint_ad",
+          },
+          {
+            name: "youtube",
+            link: "https://www.youtube.com/@BROOKLYNTHEBURGERJOINT",
           },
         ],
       },
@@ -952,17 +998,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "",
+        call: "02-6106-0084",
         address: dict("lifeStyle.lifeStyleDetail.list.23.address"),
-        web: "",
+        web: "https://cueren.com/index.html",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/brooklyntheburgerjoint_ad",
-          },
-          {
-            name: "youtube",
-            link: "https://www.youtube.com/@BROOKLYNTHEBURGERJOINT",
+            link: "https://www.instagram.com/cueren_official/",
           },
         ],
       },
@@ -998,13 +1040,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0084",
+        call: "02-6106-0061",
         address: dict("lifeStyle.lifeStyleDetail.list.24.address"),
-        web: "https://cueren.com/index.html",
+        web: "https://naver.me/FPnKRaWA",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/cueren_official/",
+            link: "https://www.instagram.com/joonganghaejang_official",
           },
         ],
       },
@@ -1040,13 +1082,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0061",
+        call: "02-6106-0085",
         address: dict("lifeStyle.lifeStyleDetail.list.25.address"),
-        web: "https://naver.me/FPnKRaWA",
+        web: "https://topten10.goodwearmall.com/brand/toptenkids?brndCtgryNo=BDMMKBR&adfrom=naver_brand_pc&utm_source=naver&utm_medium=CPM&utm_campaign=250501_BD_TK_CV_NT_brandsearchPC&utm_content=homelink&NaPm=ct%3Dma611hwg%7Cci%3D0zG0003G2vfCV%5Fb0GKXu%7Ctr%3Dbrnd%7Chk%3D2a2271b8fb3890da420b97592e889cfb58e363ad%7Cnacn%3DmWXVBgAqyVLx",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/joonganghaejang_official",
+            link: "https://www.instagram.com/topten10KIDS_OFFICIAL/",
           },
         ],
       },
@@ -1082,13 +1124,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0085",
+        call: "02-6347-3030",
         address: dict("lifeStyle.lifeStyleDetail.list.26.address"),
-        web: "https://topten10.goodwearmall.com/brand/toptenkids?brndCtgryNo=BDMMKBR&adfrom=naver_brand_pc&utm_source=naver&utm_medium=CPM&utm_campaign=250501_BD_TK_CV_NT_brandsearchPC&utm_content=homelink&NaPm=ct%3Dma611hwg%7Cci%3D0zG0003G2vfCV%5Fb0GKXu%7Ctr%3Dbrnd%7Chk%3D2a2271b8fb3890da420b97592e889cfb58e363ad%7Cnacn%3DmWXVBgAqyVLx",
+        web: "https://blog.naver.com/hello-ent",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/topten10KIDS_OFFICIAL/",
+            link: "https://www.instagram.com/hello_ent_clinic?igsh=Yzh6MGFrcTB3Y3Fj",
           },
         ],
       },
@@ -1114,48 +1156,6 @@ export default function Detail() {
         },
         timeTable: [
           { day: "mon", start: "10:30", end: "22:00" },
-          { day: "tue", start: "10:30", end: "22:00" },
-          { day: "wed", start: "10:30", end: "22:00" },
-          { day: "thu", start: "10:30", end: "22:00" },
-          { day: "fri", start: "10:30", end: "22:00" },
-          { day: "sat", start: "10:30", end: "22:00" },
-          { day: "sun", start: "10:30", end: "22:00" },
-        ],
-      },
-
-      brandInfo: {
-        call: "02-6347-3030",
-        address: dict("lifeStyle.lifeStyleDetail.list.27.address"),
-        web: "https://blog.naver.com/hello-ent",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/hello_ent_clinic?igsh=Yzh6MGFrcTB3Y3Fj",
-          },
-        ],
-      },
-    },
-    28: {
-      title: dict("lifeStyle.lifeStyleDetail.list.28.title"),
-      kvImg: {
-        pc: { src: "/images/lifestyle/detail/28/img-pc.png", alt: "pc" },
-        mo: { src: "/images/lifestyle/detail/28/img-mo.png", alt: "mo" },
-      },
-      subTitle: dict("lifeStyle.lifeStyleDetail.list.28.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.28.editor")}</>,
-      gridList: {
-        smImg: [
-          { src: "/images/lifestyle/detail/28/img01.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/28/img02.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/28/img03.png", alt: "imgSm" },
-          { src: "/images/lifestyle/detail/28/img04.png", alt: "imgSm" },
-        ],
-        lgImg: {
-          src: "/images/lifestyle/detail/28/img05.png",
-          alt: "imgLg",
-        },
-        timeTable: [
-          { day: "mon", start: "10:30", end: "22:00" },
           { day: "tue", start: "10:30", end: "24:00" },
           { day: "wed", start: "10:30", end: "24:00" },
           { day: "thu", start: "10:30", end: "24:00" },
@@ -1167,7 +1167,7 @@ export default function Detail() {
 
       brandInfo: {
         call: "",
-        address: dict("lifeStyle.lifeStyleDetail.list.28.address"),
+        address: dict("lifeStyle.lifeStyleDetail.list.27.address"),
         web: "https://www.lavigne.shop/",
         sns: [
           {

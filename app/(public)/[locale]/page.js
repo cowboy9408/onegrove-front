@@ -122,7 +122,7 @@ export default function MainPage({ params }) {
       src: "/images/main/banner.png",
       alt: dict("mainPage.banner.title"),
       title: dict("mainPage.banner.title"),
-      semiTitle: dict("mainPage.banner.semiTitle"),
+      semiTitle: <>{dict("mainPage.banner.semiTitle")}</>,
       description: <>{dict("mainPage.banner.description")}</>,
       url: "/whatson/details/1",
     },

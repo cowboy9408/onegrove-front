@@ -186,7 +186,7 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] xl:max-h-none object-cover"
                           />
                         </div>
-                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-font12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">
@@ -207,7 +207,7 @@ export default function WhatsOn({ data }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-font12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f10 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">

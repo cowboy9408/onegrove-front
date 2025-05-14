@@ -26,7 +26,7 @@ export default function ListCol4({ data, path }) {
                 className="w-full h-full opacity-100 xl:group-hover:opacity-0 transition duration-700 ease-in-out"
               />
             </div>
-            <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-semibold xl:mt-[20px] xl:text-f22">
+            <div className="mt-2 text-f14 sm:text-[3.3333333333333335vw] text-themeBlack font-semibold xl:mt-[20px] xl:text-f20">
               {item?.title}
             </div>
             <div className="dim opacity-0 font-chap text-themeBlack group-hover:opacity-100 transition ease-in-out duration-700">

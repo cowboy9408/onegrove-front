@@ -89,7 +89,10 @@ export default async function aboutPage({ params }) {
       <div className="bg-white">
         <Tab tabData={tabData}></Tab>
         {/* <div className="mt-[78px] xl:mt-[180px] px-[20px]">
-          <BottomList data={aboutData.banner} title={aboutData.listTitle} />
+          <BottomList data={aboutData.banner}
+            title={dict(`bottomList.listData.title`)}
+            subtitle={dict(`bottomList.listData.listSubTitle`)}
+          />
         </div> */}
         <div className="mt-[60px] xl:mt-[120px]">
           <LineBanner data={aboutData.lineBanner} />

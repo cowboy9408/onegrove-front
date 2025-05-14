@@ -1010,7 +1010,8 @@
   },
   "bottomList" : {
     "listData": {
-      "listTitle": "Walk, shop, eat and drink in One Grove",
+      "listTitle": "Event & Promotion",
+      "listSubTitle": "원그로브에서만 경험하실 수 있는 특별한 이벤트와 혜택을 모았어요.",
       "list":{
         "1" :{
           "id": 1,

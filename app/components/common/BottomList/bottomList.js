@@ -54,7 +54,7 @@ export default function BottomList({ data, title }) {
             <div className={`mt-[24px] xl:mt-5`}>
               {item?.flag && (
                 <span
-                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-font12  xl:p-[3px_7px]  xl:h-6 font-medium `}
+                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  xl:p-[3px_7px]  xl:h-6 font-medium `}
                 >
                   {item?.flag}
                 </span>
@@ -70,7 +70,7 @@ export default function BottomList({ data, title }) {
                 </p>
               )}
               {item?.date && (
-                <p className="mt-1 text-font12 xl:text-f14 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[2px] ">
+                <p className="mt-1 text-f12 xl:text-f14 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[2px] ">
                   {item.date}
                 </p>
               )}

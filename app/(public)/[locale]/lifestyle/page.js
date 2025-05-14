@@ -101,15 +101,15 @@ export default function LifeStylePage() {
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
       <div className="bg-white">
-        <div className="w-full pt-[60px] xl:pt-[120px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
-          <h3 className="text-f20 xl:text-f32 leading-[130%] xl:leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px]">
+        <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
+          <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
             {lifeStyleData.listTitle}
           </h3>
-          <p className="text-themeGray82 text-center xl:text-f22">
+          <p className="text-themeBlack font-medium text-center text-f14 xl:text-f18">
             {lifeStyleData.listSubTitle}
           </p>
           <div
-            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[16px] xl:gap-[16px] xl:mt-[32px] scrollbar-none "
+            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none "
             style={{
               scrollbarWidth: "none",
               msOverflowStyle: "none",
@@ -118,7 +118,7 @@ export default function LifeStylePage() {
             {lifeStyleData?.flag?.map((item, index) => (
               <div
                 className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}
-                h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-font12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
+                h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
                 key={index}
               >
                 <p
@@ -129,7 +129,7 @@ export default function LifeStylePage() {
               </div>
             ))}
           </div>
-          <div className="mt-[40px] mx-[20px] xl:mx-auto xl:mt-[56px]">
+          <div className="mt-[40px] mx-[20px] xl:mx-auto xl:mt-[60px]">
             <ListCol4 data={lifeStyleData.list} path={basePath} />
           </div>
         </div>

@@ -192,7 +192,7 @@ export default function WhatsonPage({ params }) {
                     />
                   </div>
                   <div className="flex-auto lg:pr-[36px] box-border lg:flex-1">
-                    <p className="text-font12 text-themeGrey lg:text-f18 break-word font-medium">
+                    <p className="text-f12 text-themeGrey lg:text-f18 break-word font-medium">
                       {slide?.subTitle}
                     </p>
                     <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f28 whitespace-pre-line">
@@ -231,7 +231,7 @@ export default function WhatsonPage({ params }) {
           >
             {whatsonData?.flag?.map((item, index) => (
               <div
-                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-font12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
+                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
                 key={index}
               >
                 <p

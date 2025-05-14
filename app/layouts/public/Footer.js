@@ -145,7 +145,7 @@ export default function Footer() {
 
           <ul className="flex gap-0 xl:gap-[62px] flex-col xl:flex-row">
             <li>
-              <p className="font-medium text-[#3D3935] text-font12 xl:text-f16 leading-[1.375] xl:mt-[4px]">
+              <p className="font-medium text-[#3D3935] text-f12 xl:text-f16 leading-[1.375] xl:mt-[4px]">
                 {dict("footer.contact.address.detail")}
               </p>
             </li>
@@ -234,12 +234,12 @@ export default function Footer() {
 
             <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
               <li>
-                <span className="text-[#3D3935] font-medium text-font12 xl:text-f14 opacity-50">
+                <span className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50">
                   {dict("footer.utilmenu.terms")}
                 </span>
               </li>
               <li className="relative pl-[18px] xl:pl-0">
-                <span className="text-[#3D3935] font-medium text-font12 xl:text-f14 opacity-50">
+                <span className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50">
                   {dict("footer.utilmenu.privacy")}
                 </span>
               </li>
@@ -287,7 +287,7 @@ export default function Footer() {
               {/* <li><Link href="/about"><Image src="/images/icon/icon_footer_snsx.svg" width={40} height={40} alt={'x'} /></Link></li> */}
             </ul>
 
-            <p className="text-[#3D3935] text-f10 xl:text-font12 opacity-50">
+            <p className="text-[#3D3935] text-f10 xl:text-f12 opacity-50">
               {dict("footer.utilmenu.copyright")}
             </p>
           </li>

@@ -100,7 +100,7 @@ export default function Detail() {
             <h1 className=" px-5 text-f32 font-bold text-center text-black break-words break-keep xl:text-h3">
               {dict(`whatsOnSubMain.details.event.${id}.title`)}
             </h1>
-            <p className="mt-[6px] text-font12 text-black font-normal xl:mt-2.5 xl:text-f16 opacity-80">
+            <p className="mt-[6px] text-f12 text-black font-normal xl:mt-2.5 xl:text-f16 opacity-80">
               {dict(`whatsOnSubMain.details.event.${id}.date`)}
             </p>
           </div>
@@ -252,7 +252,7 @@ export default function Detail() {
               `whatsOnSubMain.details.event.${id}.brandBanner.banner.title`,
             )}
           </p>
-          <p className="mt-2 text-white whitespace-pre-line text-font12 xl:text-f16 leading-[1.5] ">
+          <p className="mt-2 text-white whitespace-pre-line text-f12 xl:text-f16 leading-[1.5] ">
             {dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.desc`)}
           </p>
         </div>

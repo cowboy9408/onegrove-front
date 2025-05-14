@@ -32,7 +32,7 @@ export default function ListCol3({ data, path }) {
               <p className="font-semibold xl:text-f22 text-themeBlack break-keep">
                 {item?.title}
               </p>
-              <p className="text-font12 xl:mt-1 text-themeGray82 xl:text-f14">
+              <p className="text-f12 xl:mt-1 text-themeGray82 xl:text-f14">
                 {item?.date}
               </p>
             </div>

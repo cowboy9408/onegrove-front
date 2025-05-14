@@ -242,6 +242,7 @@ export default function Detail() {
         <BottomList
           data={bList}
           title={dict(`bottomList.listData.listTitle`)}
+          subtitle={dict(`bottomList.listData.listSubTitle`)}
         />
       </div>
       {/*{dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner`) && ()}*/}

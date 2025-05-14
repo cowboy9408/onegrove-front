@@ -43,6 +43,8 @@ export default function LifeStylePage() {
     listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
     list: lifeStyleList,
     bottomList: {
+      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
+      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
       list: [
         {
           //버거킹
@@ -136,7 +138,8 @@ export default function LifeStylePage() {
         <div className="mt-[78px] xl:mt-[180px]">
           <BottomList
             data={lifeStyleData.bottomList}
-            title={lifeStyleData.listTitle}
+            title={lifeStyleData.bottomList.listTitle}
+            subtitle={lifeStyleData.bottomList.listSubTitle}
           />
         </div>
         <div className="mt-[60px] xl:mt-[120px]">

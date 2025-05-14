@@ -2,7 +2,7 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 
-export default function BottomList({ data, title }) {
+export default function BottomList({ data, title, subtitle }) {
   //
   return (
     <div
@@ -11,10 +11,17 @@ export default function BottomList({ data, title }) {
       }
     >
       <h3
-        className={`font-chap text-center text-f20 border-box xl:text-[30px] `}
+        className={`font-chap text-center text-f24 border-box xl:text-f32`}
       >
         {title || data?.title}
       </h3>
+      {subtitle && (
+        <h4
+          className={`text-center text-f14 mt-[4px] xl:text-f18 xl:mt-0 text-themeBlack font-medium`}
+        >
+          {subtitle || data?.subTitle}
+        </h4>
+      )}
       <div
         className={`grid grid-cols 1  ${
           (data?.list || data).length === 2
@@ -51,7 +58,7 @@ export default function BottomList({ data, title }) {
               {/* todo h-full 케이스 제거 리스트 페이지와 하단 리스트 이미지 사이즈가 상이하여 임시로 삽입한 클래스입니다. 추후 제거 예정입니다. 참고 부탁드립니다.*/}
             </div>
 
-            <div className={`mt-[24px] xl:mt-5`}>
+            <div className={`mt-[24px] xl:mt-[20px]`}>
               {item?.flag && (
                 <span
                   className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  xl:p-[3px_7px]  xl:h-6 font-medium `}
@@ -60,17 +67,17 @@ export default function BottomList({ data, title }) {
                 </span>
               )}
               <p
-                className={`mt-2 text-f18 font-semibold text-themeBlack xl:text-f22 break-keep  xl:mt-[8px]`}
+                className={`mt-[8px] text-f18 font-semibold text-themeBlack xl:text-f20 break-keep xl:mt-[12px]`}
               >
                 {item.title}
               </p>
               {item?.desc && (
-                <p className="mt-1 text-f16 xl:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[5px] xl:mt-0 ">
+                <p className="mt-[2px] text-f16 xl:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0 ">
                   {item.desc}
                 </p>
               )}
               {item?.date && (
-                <p className="mt-1 text-f12 xl:text-f14 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-[2px] ">
+                <p className="mt-[2px] text-f12 xl:text-f14 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0">
                   {item.date}
                 </p>
               )}

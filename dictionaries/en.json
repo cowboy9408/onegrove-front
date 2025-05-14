@@ -998,7 +998,8 @@
   },
   "bottomList" : {
     "listData": {
-      "listTitle": "Walk, shop, eat and drink in One Grove",
+      "listTitle": "Event & Promotion",
+      "listSubTitle": "We've collected special events and offers that you can only experience at One Grove.",
       "list":{
         "1" :{
           "id": 1,

@@ -162,6 +162,7 @@ export default function WhatsonPage({ params }) {
 
   const allEvents = [];
   const closedCheck = [1, 3, 8];
+  const hideContent = [9, 10, 11]; // todo 15일 이후로 삭제 예정
   for (let i = 1; i <= 11; i++) {
     allEvents.push({
       id: i,
@@ -176,7 +177,8 @@ export default function WhatsonPage({ params }) {
     const bList = [
       ...allEvents.filter((item) => !item.close),
       ...allEvents.filter((item) => item.close),
-    ];
+    ].filter((item) => !hideContent.includes(item.id));
+
     setEventList(bList);
   }, []);
 

@@ -91,7 +91,7 @@ export default function KeyVisual({ data }) {
             className="text-f14 xl:text-f18 xl:mt-[10px] mx-0"
             ref={textbox2}
           >
-            <div className="opacity-90 text-center" ref={textbox2in}>
+            <div className="opacity-80 text-center" ref={textbox2in}>
               {data?.img?.subtitle}
             </div>
           </h2>

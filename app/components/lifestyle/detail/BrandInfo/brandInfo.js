@@ -17,7 +17,7 @@ const snsIcon = {
 
 export default function BrandInfo({ data }) {
   return (
-    <div className=" mt-[60px] px-5 box-border text-center xl:mt-[120px]">
+    <div className="mt-[40px] px-5 box-border text-center xl:mt-[100px]">
       {data?.call && (
         <a
           href={`tel:${data?.call}`}
@@ -47,7 +47,7 @@ export default function BrandInfo({ data }) {
         </a>
       )}
       {data?.sns.length > 0 && (
-        <div className="flex mt-4 justify-center items-center gap-5 xl:mt-5 xl:gap-5 ">
+        <div className="flex mt-[8px] xl:mt-4 justify-center items-center gap-5 xl:mt-5 xl:gap-5 ">
           {data?.sns?.map((item, index) => (
             <a key={index} href={item?.link} target="_blank">
               <Image
@@ -55,6 +55,7 @@ export default function BrandInfo({ data }) {
                 alt={item?.name}
                 width={40}
                 height={40}
+                className="w-[24px] xl:w-[40px]"
               />
             </a>
           ))}

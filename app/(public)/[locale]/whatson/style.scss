@@ -81,27 +81,33 @@
 //에디터 붙는 페이지
 .detail-wrap {
   &.whatson-detail {
+    //event detail
     margin-top: 0;
     .editor {
+      white-space: pre-line;
       h3 {
-        font-size: 32px;
+        font-size: 28px;
         font-weight: bold;
+        color: var(--themeBlack);
       }
       h4 {
-        font-size: 32px;
+        font-size: 22px;
         font-weight: bold;
+        color: var(--themeBlack);
       }
       strong {
         display: block;
-        font-size: 22px;
+        font-size: 20px;
         font-weight: bold;
-        line-height: 160%;
+        line-height: 150%;
+        color: var(--themeBlack);
       }
       p {
         text-align: left;
-        font-size: 22px;
+        font-size: 20px;
         line-height: 150%;
         word-break: keep-all;
+        color: var(--themeBlack);
         .text-32 {
           font-size: var(--font-size-32);
         }
@@ -113,10 +119,10 @@
       }
       @media (max-width: 1280px) {
         h3 {
-          font-size: 24px;
+          font-size: 22px;
         }
         h4 {
-          font-size: 24px;
+          font-size: 18px;
         }
         strong {
           font-size: 16px;

@@ -54,7 +54,7 @@ export default function Tab({ tabData }) {
             <div
               role="button"
               key={id}
-              className={`tab-button w-full h-[34px] leading-[28px] xl:h-[60px] xl:leading-[60px] ${activeTab(tab?.value) ? "border-b-[3px] xl:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
+              className={`tab-button w-full h-[42px] leading-[38px] xl:h-[60px] xl:leading-[60px] ${activeTab(tab?.value) ? "border-b-[3px] xl:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
               onClick={() => onTabClick(tab)}
             >
               <span
@@ -67,7 +67,7 @@ export default function Tab({ tabData }) {
         </div>
       </div>
 
-      <div className="tab-content mt-[16px] xl:mt-[60px]">
+      <div className="tab-content mt-[32px] xl:mt-[80px]">
         {tabData?.map((tab, index) => (
           <div
             key={index}
@@ -83,7 +83,7 @@ export default function Tab({ tabData }) {
                 alt={""}
               />
             </div>
-            <div className="overflow-hidden pt-[24px] xl:pt-[40px] xl:pl-[60px] flex flex-col gap-[32px]">
+            <div className="overflow-hidden pt-[36px] xl:pt-[40px] xl:pl-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
               {tab?.contents?.map((content, idx) => (
                 <div key={idx} className="flex gap-[8px] xl:gap-[12px]">
                   <div

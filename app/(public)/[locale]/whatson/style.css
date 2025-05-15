@@ -54,25 +54,32 @@
 .detail-wrap.whatson-detail {
   margin-top: 0;
 }
+.detail-wrap.whatson-detail .editor {
+  white-space: pre-line;
+}
 .detail-wrap.whatson-detail .editor h3 {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: bold;
+  color: var(--themeBlack);
 }
 .detail-wrap.whatson-detail .editor h4 {
-  font-size: 32px;
+  font-size: 22px;
   font-weight: bold;
+  color: var(--themeBlack);
 }
 .detail-wrap.whatson-detail .editor strong {
   display: block;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: bold;
-  line-height: 160%;
+  line-height: 150%;
+  color: var(--themeBlack);
 }
 .detail-wrap.whatson-detail .editor p {
   text-align: left;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 150%;
   word-break: keep-all;
+  color: var(--themeBlack);
 }
 .detail-wrap.whatson-detail .editor p .text-32 {
   font-size: var(--font-size-32);
@@ -82,10 +89,10 @@
 }
 @media (max-width: 1280px) {
   .detail-wrap.whatson-detail .editor h3 {
-    font-size: 24px;
+    font-size: 22px;
   }
   .detail-wrap.whatson-detail .editor h4 {
-    font-size: 24px;
+    font-size: 18px;
   }
   .detail-wrap.whatson-detail .editor strong {
     font-size: 16px;

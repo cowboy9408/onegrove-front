@@ -136,13 +136,13 @@ export default async function workPage({ params }) {
         <div>
           <FullImage data={workData.outdoor} />
         </div>
-        <div className="mt-[60px] xl:mt-[120px] px-0 lg:px-[30px] lg:max-w-[1260px] lg:mx-auto">
+        <div className="mt-[80px] xl:mt-[150px] px-0 lg:px-[30px] lg:max-w-[1260px] lg:mx-auto">
           <BottomList data={workData.banner}
             title={dict(`bottomList.listData.listTitle`)}
             subtitle={dict(`bottomList.listData.listSubTitle`)}
           />
         </div>
-        <div className="mt-[60px] xl:mt-[120px]">
+        <div className="mt-[80px] xl:mt-[150px]">
           <LineBanner data={workData.lineBanner} />
         </div>
       </div>

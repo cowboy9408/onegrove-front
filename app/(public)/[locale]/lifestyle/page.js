@@ -124,7 +124,7 @@ export default function LifeStylePage() {
                 key={index}
               >
                 <p
-                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : ""}`}
+                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
                 >
                   {item.name}
                 </p>
@@ -135,14 +135,14 @@ export default function LifeStylePage() {
             <ListCol4 data={lifeStyleData.list} path={basePath} />
           </div>
         </div>
-        <div className="mt-[78px] xl:mt-[180px]">
+        <div className="mt-[120px] xl:mt-[150px]">
           <BottomList
             data={lifeStyleData.bottomList}
             title={lifeStyleData.bottomList.listTitle}
             subtitle={lifeStyleData.bottomList.listSubTitle}
           />
         </div>
-        <div className="mt-[60px] xl:mt-[120px]">
+        <div className="mt-[80px] xl:mt-[150px]">
           <LineBanner data={lifeStyleData.lineBanner} />
         </div>
       </div>

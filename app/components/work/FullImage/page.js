@@ -31,7 +31,7 @@ export default function FullImage({ data }) {
               download={data?.img?.url}
               rel="noreferrer"
             >
-              <span className="txt relative z-1">{data?.img?.button}</span>
+              <span className="txt relative z-1 !font-semibold">{data?.img?.button}</span>
             </Link>
           ) : (
             <button
@@ -40,7 +40,7 @@ export default function FullImage({ data }) {
               hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
             "
             >
-              <span className="txt relative z-1">{data?.img?.button}</span>
+              <span className="txt relative z-1 !font-semibold">{data?.img?.button}</span>
             </button>
           )}
         </div>

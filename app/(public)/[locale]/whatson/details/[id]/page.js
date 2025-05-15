@@ -153,6 +153,8 @@ export default function TestDetail() {
       ),
       logoImage: "/images/whatson/detail/kyobo/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/kyobo/pattern-bottom-1.svg",
+      moLogoImage: "/images/whatson/detail/kyobo/mo-pattern-1.svg",
+      moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom-1.svg",
       brandBanner: {
         banner: {
           img: "/images/whatson/detail/kyobo/brandBanner.png",
@@ -171,6 +173,8 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.2.date`)}</>,
       logoImage: "/images/whatson/detail/magoc/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/magoc/pattern-bottom-1.svg",
+      moLogoImage: "/images/whatson/detail/magoc/mo-pattern-1.svg",
+      moLogoImageBottom: "/images/whatson/detail/magoc/mo-pattern-bottom-1.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/magoc/img1.png",
@@ -272,6 +276,9 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.3.date`)}</>,
       logoImage: "/images/whatson/detail/onegrove/pattern-1.svg",
       logoImageBottom: "/images/whatson/detail/onegrove/pattern-bottom-1.svg",
+      moLogoImage: "/images/whatson/detail/onegrove/mo-pattern-1.svg",
+      moLogoImageBottom:
+        "/images/whatson/detail/onegrove/mo-pattern-bottom-1.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/onegrove/img1.png",
@@ -386,6 +393,8 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.4.date`)}</>,
       logoImage: "/images/whatson/detail/vips/pattern.svg",
       logoImageBottom: "/images/whatson/detail/vips/pattern-bottom.svg",
+      moLogoImage: "/images/whatson/detail/vips/mo-pattern.svg",
+      moLogoImageBottom: "/images/whatson/detail/vips/mo-pattern-bottom.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/vips/img01.png",
@@ -513,6 +522,8 @@ export default function TestDetail() {
       date: <>{dict(`whatsOnSubMain.details.inside.5.date`)}</>,
       logoImage: "/images/whatson/detail/loungex/pattern.svg",
       logoImageBottom: "/images/whatson/detail/loungex/pattern-bottom.svg",
+      moLogoImage: "/images/whatson/detail/vips/mo-pattern.svg",
+      moLogoImageBottom: "/images/whatson/detail/vips/mo-pattern-bottom.svg",
       image1: {
         img: {
           src: "/images/whatson/detail/loungex/img01.png",
@@ -647,7 +658,7 @@ export default function TestDetail() {
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
-              className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-full lg:h-[86px]"
+              className="block mx-auto w-[1920px] h-full lg:w-full lg:h-[86px]"
             />
           </div>
         </div>

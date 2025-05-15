@@ -67,7 +67,7 @@ export default function Detail() {
         mo: { src: "/images/lifestyle/detail/02/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.2.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")},</>,
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")}</>,
       gridList: {
         smImg: [
           { src: "/images/lifestyle/detail/02/thumb-img1.png", alt: "imgSm" },
@@ -1241,12 +1241,12 @@ export default function Detail() {
             {currentData?.title}
           </h1>
           <div
-            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line"
+            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line text-themeBlack"
             dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}
           ></div>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
+        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[40px] overflow-hidden xl:max-h-[420px] xl:mt-[120px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}
@@ -1262,13 +1262,13 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
+        <div className="mx-[20px] mt-[40px] xl:mt-[150px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      <div className="mt-[60px] xl:mt-[120px]">
+      <div className="mt-[120px] xl:mt-[150px]">
         <BottomList
           data={data.banner}
           title={dict(`bottomList.listData.listTitle`)}

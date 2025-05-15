@@ -1,24 +1,19 @@
 .worklist {
   color: var(--themeBlack);
 }
-
 .worklist h2 {
   font-family: "ChapRegular";
 }
-
 .worklist h3 {
   line-height: 140%;
 }
-
 .worklist .swiper-slide {
   overflow: hidden;
   transition: opacity 0s ease-out 0s;
 }
-
 .worklist .swiper-slide .imagebox {
   position: relative;
 }
-
 .worklist .swiper-slide .imagebox::after {
   content: "";
   display: block;
@@ -31,11 +26,9 @@
   z-index: 1;
   transition: width 0.6s cubic-bezier(0.66, 0, 0.34, 1) 0s;
 }
-
 .worklist .swiper-slide.swiper-slide-visible {
   transition: opacity 0s ease-out 0.5s;
 }
-
 .worklist .swiper-slide.swiper-slide-visible .imagebox::after {
   content: "";
   display: block;
@@ -48,11 +41,9 @@
   z-index: 1;
   transition: width 0.3s cubic-bezier(0.66, 0, 0.34, 1) 0.3s;
 }
-
 .worklist .swiper-slide.swiper-slide-active + .swiper-slide {
   transition: opacity 0s ease-out 0.5s;
 }
-
 .worklist .swiper-slide.swiper-slide-active + .swiper-slide .imagebox::after {
   content: "";
   display: block;
@@ -65,7 +56,6 @@
   z-index: 1;
   transition: width 0.7s cubic-bezier(0.66, 0, 0.34, 1) 0.7s;
 }
-
 .worklist .swiper-button-prev {
   margin-top: 0;
   top: auto;
@@ -76,7 +66,6 @@
   width: 34px;
   height: 34px;
 }
-
 .worklist .swiper-button-prev::after {
   font-size: 0;
   background-image: url("/images/main/icon_whatson_next.svg");
@@ -85,7 +74,6 @@
   height: 34px;
   transform: rotate(180deg);
 }
-
 .worklist .swiper-button-next {
   margin-top: 0;
   top: auto;
@@ -96,7 +84,6 @@
   width: 34px;
   height: 34px;
 }
-
 .worklist .swiper-button-next::after {
   font-size: 0;
   background-image: url("/images/main/icon_whatson_next.svg");
@@ -104,7 +91,6 @@
   width: 34px;
   height: 34px;
 }
-
 @media only screen and (max-width: 1280px) {
   .worklist .swiper-wrapper {
     padding-top: 0;
@@ -135,3 +121,5 @@
     height: 24px;
   }
 }
+
+/*# sourceMappingURL=style.css.map */

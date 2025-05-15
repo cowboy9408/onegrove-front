@@ -994,9 +994,9 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0084",
+        call: "02-6106-0052",
         address: dict("lifeStyle.lifeStyleDetail.list.23.address"),
-        web: "https://cueren.com/index.html",
+        web: "",
         sns: [
           {
             name: "instagram",

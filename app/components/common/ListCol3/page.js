@@ -18,13 +18,13 @@ export default function ListCol3({ data, path }) {
           >
             {/*{item.id}*/}
             <div
-              className={`relative aspect-[552/320] ${item.close ? "closed" : ""}`}
+              className={`relative aspect-[387/260] ${item.close ? "closed" : ""}`}
             >
               <Image
                 src={`${item?.img ? item.img : imgUrl}`}
                 alt={`${item?.img ? "img" : "local img"}`}
-                width={552}
-                height={320}
+                width={387}
+                height={260}
                 className="w-full h-full"
               />
             </div>

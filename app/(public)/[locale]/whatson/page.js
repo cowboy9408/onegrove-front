@@ -193,10 +193,11 @@ export default function WhatsonPage({ params }) {
             navigation={true} // prev, next button
             spaceBetween={8}
             speed={600}
+            autoHeight={true}
           >
             {whatsonData?.swiperData?.map((slide) => (
               <SwiperSlide key={slide.id}>
-                <div className="w-full flex justify-center flex-wrap gap-y-8 pb-[44px] lg:items-center lg:gap-x-[50px] lg:gap-y-0">
+                <div className="w-full flex justify-center flex-wrap gap-y-8 lg:items-center lg:gap-x-[50px] lg:gap-y-0">
                   <div className="flex-auto aspect-[727/502] overflow-hidden lg:flex-[0_1_65.125%]">
                     <Image
                       src={slide?.img}
@@ -213,7 +214,7 @@ export default function WhatsonPage({ params }) {
                     <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f26 whitespace-pre-line">
                       {slide?.title}
                     </h3>
-                    <p className="mt-4 text-f14 leading-[150%] text-themeBlack font-normal lg:mt-6 lg:text-f16 break-keep break-words line-clamp-[6] lg:line-clamp-[7]">
+                    <p className="mt-4 text-f14 leading-[150%] text-themeBlack font-normal lg:mt-6 lg:text-f16 break-keep break-words line-clamp-[5] lg:line-clamp-[7]">
                       {slide?.description}
                     </p>
                     <Link
@@ -250,7 +251,7 @@ export default function WhatsonPage({ params }) {
                 key={index}
               >
                 <p
-                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : ""}`}
+                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
                 >
                   {item.name}
                 </p>

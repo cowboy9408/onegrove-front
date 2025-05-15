@@ -81,11 +81,12 @@
 //에디터 붙는 페이지
 .detail-wrap {
   &.whatson-detail {
+    //event detail
     margin-top: 0;
     .editor {
       white-space: pre-line;
       h3 {
-        font-size: 32px;
+        font-size: 28px;
         font-weight: bold;
         color: var(--themeBlack);
       }
@@ -96,9 +97,9 @@
       }
       strong {
         display: block;
-        font-size: 22px;
+        font-size: 20px;
         font-weight: bold;
-        line-height: 160%;
+        line-height: 150%;
         color: var(--themeBlack);
       }
       p {

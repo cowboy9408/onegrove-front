@@ -58,7 +58,7 @@
   white-space: pre-line;
 }
 .detail-wrap.whatson-detail .editor h3 {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: bold;
   color: var(--themeBlack);
 }
@@ -69,9 +69,9 @@
 }
 .detail-wrap.whatson-detail .editor strong {
   display: block;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: bold;
-  line-height: 160%;
+  line-height: 150%;
   color: var(--themeBlack);
 }
 .detail-wrap.whatson-detail .editor p {

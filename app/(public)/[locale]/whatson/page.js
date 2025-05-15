@@ -162,6 +162,7 @@ export default function WhatsonPage({ params }) {
 
   const allEvents = [];
   const closedCheck = [1, 3, 8];
+  const hideContent = [9, 10, 11]; // todo 15일 이후로 삭제 예정
   for (let i = 1; i <= 11; i++) {
     allEvents.push({
       id: i,
@@ -176,7 +177,8 @@ export default function WhatsonPage({ params }) {
     const bList = [
       ...allEvents.filter((item) => !item.close),
       ...allEvents.filter((item) => item.close),
-    ];
+    ].filter((item) => !hideContent.includes(item.id));
+
     setEventList(bList);
   }, []);
 
@@ -204,19 +206,19 @@ export default function WhatsonPage({ params }) {
                       className="object-cover w-full h-full "
                     />
                   </div>
-                  <div className="flex-auto lg:pr-[36px] box-border lg:flex-1">
-                    <p className="text-f12 text-themeGrey lg:text-f18 break-word font-medium">
+                  <div className="flex-auto lg:pr-[40px] box-border lg:flex-1">
+                    <p className="text-f12 text-themeGrey lg:text-f16 break-word font-medium">
                       {slide?.subTitle}
                     </p>
-                    <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f28 whitespace-pre-line">
+                    <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f26 whitespace-pre-line">
                       {slide?.title}
                     </h3>
-                    <p className="mt-4 text-f14 leading-[150%] text-themeGrey lg:mt-6 lg:text-f22 break-keep break-words font-medium  line-clamp-[6] lg:line-clamp-[7]">
+                    <p className="mt-4 text-f14 leading-[150%] text-themeBlack font-normal lg:mt-6 lg:text-f16 break-keep break-words line-clamp-[6] lg:line-clamp-[7]">
                       {slide?.description}
                     </p>
                     <Link
                       href={slide?.url}
-                      className="block mt-6 button-basic bg-themeWhite lg:mt-8"
+                      className="block mt-6 button-basic bg-themeWhite lg:mt-12"
                     >
                       <span className="txt text-themeBlack ">Read More</span>
                     </Link>
@@ -228,15 +230,15 @@ export default function WhatsonPage({ params }) {
         </div>
 
         <div className="w-full mt-[60px] px-5 mx-auto lg:max-w-[1760px] lg:mt-[120px] box-border overflow-hidden">
-          <h3 className="text-f20 lg:text-f28 font-chap font-normal text-center text-themeBlack">
+          <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">
             {whatsonData?.whatsonlist?.listTitle}
           </h3>
-          <p className="mt-1 text-center text-themeGray82 lg:text-f22 font-medium">
+          <p className="mt-1 text-center text-themeBlack lg:text-f18 font-medium">
             {whatsonData?.whatsonlist?.listSubTitle}
           </p>
 
           <div
-            className="flex items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] overflow-x-auto lg:gap-4 lg:mt-[32px] scrollbar-none lg:px-5 "
+            className="flex items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] overflow-x-auto lg:gap-4 lg:mt-5 scrollbar-none lg:px-5 "
             style={{
               scrollbarWidth: "none",
               msOverflowStyle: "none",

@@ -8,7 +8,6 @@
   box-sizing: border-box;
   background-color: #151418;
 }
-
 .key-visual > img {
   z-index: -2;
   display: block;
@@ -20,7 +19,6 @@
   height: 100%;
   object-fit: cover;
 }
-
 .key-visual .text-area {
   z-index: 2;
   position: absolute;
@@ -33,19 +31,16 @@
   box-sizing: border-box;
   text-align: center;
 }
-
 .key-visual h1 {
   color: var(--white);
   opacity: 0.7;
 }
-
 .key-visual h2 {
   color: var(--white);
   line-height: 140%;
   white-space: pre-line;
   word-break: keep-all;
 }
-
 @media (max-width: 1279px) {
   .key-visual .text-area {
     bottom: 13%;
@@ -53,3 +48,5 @@
     max-width: 100%;
   }
 }
+
+/*# sourceMappingURL=style.css.map */

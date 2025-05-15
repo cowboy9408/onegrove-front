@@ -494,26 +494,6 @@ export default function TestDetail() {
           button: "Plan Your Visit ",
         },
       },
-      list: [
-        {
-          id: 1,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img02.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.4.list.01`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/1",
-        },
-        {
-          id: 2,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/magoc.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.4.list.02`)}</>,
-          date: "2025. 04. 21",
-          url: "/whatson/details/2",
-        },
-      ],
     },
     5: {
       name: <>{dict(`whatsOnSubMain.details.inside.5.name`)}</>,
@@ -709,7 +689,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image3.map((image, index) => (
                 <div key={index} className="lg:flex-[0_50%]">
                   <Image
@@ -821,7 +801,7 @@ export default function TestDetail() {
         {id === "3" && (
           // 원그로브
           <>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image2.map((image, index) => (
                 <div key={index}>
                   <Image
@@ -943,7 +923,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor03} />
               </div>
             </div>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image4.map((image, index) => (
                 <div key={index + image.src}>
                   <Image
@@ -986,7 +966,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image3.map((image, index) => (
                 <div key={index + image.src}>
                   <Image
@@ -1052,7 +1032,7 @@ export default function TestDetail() {
       </div>
 
       {/*하단 리스트 영역*/}
-      <div className="mt-[100px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
+      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
         <BottomList
           data={bList}
           title={dict(`bottomList.listData.listTitle`)}
@@ -1062,7 +1042,7 @@ export default function TestDetail() {
 
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
       {currentData?.brandBanner?.banner && (
-        <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 lg:pt-[50px] lg:py-[60px] box-border lg:h-[240px] lg:mt-[140px] justify-between overflow-hidden">
+        <div className="relative flex items-center justify-center mt-[100px] min-h-[172px] flex-col w-full px-5 box-border lg:pt-[50px] lg:py-[60px] lg:h-[240px] lg:mt-[140px] overflow-hidden">
           <div className="flex flex-col lg:left-[100px] lg:bottom-[80px] z-10">
             <p
               className={`font-chap text-f18 font-normal text-center lg:text-f28 ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
@@ -1079,7 +1059,7 @@ export default function TestDetail() {
             href={currentData?.brandBanner.banner.url}
             className={`mt-4 button-basic  z-10 lg:mt-0 ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "bg-themeLGrey"}`}
           >
-            <p className="txt leading-[18px]">
+            <p className="txt leading-[18px] !font-semibold">
               {currentData?.brandBanner.banner.button}
             </p>
           </Link>

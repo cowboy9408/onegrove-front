@@ -25,7 +25,7 @@ export default function BottomList({ data, title, subtitle }) {
       <div
         className={`grid grid-cols 1  ${
           (data?.list || data).length === 2
-            ? "xl:grid-cols-2"
+            ? "xl:grid-cols-2 !gap-[32px]"
             : (data?.list || data).length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
@@ -58,7 +58,7 @@ export default function BottomList({ data, title, subtitle }) {
               {/* todo h-full 케이스 제거 리스트 페이지와 하단 리스트 이미지 사이즈가 상이하여 임시로 삽입한 클래스입니다. 추후 제거 예정입니다. 참고 부탁드립니다.*/}
             </div>
 
-            <div className={`mt-[24px] xl:mt-[20px]`}>
+            <div className={`mt-[20px]`}>
               {item?.flag && (
                 <span
                   className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  xl:p-[3px_7px]  xl:h-6 font-medium `}

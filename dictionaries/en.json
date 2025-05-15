@@ -318,6 +318,31 @@
               "btn" : "View Brand Details"
             }
           }
+        },
+        "9": {
+          "title": "Two Wishes for Your Teeth, Yonsei Weshe Dentistry’s Opening Offer ",
+          "date": "2025. 05. 01. - 2025. 06. 30.",
+          "editor": {
+            "title"  : "Two Wishes for Your Teeth, Yonsei Weshe Dentistry’s Opening Offer ",
+            "p1": "\n",
+            "s1" : "1. 5,000 won warm water scaling (~6/30) \n",
+            "sp1" : "Painlessly, gently. ",
+            "s2" : "\n2. Whitening solution special (~6/30) ",
+            "sp2": "Professional whitening solution 2 times 100,000 won \nProfessional whitening solutions 2 times + self-whitening package 150,000 won ",
+            "s3" : "\n3. Write a review, Get a coffee. ",
+            "sp3": "NAVER receipt review event, Starbucks gift certificate. (Always) \nRefresh your teeth and your mind at Yonsei Wish Dental Clinic, One Grove Mall Building D, 2F "
+          },
+          "img": "/images/whatson/detail/09/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/09/pc.png",
+              "moImg": "/images/whatson/detail/09/mo.png",
+              "title": "Yonsei Weshe Dentistry",
+              "desc": "“Your smile is naturally more beautiful. With weshe” \n\nYonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE \n\n ",
+              "url": "/lifestyle/10",
+              "btn" : "View Brand Details"
+            }
+          }
         }
 
       },

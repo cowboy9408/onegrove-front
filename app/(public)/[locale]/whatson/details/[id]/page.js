@@ -34,7 +34,6 @@ export default function TestDetail() {
         src: "/images/whatson/detail/kyobo/kyobo.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.1.title`)}</>,
-        date: "2025. 04. 21",
         url: "/whatson/details/1",
       },
       {
@@ -43,7 +42,6 @@ export default function TestDetail() {
         src: "/images/whatson/detail/magoc/magoc.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
-        date: "2025. 04. 21",
         url: "/whatson/details/2",
       },
 
@@ -53,7 +51,6 @@ export default function TestDetail() {
         src: "/images/whatson/detail/magoc/list-img03.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
-        date: "2025. 04. 21",
         url: "/whatson/details/3",
       },
       {
@@ -62,7 +59,14 @@ export default function TestDetail() {
         src: "/images/whatson/detail/vips/thumbnail.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.4.title`)}</>,
-        date: "2025. 04. 21",
+        url: "/whatson/details/4",
+      },
+      {
+        id: 5,
+        flag: "Stories of One Grove",
+        src: "/images/whatson/detail/vips/thumbnail.png",
+        alt: "what's on inside",
+        title: <>{dict(`whatsOnSubMain.details.inside.5.title`)}</>,
         url: "/whatson/details/4",
       },
     ],
@@ -216,9 +220,9 @@ export default function TestDetail() {
       ),
       editor03: (
         <>
-          <h4>
+          <h3>
             <>{dict(`whatsOnSubMain.details.inside.2.editor03.h4`)}</>
-          </h4>
+          </h3>
 
           <p>{dict(`whatsOnSubMain.details.inside.2.editor03.p`)}</p>
         </>
@@ -234,7 +238,6 @@ export default function TestDetail() {
       editor04: (
         <>
           <p>{dict(`whatsOnSubMain.details.inside.2.editor04.p`)}</p>
-          <br />
           <br />
           <br />
           <h4 className=" text-center">
@@ -279,7 +282,7 @@ export default function TestDetail() {
       },
       editor: (
         <>
-          <h4>{dict(`whatsOnSubMain.details.inside.3.editor01.h4`)}</h4>
+          <h3>{dict(`whatsOnSubMain.details.inside.3.editor01.h4`)}</h3>
           <br />
           <p>{dict(`whatsOnSubMain.details.inside.3.editor01.p`)}</p>
         </>
@@ -307,9 +310,9 @@ export default function TestDetail() {
           </p>
           <br />
           <br />
-          <h3 className="text-center text-[#A09673] whitespace-pre-line">
+          <h4 className="text-center">
             <>{dict(`whatsOnSubMain.details.inside.3.editor02.h3`)}</>
-          </h3>
+          </h4>
         </>
       ),
       slide: {
@@ -333,7 +336,7 @@ export default function TestDetail() {
       },
       editor03: (
         <>
-          <h4>{dict(`whatsOnSubMain.details.inside.3.editor03.h4`)}</h4>
+          <h3>{dict(`whatsOnSubMain.details.inside.3.editor03.h4`)}</h3>
           <br />
           <br />
           <p>{dict(`whatsOnSubMain.details.inside.3.editor03.p`)}</p>
@@ -352,9 +355,9 @@ export default function TestDetail() {
           <p>{dict(`whatsOnSubMain.details.inside.3.editor04.p`)}</p>
           <br />
           <br />
-          <h3 className="text-[#A09673] text-center whitespace-pre-line">
+          <h4 className="text-center">
             {dict(`whatsOnSubMain.details.inside.3.editor04.h3`)}
-          </h3>
+          </h4>
         </>
       ),
       bigBottomLogo: {
@@ -521,6 +524,7 @@ export default function TestDetail() {
       editor: (
         <>
           <h3>{dict(`whatsOnSubMain.details.inside.5.editor01.h3`)}</h3>
+          <br />
           <p>{dict(`whatsOnSubMain.details.inside.5.editor01.p`)}</p>
         </>
       ),
@@ -545,13 +549,13 @@ export default function TestDetail() {
       image3: [
         {
           src: "/images/whatson/detail/loungex/img03-1.png",
-          caption: <>{dict(`whatsOnSubMain.details.inside.3.img3Caption`)}</>,
+          caption: <>{dict(`whatsOnSubMain.details.inside.5.img3Caption`)}</>,
           width: "590",
           height: "598",
         },
         {
           src: "/images/whatson/detail/loungex/img03-2.png",
-          caption: <>{dict(`whatsOnSubMain.details.inside.3.img4Caption`)}</>,
+          caption: <>{dict(`whatsOnSubMain.details.inside.5.img4Caption`)}</>,
           width: "590",
           height: "598",
         },
@@ -564,14 +568,8 @@ export default function TestDetail() {
         </>
       ),
 
-      editor04: (
-        <>
-          <p>{dict(`whatsOnSubMain.details.inside.5.editor05.p`)}</p>
-        </>
-      ),
-
       bigBottomLogo: {
-        src: "/images/whatson/detail/loungex/img05.png",
+        src: "/images/whatson/detail/loungex/brandBanner.png",
         caption: "",
         width: "1080",
         height: "540",
@@ -581,8 +579,8 @@ export default function TestDetail() {
         banner: {
           color: "",
           // 추후 이미지 수정
-          img: "/images/whatson/detail/loungex/brandBanner.png",
-          moImg: "/images/whatson/detail/loungex/mobrandbanner.png",
+          img: "/images/whatson/detail/kyobo/brandBanner.png",
+          moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
           title: "Enhancing Your Work and Life in One Grove",
           desc: <>{dict(`whatsOnSubMain.details.inside.5.banner`)}</>,
           url: "/about", // todo 랜딩 페이지 확인
@@ -615,7 +613,9 @@ export default function TestDetail() {
   useEffect(() => {
     if (id && data[id]) {
       setCurrentData(data[id]);
-      setBList(listData.list.filter((item) => item.id !== Number(id)));
+      setBList(
+        listData.list.filter((item) => item.id !== Number(id)).slice(-3, 4),
+      );
     } else {
       setCurrentData(null);
       setBList([]);
@@ -720,7 +720,7 @@ export default function TestDetail() {
             </div>
             <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image3.map((image, index) => (
-                <div key={index}>
+                <div key={index} className="lg:flex-[0_50%]">
                   <Image
                     src={image?.src}
                     alt={"img"}
@@ -828,7 +828,7 @@ export default function TestDetail() {
           </>
         )}
         {id === "3" && (
-          ///* 이미지 2개인 경우 캡션 */
+          // 원그로브
           <>
             <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image2.map((image, index) => (
@@ -911,26 +911,12 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor04} />
               </div>
             </div>
-            <div className="w-full  mt-[60px] max-w-[1280px] mx-auto xl:px-10 box-border xl:mt-[80px] xl:w-fit">
-              <Image
-                src={currentData?.image4?.img?.src}
-                alt={"img"}
-                width={currentData?.image4?.img?.width}
-                height={currentData?.image4?.img?.height}
-                className="w-fill h-auto block mx-auto"
-              />
-              {currentData?.image4?.img?.caption && (
-                <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
-                  {currentData?.image4?.img?.caption}
-                </p>
-              )}
-            </div>
           </>
         )}
         {id === "4" && (
-          ///* 이미지 2개인 경우 캡션 */
+          // 빕스
           <>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-5 lg:px-10 box-border lg:mt-[90px]">
+            <div className="w-fit max-w-[980px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[90px]">
               <Image
                 src={currentData?.image2?.src}
                 alt={"img"}
@@ -942,6 +928,7 @@ export default function TestDetail() {
                 {currentData?.image2?.caption}
               </p>
             </div>
+
             <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px] whitespace-pre-line">
                 <Editor data={currentData?.editor02} />
@@ -981,24 +968,17 @@ export default function TestDetail() {
                 </div>
               ))}
             </div>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-5 lg:px-10 box-border lg:mt-[90px]">
-              <Image
-                src={currentData?.image5?.src}
-                alt={"img"}
-                width={currentData?.image5?.width}
-                height={currentData?.image5?.height}
-                className="w-fill h-auto block"
-              />
-              <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
-                {currentData?.image5?.caption}
-              </p>
+            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor04} />
+              </div>
             </div>
           </>
         )}
         {id === "5" && (
           ///* 이미지 2개인 경우 캡션 */
           <>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-5 lg:px-10 box-border lg:mt-[90px]">
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[90px]">
               <Image
                 src={currentData?.image2?.src}
                 alt={"img"}
@@ -1015,26 +995,8 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-5 lg:px-10 box-border lg:mt-[90px]">
-              <Image
-                src={currentData?.image3?.src}
-                alt={"img"}
-                width={currentData?.image3?.width}
-                height={currentData?.image3?.height}
-                className="w-fill h-auto block"
-              />
-              <p className="text-themeGray66 text-f12 lg:text-f16 font-normal mt-[12px] lg:mt-5 leading-[150%] opacity-80">
-                {currentData?.image3?.caption}
-              </p>
-            </div>
-
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
-              <div className="w-fit mx-auto lg:max-w-[900px]">
-                <Editor data={currentData?.editor03} />
-              </div>
-            </div>
             <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
-              {currentData?.image4.map((image, index) => (
+              {currentData?.image3.map((image, index) => (
                 <div key={index + image.src}>
                   <Image
                     src={image?.src}
@@ -1048,6 +1010,16 @@ export default function TestDetail() {
                   </p>
                 </div>
               ))}
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor03} />
+              </div>
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor04} />
+              </div>
             </div>
           </>
         )}
@@ -1089,7 +1061,7 @@ export default function TestDetail() {
       </div>
 
       {/*하단 리스트 영역*/}
-      <div className="mt-[100px] lg:mt-[120px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
+      <div className="mt-[100px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
         <BottomList
           data={bList}
           title={dict(`bottomList.listData.listTitle`)}
@@ -1099,7 +1071,7 @@ export default function TestDetail() {
 
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
       {currentData?.brandBanner?.banner && (
-        <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 py-[40px] box-border lg:h-[300px] lg:mt-[140px] lg:gap-[40px] overflow-hidden">
+        <div className="relative flex items-center justify-center mt-[100px] flex-col w-full h-auto px-5 lg:pt-[50px] lg:py-[60px] box-border lg:h-[240px] lg:mt-[140px] justify-between overflow-hidden">
           <div className="flex flex-col lg:left-[100px] lg:bottom-[80px] z-10">
             <p
               className={`font-chap text-f18 font-normal text-center lg:text-f28 ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}

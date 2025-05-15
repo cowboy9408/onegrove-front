@@ -90,7 +90,7 @@ export default function TestDetail() {
         img: {
           src: "/images/whatson/detail/kyobo/kyobo2.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.1.img2Caption`)}</>,
-          width: "1080",
+          width: "900",
           height: "540",
         },
       },
@@ -211,7 +211,7 @@ export default function TestDetail() {
         img: {
           src: "/images/whatson/detail/magoc/img2.png",
           caption: <>{dict(`whatsOnSubMain.details.inside.2.img2Caption`)}</>,
-          width: "1080",
+          width: "900",
           height: "540",
         },
       },
@@ -370,8 +370,8 @@ export default function TestDetail() {
       bigBottomLogo: {
         src: "/images/whatson/detail/onegrove/img4.png",
         caption: <>{dict(`whatsOnSubMain.details.inside.3.img4Caption`)}</>,
-        width: "1080",
-        height: "540",
+        width: "900",
+        height: "565",
       },
       brandBanner: {
         banner: {
@@ -626,7 +626,7 @@ export default function TestDetail() {
 
         {/* 공통 : 로고 100% 이미지 상단*/}
         <div
-          className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:mt-[60px] lg:w-full lg:bg-size-[100%_123px] lg:mx-auto `}
+          className={`w-[calc(100% + 40px)] mt-[40px]  -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:mt-[60px] lg:bg-size-[100%_123px] xl:w-full xl:mx-auto`}
           style={{
             backgroundImage: isMobile ? `` : `url(${currentData?.logoImage})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
@@ -674,7 +674,7 @@ export default function TestDetail() {
               <Image
                 src={currentData?.image2?.img?.src}
                 alt={"img"}
-                width={currentData?.image2?.img?.width}
+                width={900}
                 height={currentData?.image2?.img?.height}
                 className="w-fill h-auto block mx-auto"
               />
@@ -1000,8 +1000,8 @@ export default function TestDetail() {
           <Image
             src={currentData?.bigBottomLogo?.src}
             alt={"img"}
-            width={currentData?.bigBottomLogo?.width}
-            height={currentData?.bigBottomLogo?.height}
+            width={900}
+            height={450}
             className="w-fill h-auto block"
           />
           {currentData?.bigBottomLogo?.caption && (
@@ -1051,12 +1051,12 @@ export default function TestDetail() {
         <div className="relative flex items-center justify-center mt-[100px] min-h-[172px] flex-col w-full px-5 box-border lg:pt-[50px] lg:py-[60px] lg:h-[240px] lg:mt-[150px] overflow-hidden">
           <div className="flex flex-col lg:left-[100px] lg:bottom-[80px] z-10 items-">
             <p
-              className={`font-chap text-f18 font-normal text-center lg:text-f28 ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
+              className={`font-chap text-f16 font-normal text-center lg:text-f28 ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner?.banner.title}
             </p>
             <p
-              className={`whitespace-pre-line text-[0.75rem] lg:text-f18 lg:font-medium lg:line-clamp-[1.65] font-normal  text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
+              className={`whitespace-pre-line text-f14 lg:text-f18 lg:font-medium lg:line-clamp-[1.65] font-normal  text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner.banner.desc}
             </p>

@@ -67,7 +67,7 @@ export default function Detail() {
         mo: { src: "/images/lifestyle/detail/02/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.2.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")},</>,
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")}</>,
       gridList: {
         smImg: [
           { src: "/images/lifestyle/detail/02/thumb-img1.png", alt: "imgSm" },
@@ -1126,7 +1126,7 @@ export default function Detail() {
       brandInfo: {
         call: "02-6106-0085",
         address: dict("lifeStyle.lifeStyleDetail.list.26.address"),
-        web: "https://topten10.goodwearmall.com/brand/toptenkids?brndCtgryNo=BDMMKBR&adfrom=naver_brand_pc&utm_source=naver&utm_medium=CPM&utm_campaign=250501_BD_TK_CV_NT_brandsearchPC&utm_content=homelink&NaPm=ct%3Dma611hwg%7Cci%3D0zG0003G2vfCV%5Fb0GKXu%7Ctr%3Dbrnd%7Chk%3D2a2271b8fb3890da420b97592e889cfb58e363ad%7Cnacn%3DmWXVBgAqyVLx",
+        web: "https://topten10.goodwearmall.com/display/category/main?dspCtgryNo=SSMA43",
         sns: [
           {
             name: "instagram",
@@ -1241,12 +1241,12 @@ export default function Detail() {
             {currentData?.title}
           </h1>
           <div
-            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line"
+            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line text-themeBlack"
             dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}
           ></div>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
+        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[40px] overflow-hidden xl:max-h-[420px] xl:mt-[120px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}
@@ -1262,14 +1262,15 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
+        <div className="mx-[20px] mt-[40px] xl:mt-[150px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      <div className="mt-[60px] xl:mt-[120px]">
-        <BottomList data={data.banner}
+      <div className="mt-[120px] xl:mt-[150px]">
+        <BottomList
+          data={data.banner}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

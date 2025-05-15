@@ -34,7 +34,7 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="worklist relative py-[60px] px-[20px] xl:py-[120px] xl:px-0">
+      <div className="worklist relative pt-[60px] pb-[80px] px-[20px] xl:py-[150px] xl:px-0">
         <div className="flex justify-between flex-col xl:flex-row gap-[24px] xl:gap-0 xl:px-[30px] xl:max-w-[1260px] xl:mx-auto">
           <div className="relative overflow-hidden swiper-container h-full">
             <Swiper
@@ -78,7 +78,7 @@ export default function InOnegrove({ data }) {
                       <div className="font-chap text-themeBlack font-normal text-f24 xl:text-f32">
                         {slide.title}
                       </div>
-                      <div className="mt-0 xl:mt-[4px] text-themeGray82 font-medium text-f16 xl:text-f22 leading-[150%] text-center">
+                      <div className="mt-0 xl:mt-[4px] text-themeBlack font-medium text-f16 xl:text-f20 leading-[150%] text-center">
                         {slide.text}
                       </div>
                     </div>

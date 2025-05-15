@@ -41,7 +41,8 @@ export default function GridList({ data, lang }) {
               ) : (
                 <>
                   <div className="mt-[12px] xl:mt-[12px] w-full">
-                    <p className="text-font10 xl:text-font10 text-themeLGrey text-center">
+                    {/*font12*/}
+                    <p className="text-xs xl:text-xs text-themeLGrey text-center">
                       {lang === "en" ? "BreakTime" : "브레이크타임"}{" "}
                       {item.breakTime}
                     </p>

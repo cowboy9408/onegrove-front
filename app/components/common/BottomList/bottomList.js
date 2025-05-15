@@ -11,7 +11,7 @@ export default function BottomList({ data, title, subtitle }) {
       }
     >
       <h3
-        className={`font-chap text-center text-f24 border-box xl:text-f32`}
+        className={`font-chap text-center text-f24 border-box xl:text-f32 text-themeBlack`}
       >
         {title || data?.title}
       </h3>
@@ -29,7 +29,7 @@ export default function BottomList({ data, title, subtitle }) {
             : (data?.list || data).length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
-        } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[56px]  xl:gap-[28px]   `}
+        } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[56px]  xl:gap-[20px]   `}
       >
         {(data?.list || data).map((item, index) => (
           <Link
@@ -43,7 +43,7 @@ export default function BottomList({ data, title, subtitle }) {
                 (data?.list || data).length === 2
                   ? "aspect-[846/560]  xl:max-w-[846px]  xl:max-h-[640px]"
                   : (data?.list || data).length === 3
-                    ? "aspect-[555/372] xl:max-w-[555px]  xl:max-h-[372px]"
+                    ? "aspect-[590/396] xl:max-w-[555px]  xl:max-h-[372px]"
                     : "xl:grid-cols-3"
               }
                 relative w-full h-fit overflow-hidden`}
@@ -72,12 +72,12 @@ export default function BottomList({ data, title, subtitle }) {
                 {item.title}
               </p>
               {item?.desc && (
-                <p className="mt-[2px] text-f16 xl:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0 ">
+                <p className="mt-[2px] text-f14 xl:text-f16 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0 ">
                   {item.desc}
                 </p>
               )}
               {item?.date && (
-                <p className="mt-[2px] text-f12 xl:text-f14 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0">
+                <p className="mt-[2px] text-f14 xl:text-f16 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0">
                   {item.date}
                 </p>
               )}

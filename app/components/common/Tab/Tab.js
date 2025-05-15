@@ -83,7 +83,7 @@ export default function Tab({ tabData }) {
                 alt={""}
               />
             </div>
-            <div className="overflow-hidden pt-[16px] xl:pt-[40px] xl:pl-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
+            <div className="overflow-hidden pt-[36px] xl:pt-[40px] xl:pl-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
               {tab?.contents?.map((content, idx) => (
                 <div key={idx} className="flex gap-[8px] xl:gap-[12px]">
                   <div

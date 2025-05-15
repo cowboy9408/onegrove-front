@@ -250,7 +250,7 @@ export default function WhatsonPage({ params }) {
                 key={index}
               >
                 <p
-                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : ""}`}
+                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
                 >
                   {item.name}
                 </p>

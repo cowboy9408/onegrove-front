@@ -15,7 +15,7 @@ export default function FullImage({ data }) {
           <h2 className="text-left text-f18 font-bold xl:text-f26 mt-[8px] xl:mt-[12px] leading-[150%]">
             {data?.img?.subtitle}
           </h2>
-          <h3 className="text-left text-f12 xl:text-f16 mt-[4px] xl:mt-[12px] text-white whitespace-pre-line leading-[150%] break-keep">
+          <h3 className="text-left text-f14 xl:text-f16 mt-[4px] xl:mt-[12px] text-white whitespace-pre-line leading-[150%] break-keep opacity-80">
             {data?.img?.description}
           </h3>
         </div>

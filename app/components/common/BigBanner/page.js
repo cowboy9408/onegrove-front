@@ -16,7 +16,7 @@ export default function BigBanner({ data }) {
         <h2 className="hidden xl:block font-chap tracking-chap64 text-f28 xl:text-f36 leading-[150%] xl:leading-[120%] text-themeBlack">
           {data?.title}
         </h2>
-        <p className="text-f18 xl:text-f24 font-semibold xl:font-bold text-center xl:text-left text-themeBlack mt-[8px] xl:mt-[12px] whitespace-pre-line leading-[150%] xl:leading-[140%]">
+        <p className="text-f18 xl:text-f18 font-semibold xl:font-bold text-center xl:text-left text-themeBlack mt-[8px] xl:mt-[12px] whitespace-pre-line leading-[150%] xl:leading-[140%]">
           {data?.semiTitle}
         </p>
         <p className="text-f14 xl:text-f18 text-themeGray82 mt-[8px] xl:mt-[12px] text-center xl:text-left whitespace-pre-line leading-[150%] xl:leading-[150%]">

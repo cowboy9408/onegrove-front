@@ -119,12 +119,12 @@ export default function LifeStylePage() {
           >
             {lifeStyleData?.flag?.map((item, index) => (
               <div
-                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : "font-medium"}
+                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}
                 h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
                 key={index}
               >
                 <p
-                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : ""}`}
+                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
                 >
                   {item.name}
                 </p>
@@ -135,7 +135,7 @@ export default function LifeStylePage() {
             <ListCol4 data={lifeStyleData.list} path={basePath} />
           </div>
         </div>
-        <div className="mt-[120px] xl:mt-[180px]">
+        <div className="mt-[120px] xl:mt-[150px]">
           <BottomList
             data={lifeStyleData.bottomList}
             title={lifeStyleData.bottomList.listTitle}

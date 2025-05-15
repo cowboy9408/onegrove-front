@@ -37,7 +37,7 @@ export default function NotFound() {
               before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeWhite before:z-0 text-center !min-w-0
               hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
             >
-              <span className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-[4px]">
+              <span className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-[4px] !font-semibold">
                 홈으로 가기
               </span>
             </Link>

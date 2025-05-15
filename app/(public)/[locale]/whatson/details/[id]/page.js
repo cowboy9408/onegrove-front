@@ -587,26 +587,6 @@ export default function TestDetail() {
           button: "Plan Your Visit ",
         },
       },
-      list: [
-        {
-          id: 1,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/list-img02.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.5.list.01`)}</>,
-          date: "2025. 05. 21",
-          url: "/whatson/details/1",
-        },
-        {
-          id: 2,
-          flag: "Stories of One Grove",
-          src: "/images/whatson/detail/magoc/magoc.png",
-          alt: "what's on inside",
-          title: <>{dict(`whatsOnSubMain.details.inside.5.list.02`)}</>,
-          date: "2025. 05. 21",
-          url: "/whatson/details/2",
-        },
-      ],
     },
   };
 

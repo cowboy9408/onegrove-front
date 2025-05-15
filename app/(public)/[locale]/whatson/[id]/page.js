@@ -93,14 +93,14 @@ export default function Detail() {
   }, [pathname]);
 
   return (
-    <div className="mt-[110px] xl:mt-[200px] ">
+    <div className="mt-[110px] xl:mt-[240px] ">
       <div className="whatson-detail detail-wrap pb-[100px] lg:pb-[150px] box-border">
         <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">
             <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep xl:text-f44">
               {dict(`whatsOnSubMain.details.event.${id}.title`)}
             </h1>
-            <p className="mt-[6px] text-f14 text-black font-normal xl:mt-2.5 xl:text-f16 opacity-80">
+            <p className="mt-[6px] text-f14 text-themeGray66 font-normal xl:mt-2.5 xl:text-f16 opacity-80">
               {dict(`whatsOnSubMain.details.event.${id}.date`)}
             </p>
           </div>

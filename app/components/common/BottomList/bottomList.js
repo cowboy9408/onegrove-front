@@ -72,7 +72,7 @@ export default function BottomList({ data, title, subtitle }) {
                 {item.title}
               </p>
               {item?.desc && (
-                <p className="mt-[2px] text-f14 xl:text-f16 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0 ">
+                <p className="mt-[2px] text-f14 xl:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0 ">
                   {item.desc}
                 </p>
               )}

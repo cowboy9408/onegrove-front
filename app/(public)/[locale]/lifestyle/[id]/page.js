@@ -868,13 +868,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "010-8070-6413",
+        call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.20.address"),
-        web: "https://www.mylittletiger.co.kr/",
+        web: "https://www.lavigne.shop/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/vinssion_bar/",
+            link: "https://www.instagram.com/lavigne_onegrove/",
           },
         ],
       },

@@ -61,14 +61,14 @@ export default function TestDetail() {
         title: <>{dict(`whatsOnSubMain.details.inside.4.title`)}</>,
         url: "/whatson/details/4",
       },
-      {
-        id: 5,
-        flag: "Stories of One Grove",
-        src: "/images/whatson/detail/vips/thumbnail.png",
-        alt: "what's on inside",
-        title: <>{dict(`whatsOnSubMain.details.inside.5.title`)}</>,
-        url: "/whatson/details/4",
-      },
+      // {
+      //   id: 5,
+      //   flag: "Stories of One Grove",
+      //   src: "/images/whatson/detail/vips/thumbnail.png",
+      //   alt: "what's on inside",
+      //   title: <>{dict(`whatsOnSubMain.details.inside.5.title`)}</>,
+      //   url: "/whatson/details/4",
+      // },
     ],
   };
 
@@ -1038,7 +1038,7 @@ export default function TestDetail() {
       </div>
 
       {/*하단 리스트 영역*/}
-      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
+      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-5 box-border">
         <BottomList
           data={bList}
           title={dict(`bottomList.listData.listTitle`)}

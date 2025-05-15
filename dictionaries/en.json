@@ -470,7 +470,32 @@
             "p": "The opening of VIPS One Grove is more than just a store relocation, it's an evolution of the brand's direction and spatial experience. While retaining the iconic design of the first location, VIPS has adapted to the neighbourhood and its customers. The next wave of dining culture begins at One Grove."
           },
           "banner": "One Grove is where work and life are not separated, but naturally connected."
+        },
+        "5" : {
+          "name": "onegrove",
+          "tag": "Inside One Grove",
+          "title": "The most delicious coffee served by robots, lounge’x ",
+          "date": "2025. 04. 21",
+          "img1Caption": "",
+          "img2Caption" : "매장에 비치된 시그니처 블렌드 커피 원두 소개서",
+          "img3Caption": "라운지엑스 컵에 적힌 문구",
+          "img4Caption": "매장 포스터에 디자인된 커피 자국",
+          "img5Caption": "",
+          "editor01" : {
+            "h3" : "Will we still be drinking coffee in the future? ",
+            "p":"Lounge’x is a one-of-a-kind cafe with a mission to “discover and spread the formula for better coffee, every time”. We explore the essence and taste of coffee in a new way every day, and we work with over 50 baristas, from champion baristas to a head roaster with 16 years of experience, Dr. Kaist, coffee robotics researchers, and more to create the ultimate coffee experience. \n\n For the ultimate coffee experience, at lounge'x24h One Grove, you can try the roastery's signature blend - two seasonal green beans from Ethiopia that are individually roasted and blended to create a complex, fruity flavor. You can also enjoy original breads at reasonable prices through our collaboration menu with 'bakery brother'. "
+          },
+          "editor02" : {
+            "h3": "What makes the robot coffee so special? ",
+            "p":"Lounge’x24h One Grove is a one-of-a-kind robot cafe with a team of experts ranging from barista champions to AI robot developers, and it is also the only robot cafe in Korea that operates a roastery. \n\n“Once the robot makes coffee, the quality is consistent, because the robot always follows the recipe that lounge’x has painstakingly developed and set every day,” said lounge’x CEO Kim Dongjin. “Since there is no labor cost, you can enjoy high-quality coffee at a reasonable price. In fact, there is a difference of about 1,500 won between the price of the same coffee beans sold at a human store.” \n\nThere are other features that are unique to lounge’x, such as the ability to place group orders during busy times. Lounge’x will even bundle up to 24 cups of coffee, labeling each order with each person's information. "
+          },
+          "editor03": {
+            "h3": "What does the future hold for \nlounge’x and One Grove? ",
+            "p" :"The coffee experience of tomorrow will be more personalized and intelligent. However, lounge’x believes that \"everyone wants better coffee.\" \"We will continue to explore the essence of coffee while respecting the value of traditional baristas and roasters, as well as cutting-edge technology,\" said Kim. He adds that he hopes to continue working with people. \n\n Magok is an area where R&D-based companies representing high-tech industries such as LG are concentrated. In the second half of 2025, One Grove will offer smart office living with integrated apps for everything from commuting to daily life, all based on advanced technology. In the near future, you can expect food or drinks ordered at One Grove Mall to be delivered to your workplace by robots. One Grove and lounge’x are creating a futuristic office space that enhances everyday life with technology. \n\n Whether you're craving a coffee first thing in the morning, need some peace and quiet late at night or just want a quick bite to eat, lounge’x24h One Grove is the place to be. "
+          },
+          "banner": "One Grove is where work and life are not separated, but naturally connected."
         }
+
       }
     }
   },
@@ -716,79 +741,79 @@
           "title": "Africa Eyewear",
           "subTitle":"Art in eyewear",
           "editor":"Africa, the last unexplored corner of the world, where humanity originated.\nAfrica Eyewear, the No. 1 eyewear company, is a pioneer in the market.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "16":{
           "title": "lounge'x",
           "subTitle":"The formula for the most delicious coffee",
           "editor":"Lab to cup, cup to lab\nWe're always researching and spreading better coffee.\n For a truly delicious cup, we are creating a new coffee formula by combining a barista champion, a head roaster with 16 years of experience, Dr. from the Kaist, a coffee robot developer, and consumer evaluations.\nlounge'x 24H is the only open, unmanned cafe in Korea that can operate 24 hours without human assistance. \nBarista robots analyze real-time situations with A.I. vision recognition technology to provide stable service.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "17":{
           "title": "Waffle Shop",
           "subTitle":"Makes waffles the authentic Belgian way",
           "editor":"Our authentic Liege waffles are rich in flavor and chewy in texture.\n We use the finest pearl sugar, a key secret ingredient in the waffle's hometown of Liege,\n Belgium, and coat the surface with caramel to retain its sweet flavor.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "18":{
           "title": "id Hair",
           "subTitle":"Making you happy with a good haircut and a clean salon since 1988",
           "editor":"Since taking its first steps in 1988, id Hair has set a new standard for sensuality that\n spans generations, and continues its unwavering commitment to beauty today.\nid HAIR One Grove is our 103rd branch.\n We will welcome our customers with the belief of “realizing customer happiness”\n and our unique technical know-how that we have been keeping for the past 38 years.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "19":{
           "title": "My Little Tiger",
           "subTitle":"A brand specializing in education and living for children",
           "editor":"My Little Tiger is a brand specializing in education and living for children based on Samsung Publishing\n Company's 70 years of know-how and operates more than 50 offline stores nationwide,\n including shopping malls, department stores, and premium outlets.\nAlong with its own brand products, My Little Tiger offers a fun space for children to experience and purchase\n carefully selected products from famous domestic and international toy brands such as Bosch, Tini Ping, National Geographic, Pinkfong, and Baby Shark.\n In particular, the store offers a wide range of Pinkfong products, which are so popular with children\n that they are known as “Ping President” and are often referred to as\n “the place to go with kids” or “ant hell” among young parents.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "20":{
           "title": "Lavigne Liquor Store",
           "subTitle":"For all kidults! Cheers!",
           "editor":"Lavigne Liquor Store One Grove is the fifth daily liquor store from Lavigne Liquor Store.\n We offer a wide range of highly repurchasable and cost-effective liquors,\n including wine, whiskey, beer, sake, and traditional liquors.\nThe brand slogan is ‘for all kidults! cheers!'\n because we want all the adults in the world to enjoy liquor happily and without any worries.\nLavigne Liquor Store is the first/largest liquor department store in Korea,\n handling all kinds of alcoholic beverages such as wine, beer, whiskey, and sake,\n and currently operates five branches nationwide, including Lavigne Liquor Store One Grove.\n Find your favorite liquor at Lavigne!",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "21":{
           "title": "Vinssion",
           "subTitle":"A place where people who love wine can come together and enjoy it with ease",
           "editor":"Vinssion is a combination of Vin and Passion and we want to create a space\n where everyone who loves wine can enjoy it in a comfortable way.\nVinssion's wine list consists of a wide variety of carefully selected wines from around the world.\n With 40 wines by the glass that change every month and premium wines that are hard to find in Korea,\n there is something for everyone, from beginners to connoisseurs.\n We also offer food that pairs well with wine, so you can relax into the early hours of the morning.\nReservations can be made via Naver Reservation or the Catchtable app and\n we look forward to welcoming wine lovers to our home away from home.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "22":{
           "title": "Momo Yubu",
           "subTitle":"A hearty yubu sushi restaurant where you can choose whatever you want",
           "editor":"16 handmade toppings that change with the seasons and carefully prepared one-bowl dishes.\n It's not just a meal, it's a little picnic of everyday life.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "23":{
           "title": "Brooklyn the Burger Joint",
           "subTitle":"Enough? Feel more!",
           "editor":"A handmade burger restaurant that opened in Seorae Village in June 2010.\n We use juicy patties and fresh ingredients ground daily in the shop.\nA place where you can enjoy the classic style with a sensual and original menu.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "24":{
           "title": "Cueren",
           "subTitle":"CUEREN, In Your Journey",
           "editor":"Cueren is a leather shoe brand that draws on over 40 years of craftsmanship and\n shoemaking heritage to create everyday comfort.\n The name 'Cueren', a combination of the Spanish word CUERO meaning leather and\n the ancient Egyptian word REN meaning soul,\n reflects the brand's craftsmanship in bringing natural leather to life.\nCombining the finest natural leathers with over 40 years of expertise and craftsmanship,\n our collections are designed to be worn anytime, anywhere, and will appreciate in value over time.\n We take the classic leather shoe to the next level by combining the flexibility and\n natural beauty of natural leather with the invisible technical details of handmade craftsmanship.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "25":{
           "title": "Joongang Haejang",
           "subTitle":"A hearty, authentic meal",
           "editor":"Joongang Haejang is a speciality brand of haejangguk produced by Joongang Livestock,\n a 60-year-old livestock farming family in Mazang-dong.\nIts signature dishes are Haejangguk and Giblets Hotpot,\n which boast a deep and rich soup flavour using only top-quality domestic ingredients.\n It is a neat meal that adds a modern touch to traditional food and\n provides a dining space where everyone can enjoy it comfortably.\n With premium ingredients, honest cooking and heartfelt service,\n we aim to provide more than just a meal.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "26":{
           "title": "Topten Kids",
           "subTitle":"We love every moment of your child's life,\n so we make clothes that will stay with them throughout their growing years.",
           "editor":"At Topten Kids, we're always looking for ways to make children's lives better.\n Good clothes don't just dress a child, they make their day more energetic and enjoyable.\n Good clothes give children confidence and parents peace of mind.\nAt Topten Kids, we believe that good clothes make kids happier,\n and that's why we always do our best.\n So that children can dream more, feel more love and grow up happier,\n Topten Kids continues to make clothes for children today.\nWith a parent's heart, through a child's eyes, for a better everyday life.\nGood Wear, Topten Kids.",
-          "address":"OneGrove 2F"
+          "address":""
         },
         "27":{
           "title": "Hello ENT Clinic",
           "subTitle":"Bringing well-being to patients' lives",
           "editor":"The name 'Hello ENT Clinic' comes with a small wish.\n Two ENT specialists who have been practising together for 10 years started\n the clinic with the hope that everyone who walks through the door will feel good every day.\nWe will always do our best to ensure that your breathing,\nyour life and your well-being are always in good hands, even at weekends and at night.",
-          "address":"OneGrove 2F"
+          "address":""
         }
       }
     }

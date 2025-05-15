@@ -689,7 +689,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image3.map((image, index) => (
                 <div key={index} className="lg:flex-[0_50%]">
                   <Image
@@ -801,7 +801,7 @@ export default function TestDetail() {
         {id === "3" && (
           // 원그로브
           <>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image2.map((image, index) => (
                 <div key={index}>
                   <Image
@@ -923,7 +923,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor03} />
               </div>
             </div>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image4.map((image, index) => (
                 <div key={index + image.src}>
                   <Image
@@ -966,7 +966,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="flex flex-row gap-[12px] w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image3.map((image, index) => (
                 <div key={index + image.src}>
                   <Image
@@ -1032,7 +1032,7 @@ export default function TestDetail() {
       </div>
 
       {/*하단 리스트 영역*/}
-      <div className="mt-[100px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
+      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-10 box-border">
         <BottomList
           data={bList}
           title={dict(`bottomList.listData.listTitle`)}

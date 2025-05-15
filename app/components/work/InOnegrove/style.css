@@ -113,7 +113,7 @@
     min-height: auto;
   }
   .worklist .swiper {
-    padding-top: 24px;
+    padding-top: 0;
     padding-bottom: 48px;
   }
   .worklist .swiper-button-prev {

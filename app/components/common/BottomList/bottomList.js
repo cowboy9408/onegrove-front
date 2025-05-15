@@ -29,7 +29,7 @@ export default function BottomList({ data, title, subtitle }) {
             : (data?.list || data).length === 3
               ? "xl:grid-cols-3"
               : "xl:grid-cols-3"
-        } mx-auto gap-[32px] mt-[40px] box-border xl:mt-[56px]  xl:gap-[20px]   `}
+        } mx-auto gap-[50px] mt-[40px] box-border xl:mt-[56px]  xl:gap-[20px]   `}
       >
         {(data?.list || data).map((item, index) => (
           <Link
@@ -41,9 +41,9 @@ export default function BottomList({ data, title, subtitle }) {
             <div
               className={`${
                 (data?.list || data).length === 2
-                  ? "aspect-[846/560]  xl:max-w-[846px]  xl:max-h-[640px]"
+                  ? "aspect-[590/396]  xl:max-w-[846px]  xl:max-h-[640px]"
                   : (data?.list || data).length === 3
-                    ? "aspect-[590/396] xl:max-w-[555px]  xl:max-h-[372px]"
+                    ? "aspect-[387/260] xl:max-w-[555px]  xl:max-h-[372px]"
                     : "xl:grid-cols-3"
               }
                 relative w-full h-fit overflow-hidden`}
@@ -67,7 +67,7 @@ export default function BottomList({ data, title, subtitle }) {
                 </span>
               )}
               <p
-                className={`mt-[8px] text-f18 font-semibold text-themeBlack xl:text-f20 break-keep xl:mt-[12px]`}
+                className={`mt-[8px] text-f18 font-semibold text-themeBlack xl:text-f22 break-keep xl:mt-[12px]`}
               >
                 {item.title}
               </p>

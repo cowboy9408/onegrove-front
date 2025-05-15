@@ -1048,22 +1048,22 @@ export default function TestDetail() {
 
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
       {currentData?.brandBanner?.banner && (
-        <div className="relative flex items-center justify-center mt-[100px] min-h-[172px] flex-col w-full px-5 box-border lg:pt-[50px] lg:py-[60px] lg:h-[240px] lg:mt-[140px] overflow-hidden">
-          <div className="flex flex-col lg:left-[100px] lg:bottom-[80px] z-10">
+        <div className="relative flex items-center justify-center mt-[100px] min-h-[172px] flex-col w-full px-5 box-border lg:pt-[50px] lg:py-[60px] lg:h-[240px] lg:mt-[150px] overflow-hidden">
+          <div className="flex flex-col lg:left-[100px] lg:bottom-[80px] z-10 items-">
             <p
               className={`font-chap text-f18 font-normal text-center lg:text-f28 ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner?.banner.title}
             </p>
             <p
-              className={`whitespace-pre-line  text-[0.75rem] lg:mt-[4px] lg:text-f18 lg:font-medium lg:line-clamp-[1.65] font-normal  text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
+              className={`whitespace-pre-line text-[0.75rem] lg:text-f18 lg:font-medium lg:line-clamp-[1.65] font-normal  text-center ${currentData?.brandBanner?.banner?.color === "white" ? "text-themeBlack" : "text-white"}`}
             >
               {currentData?.brandBanner.banner.desc}
             </p>
           </div>
           <Link
             href={currentData?.brandBanner.banner.url}
-            className={`mt-4 button-basic  z-10 lg:mt-0 ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "bg-themeLGrey"}`}
+            className={`mt-4 button-basic z-10 lg:mt-auto ${currentData?.brandBanner?.banner?.color === "white" ? "bg-themeBlack " : "bg-themeLGrey"}`}
           >
             <p className="txt leading-[18px] !font-semibold">
               {currentData?.brandBanner.banner.button}

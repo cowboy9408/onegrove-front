@@ -94,18 +94,18 @@ export default function Detail() {
 
   return (
     <div className="mt-[110px] xl:mt-[200px] ">
-      <div className="whatson-detail detail-wrap pb-[120px] box-border">
+      <div className="whatson-detail detail-wrap pb-[100px] lg:pb-[150px] box-border">
         <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">
-            <h1 className=" px-5 text-f32 font-bold text-center text-black break-words break-keep xl:text-h3">
+            <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep xl:text-f44">
               {dict(`whatsOnSubMain.details.event.${id}.title`)}
             </h1>
-            <p className="mt-[6px] text-f12 text-black font-normal xl:mt-2.5 xl:text-f16 opacity-80">
+            <p className="mt-[6px] text-f14 text-black font-normal xl:mt-2.5 xl:text-f16 opacity-80">
               {dict(`whatsOnSubMain.details.event.${id}.date`)}
             </p>
           </div>
         </div>
-        <div className="w-full mt-[60px] mx-auto xl:mt-[80px] px-5 box-border xl:w-[1280px] xl:px-[100px]">
+        <div className="w-full mt-[40px] mx-auto px-5 box-border xl:mt-[100px] xl:w-[1280px] xl:px-[100px]">
           <Image
             src={dict(`whatsOnSubMain.details.event.${id}.img`)}
             alt={"img"}
@@ -115,8 +115,8 @@ export default function Detail() {
           />
         </div>
 
-        <div className="w-full mx-auto mt-[60px] px-10 xl:max-w-[1280px] box-border xl:mt-[80px]">
-          <div className="w-full xl:max-w-[980px] xl:px-10 xl:mt-[80px] mx-auto">
+        <div className="w-full mx-auto mt-[60px] px-10 xl:max-w-[1280px] box-border xl:mt-[100px]">
+          <div className="w-full xl:max-w-[980px] xl:px-10 mx-auto">
             <div className="editor whitespace-pre-line">
               <h3 className="font-700 text-f32">
                 {dict(`whatsOnSubMain.details.event.${id}.editor.title`)}
@@ -253,7 +253,7 @@ export default function Detail() {
               `whatsOnSubMain.details.event.${id}.brandBanner.banner.title`,
             )}
           </p>
-          <p className="mt-2 text-white whitespace-pre-line text-f12 xl:text-f16 leading-[1.5] ">
+          <p className="mt-2 text-white whitespace-pre-line text-f14 xl:text-f16 leading-[1.5] ">
             {dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.desc`)}
           </p>
         </div>

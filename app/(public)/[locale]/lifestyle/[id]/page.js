@@ -1262,20 +1262,20 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[150px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
+        <div className="mx-[20px] mt-[40px] xl:mt-[150px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-left xl:text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      <div className="mt-[120px] xl:mt-[150px]">
+      <div className="mt-[80px] xl:mt-[150px]">
         <BottomList
           data={data.banner}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />
       </div>
-      <div className="mt-[60px] xl:mt-[120px]">
+      <div className="mt-[80px] xl:mt-[150px]">
         <LineBanner data={data.lineBanner} />
       </div>
     </div>

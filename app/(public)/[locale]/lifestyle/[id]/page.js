@@ -67,7 +67,7 @@ export default function Detail() {
         mo: { src: "/images/lifestyle/detail/02/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.2.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")},</>,
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")}</>,
       gridList: {
         smImg: [
           { src: "/images/lifestyle/detail/02/thumb-img1.png", alt: "imgSm" },

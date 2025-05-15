@@ -608,14 +608,14 @@ export default function TestDetail() {
   }
 
   return (
-    <div className="min-h-[100vh] overflow-hidden mt-[50px] lg:mt-[220px]">
+    <div className="min-h-[100vh] overflow-hidden mt-[50px] lg:mt-[250px]">
       <div className="whatson-inside-detail whatson-detail detail-wrap lg:pb-[80px] box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
-            <h3 className="text-themeGrey text-f16 font-medium lg:text-f20">
+            <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">
               {currentData?.tag}
             </h3>
-            <h1 className="mt-3 text-f32 font-bold text-black break-words break-keep lg:mt-1 lg:text-f44">
+            <h1 className="mt-3 text-f32 font-bold text-black break-words break-keep lg:mt-1 lg:text-f40">
               {currentData?.title}
             </h1>
             <p className="mt-2 text-f12 text-themeGray66 font-normal lg:mt-1 lg:text-f16 opacity-80">
@@ -1015,13 +1015,19 @@ export default function TestDetail() {
         <div
           className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 lg:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:bg-size-[100%_123px] lg:mx-auto`}
           style={{
-            backgroundImage: isMobile ? `` : `url(${currentData?.logoImageBottom})`,
+            backgroundImage: isMobile
+              ? ``
+              : `url(${currentData?.logoImageBottom})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-auto lg:h-[86px] overflow-hidden ">
             <Image
-              src={isMobile ? currentData?.moLogoImageBottom : currentData?.logoImageBottom}
+              src={
+                isMobile
+                  ? currentData?.moLogoImageBottom
+                  : currentData?.logoImageBottom
+              }
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}

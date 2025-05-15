@@ -6,9 +6,7 @@ export default function BottomList({ data, title, subtitle }) {
   //
   return (
     <div
-      className={
-        "bottom-list px-5 w-full xl:max-w-[1280px] xl:px-10 xl:mx-auto"
-      }
+      className={"bottom-list px-5 w-full xl:max-w-[1280px] xl:px-5 xl:mx-auto"}
     >
       <h3
         className={`font-chap text-center text-f24 border-box xl:text-f32 text-themeBlack`}

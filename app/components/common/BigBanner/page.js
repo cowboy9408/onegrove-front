@@ -29,7 +29,7 @@ export default function BigBanner({ data }) {
         >
           <Link
             href={data?.url}
-            className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-[4px]"
+            className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-[4px] !font-semibold"
           >
             Read more
           </Link>

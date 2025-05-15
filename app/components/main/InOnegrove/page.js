@@ -34,7 +34,7 @@ export default function InOnegrove({ data }) {
           {data?.inOnegrove?.title}
         </h2>
         <h3
-          className="text-f14 xl:text-f20 text-themeBlack xl:font-medium mt-0 text-center px-[20px] leading-[150%]"
+          className="text-f14 xl:text-f20 text-themeBlack font-medium mt-0 text-center px-[20px] leading-[150%]"
           ref={textbox2}
         >
           {data?.inOnegrove?.subtitle}
@@ -76,7 +76,7 @@ export default function InOnegrove({ data }) {
                       alt={""}
                     />
                   </div>
-                  <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-bold text-f18 xl:text-f22">
+                  <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-semibold text-f18 xl:text-f22">
                     {slide.title}
                   </div>
                   <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">

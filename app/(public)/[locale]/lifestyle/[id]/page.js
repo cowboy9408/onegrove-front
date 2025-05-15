@@ -67,7 +67,7 @@ export default function Detail() {
         mo: { src: "/images/lifestyle/detail/02/mo-img.png", alt: "mo" },
       },
       subTitle: dict("lifeStyle.lifeStyleDetail.list.2.subTitle"),
-      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")},</>,
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.2.editor")}</>,
       gridList: {
         smImg: [
           { src: "/images/lifestyle/detail/02/thumb-img1.png", alt: "imgSm" },
@@ -910,13 +910,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0084",
+        call: "010-8070-6413",
         address: dict("lifeStyle.lifeStyleDetail.list.21.address"),
-        web: "https://www.momoyubu.com/",
+        web: "",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/momoyubu/",
+            link: "https://www.instagram.com/vinssion_bar/",
           },
         ],
       },
@@ -954,15 +954,11 @@ export default function Detail() {
       brandInfo: {
         call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.22.address"),
-        web: "",
+        web: "https://www.momoyubu.com/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/brooklyntheburgerjoint_ad",
-          },
-          {
-            name: "youtube",
-            link: "https://www.youtube.com/@BROOKLYNTHEBURGERJOINT",
+            link: "https://www.instagram.com/momoyubu/",
           },
         ],
       },
@@ -1004,7 +1000,11 @@ export default function Detail() {
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/cueren_official/",
+            link: "https://www.instagram.com/brooklyntheburgerjoint_ad",
+          },
+          {
+            name: "youtube",
+            link: "https://www.youtube.com/@BROOKLYNTHEBURGERJOINT",
           },
         ],
       },
@@ -1040,13 +1040,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0061",
+        call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.24.address"),
-        web: "https://naver.me/FPnKRaWA",
+        web: "https://cueren.com/index.html",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/joonganghaejang_official",
+            link: "https://www.instagram.com/cueren_official/",
           },
         ],
       },
@@ -1082,13 +1082,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0085",
+        call: "02-6106-0061",
         address: dict("lifeStyle.lifeStyleDetail.list.25.address"),
-        web: "https://topten10.goodwearmall.com/brand/toptenkids?brndCtgryNo=BDMMKBR&adfrom=naver_brand_pc&utm_source=naver&utm_medium=CPM&utm_campaign=250501_BD_TK_CV_NT_brandsearchPC&utm_content=homelink&NaPm=ct%3Dma611hwg%7Cci%3D0zG0003G2vfCV%5Fb0GKXu%7Ctr%3Dbrnd%7Chk%3D2a2271b8fb3890da420b97592e889cfb58e363ad%7Cnacn%3DmWXVBgAqyVLx",
+        web: "https://naver.me/FPnKRaWA",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/topten10KIDS_OFFICIAL/",
+            link: "https://www.instagram.com/joonganghaejang_official",
           },
         ],
       },
@@ -1124,13 +1124,13 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6347-3030",
+        call: "02-6106-0085",
         address: dict("lifeStyle.lifeStyleDetail.list.26.address"),
-        web: "https://blog.naver.com/hello-ent",
+        web: "https://topten10.goodwearmall.com/display/category/main?dspCtgryNo=SSMA43",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/hello_ent_clinic?igsh=Yzh6MGFrcTB3Y3Fj",
+            link: "https://www.instagram.com/topten10KIDS_OFFICIAL/",
           },
         ],
       },
@@ -1155,24 +1155,25 @@ export default function Detail() {
           alt: "imgLg",
         },
         timeTable: [
-          { day: "mon", start: "10:30", end: "22:00" },
-          { day: "tue", start: "10:30", end: "24:00" },
-          { day: "wed", start: "10:30", end: "24:00" },
-          { day: "thu", start: "10:30", end: "24:00" },
-          { day: "fri", start: "10:30", end: "24:00" },
-          { day: "sat", start: "10:30", end: "24:00" },
-          { day: "sun", start: "10:30", end: "22:00" },
+          { day: "mon", start: "10:00", end: "20:00" },
+          { day: "tue", start: "10:00", end: "20:00" },
+          { day: "wed", start: "10:00", end: "20:00" },
+          { day: "thu", start: "10:00", end: "20:00" },
+          { day: "fri", start: "10:00", end: "20:00" },
+          { day: "sat", start: "10:00", end: "15:00" },
+          { day: "sun", start: "10:00", end: "14:00" },
+          { breakTime: " 13:30 ~ 14:30" },
         ],
       },
 
       brandInfo: {
-        call: "",
+        call: "02-6347-3030",
         address: dict("lifeStyle.lifeStyleDetail.list.27.address"),
-        web: "https://www.lavigne.shop/",
+        web: "https://blog.naver.com/hello-ent",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/lavigne_onegrove/",
+            link: "https://www.instagram.com/hello_ent_clinic?igsh=Yzh6MGFrcTB3Y3Fj",
           },
         ],
       },
@@ -1240,12 +1241,12 @@ export default function Detail() {
             {currentData?.title}
           </h1>
           <div
-            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line"
+            className="mt-[6px] xl:mt-[12px] font-bold text-f14 xl:text-f18 text-center whitespace-pre-line text-themeBlack"
             dangerouslySetInnerHTML={{ __html: currentData?.subTitle }}
           ></div>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[60px] overflow-hidden xl:max-h-[420px] xl:mt-[100px] ">
+        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[40px] overflow-hidden xl:max-h-[420px] xl:mt-[120px] ">
           <Image
             src={currentData?.kvImg.pc.src}
             alt={currentData?.kvImg.pc.alt}
@@ -1261,14 +1262,15 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[120px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
+        <div className="mx-[20px] mt-[40px] xl:mt-[150px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
           <Editor data={currentData?.editor} />
         </div>
         <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      <div className="mt-[60px] xl:mt-[120px]">
-        <BottomList data={data.banner}
+      <div className="mt-[120px] xl:mt-[150px]">
+        <BottomList
+          data={data.banner}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

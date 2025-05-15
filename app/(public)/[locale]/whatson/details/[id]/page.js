@@ -628,13 +628,13 @@ export default function TestDetail() {
         <div
           className={`mt-[40px] w-[calc(100% + 40px)] -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:mt-[60px] lg:w-full lg:bg-size-[100%_123px] lg:mx-auto `}
           style={{
-            backgroundImage: `url(${currentData?.logoImage})`,
+            backgroundImage: isMobile ? `` : `url(${currentData?.logoImage})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-auto lg:h-[86px] overflow-hidden ">
             <Image
-              src={currentData?.logoImage}
+              src={isMobile ? currentData?.moLogoImage : currentData?.logoImage}
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
@@ -1015,13 +1015,13 @@ export default function TestDetail() {
         <div
           className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 lg:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:bg-size-[100%_123px] lg:mx-auto`}
           style={{
-            backgroundImage: `url(${currentData?.logoImageBottom})`,
+            backgroundImage: isMobile ? `` : `url(${currentData?.logoImageBottom})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
           <div className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-auto lg:h-[86px] overflow-hidden ">
             <Image
-              src={currentData?.logoImageBottom}
+              src={isMobile ? currentData?.moLogoImageBottom : currentData?.logoImageBottom}
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}

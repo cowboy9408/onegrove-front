@@ -863,7 +863,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor03} />
               </div>
             </div>
-            <div className="w-full mt-[60px]  max-w-[1280px] mx-auto lg:px-10 box-border lg:mt-[80px] lg:w-fit">
+            <div className="w-full mt-[60px]  max-w-[940px] mx-auto lg:px-5 box-border lg:mt-[80px] lg:w-fit">
               <Image
                 src={currentData?.image3?.img?.src}
                 alt={"img"}
@@ -905,7 +905,7 @@ export default function TestDetail() {
                 <Editor data={currentData?.editor02} />
               </div>
             </div>
-            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-5 lg:px-10 box-border lg:mt-[90px]">
+            <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-5 box-border lg:mt-[90px]">
               <Image
                 src={currentData?.image3?.src}
                 alt={"img"}
@@ -996,7 +996,7 @@ export default function TestDetail() {
         )}
 
         {/*하단 공통 bigBottomLogo*/}
-        <div className="w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-5 lg:px-10 box-border lg:mt-[90px]">
+        <div className="w-fit max-w-[940px] mt-[60px] mx-auto lg:px-5 box-border lg:mt-[90px]">
           <Image
             src={currentData?.bigBottomLogo?.src}
             alt={"img"}

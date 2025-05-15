@@ -93,7 +93,7 @@ export default function Detail() {
   }, [pathname]);
 
   return (
-    <div className="mt-[110px] xl:mt-[240px] ">
+    <div className="mt-[144px] xl:mt-[240px] ">
       <div className="whatson-detail detail-wrap pb-[100px] lg:pb-[150px] box-border">
         <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">

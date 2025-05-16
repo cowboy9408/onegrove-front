@@ -1041,8 +1041,10 @@ export default function TestDetail() {
       <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-5 box-border">
         <BottomList
           data={bList}
-          title={dict(`bottomList.listData.listTitle`)}
-          subtitle={dict(`bottomList.listData.listSubTitle`)}
+          title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
+          subtitle={dict(
+            `whatsOnSubMain.details.insideBottomList.listSubTitle`,
+          )}
         />
       </div>
 

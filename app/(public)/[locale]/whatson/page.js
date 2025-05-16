@@ -83,7 +83,7 @@ export default function WhatsonPage({ params }) {
         title: <>{dict("whatsOnSubMain.swiperData.5.title")}</>,
         description: <>{dict("whatsOnSubMain.swiperData.5.description")}</>,
         img: "/images/whatson/swiper-img-loungex.png",
-        url: "/whatson/details/1",
+        url: "/whatson/details/5",
       },
     ],
     lineBanner: {

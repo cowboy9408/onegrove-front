@@ -322,7 +322,7 @@
               "img": "/images/whatson/detail/09/pc.png",
               "moImg": "/images/whatson/detail/09/mo.png",
               "title": "Yonsei Weshe Dentistry",
-              "desc": "“Your smile is naturally more beautiful. With weshe” \n\nYonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE \n\n ",
+              "desc": "“Your smile is naturally more beautiful. With weshe” \nYonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE ",
               "url": "/lifestyle/10",
               "btn" : "View Brand Details"
             }
@@ -346,8 +346,8 @@
               "img": "/images/whatson/detail/10/pc.png",
               "moImg": "/images/whatson/detail/10/mo.png",
               "title": "Momo Yubu",
-              "desc": "\"A hearty yubu sushi restaurant where you can choose whatever you want\" \n\n16 handmade toppings that change with the seasons and carefully prepared one-bowl dishes ",
-              "url": "/lifestyle/10",
+              "desc": "\"A hearty yubu sushi restaurant where you can choose whatever you want\" \n16 handmade toppings that change with the seasons and carefully prepared one-bowl dishes ",
+              "url": "/lifestyle/22",
               "btn" : "View Brand Details"
             }
           }
@@ -374,8 +374,8 @@
               "img": "/images/whatson/detail/11/pc.png",
               "moImg": "/images/whatson/detail/11/mo.png",
               "title": "Vinssion",
-              "desc": "\"A place where people who love wine can come together and enjoy it with ease\" \n\nVinssion is a combination of Vin and Passion ",
-              "url": "/lifestyle/20",
+              "desc": "\"A place where people who love wine can come together and enjoy it with ease\" \nVinssion is a combination of Vin and Passion ",
+              "url": "/lifestyle/21",
               "btn" : "View Brand Details"
             }
           }

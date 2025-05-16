@@ -47,14 +47,14 @@ export default function LifeStylePage() {
       listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
       list: [
         {
-          //버거킹
-          id: 1,
+          //디-라이프스타일
+          id: 2,
           flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/banner/burgerking.png",
+          src: "/images/whatson/list2.png",
           alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.1.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
-          url: "/whatson/1",
+          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
+          url: "/whatson/2",
         },
 
         {

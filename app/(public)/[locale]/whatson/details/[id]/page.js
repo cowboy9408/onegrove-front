@@ -608,17 +608,17 @@ export default function TestDetail() {
   }
 
   return (
-    <div className="min-h-[100vh] overflow-hidden mt-[50px] lg:mt-[250px]">
+    <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
       <div className="whatson-inside-detail whatson-detail detail-wrap lg:pb-[80px] box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">
               {currentData?.tag}
             </h3>
-            <h1 className="mt-3 text-f32 font-bold text-black break-words break-keep lg:mt-1 lg:text-f40">
+            <h1 className="mt-3 text-f28 font-bold text-black break-words break-keep lg:mt-1 lg:text-f40">
               {currentData?.title}
             </h1>
-            <p className="mt-2 text-f12 text-themeGray66 font-normal lg:mt-1 lg:text-f16 opacity-80">
+            <p className="mt-2 text-f14 text-themeGray66 font-normal lg:mt-1 lg:text-f16 opacity-80">
               {currentData?.date}
             </p>
           </div>

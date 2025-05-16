@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 export default function ListCol3({ data, path }) {
   return (
     <div
-      className={`grid grid-cols-1 gap-y-5 mx-auto xl:grid-cols-3 xl:gap-x-5 xl:gap-y-[56px] `}
+      className={`grid grid-cols-1 gap-y-8 mx-auto xl:grid-cols-3 xl:gap-x-5 xl:gap-y-[56px] `}
     >
       {data?.map((item, index) => {
         // 임시 이미지
@@ -28,8 +28,8 @@ export default function ListCol3({ data, path }) {
                 className="w-full h-full"
               />
             </div>
-            <div className="mt-2 xl:mt-5">
-              <p className="font-semibold xl:text-f20 text-themeBlack break-keep">
+            <div className="mt-4 xl:mt-5">
+              <p className="font-f18 font-semibold xl:text-f20 text-themeBlack break-keep">
                 {item?.title}
               </p>
               <p className="text-f12 xl:mt-1 text-themeGray82 xl:text-f14">

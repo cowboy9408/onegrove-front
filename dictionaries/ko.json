@@ -343,8 +343,8 @@
               "img": "/images/whatson/detail/10/pc.png",
               "moImg": "/images/whatson/detail/10/mo.png",
               "title": "모모유부",
-              "desc": "“마음 가는 대로 골라 먹는 푸짐한 유부초밥 전문점”\u2028계절마다 변하는 16가지 수제 토핑과 정성스럽게 준비된 한 그릇 요리",
-              "url": "/lifestyle/10",
+              "desc": "“마음 가는 대로 골라 먹는 푸짐한 유부초밥 전문점”\u2028 \n계절마다 변하는 16가지 수제 토핑과 정성스럽게 준비된 한 그릇 요리",
+              "url": "/lifestyle/22",
               "btn" : "브랜드 자세히 보기"
             }
           }
@@ -372,7 +372,7 @@
               "moImg": "/images/whatson/detail/11/mo.png",
               "title": "뱅션",
               "desc": "“와인을 사랑하는 사람들이 모여, 누구나 편하게 와인을 즐길 수 있는 공간”\n뱅션(Vinssion)은 와인(Vin)과 열정(Passion)을 합친 이름이에요",
-              "url": "/lifestyle/20",
+              "url": "/lifestyle/21",
               "btn" : "브랜드 자세히 보기"
             }
           }
@@ -1128,7 +1128,8 @@
           "flag": "Event & Promotion",
           "title": "교보문고에서 마련한 선물이 도착합니다",
           "desc": "책이 머무는 자리에서, 선착순 증정."
-        },"5" : {
+        },
+        "5" : {
           "id": 5,
           "flag": "Event & Promotion",
           "title": "첫 가입, 첫 아메리카노. 천 원에.",

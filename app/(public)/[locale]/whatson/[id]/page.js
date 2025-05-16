@@ -17,16 +17,16 @@ export default function Detail() {
   const [bList, setBList] = useState([]);
 
   const bottomList = [
-    {
-      //버거킹
-      id: 1,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/banner/burgerking.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.1.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
-      url: "/whatson/1",
-    },
+    // {
+    //   //버거킹
+    //   id: 1,
+    //   flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+    //   src: "/images/banner/burgerking.png",
+    //   alt: "lifestyle",
+    //   title: <>{dict(`bottomList.listData.list.1.title`)}</>,
+    //   desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
+    //   url: "/whatson/1",
+    // },
     {
       //디라이프스타일
       id: 2,
@@ -57,6 +57,16 @@ export default function Detail() {
       title: <>{dict(`bottomList.listData.list.5.title`)}</>,
       desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
       url: "/whatson/5",
+    },
+    {
+      //뱅션
+      id: 11,
+      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+      src: "/images/whatson/list11.png",
+      alt: "lifestyle",
+      title: <>{dict(`whatsOnSubMain.details.event.11.title`)}</>,
+      desc: <>{dict(`whatsOnSubMain.details.event.11.editor.title`)}</>,
+      url: "/whatson/11",
     },
   ];
 
@@ -246,7 +256,7 @@ export default function Detail() {
         />
       </div>
       {/*{dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner`) && ()}*/}
-      <div className="relative flex items-start justify-end  mt-[60px]  flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[380px] xl:mt-[120px] xl:px-[80px] xl:pb-[60px] ">
+      <div className="relative flex items-start justify-end mt-[60px] flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[380px] xl:mt-[120px] xl:px-[40px] xl:pb-[60px] ">
         <div className="z-10 flex flex-col xl:flex-[0_0_1200px]  xl:max-w-[calc(100%-236px)] ">
           <p className="text-f32 font-bold text-white xl:text-f44">
             {dict(

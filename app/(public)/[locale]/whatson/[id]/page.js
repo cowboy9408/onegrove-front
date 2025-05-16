@@ -246,7 +246,7 @@ export default function Detail() {
         />
       </div>
       {/*{dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner`) && ()}*/}
-      <div className="relative flex items-start justify-end  mt-[60px]  flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[380px] xl:mt-[120px] xl:px-[80px] xl:pb-[60px] ">
+      <div className="relative flex items-start justify-end mt-[60px] flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[380px] xl:mt-[120px] xl:px-[40px] xl:pb-[60px] ">
         <div className="z-10 flex flex-col xl:flex-[0_0_1200px]  xl:max-w-[calc(100%-236px)] ">
           <p className="text-f32 font-bold text-white xl:text-f44">
             {dict(

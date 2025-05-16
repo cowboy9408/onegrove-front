@@ -88,28 +88,6 @@
           "VIPS, which first opened its doors in Seoul's Deungchon-dong in 1997, was Korea's first western-style family restaurant brand. Launched by CJ Group Chairman Lee Jay Hyun through his CheilJedang Food Division (now CJ Foodville), the brand was born with the philosophy of offering a new dining experience that went beyond just eating out. The brand quickly gained popularity by introducing the concept of a 'salad bar' to Korea, offering steaks, sauces and various buffet menus tailored to Korean tastes. Since then, through the 2000s, including the separation from Japanese distributor Skylark and the spin-off of CJ Foodville, VIPS has established itself as an independent brand, continuously developing its menu and renewing its brand identity (BI) with the aim of becoming a premium steakhouse. After more than 20 years and over 200 million guests, VIPS is now the leader in \"premium steak & seasonal salad bars\" and an iconic symbol of family dining.\n\n"
       }
     },
-    "whatsonlist": {
-      "listTitle": "Stories of One Grove",
-      "listSubTitle": "Where everyday moments become stories",
-      "list": {
-        "1": {
-          "title": "To celebrate our grand opening, we're giving away Burger King coupons",
-          "date": "2025. 05. 01 - 2025. 06. 30"
-        },
-        "2": {
-          "title": "How to Enjoy Your D-Lifestyle Kitchen More Often ",
-          "date": "2025. 04. 25. - 2025. 12. 31"
-        },
-        "3": {
-          "title": "Tim Hortons, a little closer with Shinhan Card benefits",
-          "date": "2025. 05. 01 - 2025. 05. 11"
-        },
-        "4":{
-          "title": "Kyobo Book Center Opens in One Grove",
-          "date": "2025. 04. 25. - 2025. 05. 25."
-        }
-      }
-    },
     "lineBanner": {
       "title": "Enhancing Your Work and Life in One Grove",
       "desc": "Make your day special at One Grove, the only forest in the city."
@@ -553,25 +531,29 @@
           "title": "The most delicious coffee served by robots, lounge’x ",
           "date": "2025. 04. 21",
           "img1Caption": "",
-          "img2Caption" : "매장에 비치된 시그니처 블렌드 커피 원두 소개서",
-          "img3Caption": "라운지엑스 컵에 적힌 문구",
-          "img4Caption": "매장 포스터에 디자인된 커피 자국",
+          "img2Caption" : "Signature blend coffee brochure displayed in-store",
+          "img3Caption": "Message printed on a lounge'x cup",
+          "img4Caption": "Coffee stain design featured on the store poster",
           "img5Caption": "",
           "editor01" : {
             "h3" : "Will we still be drinking coffee in the future? ",
-            "p":"Lounge’x is a one-of-a-kind cafe with a mission to “discover and spread the formula for better coffee, every time”. We explore the essence and taste of coffee in a new way every day, and we work with over 50 baristas, from champion baristas to a head roaster with 16 years of experience, Dr. Kaist, coffee robotics researchers, and more to create the ultimate coffee experience. \n\n For the ultimate coffee experience, at lounge'x24h One Grove, you can try the roastery's signature blend - two seasonal green beans from Ethiopia that are individually roasted and blended to create a complex, fruity flavor. You can also enjoy original breads at reasonable prices through our collaboration menu with 'bakery brother'. "
+            "p":"Lounge’x is a one-of-a-kind cafe with a mission to “discover and spread the formula for better coffee, every time”. We explore the essence and taste of coffee in a new way every day, and we work with over 50 baristas, from champion baristas to a head roaster with 16 years of experience, Dr. Kaist, coffee robotics researchers, and more to create the ultimate coffee experience. \n\n \n\nFor the ultimate coffee experience, at lounge'x24h One Grove, you can try the roastery's signature blend - two seasonal green beans from Ethiopia that are individually roasted and blended to create a complex, fruity flavor. You can also enjoy original breads at reasonable prices through our collaboration menu with 'bakery brother'. "
           },
           "editor02" : {
             "h3": "What makes the robot coffee so special? ",
-            "p":"Lounge’x24h One Grove is a one-of-a-kind robot cafe with a team of experts ranging from barista champions to AI robot developers, and it is also the only robot cafe in Korea that operates a roastery. \n\n“Once the robot makes coffee, the quality is consistent, because the robot always follows the recipe that lounge’x has painstakingly developed and set every day,” said lounge’x CEO Kim Dongjin. “Since there is no labor cost, you can enjoy high-quality coffee at a reasonable price. In fact, there is a difference of about 1,500 won between the price of the same coffee beans sold at a human store.” \n\nThere are other features that are unique to lounge’x, such as the ability to place group orders during busy times. Lounge’x will even bundle up to 24 cups of coffee, labeling each order with each person's information. "
+            "p":"Lounge’x24h One Grove is a one-of-a-kind robot cafe with a team of experts ranging from barista champions to AI robot developers, and it is also the only robot cafe in Korea that operates a roastery. \n\n \n\n“Once the robot makes coffee, the quality is consistent, because the robot always follows the recipe that lounge’x has painstakingly developed and set every day,” said lounge’x CEO Kim Dongjin. “Since there is no labor cost, you can enjoy high-quality coffee at a reasonable price. In fact, there is a difference of about 1,500 won between the price of the same coffee beans sold at a human store.” \n\n \n\nThere are other features that are unique to lounge’x, such as the ability to place group orders during busy times. Lounge’x will even bundle up to 24 cups of coffee, labeling each order with each person's information. "
           },
           "editor03": {
             "h3": "What does the future hold for \nlounge’x and One Grove? ",
-            "p" :"The coffee experience of tomorrow will be more personalized and intelligent. However, lounge’x believes that \"everyone wants better coffee.\" \"We will continue to explore the essence of coffee while respecting the value of traditional baristas and roasters, as well as cutting-edge technology,\" said Kim. He adds that he hopes to continue working with people. \n\n Magok is an area where R&D-based companies representing high-tech industries such as LG are concentrated. In the second half of 2025, One Grove will offer smart office living with integrated apps for everything from commuting to daily life, all based on advanced technology. In the near future, you can expect food or drinks ordered at One Grove Mall to be delivered to your workplace by robots. One Grove and lounge’x are creating a futuristic office space that enhances everyday life with technology. \n\n Whether you're craving a coffee first thing in the morning, need some peace and quiet late at night or just want a quick bite to eat, lounge’x24h One Grove is the place to be. "
+            "p" :"The coffee experience of tomorrow will be more personalized and intelligent. However, lounge’x believes that \"everyone wants better coffee.\" \"We will continue to explore the essence of coffee while respecting the value of traditional baristas and roasters, as well as cutting-edge technology,\" said Kim. He adds that he hopes to continue working with people.  \n\nMagok is an area where R&D-based companies representing high-tech industries such as LG are concentrated. In the second half of 2025, One Grove will offer smart office living with integrated apps for everything from commuting to daily life, all based on advanced technology. In the near future, you can expect food or drinks ordered at One Grove Mall to be delivered to your workplace by robots. One Grove and lounge’x are creating a futuristic office space that enhances everyday life with technology. \n\n \n\nWhether you're craving a coffee first thing in the morning, need some peace and quiet late at night or just want a quick bite to eat, lounge’x24h One Grove is the place to be. "
           },
           "banner": "One Grove is where work and life are not separated, but naturally connected."
         }
 
+      },
+      "insideBottomList" :{
+        "listTitle": "Stories of One Grove",
+        "listSubTitle" : "Where everyday moments become stories"
       }
     }
   },

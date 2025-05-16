@@ -28,8 +28,8 @@ export default function MainPage({ params }) {
           tag: dict("mainPage.whatsOn.slideData.1.tag"),
           title: dict("mainPage.whatsOn.slideData.1.title"),
           text: <>{dict("mainPage.whatsOn.slideData.1.text")}</>,
-          img: "/images/main/img_whatson_list_1.png",
-          link: "/whatson/1",
+          img: "/images/main/img_whatson_list_new1.png",
+          link: "/whatson/5",
         },
         {
           id: 2,

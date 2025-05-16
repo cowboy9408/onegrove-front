@@ -11,9 +11,9 @@
       "subtitle" : "One Grove, the forest for your special day, is coming soon.\nHidden in the heart of the city, this forest will make every day a little bit more fun.",
       "slideData": {
         "1": {
-          "tag": "Event & Promotion",
-          "title": "Burger King is giving away coupons to celebrate the opening",
-          "text": "Flavor, finally landing in Magok One Grove. Burgers are grilling."
+          "tag": "Stories of One Grove",
+          "title": "The most delicious coffee served by robots, lounge’x",
+          "text": "Lounge’x is a special cafe with the mission of ‘always researching and spreading the formula for more delicious coffee.’"
         },
         "2": {
           "tag": "Stories of One Grove",
@@ -89,8 +89,8 @@
       }
     },
     "whatsonlist": {
-      "listTitle": "Where everyday moments become stories",
-      "listSubTitle": "We've collected special events and offers that you can only experience at One Grove.",
+      "listTitle": "Stories of One Grove",
+      "listSubTitle": "Where everyday moments become stories",
       "list": {
         "1": {
           "title": "To celebrate our grand opening, we're giving away Burger King coupons",
@@ -318,8 +318,84 @@
               "btn" : "View Brand Details"
             }
           }
+        },
+        "9": {
+          "title": "Two Wishes for Your Teeth, Yonsei Weshe Dentistry’s Opening Offer ",
+          "date": "2025. 05. 01. - 2025. 06. 30.",
+          "editor": {
+            "title"  : "Two Wishes for Your Teeth, Yonsei Weshe Dentistry’s Opening Offer ",
+            "p1": "\n",
+            "s1" : "1. 5,000 won warm water scaling (~6/30) \n",
+            "sp1" : "Painlessly, gently. ",
+            "s2" : "\n2. Whitening solution special (~6/30) ",
+            "sp2": "Professional whitening solution 2 times 100,000 won \nProfessional whitening solutions 2 times + self-whitening package 150,000 won ",
+            "s3" : "\n3. Write a review, Get a coffee. ",
+            "sp3": "NAVER receipt review event, Starbucks gift certificate. (Always) \nRefresh your teeth and your mind at Yonsei Wish Dental Clinic, One Grove Mall Building D, 2F "
+          },
+          "img": "/images/whatson/detail/09/img01.png",
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/09/pc.png",
+              "moImg": "/images/whatson/detail/09/mo.png",
+              "title": "Yonsei Weshe Dentistry",
+              "desc": "“Your smile is naturally more beautiful. With weshe” \n\nYonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE \n\n ",
+              "url": "/lifestyle/10",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "10": {
+          "title": "Your choice of Yubu sushi comes with a small gift. ",
+          "date": "2025. 05. 09. - 2025. 06. 08.",
+          "editor": {
+            "title"  : "Your choice of Yubu sushi comes with a small gift. ",
+            "p1" : "To celebrate the opening of Momo Yubu, we're offering a free standard yubu or drink with any purchase of 15,000 won or more. "
+          },
+          "img": "/images/whatson/detail/10/img01.png",
+          "poster" : {
+            "src" : "/images/whatson/detail/10/poster.png",
+            "w" : "740",
+            "h" : "1047"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/10/pc.png",
+              "moImg": "/images/whatson/detail/10/mo.png",
+              "title": "Momo Yubu",
+              "desc": "\"A hearty yubu sushi restaurant where you can choose whatever you want\" \n\n16 handmade toppings that change with the seasons and carefully prepared one-bowl dishes ",
+              "url": "/lifestyle/10",
+              "btn" : "View Brand Details"
+            }
+          }
+        },
+        "11": {
+          "title": "Your favorite wine, ready to go. ",
+          "date": "2025. 05. 12. - 2025. 05. 31.",
+          "editor": {
+            "title"  : "Celebrating the opening of Vinssion, for the month of May only. ",
+            "p1": "\n",
+            "s1" : "1. Corkage free ",
+            "sp1" : "One free bottle of wine for every four people. Up to two bottles can be purchased at Lavinaker Wine Shop One Grove, located right next door to Vinssion. ",
+            "s2": "\n2. Complimentary savory focaccia bread ",
+            "sp2" : "If you write a review on Naver or Catchtable after your visit, you will receive a savory focaccia bread. \nGood wine, good space. We'll be waiting for you at Vinssion. "
+          },
+          "img": "/images/whatson/detail/11/img01.png",
+          "poster" : {
+            "src" : "/images/whatson/detail/11/poster.png",
+            "w" : "500",
+            "h" : "820"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/11/pc.png",
+              "moImg": "/images/whatson/detail/11/mo.png",
+              "title": "Vinssion",
+              "desc": "\"A place where people who love wine can come together and enjoy it with ease\" \n\nVinssion is a combination of Vin and Passion ",
+              "url": "/lifestyle/20",
+              "btn" : "View Brand Details"
+            }
+          }
         }
-
       },
       "inside" : {
         "1":{

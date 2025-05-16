@@ -215,7 +215,7 @@
           "img": "/images/whatson/detail/05/img01.png",
 
           "poster" : {
-            "src" : "/images/whatson/detail/05/poster.png",
+            "src" : "/images/whatson/detail/05/poster_en.png",
             "w" : "740",
             "h" : "1047"
           },
@@ -267,7 +267,7 @@
           },
           "img": "/images/whatson/detail/07/img01.png",
           "poster" :{
-            "src": "/images/whatson/detail/07/poster.png",
+            "src": "/images/whatson/detail/07/poster_en.png",
             "w" : "740",
             "h" : "1041"
           },

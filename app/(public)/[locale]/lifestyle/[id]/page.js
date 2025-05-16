@@ -1179,38 +1179,6 @@ export default function Detail() {
       },
     },
 
-    banner: {
-      list: [
-        {
-          id: 1,
-          flag: "Event & Promotion",
-          src: "/images/banner/thelifestyle.png",
-          alt: "lifestyle",
-          title: dict("lifeStyle.banner.list.3.title"),
-          desc: dict("lifeStyle.banner.list.3.desc"),
-          url: "/whatson/2",
-        },
-
-        {
-          id: 2,
-          flag: "Event & Promotion",
-          src: "/images/banner/burgerking.png",
-          alt: "lifestyle",
-          title: dict("lifeStyle.banner.list.1.title"),
-          desc: dict("lifeStyle.banner.list.1.desc"),
-          url: "/whatson/1",
-        },
-        {
-          id: 3,
-          flag: "Event & Promotion",
-          src: "/images/banner/kyobobook.png",
-          alt: "lifestyle",
-          title: dict("lifeStyle.banner.list.4.title"),
-          desc: dict("lifeStyle.banner.list.4.desc"),
-          url: "/whatson/4",
-        },
-      ],
-    },
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: "lifestyle",
@@ -1219,6 +1187,43 @@ export default function Detail() {
       url: "/about",
     },
     listTitle: "Walk, shop, eat and drink in One Grove",
+
+    bottomList: {
+      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
+      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
+      list: [
+        {
+          //디-라이프스타일
+          id: 2,
+          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+          src: "/images/whatson/list2.png",
+          alt: "lifestyle",
+          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
+          url: "/whatson/2",
+        },
+        {
+          //교보
+          id: 4,
+          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+          src: "/images/banner/kyobobook.png",
+          alt: "lifestyle",
+          title: <>{dict(`bottomList.listData.list.4.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.4.desc`)}</>,
+          url: "/whatson/4",
+        },
+        {
+          // 라운지엑스
+          id: 5,
+          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+          src: "/images/whatson/list5.png",
+          alt: "lifestyle",
+          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
+          url: "/whatson/5",
+        },
+      ],
+    },
   };
 
   useEffect(() => {
@@ -1270,7 +1275,7 @@ export default function Detail() {
       </div>
       <div className="mt-[80px] xl:mt-[150px]">
         <BottomList
-          data={data.banner}
+          data={data.bottomList}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

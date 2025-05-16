@@ -17,16 +17,16 @@ export default function Detail() {
   const [bList, setBList] = useState([]);
 
   const bottomList = [
-    {
-      //버거킹
-      id: 1,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/banner/burgerking.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.1.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
-      url: "/whatson/1",
-    },
+    // {
+    //   //버거킹
+    //   id: 1,
+    //   flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+    //   src: "/images/banner/burgerking.png",
+    //   alt: "lifestyle",
+    //   title: <>{dict(`bottomList.listData.list.1.title`)}</>,
+    //   desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
+    //   url: "/whatson/1",
+    // },
     {
       //디라이프스타일
       id: 2,
@@ -57,6 +57,16 @@ export default function Detail() {
       title: <>{dict(`bottomList.listData.list.5.title`)}</>,
       desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
       url: "/whatson/5",
+    },
+    {
+      //뱅션
+      id: 11,
+      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+      src: "/images/whatson/list11.png",
+      alt: "lifestyle",
+      title: <>{dict(`whatsOnSubMain.details.event.11.title`)}</>,
+      desc: <>{dict(`whatsOnSubMain.details.event.11.editor.title`)}</>,
+      url: "/whatson/11",
     },
   ];
 

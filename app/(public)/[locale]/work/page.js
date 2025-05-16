@@ -4,6 +4,7 @@ import InOnegrove from "@/app/components/work/InOnegrove/page";
 import FullImage from "@/app/components/work/FullImage/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import React from "react";
 
 export default async function workPage({ params }) {
   const dict = await getTranslations();
@@ -90,27 +91,30 @@ export default async function workPage({ params }) {
         url: "/",
       },
     },
-    banner: {
-      title: dict("work.banner.title"),
+    bottomList: {
+      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
+      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
       list: [
         {
-          id: 1,
-          flag: dict("work.banner.list.1.flag"),
-          src: "/images/banner/img_bottomList1.png",
-          alt: dict("work.banner.list.1.title"),
-          title: dict("work.banner.list.1.title"),
-          desc: <>{dict("work.banner.list.1.desc")}</>,
-          url: "/whatson/1",
+          //디-라이프스타일
+          id: 2,
+          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+          src: "/images/whatson/list2.png",
+          alt: "lifestyle",
+          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
+          url: "/whatson/2",
         },
 
         {
-          id: 2,
-          flag: dict("work.banner.list.2.flag"),
-          src: "/images/banner/img_bottomList2.png",
-          alt: dict("work.banner.list.2.title"),
-          title: dict("work.banner.list.2.title"),
-          desc: <>{dict("work.banner.list.2.desc")}</>,
-          url: "/whatson/3",
+          // 라운지엑스
+          id: 5,
+          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
+          src: "/images/whatson/list5.png",
+          alt: "lifestyle",
+          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
+          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
+          url: "/whatson/5",
         },
       ],
     },
@@ -137,7 +141,8 @@ export default async function workPage({ params }) {
           <FullImage data={workData.outdoor} />
         </div>
         <div className="mt-[80px] xl:mt-[150px] px-0 lg:px-[30px] lg:max-w-[1260px] lg:mx-auto">
-          <BottomList data={workData.banner}
+          <BottomList
+            data={workData.bottomList}
             title={dict(`bottomList.listData.listTitle`)}
             subtitle={dict(`bottomList.listData.listSubTitle`)}
           />

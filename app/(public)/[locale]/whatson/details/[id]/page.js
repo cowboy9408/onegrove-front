@@ -615,7 +615,7 @@ export default function TestDetail() {
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">
               {currentData?.tag}
             </h3>
-            <h1 className="mt-3 text-f32 font-bold text-black break-words break-keep lg:mt-1 lg:text-f40">
+            <h1 className="mt-3 text-f28 font-bold text-black break-words break-keep lg:mt-1 lg:text-f40">
               {currentData?.title}
             </h1>
             <p className="mt-2 text-f14 text-themeGray66 font-normal lg:mt-1 lg:text-f16 opacity-80">

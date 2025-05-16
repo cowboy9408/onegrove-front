@@ -44,7 +44,6 @@ export default function WhatsonPage({ params }) {
       subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
       MoSubtitle: <>{dict("whatsOnSubMain.MoSubtitle")}</>,
     },
-
     swiperData: [
       {
         id: "city",
@@ -78,66 +77,15 @@ export default function WhatsonPage({ params }) {
         img: "/images/whatson/swiper-img-kyobo.png",
         url: "/whatson/details/1",
       },
+      {
+        id: "loungex",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.5.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.5.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.5.description")}</>,
+        img: "/images/whatson/swiper-img-loungex.png",
+        url: "/whatson/details/5",
+      },
     ],
-
-    whatsonlist: {
-      listTitle: dict("whatsOnSubMain.whatsonlist.listTitle"),
-      listSubTitle: <>{dict("whatsOnSubMain.whatsonlist.listSubTitle")}</>,
-      list: [
-        {
-          id: 1,
-          title: <>{dict("whatsOnSubMain.details.event.1.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.1.date")}</>,
-          img: "/images/whatson/list1.png",
-          close: true,
-        },
-        {
-          id: 2,
-          title: <>{dict("whatsOnSubMain.details.event.2.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.2.date")}</>,
-          img: "/images/whatson/list2.png",
-        },
-        {
-          id: 3,
-          title: <>{dict("whatsOnSubMain.details.event.3.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.3.date")}</>,
-          img: "/images/whatson/list3.png",
-          close: true,
-        },
-        {
-          id: 4,
-          title: <>{dict("whatsOnSubMain.details.event.4.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.4.date")}</>,
-          img: "/images/whatson/list4.png",
-        },
-        {
-          id: 5,
-          title: <>{dict("whatsOnSubMain.details.event.5.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.5.date")}</>,
-          img: "/images/whatson/list5.png",
-        },
-        {
-          id: 6,
-          title: <>{dict("whatsOnSubMain.details.event.6.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.6.date")}</>,
-          img: "/images/whatson/list6.png",
-        },
-        {
-          id: 7,
-          title: <>{dict("whatsOnSubMain.details.event.7.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.7.date")}</>,
-          img: "/images/whatson/list7.png",
-        },
-        {
-          id: 8,
-          title: <>{dict("whatsOnSubMain.details.event.8.title")}</>,
-          date: <>{dict("whatsOnSubMain.details.event.8.date")}</>,
-          img: "/images/whatson/list8.png",
-          close: true,
-        },
-      ],
-    },
-
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: dict("whatsOnSubMain.lineBanner.title"),
@@ -162,7 +110,7 @@ export default function WhatsonPage({ params }) {
 
   const allEvents = [];
   const closedCheck = [1, 3, 8];
-  const hideContent = [9, 10, 11]; // todo 15일 이후로 삭제 예정
+  //const hideContent = [9, 10, 11]
   for (let i = 1; i <= 11; i++) {
     allEvents.push({
       id: i,
@@ -177,8 +125,8 @@ export default function WhatsonPage({ params }) {
     const bList = [
       ...allEvents.filter((item) => !item.close),
       ...allEvents.filter((item) => item.close),
-    ].filter((item) => !hideContent.includes(item.id));
-
+    ];
+    /* .filter((item) => !hideContent.includes(item.id));*/
     setEventList(bList);
   }, []);
 
@@ -232,12 +180,11 @@ export default function WhatsonPage({ params }) {
 
         <div className="w-full mt-[60px] px-5 mx-auto lg:max-w-[1760px] lg:mt-[120px] box-border overflow-hidden">
           <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">
-            {whatsonData?.whatsonlist?.listTitle}
+            {dict(`bottomList.listData.listTitle`)}
           </h3>
           <p className="mt-1 text-center text-themeBlack lg:text-f18 font-medium">
-            {whatsonData?.whatsonlist?.listSubTitle}
+            {dict(`bottomList.listData.listSubTitle`)}
           </p>
-
           <div
             className="flex items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] overflow-x-auto lg:gap-4 lg:mt-5 scrollbar-none lg:px-5 "
             style={{

@@ -15,7 +15,6 @@ export default async function workPage({ params }) {
       alt: dict("work.title"),
       title: dict("work.title"),
       subtitle: <>{dict("work.subtitle")}</>,
-      MoSubtitle: <>{dict("work.MoSubtitle")}</>,
     },
     list: {
       slideData: [

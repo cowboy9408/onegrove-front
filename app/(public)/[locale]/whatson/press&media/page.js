@@ -28,7 +28,6 @@ export default function pressMedia() {
     mainImg: {
       title: dict("whatsOnSubMain.title"),
       subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
-      MoSubtitle: <>{dict("whatsOnSubMain.MoSubtitle")}</>,
       src: "/images/whatson/kv.png",
       alt: dict("whatsOnSubMain.title"),
     },

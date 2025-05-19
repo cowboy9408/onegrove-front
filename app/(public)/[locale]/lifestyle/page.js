@@ -30,7 +30,6 @@ export default function LifeStylePage() {
       alt: "lifestyle",
       title: "LIFESTYLE",
       subtitle: dict("lifeStyle.subtitle"),
-      MoSubtitle: dict("lifeStyle.MoSubtitle"),
     },
 
     flag: [

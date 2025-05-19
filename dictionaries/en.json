@@ -57,7 +57,6 @@
   "whatsOnSubMain": {
     "title": "WHAT’S ON",
     "subtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
-    "MoSubtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
     "swiperData": {
       "1": {
         "name": "교보",
@@ -561,12 +560,16 @@
         "listTitle": "Stories of One Grove",
         "listSubTitle" : "Where everyday moments become stories"
       }
+    },
+    "pressMedia" : {
+      "title" : "",
+      "subTitle": ""
+
     }
   },
   "lifeStyle" : {
     "title": "Lifestyle",
     "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\n from essential brands to trendy and sensual retailers. ",
-    "MoSubtitle": "asdasdasdasd",
     "lifeStyleList":{
       "listTitle": "Walk, shop, eat and drink in One Grove",
       "listSubTitle": "Work, walk, shop, eat and drink in One Grove  ",
@@ -886,9 +889,7 @@
   "work": {
     "title": "WORK",
     "subtitle":
-      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
-    "MoSubtitle":
-      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
+      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.", ,
     "list": {
       "1": {
         "tag": "Event & Promotion",

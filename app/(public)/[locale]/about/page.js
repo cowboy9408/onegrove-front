@@ -15,7 +15,6 @@ export default async function aboutPage({ params }) {
       alt: dict("about.title"),
       title: dict("about.title"),
       subtitle: <>{dict("about.subtitle")}</>,
-      MoSubtitle: <>{dict("about.subtitle")}</>,
     },
     lineBanner: {
       src: "/images/main/linebanner.png",

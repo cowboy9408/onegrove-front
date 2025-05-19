@@ -31,7 +31,6 @@ export default function WhatsonPage({ params }) {
       alt: dict("whatsOnSubMain.title"),
       title: dict("whatsOnSubMain.title"),
       subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
-      MoSubtitle: <>{dict("whatsOnSubMain.MoSubtitle")}</>,
     },
 
     flag: [

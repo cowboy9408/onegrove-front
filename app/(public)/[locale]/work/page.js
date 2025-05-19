@@ -10,7 +10,7 @@ export default async function workPage({ params }) {
   const dict = await getTranslations();
   const { locale } = params;
   const workData = {
-    img: {
+    mainImg: {
       src: "/images/work/bg_work.png",
       alt: dict("work.title"),
       title: dict("work.title"),

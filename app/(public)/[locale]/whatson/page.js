@@ -26,6 +26,14 @@ export default function WhatsonPage({ params }) {
   const dict = useTranslations();
 
   const whatsonData = {
+    mainImg: {
+      src: "/images/whatson/kv.png",
+      alt: dict("whatsOnSubMain.title"),
+      title: dict("whatsOnSubMain.title"),
+      subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
+      MoSubtitle: <>{dict("whatsOnSubMain.MoSubtitle")}</>,
+    },
+
     flag: [
       { name: "All", active: true },
       { name: "Shop" },
@@ -37,13 +45,7 @@ export default function WhatsonPage({ params }) {
       { name: "Family" },
       { name: "Picnic" },
     ],
-    img: {
-      src: "/images/whatson/kv.png",
-      alt: dict("whatsOnSubMain.title"),
-      title: dict("whatsOnSubMain.title"),
-      subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
-      MoSubtitle: <>{dict("whatsOnSubMain.MoSubtitle")}</>,
-    },
+
     swiperData: [
       {
         id: "city",
@@ -94,6 +96,7 @@ export default function WhatsonPage({ params }) {
       url: "/about",
     },
   };
+  ``;
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   useEffect(() => {

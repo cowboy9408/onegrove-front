@@ -25,6 +25,14 @@ export default function LifeStylePage() {
   }
 
   const lifeStyleData = {
+    mainImg: {
+      src: "/images/lifestyle/kv.png",
+      alt: "lifestyle",
+      title: "LIFESTYLE",
+      subtitle: dict("lifeStyle.subtitle"),
+      MoSubtitle: dict("lifeStyle.MoSubtitle"),
+    },
+
     flag: [
       { name: "All", active: true },
       { name: "Shop" },
@@ -32,13 +40,7 @@ export default function LifeStylePage() {
       { name: "Wellness" },
       { name: "Culture" },
     ],
-    img: {
-      src: "/images/lifestyle/kv.png",
-      alt: "lifestyle",
-      title: "LIFESTYLE",
-      subtitle: dict("lifeStyle.subtitle"),
-      MoSubtitle: dict("lifeStyle.MoSubtitle"),
-    },
+
     listTitle: "Walk, shop, eat and drink in One Grove",
     listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
     list: lifeStyleList,

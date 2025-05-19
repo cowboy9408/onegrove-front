@@ -17,7 +17,7 @@ import "swiper/css/pagination";
 import "../../style.scss";
 import { useTranslations } from "next-intl";
 
-export default function TestDetail() {
+export default function StoriesDetail() {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
   const { id } = useParams();
   const [currentData, setCurrentData] = useState(null);

@@ -24,15 +24,14 @@ export default function pressMedia() {
   const [eventList, setEventList] = useState([]);
   const dict = useTranslations();
 
-  const whatsonData = {
+  const pressMediaData = {
     mainImg: {
-      title: dict("whatsOnSubMain.title"),
-      subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
+      title: dict("whatsOnSubMain.pressMedia.title"),
+      subtitle: <>{dict("whatsOnSubMain.pressMedia.subTitle")}</>,
       src: "/images/whatson/kv.png",
       alt: dict("whatsOnSubMain.title"),
     },
   };
-  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   useEffect(() => {
     if (pathname) {
@@ -46,70 +45,14 @@ export default function pressMedia() {
     }
   }, [pathname]);
 
-  const allEvents = [];
-  const closedCheck = [1, 3, 8];
-  //const hideContent = [9, 10, 11]
-  for (let i = 1; i <= 11; i++) {
-    allEvents.push({
-      id: i,
-      title: <>{dict(`whatsOnSubMain.details.event.${i}.title`)}</>,
-      date: <>{dict(`whatsOnSubMain.details.event.${i}.date`)}</>,
-      img: `/images/whatson/list${i}.png`,
-      close: closedCheck?.includes(i),
-    });
-  }
-
-  useEffect(() => {
-    const bList = [
-      ...allEvents.filter((item) => !item.close),
-      ...allEvents.filter((item) => item.close),
-    ];
-    /* .filter((item) => !hideContent.includes(item.id));*/
-    setEventList(bList);
-  }, []);
-
   return (
     <div className="mx-auto whatson-inside">
-      <KeyVisual data={whatsonData} />
+      <KeyVisual data={pressMediaData} />
       <div className="bg-white">
-        {/*추후 스와이퍼 영역*/}
-
-        <div className="w-full mt-[60px] px-5 mx-auto lg:max-w-[1760px] lg:mt-[120px] box-border overflow-hidden">
-          <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">
-            {dict(`bottomList.listData.listTitle`)}
-          </h3>
-          <p className="mt-1 text-center text-themeBlack lg:text-f18 font-medium">
-            {dict(`bottomList.listData.listSubTitle`)}
-          </p>
-          <div
-            className="flex items-center justify-start sm:justify-center gap-2.5 w-[calc(100%+40px)] -mx-5 px-5 mt-[18px] overflow-x-auto lg:gap-4 lg:mt-5 scrollbar-none lg:px-5 "
-            style={{
-              scrollbarWidth: "none",
-              msOverflowStyle: "none",
-            }}
-          >
-            {whatsonData?.flag?.map((item, index) => (
-              <div
-                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
-                key={index}
-              >
-                <p
-                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
-                >
-                  {item.name}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden lg:max-w-[1280px] lg:px-10 box-border">
-            <ListCol3 data={eventList} path={basePath} />
-          </div>
-        </div>
-
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner
-            data={whatsonData?.lineBanner}
-            large={whatsonData?.lineBanner?.large}
+            data={pressMediaData?.lineBanner}
+            large={pressMediaData?.lineBanner?.large}
           />
         </div>
       </div>

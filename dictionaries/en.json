@@ -562,9 +562,8 @@
       }
     },
     "pressMedia" : {
-      "title" : "",
-      "subTitle": ""
-
+      "title" : "Press & Media",
+      "subTitle": "보도자료와 미디어 콘텐츠를 한눈에.\n브랜드의 공식 소식과 언론 보도를 한곳에 담았습니다."
     }
   },
   "lifeStyle" : {
@@ -889,7 +888,7 @@
   "work": {
     "title": "WORK",
     "subtitle":
-      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.", ,
+      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
     "list": {
       "1": {
         "tag": "Event & Promotion",

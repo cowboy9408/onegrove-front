@@ -125,7 +125,7 @@ export default function Detail() {
           />
         </div>
 
-        <div className="w-full mx-auto mt-[60px] px-10 xl:max-w-[1280px] box-border xl:mt-[100px]">
+        <div className="w-full mx-auto mt-[60px] px-5 xl:max-w-[940px] box-border xl:mt-[100px]">
           <div className="w-full xl:max-w-[980px] xl:px-10 mx-auto">
             <div className="editor whitespace-pre-line">
               <h3 className="font-700 text-f32">

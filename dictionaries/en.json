@@ -127,8 +127,7 @@
               "moImg": "/images/whatson/detail/01/mo-img.png",
               "title": "Burger King",
               "desc": "“The Most Delicious Burgers, Made with Meat Cooked Over an Open Flame”\nBurger King, a premium quick service restaurant brand",
-              "url": "/lifestyle/2",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/2"
             }
           }
         },
@@ -156,8 +155,7 @@
               "moImg": "/images/whatson/detail/02/mo.png",
               "title": "The D-Lifestyle Kitchen",
               "desc": "“Youth-Health-Beauty”\nThe D-Lifestyle Kitchen, a low-carb,\n Mediterranean, and phytochemical diet with 0% sugar.",
-              "url": "/lifestyle/1",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/1"
             }
           }
         },
@@ -175,8 +173,7 @@
               "moImg": "/images/whatson/detail/03/mo.png",
               "title": "Tim Hortons",
               "desc": "“Canadian Coffee House”\nA warm welcome to Tim Hortons, Canada's iconic coffee and culture that has been with Canadians for over 60 years.",
-              "url": "/lifestyle/6",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/6"
             }
           }
         },
@@ -197,8 +194,7 @@
               "moImg": "/images/whatson/detail/04/mo.png",
               "title": "Kyobo Book Center",
               "desc": "“People Make Books, Books Make People”\nKyobo Book Center is the largest bookstore brand in Korea",
-              "url": "/lifestyle/8",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/8"
             }
           }
         },
@@ -224,8 +220,7 @@
               "moImg": "/images/whatson/detail/05/mo.png",
               "title": "lounge'x",
               "desc": "“The formula for the most delicious coffee” ",
-              "url": "/lifestyle/16",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/16"
             }
           }
         },
@@ -245,8 +240,7 @@
               "moImg": "/images/whatson/detail/06/mo.png",
               "title": "CHAMPION THE BLACKBELT",
               "desc": "“A Children's Playground Full of Wild Energy” ",
-              "url": "/lifestyle/5",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/5"
             }
           }
         },
@@ -276,8 +270,7 @@
               "moImg": "/images/whatson/detail/07/mo.png",
               "title": "Africa Eyewear",
               "desc": "“Art in eyewear” ",
-              "url": "/lifestyle/15",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/15"
             }
           }
         },
@@ -297,8 +290,7 @@
               "moImg": "/images/whatson/detail/08/mo.png",
               "title": "My Little Tiger ",
               "desc": "“A brand specializing in education and living for children” ",
-              "url": "/lifestyle/19",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/19"
             }
           }
         },
@@ -322,8 +314,7 @@
               "moImg": "/images/whatson/detail/09/mo.png",
               "title": "Yonsei Weshe Dentistry",
               "desc": "“Your smile is naturally more beautiful. With weshe” \nYonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE ",
-              "url": "/lifestyle/10",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/10"
             }
           }
         },
@@ -346,8 +337,7 @@
               "moImg": "/images/whatson/detail/10/mo.png",
               "title": "Momo Yubu",
               "desc": "\"A hearty yubu sushi restaurant where you can choose whatever you want\" \n16 handmade toppings that change with the seasons and carefully prepared one-bowl dishes ",
-              "url": "/lifestyle/22",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/22"
             }
           }
         },
@@ -374,11 +364,39 @@
               "moImg": "/images/whatson/detail/11/mo.png",
               "title": "Vinssion",
               "desc": "\"A place where people who love wine can come together and enjoy it with ease\" \nVinssion is a combination of Vin and Passion ",
+              "url": "/lifestyle/21"
+            }
+          }
+        },
+        "12": {
+          "title": "It's Burger Week, and we're going chunky. ",
+          "date": "2025. 05. 12. - 2025. 06. 01.",
+          "editor": {
+            "title"  : "It's Burger Week, and we're going chunky.",
+            "p1": "Celebrating the opening of The Burger Joint One Grove in Brooklyn (5/12-6/1) ",
+            "s1" : "1. Cream. / New Mexico / Real McCoy Burger with any order,",
+            "sp1" : " free patty upgrade from 140g to 200g.",
+            "s2": "\n2. Up to 12,000 won discount coupon when ordering with Coupang Eats. ",
+            "sp2" : "Bigger is better. Get it now at Brooklyn the Burger Joint. "
+          },
+          "img": "/images/whatson/detail/11/img01.png",
+          "poster" : {
+            "src" : "/images/whatson/detail/11/poster.png",
+            "w" : "500",
+            "h" : "820"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/11/pc.png",
+              "moImg": "/images/whatson/detail/11/mo.png",
+              "title": "Brooklyn the Burger Joint ",
+              "desc": "\"Enough? Feel more!\" \nA handmade burger restaurant that opened in Seorae Village in June 2010. We use juicy patties and fresh ingredients ground daily in the shop.  ",
               "url": "/lifestyle/21",
-              "btn" : "View Brand Details"
+              "btn" : "브랜드 자세히 보기"
             }
           }
         }
+
       },
       "inside" : {
         "1":{

@@ -6,7 +6,8 @@ import Image from "next/image";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
 import BottomList from "@/app/components/common/BottomList/bottomList";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import BrandBanner from "@/app/components/whatson/event/event/brandbanner/BrandBanner";
 
 export default function Detail() {
   const dict = useTranslations("");
@@ -15,6 +16,7 @@ export default function Detail() {
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const [bList, setBList] = useState([]);
+  const currentLocale = useLocale();
 
   const bottomList = [
     // {
@@ -70,6 +72,13 @@ export default function Detail() {
     },
   ];
 
+  const bannerData = {
+    title: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.title`),
+    desc: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.desc`),
+    url: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.url`),
+    img: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.img`),
+    moImg: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.moImg`),
+  };
   useEffect(() => {
     setBList(bottomList.filter((item) => item.id !== Number(id)).slice(-3, 4));
     // if (bottomList.length < 3) {
@@ -255,49 +264,7 @@ export default function Detail() {
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />
       </div>
-      {/*{dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner`) && ()}*/}
-      <div className="relative flex items-start justify-end mt-[60px] flex-col w-full h-[400px] px-5 pb-[40px] box-border xl:flex-row xl:justify-between xl:items-end xl:h-[380px] xl:mt-[120px] xl:px-[40px] xl:pb-[60px] ">
-        <div className="z-10 flex flex-col xl:flex-[0_0_1200px]  xl:max-w-[calc(100%-236px)] ">
-          <p className="text-f32 font-bold text-white xl:text-f44">
-            {dict(
-              `whatsOnSubMain.details.event.${id}.brandBanner.banner.title`,
-            )}
-          </p>
-          <p className="mt-2 text-white whitespace-pre-line text-f14 xl:text-f16 leading-[1.5] ">
-            {dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.desc`)}
-          </p>
-        </div>
-        <Link
-          href={dict(
-            `whatsOnSubMain.details.event.${id}.brandBanner.banner.url`,
-          )}
-          className="mt-5 button-basic bg-themeLGrey z-10 xl:mt-0"
-        >
-          <p className="txt leading-[18px] !font-semibold">
-            {dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.btn`)}
-          </p>
-        </Link>
-        <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <Image
-            src={dict(
-              `whatsOnSubMain.details.event.${id}.brandBanner.banner.img`,
-            )}
-            alt={"img"}
-            width={1920}
-            height={380}
-            className="w-full h-full object-cover hidden xl:block"
-          />
-          <Image
-            src={dict(
-              `whatsOnSubMain.details.event.${id}.brandBanner.banner.moImg`,
-            )}
-            alt={"img"}
-            width={360}
-            height={400}
-            className="w-full h-full object-cover block xl:hidden"
-          />
-        </div>
-      </div>
+      <BrandBanner lang={currentLocale} data={bannerData} />
     </div>
   );
 }

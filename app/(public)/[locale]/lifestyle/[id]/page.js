@@ -10,6 +10,8 @@ import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useLocale, useTranslations } from "next-intl";
+import {notFound} from 'next/navigation';
+
 
 export default function Detail() {
   const { id } = useParams();
@@ -1443,8 +1445,9 @@ export default function Detail() {
     }
   }, [id]);
 
-  if (!currentData) {
-    return <div></div>;
+  if ( currentData === undefined) {
+    // console.log("currentData is null", currentData);
+    notFound();
   }
 
   return (

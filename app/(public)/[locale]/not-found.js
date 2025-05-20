@@ -13,7 +13,7 @@ export default function NotFound() {
   //   }
   // }, [pathname, router]);
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center text-center text-f14 xl:text-f22 text-themeBlack font-medium">
+    <div className="w-full min-h-[calc(100vh-320px)] h-full flex flex-col items-center justify-center text-center text-f14 xl:text-f22 text-themeBlack font-medium">
       <Image
         src={"/images/icon/icon_error.svg"}
         alt={"error"}

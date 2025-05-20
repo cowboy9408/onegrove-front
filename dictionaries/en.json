@@ -679,6 +679,31 @@
         "27":{
           "title": "Hello ENT Clinic",
           "description": "Bringing well-being to patients' lives"
+        },
+        "28":{
+          "title": "MUJI",
+          "description": "The beginning of a good life"
+
+        },
+        "29":{
+          "title": "Sushi Mau",
+          "description": "호텔 오마카세의 맛, 더 가까워졌습니다. 회전 레일 위에서 남녀노소 가볍게 즐기는 프리미엄 초밥"
+
+        },
+        "30":{
+          "title": "Eulji CanhCanh",
+          "description": "Get a little taste of Ho Chi Minh City in One Grove."
+
+        },
+        "31":{
+          "title": "JL Orthopedic Clinic",
+          "description": "Orthopedics with no lunch breaks, 365 days a year, for busy, demanding patients"
+
+        },
+        "32":{
+          "title": "Fei Hong Lou",
+          "description": "More than just a meal, to be a special memory with someone special."
+
         }
       }
 
@@ -877,6 +902,36 @@
           "title": "Hello ENT Clinic",
           "subTitle":"Bringing well-being to patients' lives",
           "editor":"The name 'Hello ENT Clinic' comes with a small wish.\n Two ENT specialists who have been practising together for 10 years started\n the clinic with the hope that everyone who walks through the door will feel good every day.\nWe will always do our best to ensure that your breathing,\nyour life and your well-being are always in good hands, even at weekends and at night.",
+          "address":""
+        },
+        "28":{
+          "title": "MUJI",
+          "subTitle":"The beginning of a good life",
+          "editor":"Find the largest MUJI store in Gangseo-gu at One Grove.\nMUJI was founded in Japan in 1980 and has been striving to make good things without brands.\n Through three basic principles - selecting materials, checking processes,\n and simplifying packaging - we have focused on the essentials.\nWe don't make strong claims to customers,\n telling them that our products are good or that they must have them.\n We aim to make customers feel rationally satisfied that our products are good.\nCurrently, there are more than 1,000 MUJI stores around the world,\n carrying more than 7,000 products ranging from apparel and household goods, food to home.\n However, the ideas and fundamentals behind the company have\n remained unchanged since its inception.\n Like a compass always pointing to the North Pole,\n we will continue to pursue the “basics” and “universals” of life.",
+          "address":""
+        },
+        "29":{
+          "title": "Sushi Mau",
+          "subTitle":"The taste of Hotel Omakase, now even closer.\n Premium sushi for all ages on a revolving rail.",
+          "editor":"Sushi Mau opened in 2019 based on a domestic seafood pre-processing, preparation,\n and packaging center that directly delivers carefully selected fresh ingredients from\n more than 20 seafood producers nationwide to create a variety of sushi that\n reflects the characteristics of each season and region.\n The dynamic open kitchen, like a local fish market in Tokyo,\n showcases the clean and hygienic cooking process,\n while also providing a sense of visiting a traditional Japanese sushi restaurant.\n Sushi Mau's sushi is prepared in the traditional way,\n bringing out the natural flavors of the ingredients and adding\n a delicate knife edge to create a deep flavor that dances in your mouth (まう, mau)",
+          "address":""
+        },
+        "30":{
+          "title": "Eulji CanhCanh",
+          "subTitle":"Get a little taste of Ho Chi Minh City in One Grove.",
+          "editor":"Eulji CanhCanh, the #1 restaurant in Euljiro and one of the \ntop 3 rice noodle restaurants in Seoul, is now open in One Grove.\n All of the food served at Eulji CanhCanh is Ho Chi Minh-style,\n with recipes that Eulji CanhCanh learned while spending half of his 20s in Ho Chi Minh City.\n Eulji CanhCanh is committed to making every meal the best meal possible.\n Eulji CanhCanh continues to make history with authentic Ho Chi Minh food,\n and has now been on the Blue Ribbon and Red Ribbon lists for three consecutive years.",
+          "address":""
+        },
+        "31":{
+          "title": "JL Orthopedic Clinic",
+          "subTitle":"Orthopedics with no lunch breaks, 365 days a year, for busy, demanding patients",
+          "editor":"We specialize in treating spine and joint pain, including back,\n neck and shoulder, elbow, wrist, hip, knee, and ankle.\n Our skilled medical staff, including two principal doctors from Korea University,\n provide reliable orthopedic, neurosurgery, rehabilitation,\n and pain medicine services based on their rich clinical experience.\n We are open 365 days a year without lunch breaks for our busy and demanding patients.\n We are open until 8 p.m. on weekdays and until 1 p.m. on Saturdays and Sundays.\n We aim for accurate diagnosis and correct treatment, \nand promise to provide treatment that improves your quality of life.",
+          "address":""
+        },
+        "32":{
+          "title": "Fei Hong Lou",
+          "subTitle":"More than just a meal, to be a special memory with someone special.",
+          "editor":"The “Fei” in Fei Hong Lou is Cantonese for Peking duck.\n A centuries-old tradition, Peking duck was once a prized imperial delicacy,\n and we're bringing this authentic flavor to life with a modern twist.\n Honglou (红樓) means red building, and in Chinese culture,\n it symbolizes good luck, prosperity, and joy.\nFei Hong Lou continues the history of Chinese food in Korea.",
           "address":""
         }
       }

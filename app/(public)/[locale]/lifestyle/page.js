@@ -15,7 +15,7 @@ export default function LifeStylePage() {
   const dict = useTranslations();
 
   const lifeStyleList = [];
-  for (let i = 1; i <= 27; i++) {
+  for (let i = 1; i <= 32; i++) {
     lifeStyleList.push({
       id: i,
       title: dict(`lifeStyle.lifeStyleList.list.${i}.title`),

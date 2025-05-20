@@ -1165,17 +1165,226 @@ export default function Detail() {
           { breakTime: " 13:30 ~ 14:30" },
         ],
       },
+    },
+    28: {
+      title: dict("lifeStyle.lifeStyleDetail.list.28.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/28/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/28/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.28.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.28.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/28/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/28/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/28/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
 
       brandInfo: {
-        call: "02-6347-3030",
-        address: dict("lifeStyle.lifeStyleDetail.list.27.address"),
-        web: "https://blog.naver.com/hello-ent",
+        call: "02-6106-0033",
+        address: dict("lifeStyle.lifeStyleDetail.list.28.address"),
+        web: "https://mujikorea.co.kr/",
         sns: [
           {
             name: "instagram",
-            link: "https://www.instagram.com/hello_ent_clinic?igsh=Yzh6MGFrcTB3Y3Fj",
+            link: "https://www.instagram.com/mujikr/",
+          },
+          {
+            name: "facebook",
+            link: "https://www.facebook.com/mujikorea",
+          },
+          {
+            name: "youtube",
+            link: "https://www.youtube.com/@mujikorea_",
           },
         ],
+      },
+    },
+    29: {
+      title: dict("lifeStyle.lifeStyleDetail.list.29.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/29/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/29/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.29.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.29.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/29/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/29/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/29/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/29/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/29/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-6106-0033",
+        address: dict("lifeStyle.lifeStyleDetail.list.29.address"),
+        web: "https://mujikorea.co.kr/",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/mujikr/",
+          },
+          {
+            name: "facebook",
+            link: "https://www.facebook.com/mujikorea",
+          },
+          {
+            name: "youtube",
+            link: "https://www.youtube.com/@mujikorea_",
+          },
+        ],
+      },
+    },
+    30: {
+      title: dict("lifeStyle.lifeStyleDetail.list.30.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/30/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/30/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.30.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.30.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/30/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/30/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/30/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/30/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/30/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "",
+        address: dict("lifeStyle.lifeStyleDetail.list.30.address"),
+        web: "https://map.naver.com/p/search/을지깐깐/place/1713855997",
+        sns: [
+          {
+            name: "instagram",
+            link: "https://www.instagram.com/eulji_canhcanh/",
+          },
+        ],
+      },
+    },
+    31: {
+      title: dict("lifeStyle.lifeStyleDetail.list.31.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/31/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/31/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.31.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.31.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/31/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/31/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/31/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/31/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/31/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "02-2665-9111",
+        address: dict("lifeStyle.lifeStyleDetail.list.31.address"),
+        web: "www.jlorthopedics.com",
+        sns: [
+          {
+            name: "blog",
+            link: "https://blog.naver.com/muscle118072",
+          },
+        ],
+      },
+    },
+    32: {
+      title: dict("lifeStyle.lifeStyleDetail.list.32.title"),
+      kvImg: {
+        pc: { src: "/images/lifestyle/detail/32/img-pc.png", alt: "pc" },
+        mo: { src: "/images/lifestyle/detail/32/img-mo.png", alt: "mo" },
+      },
+      subTitle: dict("lifeStyle.lifeStyleDetail.list.32.subTitle"),
+      editor: <>{dict("lifeStyle.lifeStyleDetail.list.32.editor")}</>,
+      gridList: {
+        smImg: [
+          { src: "/images/lifestyle/detail/32/img01.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/32/img02.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/32/img03.png", alt: "imgSm" },
+          { src: "/images/lifestyle/detail/32/img04.png", alt: "imgSm" },
+        ],
+        lgImg: {
+          src: "/images/lifestyle/detail/32/img05.png",
+          alt: "imgLg",
+        },
+        timeTable: [
+          { day: "mon", start: "10:30", end: "22:00" },
+          { day: "tue", start: "10:30", end: "22:00" },
+          { day: "wed", start: "10:30", end: "22:00" },
+          { day: "thu", start: "10:30", end: "22:00" },
+          { day: "fri", start: "10:30", end: "22:00" },
+          { day: "sat", start: "10:30", end: "22:00" },
+          { day: "sun", start: "10:30", end: "22:00" },
+        ],
+      },
+
+      brandInfo: {
+        call: "",
+        address: dict("lifeStyle.lifeStyleDetail.list.32.address"),
+        web: "",
+        sns: [],
       },
     },
 

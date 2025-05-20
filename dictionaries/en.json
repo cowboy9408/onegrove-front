@@ -379,19 +379,19 @@
             "s2": "\n2. Up to 12,000 won discount coupon when ordering with Coupang Eats. ",
             "sp2" : "Bigger is better. Get it now at Brooklyn the Burger Joint. "
           },
-          "img": "/images/whatson/detail/11/img01.png",
+          "img": "/images/whatson/detail/12/img01.png",
           "poster" : {
-            "src" : "/images/whatson/detail/11/poster.png",
-            "w" : "500",
-            "h" : "820"
+            "src" : "/images/whatson/detail/12/poster.png",
+            "w" : "740",
+            "h" : "1047"
           },
           "brandBanner": {
             "banner": {
-              "img": "/images/whatson/detail/11/pc.png",
-              "moImg": "/images/whatson/detail/11/mo.png",
+              "img": "/images/whatson/detail/12/pc.png",
+              "moImg": "/images/whatson/detail/12/mo.png",
               "title": "Brooklyn the Burger Joint ",
               "desc": "\"Enough? Feel more!\" \nA handmade burger restaurant that opened in Seorae Village in June 2010. We use juicy patties and fresh ingredients ground daily in the shop.  ",
-              "url": "/lifestyle/21"
+              "url": "/lifestyle/23"
             }
           }
         },
@@ -402,19 +402,14 @@
             "title"  : "Write a review and get a coffee. ",
             "p1": "Write a review on Naver Maps, Google Maps, Kakao Maps, or anywhere else and show your review to a member of our team, and we'll give everyone a Starbucks canned coffee. "
           },
-          "img": "/images/whatson/detail/11/img01.png",
-          "poster" : {
-            "src" : "/images/whatson/detail/11/poster.png",
-            "w" : "500",
-            "h" : "820"
-          },
+          "img": "/images/whatson/detail/13/img01.png",
           "brandBanner": {
             "banner": {
-              "img": "/images/whatson/detail/11/pc.png",
-              "moImg": "/images/whatson/detail/11/mo.png",
+              "img": "/images/whatson/detail/13/pc.png",
+              "moImg": "/images/whatson/detail/13/mo.png",
               "title": "JL Orthopedic Clinic ",
               "desc": "“Orthopedics with no lunch breaks, 365 days a year, for busy, demanding patients” \n\nWe specialize in treating spine and joint pain, including back, neck and shoulder, elbow, wrist, hip, knee, and ankle.  \n\n ",
-              "url": "/lifestyle/21"
+              "url": "/lifestyle/31"
             }
           }
         },
@@ -429,19 +424,14 @@
             "s2" : "\n2. Discount sale of popular products by period ",
             "sp2" : "-1st period (5/23 ~ 6/1): Shoulder-friendly water-repellent rucksack (backpack), 2WAY water-repellent sakoshu, double-door pedal-type dust box (S/L), coat stand, etc. \n -2nd Period (6/2 ~ 6/8): Goodfeet sandals molded in one piece, folding umbrella that doubles as a sunshade, rubberwood small item storage (5 tiers/3 tiers), steel pipe shoe rack/storage rack, steel pipe wagon 3 tiers, etc.\n -MUJI APP members only "
           },
-          "img": "/images/whatson/detail/11/img01.png",
-          "poster" : {
-            "src" : "/images/whatson/detail/11/poster.png",
-            "w" : "500",
-            "h" : "820"
-          },
+          "img": "/images/whatson/detail/14/img01.png",
           "brandBanner": {
             "banner": {
-              "img": "/images/whatson/detail/11/pc.png",
-              "moImg": "/images/whatson/detail/11/mo.png",
+              "img": "/images/whatson/detail/14/pc.png",
+              "moImg": "/images/whatson/detail/14/mo.png",
               "title": "무인양품",
               "desc": "“The beginning of a good life” \nFind the largest MUJI store in Gangseo-gu at One Grove. ",
-              "url": "/lifestyle/21"
+              "url": "/lifestyle/28"
             }
           }
         }

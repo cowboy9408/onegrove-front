@@ -9,6 +9,7 @@ import { Grid, Navigation, Scrollbar, Autoplay } from "swiper/modules";
 import SwiperCore from "swiper";
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
+import {notFound} from 'next/navigation';
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -24,6 +25,7 @@ export default function StoriesDetail() {
   const [bList, setBList] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
   const dict = useTranslations();
+  const [isValid, setIsValid] = useState(true);
 
   const listData = {
     title: "Where everyday moments become stories",
@@ -582,6 +584,10 @@ export default function StoriesDetail() {
   };
 
   useEffect(() => {
+    const exists = dict.has(`whatsOnSubMain.details.inside.${id}.title`);
+    if (!exists) {
+      setIsValid(false);
+    }
     if (id && data[id]) {
       setCurrentData(data[id]);
       setBList(
@@ -603,8 +609,10 @@ export default function StoriesDetail() {
     return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
 
-  if (!currentData) {
-    return <></>;
+  if (!isValid) {
+    // fallback을 사용하여 notFound를 렌더링
+    notFound(); // Next.js가 404 페이지로 redirect
+    return null;
   }
 
   return (

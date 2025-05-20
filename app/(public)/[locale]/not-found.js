@@ -1,12 +1,15 @@
 "use client";
-import Error from "next/error";
+// import Error from "next/error";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+
 
 export default function NotFound() {
   const pathname = usePathname();
   const router = useRouter();
+  const dict = useTranslations();
   // useEffect(() => {
   //   if( pathname === "/") {
   //     router.push("/ko/");
@@ -21,11 +24,7 @@ export default function NotFound() {
         height={100}
         className="w-[60px] xl:w-[100px] mb-[16px] xl:mb-[20px]"
       />
-      <p>
-        존재하지 않는 주소를 입력하셨거나,
-        <br />
-        요청하신 페이지를 찾을 수 없습니다.
-      </p>
+      <p className="whitespace-pre-line"><>{dict(`NotFound.title`)}</></p>
 
       <Link
         href="/ko/"
@@ -34,7 +33,7 @@ export default function NotFound() {
         hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
       >
         <span className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-[4px] !font-semibold">
-          홈으로 가기
+          {dict(`NotFound.button`)}
         </span>
       </Link>
     </div>

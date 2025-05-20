@@ -8,6 +8,7 @@ import React, { useEffect, useState } from "react";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/event/brandbanner/BrandBanner";
+import {notFound} from 'next/navigation';
 
 export default function Detail() {
   const dict = useTranslations("");
@@ -16,6 +17,7 @@ export default function Detail() {
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const [bList, setBList] = useState([]);
+  const [isValid, setIsValid] = useState(true);
   const currentLocale = useLocale();
 
   const bottomList = [
@@ -110,6 +112,19 @@ export default function Detail() {
       setIsReady(true);
     }
   }, [pathname]);
+
+  useEffect(() => {
+    const exists = dict.has(`whatsOnSubMain.details.event.${id}.title`);
+    if (!exists) {
+      setIsValid(false);
+    }
+  }, [id]);
+
+  if (!isValid) {
+    // fallback을 사용하여 notFound를 렌더링
+    notFound(); // Next.js가 404 페이지로 redirect
+    return null;
+  }
 
   return (
     <div className="mt-[144px] xl:mt-[240px] ">

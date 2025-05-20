@@ -1243,7 +1243,11 @@
     "ogdescription": "One Grove, the only forest that will change your day"
   },
   "NotFound": {
-    "title": "The page you’re looking for doesn’t exist or was moved.",
+    "title": "The page you’re looking\n for doesn’t exist or was moved.",
+    "button": "Go to Home"
+  },
+  "Error": {
+    "title": "Something went wrong.\n Please try again.",
     "button": "Go to Home"
   }
 }

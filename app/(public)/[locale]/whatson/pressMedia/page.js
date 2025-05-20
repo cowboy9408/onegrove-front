@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Scrollbar, Autoplay } from "swiper/modules";
@@ -17,7 +17,7 @@ import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
 
-export default function pressMedia() {
+export default function PressMedia() {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);

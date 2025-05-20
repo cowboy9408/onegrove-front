@@ -1445,6 +1445,10 @@ export default function Detail() {
     }
   }, [id]);
 
+  if (!currentData || currentData === null) {
+    return <div></div>;
+  }
+
   if ( currentData === undefined) {
     // console.log("currentData is null", currentData);
     notFound();

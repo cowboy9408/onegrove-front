@@ -1,0 +1,46 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from 'react'
+import { useTranslations } from "next-intl";
+
+
+export default function Error({ error, reset }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const dict = useTranslations();
+
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error)
+  }, [error])
+  // useEffect(() => {
+  //   if( pathname === "/") {
+  //     router.push("/ko/");
+  //   }
+  // }, [pathname, router]);
+  return (
+    <div className="w-full min-h-[calc(100vh-320px)] h-full flex flex-col items-center justify-center text-center text-f14 xl:text-f22 text-themeBlack font-medium">
+      <Image
+        src={"/images/icon/icon_error.svg"}
+        alt={"error"}
+        width={100}
+        height={100}
+        className="w-[60px] xl:w-[100px] mb-[16px] xl:mb-[20px]"
+      />
+      <p className="whitespace-pre-line"><>{dict(`Error.title`)}</></p>
+
+      <Link
+        href="/ko/"
+        className="button-basic group bg-themeBlack mt-5 xl:mt-[50px] mx-0 relative border-0 outline-0 overflow-hidden txt text-themeWhite !pt-0 !pb-[4px] ease-in-out duration-100 transition
+        before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeWhite before:z-0 text-center !min-w-0
+        hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
+      >
+        <span className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] xl:mt-[4px] !font-semibold">
+          {dict(`Error.button`)}
+        </span>
+      </Link>
+    </div>
+  );
+}

@@ -1445,14 +1445,17 @@ export default function Detail() {
     }
   }, [id]);
 
+
+  if ( currentData === undefined) {
+    console.log("currentData is null", currentData);
+    notFound();
+  }
+
   if (!currentData || currentData === null) {
+    console.log("currentData is null", currentData);
     return <div></div>;
   }
 
-  if ( currentData === undefined) {
-    // console.log("currentData is null", currentData);
-    notFound();
-  }
 
   return (
     <div>

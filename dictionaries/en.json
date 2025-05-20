@@ -57,7 +57,6 @@
   "whatsOnSubMain": {
     "title": "WHAT’S ON",
     "subtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
-    "MoSubtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
     "swiperData": {
       "1": {
         "name": "교보",
@@ -128,8 +127,7 @@
               "moImg": "/images/whatson/detail/01/mo-img.png",
               "title": "Burger King",
               "desc": "“The Most Delicious Burgers, Made with Meat Cooked Over an Open Flame”\nBurger King, a premium quick service restaurant brand",
-              "url": "/lifestyle/2",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/2"
             }
           }
         },
@@ -157,8 +155,7 @@
               "moImg": "/images/whatson/detail/02/mo.png",
               "title": "The D-Lifestyle Kitchen",
               "desc": "“Youth-Health-Beauty”\nThe D-Lifestyle Kitchen, a low-carb,\n Mediterranean, and phytochemical diet with 0% sugar.",
-              "url": "/lifestyle/1",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/1"
             }
           }
         },
@@ -176,8 +173,7 @@
               "moImg": "/images/whatson/detail/03/mo.png",
               "title": "Tim Hortons",
               "desc": "“Canadian Coffee House”\nA warm welcome to Tim Hortons, Canada's iconic coffee and culture that has been with Canadians for over 60 years.",
-              "url": "/lifestyle/6",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/6"
             }
           }
         },
@@ -198,8 +194,7 @@
               "moImg": "/images/whatson/detail/04/mo.png",
               "title": "Kyobo Book Center",
               "desc": "“People Make Books, Books Make People”\nKyobo Book Center is the largest bookstore brand in Korea",
-              "url": "/lifestyle/8",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/8"
             }
           }
         },
@@ -225,8 +220,7 @@
               "moImg": "/images/whatson/detail/05/mo.png",
               "title": "lounge'x",
               "desc": "“The formula for the most delicious coffee” ",
-              "url": "/lifestyle/16",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/16"
             }
           }
         },
@@ -246,8 +240,7 @@
               "moImg": "/images/whatson/detail/06/mo.png",
               "title": "CHAMPION THE BLACKBELT",
               "desc": "“A Children's Playground Full of Wild Energy” ",
-              "url": "/lifestyle/5",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/5"
             }
           }
         },
@@ -277,8 +270,7 @@
               "moImg": "/images/whatson/detail/07/mo.png",
               "title": "Africa Eyewear",
               "desc": "“Art in eyewear” ",
-              "url": "/lifestyle/15",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/15"
             }
           }
         },
@@ -298,8 +290,7 @@
               "moImg": "/images/whatson/detail/08/mo.png",
               "title": "My Little Tiger ",
               "desc": "“A brand specializing in education and living for children” ",
-              "url": "/lifestyle/19",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/19"
             }
           }
         },
@@ -323,8 +314,7 @@
               "moImg": "/images/whatson/detail/09/mo.png",
               "title": "Yonsei Weshe Dentistry",
               "desc": "“Your smile is naturally more beautiful. With weshe” \nYonsei Weshe Dentistry is a name created by combining WESHE = WE + SHE + HE ",
-              "url": "/lifestyle/10",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/10"
             }
           }
         },
@@ -347,8 +337,7 @@
               "moImg": "/images/whatson/detail/10/mo.png",
               "title": "Momo Yubu",
               "desc": "\"A hearty yubu sushi restaurant where you can choose whatever you want\" \n16 handmade toppings that change with the seasons and carefully prepared one-bowl dishes ",
-              "url": "/lifestyle/22",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/22"
             }
           }
         },
@@ -375,11 +364,88 @@
               "moImg": "/images/whatson/detail/11/mo.png",
               "title": "Vinssion",
               "desc": "\"A place where people who love wine can come together and enjoy it with ease\" \nVinssion is a combination of Vin and Passion ",
-              "url": "/lifestyle/21",
-              "btn" : "View Brand Details"
+              "url": "/lifestyle/21"
+            }
+          }
+        },
+        "12": {
+          "title": "It's Burger Week, and we're going chunky. ",
+          "date": "2025. 05. 12. - 2025. 06. 01.",
+          "editor": {
+            "title"  : "It's Burger Week, and we're going chunky.",
+            "p1": "Celebrating the opening of The Burger Joint One Grove in Brooklyn (5/12-6/1) ",
+            "s1" : "1. Cream. / New Mexico / Real McCoy Burger with any order,",
+            "sp1" : " free patty upgrade from 140g to 200g.",
+            "s2": "\n2. Up to 12,000 won discount coupon when ordering with Coupang Eats. ",
+            "sp2" : "Bigger is better. Get it now at Brooklyn the Burger Joint. "
+          },
+          "img": "/images/whatson/detail/11/img01.png",
+          "poster" : {
+            "src" : "/images/whatson/detail/11/poster.png",
+            "w" : "500",
+            "h" : "820"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/11/pc.png",
+              "moImg": "/images/whatson/detail/11/mo.png",
+              "title": "Brooklyn the Burger Joint ",
+              "desc": "\"Enough? Feel more!\" \nA handmade burger restaurant that opened in Seorae Village in June 2010. We use juicy patties and fresh ingredients ground daily in the shop.  ",
+              "url": "/lifestyle/21"
+            }
+          }
+        },
+        "13": {
+          "title": "Write a review and get a coffee. ",
+          "date": "2025. 05. 19. - 2025. 12. 31.",
+          "editor": {
+            "title"  : "Write a review and get a coffee. ",
+            "p1": "Write a review on Naver Maps, Google Maps, Kakao Maps, or anywhere else and show your review to a member of our team, and we'll give everyone a Starbucks canned coffee. "
+          },
+          "img": "/images/whatson/detail/11/img01.png",
+          "poster" : {
+            "src" : "/images/whatson/detail/11/poster.png",
+            "w" : "500",
+            "h" : "820"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/11/pc.png",
+              "moImg": "/images/whatson/detail/11/mo.png",
+              "title": "JL Orthopedic Clinic ",
+              "desc": "“Orthopedics with no lunch breaks, 365 days a year, for busy, demanding patients” \n\nWe specialize in treating spine and joint pain, including back, neck and shoulder, elbow, wrist, hip, knee, and ankle.  \n\n ",
+              "url": "/lifestyle/21"
+            }
+          }
+        },
+        "14": {
+          "title": "Only what you need, long lasting. \nMUJI One Grove opening commemorative event (MUJI app members only) ",
+          "date": "2025. 05. 23. - 2025. 06. 08.",
+          "editor": {
+            "title"  : "Only what you need, long lasting. \nMUJI One Grove opening commemorative event (MUJI app members only) ",
+            "p1": "\n",
+            "s1" : "1. Free gifts by purchase amount on weekends (Fri, Sat, Sun only) ",
+            "sp1": "-Free tissue box set for purchases over 30,000 KRW (limited to 100 customers per day)\n-Free dirty cleaning sheet and hanging wire clip with purchase of 60,000 KRW or more (limited to 70 customers per day) \n-Compact handy fan with purchase of 90,000 KRW or more (limited to 50 customers per day) \n-MUJI APP members only / Gift cannot be duplicated / Daily first-come, first-served only ",
+            "s2" : "\n2. Discount sale of popular products by period ",
+            "sp2" : "-1st period (5/23 ~ 6/1): Shoulder-friendly water-repellent rucksack (backpack), 2WAY water-repellent sakoshu, double-door pedal-type dust box (S/L), coat stand, etc. \n -2nd Period (6/2 ~ 6/8): Goodfeet sandals molded in one piece, folding umbrella that doubles as a sunshade, rubberwood small item storage (5 tiers/3 tiers), steel pipe shoe rack/storage rack, steel pipe wagon 3 tiers, etc.\n -MUJI APP members only "
+          },
+          "img": "/images/whatson/detail/11/img01.png",
+          "poster" : {
+            "src" : "/images/whatson/detail/11/poster.png",
+            "w" : "500",
+            "h" : "820"
+          },
+          "brandBanner": {
+            "banner": {
+              "img": "/images/whatson/detail/11/pc.png",
+              "moImg": "/images/whatson/detail/11/mo.png",
+              "title": "무인양품",
+              "desc": "“The beginning of a good life” \nFind the largest MUJI store in Gangseo-gu at One Grove. ",
+              "url": "/lifestyle/21"
             }
           }
         }
+
       },
       "inside" : {
         "1":{
@@ -561,12 +627,15 @@
         "listTitle": "Stories of One Grove",
         "listSubTitle" : "Where everyday moments become stories"
       }
+    },
+    "pressMedia" : {
+      "title" : "Press & Media",
+      "subTitle": "보도자료와 미디어 콘텐츠를 한눈에.\n브랜드의 공식 소식과 언론 보도를 한곳에 담았습니다."
     }
   },
   "lifeStyle" : {
     "title": "Lifestyle",
     "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\n from essential brands to trendy and sensual retailers. ",
-    "MoSubtitle": "asdasdasdasd",
     "lifeStyleList":{
       "listTitle": "Walk, shop, eat and drink in One Grove",
       "listSubTitle": "Work, walk, shop, eat and drink in One Grove  ",
@@ -679,6 +748,31 @@
         "27":{
           "title": "Hello ENT Clinic",
           "description": "Bringing well-being to patients' lives"
+        },
+        "28":{
+          "title": "MUJI",
+          "description": "The beginning of a good life"
+
+        },
+        "29":{
+          "title": "Sushi Mau",
+          "description": "호텔 오마카세의 맛, 더 가까워졌습니다. 회전 레일 위에서 남녀노소 가볍게 즐기는 프리미엄 초밥"
+
+        },
+        "30":{
+          "title": "Eulji CanhCanh",
+          "description": "Get a little taste of Ho Chi Minh City in One Grove."
+
+        },
+        "31":{
+          "title": "JL Orthopedic Clinic",
+          "description": "Orthopedics with no lunch breaks, 365 days a year, for busy, demanding patients"
+
+        },
+        "32":{
+          "title": "Fei Hong Lou",
+          "description": "More than just a meal, to be a special memory with someone special."
+
         }
       }
 
@@ -878,6 +972,36 @@
           "subTitle":"Bringing well-being to patients' lives",
           "editor":"The name 'Hello ENT Clinic' comes with a small wish.\n Two ENT specialists who have been practising together for 10 years started\n the clinic with the hope that everyone who walks through the door will feel good every day.\nWe will always do our best to ensure that your breathing,\nyour life and your well-being are always in good hands, even at weekends and at night.",
           "address":""
+        },
+        "28":{
+          "title": "MUJI",
+          "subTitle":"The beginning of a good life",
+          "editor":"Find the largest MUJI store in Gangseo-gu at One Grove.\nMUJI was founded in Japan in 1980 and has been striving to make good things without brands.\n Through three basic principles - selecting materials, checking processes,\n and simplifying packaging - we have focused on the essentials.\nWe don't make strong claims to customers,\n telling them that our products are good or that they must have them.\n We aim to make customers feel rationally satisfied that our products are good.\nCurrently, there are more than 1,000 MUJI stores around the world,\n carrying more than 7,000 products ranging from apparel and household goods, food to home.\n However, the ideas and fundamentals behind the company have\n remained unchanged since its inception.\n Like a compass always pointing to the North Pole,\n we will continue to pursue the “basics” and “universals” of life.",
+          "address":""
+        },
+        "29":{
+          "title": "Sushi Mau",
+          "subTitle":"The taste of Hotel Omakase, now even closer.\n Premium sushi for all ages on a revolving rail.",
+          "editor":"Sushi Mau opened in 2019 based on a domestic seafood pre-processing, preparation,\n and packaging center that directly delivers carefully selected fresh ingredients from\n more than 20 seafood producers nationwide to create a variety of sushi that\n reflects the characteristics of each season and region.\n The dynamic open kitchen, like a local fish market in Tokyo,\n showcases the clean and hygienic cooking process,\n while also providing a sense of visiting a traditional Japanese sushi restaurant.\n Sushi Mau's sushi is prepared in the traditional way,\n bringing out the natural flavors of the ingredients and adding\n a delicate knife edge to create a deep flavor that dances in your mouth (まう, mau)",
+          "address":""
+        },
+        "30":{
+          "title": "Eulji CanhCanh",
+          "subTitle":"Get a little taste of Ho Chi Minh City in One Grove.",
+          "editor":"Eulji CanhCanh, the #1 restaurant in Euljiro and one of the \ntop 3 rice noodle restaurants in Seoul, is now open in One Grove.\n All of the food served at Eulji CanhCanh is Ho Chi Minh-style,\n with recipes that Eulji CanhCanh learned while spending half of his 20s in Ho Chi Minh City.\n Eulji CanhCanh is committed to making every meal the best meal possible.\n Eulji CanhCanh continues to make history with authentic Ho Chi Minh food,\n and has now been on the Blue Ribbon and Red Ribbon lists for three consecutive years.",
+          "address":""
+        },
+        "31":{
+          "title": "JL Orthopedic Clinic",
+          "subTitle":"Orthopedics with no lunch breaks, 365 days a year, for busy, demanding patients",
+          "editor":"We specialize in treating spine and joint pain, including back,\n neck and shoulder, elbow, wrist, hip, knee, and ankle.\n Our skilled medical staff, including two principal doctors from Korea University,\n provide reliable orthopedic, neurosurgery, rehabilitation,\n and pain medicine services based on their rich clinical experience.\n We are open 365 days a year without lunch breaks for our busy and demanding patients.\n We are open until 8 p.m. on weekdays and until 1 p.m. on Saturdays and Sundays.\n We aim for accurate diagnosis and correct treatment, \nand promise to provide treatment that improves your quality of life.",
+          "address":""
+        },
+        "32":{
+          "title": "Fei Hong Lou",
+          "subTitle":"More than just a meal, to be a special memory with someone special.",
+          "editor":"The “Fei” in Fei Hong Lou is Cantonese for Peking duck.\n A centuries-old tradition, Peking duck was once a prized imperial delicacy,\n and we're bringing this authentic flavor to life with a modern twist.\n Honglou (红樓) means red building, and in Chinese culture,\n it symbolizes good luck, prosperity, and joy.\nFei Hong Lou continues the history of Chinese food in Korea.",
+          "address":""
         }
       }
     }
@@ -886,8 +1010,6 @@
   "work": {
     "title": "WORK",
     "subtitle":
-      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
-    "MoSubtitle":
       "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
     "list": {
       "1": {

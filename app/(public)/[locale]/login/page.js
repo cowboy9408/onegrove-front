@@ -25,16 +25,21 @@ export default function LoginPage() {
   };
 
   return (
-    <div>
-      <h1>Login</h1>
-      <input placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
-      <input
-        type="password"
-        placeholder="Password"
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <button onClick={handleLogin}>Login</button>
-      <p>test@test.com / 1234 로 로그인 가능합니다</p>
+    <div className="pt-[200px] bg-themeBlack min-h-[calc(100vh-320px)]">
+      <div className="flex flex-col gap-[12px] max-w-[600px] mx-auto">
+        <h1>Login</h1>
+        <div className="flex gap-[12px]">
+          <input placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
+            <input
+              type="password"
+              placeholder="Password"
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button onClick={handleLogin}>Login</button>
+        </div>
+          
+        <p>test@test.com / 1234 로 로그인 가능합니다</p>
+      </div>
     </div>
   );
 }

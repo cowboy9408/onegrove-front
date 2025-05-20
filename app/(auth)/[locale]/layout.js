@@ -16,14 +16,16 @@ export default async function AuthLayout({ children, params: { locale } }) {
   const messages = await getMessages();
 
   return (
-    <div>
-      <NextIntlClientProvider messages={messages}>
-        {/*<Header />*/}
-        <div style={{ display: "flex" }}>
-          <Sidebar />
-          <main style={{ flex: 1 }}>{children}</main>
-        </div>
-      </NextIntlClientProvider>
-    </div>
+    <html lang={locale}>
+      <body>
+        <NextIntlClientProvider messages={messages}>
+          <Header />
+          <div style={{ display: "flex" }}>
+            <Sidebar />
+            <main style={{ flex: 1 }}>{children}</main>
+          </div>
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

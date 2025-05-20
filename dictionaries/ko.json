@@ -376,19 +376,19 @@
             "s2": "\n2. 쿠팡이츠로 주문하면 최대 12,000원 할인 쿠폰 제공. ",
             "sp2" : "맛있는 건 더 크게. 지금 브루클린 더 버거 조인트에서 만나보세요. "
           },
-          "img": "/images/whatson/detail/11/img01.png",
+          "img": "/images/whatson/detail/12/img01.png",
           "poster" : {
-            "src" : "/images/whatson/detail/11/poster.png",
-            "w" : "500",
-            "h" : "820"
+            "src" : "/images/whatson/detail/12/poster.png",
+            "w" : "740",
+            "h" : "1047"
           },
           "brandBanner": {
             "banner": {
-              "img": "/images/whatson/detail/11/pc.png",
-              "moImg": "/images/whatson/detail/11/mo.png",
+              "img": "/images/whatson/detail/12/pc.png",
+              "moImg": "/images/whatson/detail/12/mo.png",
               "title": "브루클린 더 버거 조인트 ",
               "desc": "“Enough? Feel More!” \n2010년 6월 서래마을에서 시작한 수제버거 전문점. 매일 매장에서 갈아 만드는 육즙 가득한 패티와 신선한 재료를 사용합니다. ",
-              "url": "/lifestyle/21"
+              "url": "/lifestyle/23"
             }
           }
         },
@@ -399,19 +399,14 @@
             "title"  : "리뷰 쓰고 커피 챙겨가세요.",
             "p1": "네이버 지도, 구글 지도, 카카오 지도 등 어디든 리뷰를 작성하시고 원무과 직원에게 작성된 리뷰를 보여주시면, 모두에게 스타벅스 캔커피를 드려요.  "
           },
-          "img": "/images/whatson/detail/11/img01.png",
-          "poster" : {
-            "src" : "/images/whatson/detail/11/poster.png",
-            "w" : "500",
-            "h" : "820"
-          },
+          "img": "/images/whatson/detail/13/img01.png",
           "brandBanner": {
             "banner": {
-              "img": "/images/whatson/detail/11/pc.png",
-              "moImg": "/images/whatson/detail/11/mo.png",
+              "img": "/images/whatson/detail/13/pc.png",
+              "moImg": "/images/whatson/detail/13/mo.png",
               "title": "제이엘정형외과의원",
               "desc": "“바쁘고 힘든 환자를 위해 365일 점심시간 없이 진료하는 정형외과” \n허리, 목·어깨, 팔꿈치, 손목, 고관절, 무릎, 발목 등 척추 및 관절 통증을 전문으로 진료합니다.  ",
-              "url": "/lifestyle/21"
+              "url": "/lifestyle/31"
             }
           }
         },
@@ -426,19 +421,14 @@
             "s2" : "\n2. 기간별 인기상품 할인 판매 ",
             "sp2" : "-1차 기간(5/23 금 ~ 6/1 일): 어깨가 편한 발수 륙색(백팩), 2WAY 발수 사코슈, 양문형 페달식 더스트 박스(S/L), 코트 스탠드 등 \n-2차 기간(6/2 월 ~ 6/8 일): 하나로 성형한 굿피트 샌들, 양산 겸용 접이식 우산, 고무나무 소품 수납(5단/3단), 스틸 파이프 슈즈 랙/수납 랙, 스틸 파이프 웨건 3단 등 \n-MUJI APP 회원 한정 "
           },
-          "img": "/images/whatson/detail/11/img01.png",
-          "poster" : {
-            "src" : "/images/whatson/detail/11/poster.png",
-            "w" : "500",
-            "h" : "820"
-          },
+          "img": "/images/whatson/detail/14/img01.png",
           "brandBanner": {
             "banner": {
-              "img": "/images/whatson/detail/11/pc.png",
-              "moImg": "/images/whatson/detail/11/mo.png",
+              "img": "/images/whatson/detail/14/pc.png",
+              "moImg": "/images/whatson/detail/14/mo.png",
               "title": "무인양품",
               "desc": "“기분 좋은 생활의 시작” \n강서구 최대 규모의 무인양품을 원그로브에서 만나보세요. ",
-              "url": "/lifestyle/21"
+              "url": "/lifestyle/28"
             }
           }
         }

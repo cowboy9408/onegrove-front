@@ -10,12 +10,11 @@ export default async function aboutPage({ params }) {
   const dict = await getTranslations();
   const { locale } = params;
   const aboutData = {
-    img: {
+    mainImg: {
       src: "/images/about/bg_gettinghere.png",
       alt: dict("about.title"),
       title: dict("about.title"),
       subtitle: <>{dict("about.subtitle")}</>,
-      MoSubtitle: <>{dict("about.subtitle")}</>,
     },
     lineBanner: {
       src: "/images/main/linebanner.png",
@@ -64,7 +63,7 @@ export default async function aboutPage({ params }) {
           badgeColor: dict("about.tabData.2.contents.1.badgeColor"),
           title: <>{dict("about.tabData.2.contents.1.title")}</>,
           subtitle: <>{dict("about.tabData.2.contents.1.subtitle")}</>,
-        }
+        },
       ],
     },
     {
@@ -78,7 +77,7 @@ export default async function aboutPage({ params }) {
           badgeColor: dict("about.tabData.3.contents.1.badgeColor"),
           title: <>{dict("about.tabData.3.contents.1.title")}</>,
           subtitle: <>{dict("about.tabData.3.contents.1.subtitle")}</>,
-        }
+        },
       ],
     },
   ];

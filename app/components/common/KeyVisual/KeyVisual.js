@@ -84,24 +84,24 @@ export default function KeyVisual({ data }) {
         <div className="text-area">
           <h1 className="text-[30px] xl:text-f44 textboxes" ref={textbox}>
             <span className="text-[30px] xl:text-f44 font-chap">
-              {data?.img?.title}
+              {data?.mainImg?.title}
             </span>
           </h1>
-          <h2
-            className="text-f14 xl:text-f18 xl:mt-[10px] mx-0"
-            ref={textbox2}
-          >
-            <div className="opacity-80 xl:opacity-90 text-center" ref={textbox2in}>
-              {data?.img?.subtitle}
+          <h2 className="text-f14 xl:text-f18 xl:mt-[10px] mx-0" ref={textbox2}>
+            <div
+              className="opacity-80 xl:opacity-90 text-center"
+              ref={textbox2in}
+            >
+              {data?.mainImg?.subtitle}
             </div>
           </h2>
           {/*<h2 className="text-f14 lg:text-f22 lg:mt-2.5 visible lg:hidden">*/}
-          {/*  {data?.img?.MoSubtitle}*/}
+          {/*  {data?.mainImg.MoSubtitle}*/}
           {/*</h2>*/}
         </div>
         <Image
-          src={data?.img?.src}
-          alt={data?.img?.alt || ""}
+          src={data?.mainImg?.src}
+          alt={data?.mainImg?.alt || ""}
           width={1920}
           height={958}
           ref={imageBox}

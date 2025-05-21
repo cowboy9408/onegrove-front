@@ -1251,20 +1251,7 @@ export default function Detail() {
         call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.29.address"),
         web: "",
-        sns: [
-          {
-            name: "instagram",
-            link: "",
-          },
-          {
-            name: "facebook",
-            link: "https://www.facebook.com/mujikorea",
-          },
-          {
-            name: "youtube",
-            link: "https://www.youtube.com/@mujikorea_",
-          },
-        ],
+        sns: [],
       },
     },
     30: {

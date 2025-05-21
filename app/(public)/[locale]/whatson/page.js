@@ -113,7 +113,7 @@ export default function WhatsonPage({ params }) {
   const allEvents = [];
   const closedCheck = [1, 3, 8];
   //const hideContent = [9, 10, 11]
-  for (let i = 1; i <= 11; i++) {
+  for (let i = 1; i <= 14; i++) {
     allEvents.push({
       id: i,
       title: <>{dict(`whatsOnSubMain.details.event.${i}.title`)}</>,

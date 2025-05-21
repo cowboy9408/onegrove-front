@@ -1436,7 +1436,7 @@ export default function Detail() {
     notFound();
   }
 
-  if (!currentData || currentData === null) {
+  if (!currentData) {
     console.log("currentData is null", currentData);
     return <div></div>;
   }

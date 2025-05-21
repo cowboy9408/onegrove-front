@@ -1342,7 +1342,7 @@ export default function Detail() {
       brandInfo: {
         call: "02-2665-9111",
         address: dict("lifeStyle.lifeStyleDetail.list.31.address"),
-        web: "www.jlorthopedics.com",
+        web: "https://www.jlorthopedics.com",
         sns: [
           {
             name: "blog",

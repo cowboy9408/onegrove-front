@@ -1489,13 +1489,11 @@ export default function Detail() {
         <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      <div className="mt-[80px] xl:mt-[150px]">
-        <BottomList
-          data={data.bottomList}
-          title={dict(`bottomList.listData.listTitle`)}
-          subtitle={dict(`bottomList.listData.listSubTitle`)}
-        />
-      </div>
+      <BottomList
+        data={data.bottomList}
+        title={dict(`bottomList.listData.listTitle`)}
+        subtitle={dict(`bottomList.listData.listSubTitle`)}
+      />
       <div className="mt-[80px] xl:mt-[150px]">
         <LineBanner data={data.lineBanner} />
       </div>

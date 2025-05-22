@@ -1,6 +1,6 @@
 import Image from "next/image";
-import "./style.scss";
 import { Link } from "@/i18n/routing";
+import "./style.scss";
 export default function BoardList({ data, path }) {
   return (
     <div className={`grid grid-cols-1 `}>

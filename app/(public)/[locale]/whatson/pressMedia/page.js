@@ -16,6 +16,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
+import BoardList from "@/app/components/whatson/pm/BoardList";
 
 export default function PressMedia() {
   const pathname = usePathname();
@@ -48,6 +49,7 @@ export default function PressMedia() {
   return (
     <div className="mx-auto whatson-inside">
       <KeyVisual data={pressMediaData} />
+      <BoardList />
       <div className="bg-white">
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner

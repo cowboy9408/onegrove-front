@@ -623,7 +623,11 @@
     },
     "pressMedia" : {
       "title" : "Press & Media",
-      "subTitle": "보도자료와 미디어 콘텐츠를 한눈에.\n브랜드의 공식 소식과 언론 보도를 한곳에 담았습니다."
+      "subTitle": "보도자료와 미디어 콘텐츠를 한눈에.\n브랜드의 공식 소식과 언론 보도를 한곳에 담았습니다.",
+      "list" : {
+        "listTitle" : "One Grove Newsroom",
+        "listDesc" : "지금 가장 주목받는 이야기들을 소개합니다."
+      }
     }
   },
   "lifeStyle" : {

@@ -7,7 +7,7 @@ import "../style.scss";
 import React, { useEffect, useState } from "react";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
-import BrandBanner from "@/app/components/whatson/event/event/brandbanner/BrandBanner";
+import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
 import { notFound } from "next/navigation";
 
 export default function Detail() {
@@ -149,7 +149,7 @@ export default function Detail() {
           />
         </div>
 
-        <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border xl:mt-[80px]">
+        <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border xl:mt-[100px] mt-[60px]">
           <div className="w-full xl:max-w-[980px] xl:px-10 mx-auto">
             <div className="editor whitespace-pre-line">
               <h3 className="font-700 text-f32">

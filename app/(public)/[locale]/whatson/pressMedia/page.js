@@ -8,10 +8,11 @@ import { Navigation, Scrollbar, Autoplay } from "swiper/modules";
 import SwiperCore from "swiper";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import BoardList from "@/app/components/whatson/pm/BoardList";
 import ListCol3 from "@/app/components/common/ListCol3/page";
 import { Link } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
 
+import { useTranslations } from "next-intl";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
@@ -48,6 +49,7 @@ export default function PressMedia() {
   return (
     <div className="mx-auto whatson-inside">
       <KeyVisual data={pressMediaData} />
+      <BoardList />
       <div className="bg-white">
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner

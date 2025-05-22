@@ -1,6 +1,6 @@
 import "./style.scss";
 
-export default function lifestyleEditor({ data }) {
+export default function basicEditor({ data }) {
   if (!data) return null;
 
   if (typeof data !== "string") return <div className="editor">{data}</div>;

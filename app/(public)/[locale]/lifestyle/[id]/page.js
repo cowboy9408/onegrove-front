@@ -1322,7 +1322,7 @@ export default function Detail() {
           { day: "thu", start: "09:00", end: "20:00" },
           { day: "fri", start: "09:00", end: "20:00" },
           { day: "sat", start: "09:00", end: "13:00" },
-          { day: "sun", start: "9:00", end: "13:00" },
+          { day: "sun", start: "09:00", end: "13:00" },
         ],
       },
 

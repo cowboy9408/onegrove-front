@@ -7,7 +7,7 @@ import "../style.scss";
 import React, { useEffect, useState } from "react";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
-import BrandBanner from "@/app/components/whatson/event/event/brandbanner/BrandBanner";
+import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
 import { notFound } from "next/navigation";
 
 export default function Detail() {

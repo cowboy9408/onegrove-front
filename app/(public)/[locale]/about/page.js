@@ -87,12 +87,10 @@ export default async function aboutPage({ params }) {
       <KeyVisual data={aboutData} />
       <div className="bg-white">
         <Tab tabData={tabData}></Tab>
-        {/* <div className="mt-[78px] xl:mt-[180px] px-[20px]">
-          <BottomList data={aboutData.banner}
+        {/*  <BottomList data={aboutData.banner}
             title={dict(`bottomList.listData.title`)}
             subtitle={dict(`bottomList.listData.listSubTitle`)}
-          />
-        </div> */}
+          /> */}
         <div className="mt-[80px] xl:mt-[150px]">
           <LineBanner data={aboutData.lineBanner} />
         </div>

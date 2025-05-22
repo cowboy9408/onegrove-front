@@ -1038,15 +1038,12 @@ export default function StoriesDetail() {
       </div>
 
       {/*하단 리스트 영역*/}
-      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-5 box-border">
-        <BottomList
-          data={bList}
-          title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
-          subtitle={dict(
-            `whatsOnSubMain.details.insideBottomList.listSubTitle`,
-          )}
-        />
-      </div>
+      <BottomList
+        data={bList}
+        title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
+        subtitle={dict(`whatsOnSubMain.details.insideBottomList.listSubTitle`)}
+      />
+      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-5 box-border"></div>
 
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
       {currentData?.brandBanner?.banner && (

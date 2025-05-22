@@ -136,13 +136,11 @@ export default function LifeStylePage() {
             <ListCol4 data={lifeStyleData.list} path={basePath} />
           </div>
         </div>
-        <div className="mt-[120px] xl:mt-[150px]">
-          <BottomList
-            data={lifeStyleData.bottomList}
-            title={lifeStyleData.bottomList.listTitle}
-            subtitle={lifeStyleData.bottomList.listSubTitle}
-          />
-        </div>
+        <BottomList
+          data={lifeStyleData.bottomList}
+          title={lifeStyleData.bottomList.listTitle}
+          subtitle={lifeStyleData.bottomList.listSubTitle}
+        />
         <div className="mt-[80px] xl:mt-[150px]">
           <LineBanner data={lifeStyleData.lineBanner} />
         </div>

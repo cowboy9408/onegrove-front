@@ -111,7 +111,7 @@ export default function WhatsonPage({ params }) {
   }, [pathname]);
 
   const allEvents = [];
-  const closedCheck = [1, 3, 8];
+  const closedCheck = [1, 3, 8, 7];
   //const hideContent = [9, 10, 11]
   for (let i = 1; i <= 14; i++) {
     allEvents.push({

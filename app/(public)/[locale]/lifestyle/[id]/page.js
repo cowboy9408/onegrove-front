@@ -1248,23 +1248,10 @@ export default function Detail() {
       },
 
       brandInfo: {
-        call: "02-6106-0033",
+        call: "",
         address: dict("lifeStyle.lifeStyleDetail.list.29.address"),
-        web: "https://mujikorea.co.kr/",
-        sns: [
-          {
-            name: "instagram",
-            link: "https://www.instagram.com/mujikr/",
-          },
-          {
-            name: "facebook",
-            link: "https://www.facebook.com/mujikorea",
-          },
-          {
-            name: "youtube",
-            link: "https://www.youtube.com/@mujikorea_",
-          },
-        ],
+        web: "",
+        sns: [],
       },
     },
     30: {
@@ -1329,20 +1316,20 @@ export default function Detail() {
           alt: "imgLg",
         },
         timeTable: [
-          { day: "mon", start: "10:30", end: "22:00" },
-          { day: "tue", start: "10:30", end: "22:00" },
-          { day: "wed", start: "10:30", end: "22:00" },
-          { day: "thu", start: "10:30", end: "22:00" },
-          { day: "fri", start: "10:30", end: "22:00" },
-          { day: "sat", start: "10:30", end: "22:00" },
-          { day: "sun", start: "10:30", end: "22:00" },
+          { day: "mon", start: "09:00", end: "20:00" },
+          { day: "tue", start: "09:00", end: "20:00" },
+          { day: "wed", start: "09:00", end: "20:00" },
+          { day: "thu", start: "09:00", end: "20:00" },
+          { day: "fri", start: "09:00", end: "20:00" },
+          { day: "sat", start: "09:00", end: "13:00" },
+          { day: "sun", start: "9:00", end: "13:00" },
         ],
       },
 
       brandInfo: {
         call: "02-2665-9111",
         address: dict("lifeStyle.lifeStyleDetail.list.31.address"),
-        web: "www.jlorthopedics.com",
+        web: "https://www.jlorthopedics.com",
         sns: [
           {
             name: "blog",

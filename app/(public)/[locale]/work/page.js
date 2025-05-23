@@ -129,7 +129,7 @@ export default async function workPage({ params }) {
   return (
     <div className="mx-auto">
       <KeyVisual data={workData} />
-      <div className="bg-white">
+      <div className="contant-wrap>
         <div className="w-full mx-auto xl:max-w-[1760px] box-border">
           <InOnegrove data={workData} />
         </div>

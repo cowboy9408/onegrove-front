@@ -54,16 +54,6 @@ export default function Detail() {
       desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
       url: "/whatson/5",
     },
-    {
-      //뱅션
-      id: 11,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/whatson/list11.png",
-      alt: "lifestyle",
-      title: <>{dict(`whatsOnSubMain.details.event.11.title`)}</>,
-      desc: <>{dict(`whatsOnSubMain.details.event.11.editor.title`)}</>,
-      url: "/whatson/11",
-    },
   ];
 
   const bannerData = {

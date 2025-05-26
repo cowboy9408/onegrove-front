@@ -37,8 +37,9 @@ export default function PressMedia() {
       {
         id: "1",
         label: "Media",
-        title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "원그로브몰, 본격 “봄꽃 축제” 진행",
+        title:
+          "원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행",
+        date: "2025. 06. 23.",
         img: {
           src: "/images/whatson/kv.png",
           alt: "123",
@@ -48,7 +49,7 @@ export default function PressMedia() {
         id: "2",
         label: "Media",
         title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "원그로브몰, 본격 “봄꽃 축제” 진행",
+        date: "2025. 06. 23.",
         img: {
           src: "/images/whatson/kv.png",
           alt: "123",
@@ -58,7 +59,7 @@ export default function PressMedia() {
         id: "3",
         label: "Media",
         title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "원그로브몰, 본격 “봄꽃 축제” 진행",
+        date: "2025. 06. 23.",
         img: {
           src: "/images/whatson/kv.png",
           alt: "123",
@@ -68,17 +69,17 @@ export default function PressMedia() {
         id: "4",
         label: "Media",
         title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "원그로브몰, 본격 “봄꽃 축제” 진행",
+        date: "2025. 06. 23.",
         img: {
           src: "/images/whatson/kv.png",
           alt: "123",
         },
       },
       {
-        id: "1",
+        id: "5x",
         label: "Media",
         title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "원그로브몰, 본격 “봄꽃 축제” 진행",
+        date: "2025. 06. 23.",
         img: {
           src: "/images/whatson/kv.png",
           alt: "123",

@@ -1322,7 +1322,7 @@ export default function Detail() {
           { day: "thu", start: "09:00", end: "20:00" },
           { day: "fri", start: "09:00", end: "20:00" },
           { day: "sat", start: "09:00", end: "13:00" },
-          { day: "sun", start: "9:00", end: "13:00" },
+          { day: "sun", start: "09:00", end: "13:00" },
         ],
       },
 
@@ -1470,9 +1470,7 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="mx-[20px] mt-[40px] xl:mt-[100px] xl:max-w-[900px] xl:mx-auto whitespace-pre-line text-left xl:text-center text-f16 xl:text-f20 text-themeBlack break-keep leading-[150%]">
-          <Editor data={currentData?.editor} />
-        </div>
+        <Editor data={currentData?.editor} />
         <GridList data={currentData?.gridList} lang={currentLocale} />
         <BrandInfo data={currentData?.brandInfo} />
       </div>

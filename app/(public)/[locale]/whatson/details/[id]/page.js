@@ -927,9 +927,7 @@ export default function StoriesDetail() {
             </div>
 
             <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
-              <div className="w-fit mx-auto lg:max-w-[900px]">
-                <Editor data={currentData?.editor03} />
-              </div>
+              <Editor data={currentData?.editor03} />
             </div>
             <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
               {currentData?.image4.map((image, index) => (

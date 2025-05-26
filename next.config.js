@@ -8,6 +8,7 @@ const nextConfig = {
   },
   images: {
     minimumCacheTTL: 60,
+    domains: ['d2md7choov3drl.cloudfront.net'],
   },
   async headers() {
     return [
@@ -22,14 +23,14 @@ const nextConfig = {
       },
     ];
   },
-  // async rewrites() {
-  //   return [
-  //     {
-  //       source: '/',
-  //       destination: `/ko/`
-  //     }
-  //   ];
-  // },
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${process.env.API_BASE_URL}/api/:path*`, // 환경 변수 사용
+      },
+    ];
+  },
 };
 
 module.exports = withNextIntl(nextConfig);

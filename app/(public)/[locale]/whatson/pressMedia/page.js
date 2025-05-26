@@ -1,29 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Scrollbar, Autoplay } from "swiper/modules";
-import SwiperCore from "swiper";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
-import ListCol3 from "@/app/components/common/ListCol3/page";
-import { Link } from "@/i18n/routing";
-
-import { useTranslations } from "next-intl";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/grid";
-import "swiper/css/pagination";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 
 export default function PressMedia() {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
-  const [eventList, setEventList] = useState([]);
   const dict = useTranslations();
 
   const pressMediaData = {
@@ -133,12 +121,7 @@ export default function PressMedia() {
 
   useEffect(() => {
     if (pathname) {
-      const desiredPath = pathname.match(/\/[^/]+$/);
-      if (desiredPath) {
-        setBasePath(desiredPath[0]);
-      } else {
-        setBasePath(pathname);
-      }
+      setBasePath(pathname.slice(3));
       setIsReady(true);
     }
   }, [pathname]);

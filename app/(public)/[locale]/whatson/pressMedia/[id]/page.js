@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import _axios from "@/app/lib/axios";
 
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
@@ -18,11 +19,11 @@ export default function PressMediaDetail() {
   const dict = useTranslations();
 
   const bannerData = {
-    title: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.title`),
-    desc: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.desc`),
-    url: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.url`),
-    img: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.img`),
-    moImg: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.moImg`),
+    title: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.title`),
+    desc: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.desc`),
+    url: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.url`),
+    img: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.img`),
+    moImg: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.moImg`),
   };
   const bottomList = [
     {
@@ -296,8 +297,22 @@ export default function PressMediaDetail() {
   };
 
   useEffect(() => {
-    if (id && data[id]) {
-      setCurrentData(data[id]);
+    if (id) {
+
+      const fetchDetail = async () => {
+        try {
+          const res = await _axios.get("/api/v1/press/" + id + "?lang=" + currentLocale);
+          setCurrentData(res.data?.data || []);
+          console.log("상세 불러오기:", res.data?.data);
+        } catch (err) {
+          console.error("상세 불러오기 실패:", err);
+        }
+      };
+      fetchDetail();
+
+
+
+      // setCurrentData(data[id]);
       setBList(
         bottomList.filter((item) => item.id !== Number(id)).slice(-3, 4),
       );
@@ -327,25 +342,25 @@ export default function PressMediaDetail() {
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">
-              {currentData?.label}
+              {currentData?.category}
             </h3>
             <h1 className="mt-3 text-f28 font-bold text-black break-words break-keep lg:mt-1 lg:text-f44">
               {currentData?.title}
             </h1>
             <p className="mt-2 text-f14 text-themeGray66 font-normal lg:mt-2 lg:text-f16 opacity-80">
-              {currentData?.date}
+              {currentData?.publishDate}
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap justify-center items-center w-full mx-auto xl:max-w-[900px] xl:mt-10 gap-2 ">
+        {/* <div className="flex flex-wrap justify-center items-center w-full mx-auto xl:max-w-[900px] xl:mt-10 gap-2 ">
           {currentData.link?.map((item) => (
             <a href={item?.href} key={item?.name}>
               <Image src={linkIcon} alt="linkIcon" width={40} height={40} />
             </a>
           ))}
-        </div>
+        </div> */}
         {/* 공통 : image1 */}
-        <div className="w-fit max-w-[1120px] mt-[60px] mx-auto lg:px-5 box-border lg:mt-[80px]">
+        {/* <div className="w-fit max-w-[1120px] mt-[60px] mx-auto lg:px-5 box-border lg:mt-[80px]">
           <Image
             src={currentData?.img?.src}
             alt={"img"}
@@ -353,26 +368,26 @@ export default function PressMediaDetail() {
             height={currentData?.img?.height}
             className="w-fill h-auto block"
           />
-          {/* 캡션 영역 */}
+          
           {currentData?.img?.caption && (
             <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
               {currentData?.img?.caption}
             </p>
           )}
-        </div>
+        </div> */}
 
         {/* 공통 : 텍스트 영역 */}
         <div className="w-full mx-auto mt-[100px] box-border lg:max-w-[940px] lg:px-5 lg:mt-[80px]">
           <div className="w-fit mx-auto lg:max-w-[900px]">
-            <Editor data={currentData?.editor} />
+            <Editor data={currentData?.content} />
           </div>
         </div>
       </div>
       {/*하단 리스트 영역*/}
       <BottomList
         data={bList}
-        title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
-        subtitle={dict(`whatsOnSubMain.details.insideBottomList.listSubTitle`)}
+        title={dict(`bottomList.listData.listTitle`)}
+        subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
       <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-5 box-border"></div>
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}

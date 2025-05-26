@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import _axios from "@/app/lib/axios";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useLocale } from 'next-intl';
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
@@ -12,7 +14,23 @@ export default function PressMedia() {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
+  const [pressList, setPressList] = useState([]);
   const dict = useTranslations();
+  const currentLocale = useLocale();
+
+  useEffect(() => {
+    // console.log("Current Locale:", currentLocale);
+    const fetchList = async () => {
+      try {
+        const res = await _axios.get("/api/v1/press?lang=" + currentLocale);
+        setPressList(res.data?.data || []);
+        console.log("목록 불러오기:", res.data?.data);
+      } catch (err) {
+        console.error("목록 불러오기 실패:", err);
+      }
+    };
+    fetchList();
+  }, []);
 
   const pressMediaData = {
     mainImg: {
@@ -121,7 +139,8 @@ export default function PressMedia() {
 
   useEffect(() => {
     if (pathname) {
-      setBasePath(pathname.slice(3));
+      // setBasePath(pathname.slice(3));
+      setBasePath(pathname.split("/").slice(0, 3).join("/"));
       setIsReady(true);
     }
   }, [pathname]);
@@ -133,12 +152,12 @@ export default function PressMedia() {
       <div className="content-wrap">
         <div className="mt-[60px] lg:mt-[120px]">
           <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">
-            {dict(`bottomList.listData.listTitle`)}
+            {dict(`whatsOnSubMain.pressMedia.list.listTitle`)}
           </h3>
           <p className="mt-1 text-center text-themeBlack lg:text-f18 font-medium">
-            {dict(`bottomList.listData.listSubTitle`)}
+            {dict(`whatsOnSubMain.pressMedia.list.listDesc`)}
           </p>
-          <BoardList data={pressMediaData.list} path={basePath} />
+          <BoardList data={pressList} path={basePath} />
           {/*todo 추후 pagination add */}
           <BottomList
             data={pressMediaData.bottomList}

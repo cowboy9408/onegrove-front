@@ -105,6 +105,7 @@ module.exports = {
     },
     fontFamily: {
       chap: "ChapRegular",
+      pretendard: "Pretendard",
     },
   },
   plugins: [],

@@ -9,6 +9,7 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
 import { notFound } from "next/navigation";
+import Editor from "@/app/components/lifestyle/detail/editor/editor";
 
 export default function Detail() {
   const dict = useTranslations("");
@@ -18,19 +19,10 @@ export default function Detail() {
   const [isReady, setIsReady] = useState(false);
   const [bList, setBList] = useState([]);
   const [isValid, setIsValid] = useState(true);
+  const [editorData, setEditorData] = useState({});
   const currentLocale = useLocale();
 
   const bottomList = [
-    // {
-    //   //버거킹
-    //   id: 1,
-    //   flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-    //   src: "/images/banner/burgerking.png",
-    //   alt: "lifestyle",
-    //   title: <>{dict(`bottomList.listData.list.1.title`)}</>,
-    //   desc: <>{dict(`bottomList.listData.list.1.desc`)}</>,
-    //   url: "/whatson/1",
-    // },
     {
       //디라이프스타일
       id: 2,
@@ -62,16 +54,6 @@ export default function Detail() {
       desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
       url: "/whatson/5",
     },
-    {
-      //뱅션
-      id: 11,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/whatson/list11.png",
-      alt: "lifestyle",
-      title: <>{dict(`whatsOnSubMain.details.event.11.title`)}</>,
-      desc: <>{dict(`whatsOnSubMain.details.event.11.editor.title`)}</>,
-      url: "/whatson/11",
-    },
   ];
 
   const bannerData = {
@@ -81,7 +63,38 @@ export default function Detail() {
     img: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.img`),
     moImg: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.moImg`),
   };
+
   useEffect(() => {
+    const exists = dict.raw(`whatsOnSubMain.details.event.${id}`);
+
+    if (!exists) {
+      setIsValid(false);
+    }
+    console.log(exists.editor);
+
+    const test = {
+      title: exists?.editor?.title,
+      p1: exists?.editor?.p1,
+      p1_link_title: exists?.editor?.p1_link_title,
+      p1_link: exists?.editor?.p1_link,
+      lineThrough: exists?.editor?.lineThrough,
+      lineThrough1: exists?.editor?.lineThrough1,
+      p2: exists?.editor?.p2,
+      p3: exists?.editor?.p3,
+      s1: exists?.editor?.s1,
+      sp1: exists?.editor?.sp1,
+      s2: exists?.editor?.s2,
+      sp2: exists?.editor?.sp2,
+      s3: exists?.editor?.s3,
+      sp3: exists?.editor?.sp3,
+      sp3_1: exists?.editor?.sp3_1,
+      sp3_1_link: exists?.editor?.sp3_1_link,
+      sp3_2: exists?.editor?.sp3_2,
+      sp3_2_link: exists?.editor?.sp3_2_link,
+    };
+
+    setEditorData(test);
+
     setBList(bottomList.filter((item) => item.id !== Number(id)).slice(-3, 4));
     // if (bottomList.length < 3) {
     //   setBList(bottomList.filter((item) => item.id !== Number(id)));
@@ -112,13 +125,6 @@ export default function Detail() {
       setIsReady(true);
     }
   }, [pathname]);
-
-  useEffect(() => {
-    const exists = dict.has(`whatsOnSubMain.details.event.${id}.title`);
-    if (!exists) {
-      setIsValid(false);
-    }
-  }, [id]);
 
   if (!isValid) {
     // fallback을 사용하여 notFound를 렌더링
@@ -152,106 +158,57 @@ export default function Detail() {
         <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border xl:mt-[100px] mt-[60px]">
           <div className="w-full xl:max-w-[980px] xl:px-10 mx-auto">
             <div className="editor whitespace-pre-line">
-              <h3 className="font-700 text-f32">
-                {dict(`whatsOnSubMain.details.event.${id}.editor.title`)}
-              </h3>
+              <h3 className="font-700 text-f32">{editorData?.title}</h3>
               <p>
-                {dict(`whatsOnSubMain.details.event.${id}.editor.p1`)}
-                {dict.has(
-                  `whatsOnSubMain.details.event.${id}.editor.p1_link_title`,
-                ) && (
-                  <a
-                    href={dict(
-                      `whatsOnSubMain.details.event.${id}.editor.p1_link`,
-                    )}
-                    target={"_blank"}
-                  >
+                {editorData?.p1}
+                {editorData?.p1_link_title && (
+                  <a href={editorData?.p1_link} target={"_blank"}>
                     <span className="underline">
-                      {dict(
-                        `whatsOnSubMain.details.event.${id}.editor.p1_link_title`,
-                      )}
+                      {editorData?.p1_link_title}
                     </span>
                   </a>
                 )}
-                {dict.has(`whatsOnSubMain.details.event.${id}.editor.p2`) && (
-                  <>{dict(`whatsOnSubMain.details.event.${id}.editor.p2`)}</>
-                )}
+                {editorData?.p2}
               </p>
-              {dict.has(`whatsOnSubMain.details.event.${id}.editor.s1`) && (
-                <strong className="font-bold block">
-                  {dict(`whatsOnSubMain.details.event.${id}.editor.s1`)}
-                </strong>
+              {editorData.s1 && (
+                <strong className="font-bold block">{editorData?.s1}</strong>
               )}
               {/*단락 1*/}
-              {dict.has(`whatsOnSubMain.details.event.${id}.editor.sp1`) && (
+              {editorData?.sp1 && (
                 <p>
-                  {dict(`whatsOnSubMain.details.event.${id}.editor.sp1`)}
-                  {dict.has(
-                    `whatsOnSubMain.details.event.${id}.editor.lineThrough`,
-                  ) && (
+                  {editorData?.sp1}
+                  {editorData.lineThrough && (
                     <>
                       <span className="line-through">
-                        {dict(
-                          `whatsOnSubMain.details.event.${id}.editor.lineThrough`,
-                        )}
+                        {editorData.lineThrough}
                       </span>
                       <span>
-                        {dict.has(
-                          `whatsOnSubMain.details.event.${id}.editor.lineThrough1`,
-                        ) &&
-                          dict(
-                            `whatsOnSubMain.details.event.${id}.editor.lineThrough1`,
-                          )}
+                        {editorData.lineThrough1 && editorData.lineThrough1}
                       </span>
                     </>
                   )}
                 </p>
               )}
-              {dict.has(`whatsOnSubMain.details.event.${id}.editor.s2`) && (
+              {editorData.s2 && (
                 <>
                   {/*단락 2*/}
-                  <strong className="block font-bold">
-                    {dict(`whatsOnSubMain.details.event.${id}.editor.s2`)}
-                  </strong>
-                  <p>{dict(`whatsOnSubMain.details.event.${id}.editor.sp2`)}</p>
+                  <strong className="block font-bold">{editorData.s2}</strong>
+                  <p>{editorData.sp2}</p>
                 </>
               )}
-              {dict.has(`whatsOnSubMain.details.event.${id}.editor.s3`) && (
+              {editorData.s3 && (
                 <>
                   {/*단락 3*/}
-                  <strong className="block font-bold">
-                    {dict(`whatsOnSubMain.details.event.${id}.editor.s3`)}
-                  </strong>
+                  <strong className="block font-bold">{editorData.s3}</strong>
                   <p>
-                    {dict(`whatsOnSubMain.details.event.${id}.editor.sp3`)}
-                    {dict.has(
-                      `whatsOnSubMain.details.event.${id}.editor.sp3_1`,
-                    ) ? (
+                    {editorData.sp3}
+                    {editorData.sp3_1 && (
                       <>
-                        <a
-                          href={dict(
-                            `whatsOnSubMain.details.event.${id}.editor.sp3_1_link`,
-                          )}
-                          target="_blank"
-                        >
-                          <span className="underline">
-                            {dict(
-                              `whatsOnSubMain.details.event.${id}.editor.sp3_1`,
-                            )}
-                          </span>
+                        <a href={editorData.sp3_1_link} target="_blank">
+                          <span className="underline">{editorData.sp3_1}</span>
                         </a>
-                        {dict.has(
-                          `whatsOnSubMain.details.event.${id}.editor.sp3_2`,
-                        ) && (
-                          <span>
-                            {dict(
-                              `whatsOnSubMain.details.event.${id}.editor.sp3_2`,
-                            )}
-                          </span>
-                        )}
+                        {editorData.sp3_2 && <span>{editorData.sp3_2}</span>}
                       </>
-                    ) : (
-                      ""
                     )}
                   </p>
                 </>

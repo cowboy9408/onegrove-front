@@ -7,7 +7,7 @@ export default function BoardList({ data, path }) {
       {data?.map((item, index) => {
         // 임시 이미지
         // const imgUrl = `/images/lifestyle/list-img-0${item.id}.png`;
-        const imgUrl = `${item.thumbImgPcPath}`;
+        const imgUrl = `${item?.thumbImgPcPath}`;
         return (
           <Link
             key={index}
@@ -35,7 +35,7 @@ export default function BoardList({ data, path }) {
                 {item?.title}
               </p>
               <p className="mt-1 text-f12 xl:mt-1 text-themeGray82 xl:text-f14">
-                {item?.date}
+                {item?.publishDate}
               </p>
             </div>
           </Link>

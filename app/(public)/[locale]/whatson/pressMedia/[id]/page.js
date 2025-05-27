@@ -4,15 +4,19 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import _axios from "@/app/lib/axios";
+import useSWR from "swr";
 
 import Editor from "@/app/components/lifestyle/detail/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
 import linkIcon from "@images/whatson/pressMedia/link.svg";
+
+const fetcher = (url) => _axios.get(url).then(res => res.data.data);
+
 export default function PressMediaDetail() {
   const { id } = useParams();
-  const [currentData, setCurrentData] = useState(null);
+  // const [currentData, setCurrentData] = useState(null);
   const [bList, setBList] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
   const currentLocale = useLocale();
@@ -296,19 +300,14 @@ export default function PressMediaDetail() {
     },
   };
 
+
+  const { data: currentData, error, isLoading } = useSWR(
+    id ? `/api/v1/press/${id}?lang=${currentLocale}` : null,
+    fetcher
+  );
   useEffect(() => {
     if (id) {
 
-      const fetchDetail = async () => {
-        try {
-          const res = await _axios.get("/api/v1/press/" + id + "?lang=" + currentLocale);
-          setCurrentData(res.data?.data || []);
-          console.log("상세 불러오기:", res.data?.data);
-        } catch (err) {
-          console.error("상세 불러오기 실패:", err);
-        }
-      };
-      fetchDetail();
 
 
 
@@ -322,6 +321,13 @@ export default function PressMediaDetail() {
     }
   }, [id]);
 
+
+  useEffect(() => {
+    if (currentData) {
+      console.log("상세 불러오기:", currentData);
+    }
+  }, [currentData]);
+
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1280px)");
     setIsMobile(mediaQuery.matches);
@@ -332,9 +338,9 @@ export default function PressMediaDetail() {
     return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
 
-  if (!currentData) {
-    return <></>;
-  }
+  if (isLoading) return <div className="mt-[100px] text-center">Loading...</div>;
+  if (error) return <div className="mt-[100px] text-center text-red-500">데이터를 불러오지 못했습니다.</div>;
+  if (!currentData) return <></>;
 
   return (
     <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">

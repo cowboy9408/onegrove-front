@@ -1,36 +1,30 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import useSWR from "swr";
 import _axios from "@/app/lib/axios";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { useLocale } from 'next-intl';
+import { useTranslations, useLocale } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 
+// fetcher 함수
+const fetcher = (url) => _axios.get(url).then(res => res.data?.data || []);
+
 export default function PressMedia() {
   const pathname = usePathname();
-  const [basePath, setBasePath] = useState(null);
-  const [isReady, setIsReady] = useState(false);
-  const [pressList, setPressList] = useState([]);
   const dict = useTranslations();
   const currentLocale = useLocale();
 
-  useEffect(() => {
-    // console.log("Current Locale:", currentLocale);
-    const fetchList = async () => {
-      try {
-        const res = await _axios.get("/api/v1/press?lang=" + currentLocale);
-        setPressList(res.data?.data || []);
-        console.log("목록 불러오기:", res.data?.data);
-      } catch (err) {
-        console.error("목록 불러오기 실패:", err);
-      }
-    };
-    fetchList();
-  }, []);
+  const basePath = pathname ? pathname.split("/").slice(0, 3).join("/") : null;
+
+  // SWR 사용
+  const { data: pressList = [], error, isLoading } = useSWR(
+    currentLocale ? `/api/v1/press?lang=${currentLocale}` : null,
+    fetcher
+  );
 
   const pressMediaData = {
     mainImg: {
@@ -39,59 +33,6 @@ export default function PressMedia() {
       src: "/images/whatson/kv.png",
       alt: dict("whatsOnSubMain.title"),
     },
-    list: [
-      {
-        id: "1",
-        label: "Media",
-        title:
-          "원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "2025. 06. 23.",
-        img: {
-          src: "/images/whatson/kv.png",
-          alt: "123",
-        },
-      },
-      {
-        id: "2",
-        label: "Media",
-        title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "2025. 06. 23.",
-        img: {
-          src: "/images/whatson/kv.png",
-          alt: "123",
-        },
-      },
-      {
-        id: "3",
-        label: "Media",
-        title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "2025. 06. 23.",
-        img: {
-          src: "/images/whatson/kv.png",
-          alt: "123",
-        },
-      },
-      {
-        id: "4",
-        label: "Media",
-        title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "2025. 06. 23.",
-        img: {
-          src: "/images/whatson/kv.png",
-          alt: "123",
-        },
-      },
-      {
-        id: "5x",
-        label: "Media",
-        title: "원그로브몰, 본격 “봄꽃 축제” 진행",
-        date: "2025. 06. 23.",
-        img: {
-          src: "/images/whatson/kv.png",
-          alt: "123",
-        },
-      },
-    ],
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: dict("whatsOnSubMain.lineBanner.title"),
@@ -104,7 +45,6 @@ export default function PressMedia() {
       listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
       list: [
         {
-          //디-라이프스타일
           id: 2,
           flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
           src: "/images/whatson/list2.png",
@@ -114,7 +54,6 @@ export default function PressMedia() {
           url: "/whatson/2",
         },
         {
-          //교보
           id: 4,
           flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
           src: "/images/banner/kyobobook.png",
@@ -124,7 +63,6 @@ export default function PressMedia() {
           url: "/whatson/4",
         },
         {
-          // 라운지엑스
           id: 5,
           flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
           src: "/images/whatson/list5.png",
@@ -137,13 +75,9 @@ export default function PressMedia() {
     },
   };
 
-  useEffect(() => {
-    if (pathname) {
-      // setBasePath(pathname.slice(3));
-      setBasePath(pathname.split("/").slice(0, 3).join("/"));
-      setIsReady(true);
-    }
-  }, [pathname]);
+  if (error) {
+    return <div>목록 불러오기 실패</div>;
+  }
 
   return (
     <div className="mx-auto whatson-inside">
@@ -157,15 +91,19 @@ export default function PressMedia() {
           <p className="mt-1 text-center text-themeBlack lg:text-f18 font-medium">
             {dict(`whatsOnSubMain.pressMedia.list.listDesc`)}
           </p>
-          <BoardList data={pressList} path={basePath} />
-          {/*todo 추후 pagination add */}
+
+          {isLoading ? (
+            <p className="text-center">로딩 중...</p>
+          ) : (
+            <BoardList data={pressList} path={basePath} />
+          )}
+
           <BottomList
             data={pressMediaData.bottomList}
             title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
-            subtitle={dict(
-              `whatsOnSubMain.details.insideBottomList.listSubTitle`,
-            )}
+            subtitle={dict(`whatsOnSubMain.details.insideBottomList.listSubTitle`)}
           />
+
           <div className="mt-[60px] xl:mt-[120px]">
             <LineBanner
               data={pressMediaData?.lineBanner}

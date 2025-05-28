@@ -3,7 +3,7 @@ import { Link } from "@/i18n/routing";
 import "./style.scss";
 export default function BoardList({ data, path }) {
   return (
-    <div className="mt-10 px-5 xl:mt-[100px] w-full max-w-[1320px] mx-auto h-fit overflow-hidden border-b border-themeWhite">
+    <div className="mt-10 px-5 xl:mt-[52px] w-full max-w-[1320px] mx-auto h-fit overflow-hidden border-b border-themeWhite">
       {data?.map((item, index) => {
         // 임시 이미지
         // const imgUrl = `/images/lifestyle/list-img-0${item.id}.png`;
@@ -16,6 +16,18 @@ export default function BoardList({ data, path }) {
             href={`${path}/${item.id}`}
           >
             {/*{item.id}*/}
+
+            <div className="flex-1">
+              <div className="w-fit p-[1px_8px] xl:p-[3px_7px] bg-themeWhite box-border text-f12 text-themeGrey font-medium ">
+                {item?.category}
+              </div>
+              <p className="mt-2 text-f14 font-semibold xl:text-f22 text-themeBlack break-keep xl:mt-2.5 line-clamp-2 xl:line-clamp-1">
+                {item?.title}
+              </p>
+              <p className="mt-1 text-f12 xl:mt-1 text-themeGray82 xl:text-f14">
+                {item?.publishDate}
+              </p>
+            </div>
             <div
               className={`relative w-full max-w-[100px] h-[67px] xl:max-w-[208px] xl:h-[140px] bg-themeWhite ${item.close ? "closed" : ""}`}
             >
@@ -26,17 +38,6 @@ export default function BoardList({ data, path }) {
                 height={140}
                 className="w-full h-full object-contain"
               />
-            </div>
-            <div className="">
-              <div className="w-fit p-[1px_8px] xl:p-[3px_7px] bg-themeWhite box-border text-f12 text-themeGrey font-medium ">
-                {item?.category}
-              </div>
-              <p className="mt-2 text-f14 font-semibold xl:text-f22 text-themeBlack break-keep xl:mt-2.5 line-clamp-2 xl:line-clamp-1">
-                {item?.title}
-              </p>
-              <p className="mt-1 text-f12 xl:mt-1 text-themeGray82 xl:text-f14">
-                {item?.publishDate}
-              </p>
             </div>
           </Link>
           // <Link

@@ -99,7 +99,7 @@ export default function PressMediaDetail() {
   }, [currentData]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1280px)");
+    const mediaQuery = window.matchMedia("(max-width: 1024px)");
     setIsMobile(mediaQuery.matches);
     const handleResize = () => {
       setIsMobile(mediaQuery.matches);

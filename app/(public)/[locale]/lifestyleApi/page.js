@@ -2,17 +2,27 @@
 
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import useSWR from "swr";
+import _axios from "@/app/lib/axios";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useTranslations } from "next-intl";
 
+const fetcher = (url) => _axios.get(url).then(res => res.data?.data || []);
+
 export default function LifeStylePage() {
   const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const dict = useTranslations();
+
+  const { data: lifeStyleApiList = [], error, isLoading } = useSWR(
+    currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
+    fetcher
+  );
+
 
   const lifeStyleList = [];
   for (let i = 1; i <= 32; i++) {

@@ -320,9 +320,18 @@ h3 {
   }
 }
 
-
-.content-wrap{
+.content-wrap {
   background: var(--white);
   margin: 0 auto;
   overflow: hidden;
+}
+
+// 상세 컨텐츠 header 사이즈만큼 상단 간격 추가
+.detail-wrap {
+  margin-top: 240px;
+  overflow: hidden;
+  min-height: 100vh;
+  @media (max-width: 1024px) {
+    margin-top: 144px;
+  }
 }

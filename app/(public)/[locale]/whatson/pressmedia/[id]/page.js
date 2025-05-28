@@ -6,7 +6,7 @@ import React, { useEffect, useState } from "react";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 
-import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import Editor from "@/app/components/common/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/routing";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Grid, Navigation, Scrollbar, Autoplay } from "swiper/modules";
 import SwiperCore from "swiper";
-import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import Editor from "@/app/components/common/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { notFound } from "next/navigation";
 
@@ -616,10 +616,10 @@ export default function StoriesDetail() {
   }
 
   return (
-    <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
+    <div className="detail-wrap">
       <div className="whatson-inside-detail whatson-detail detail-wrap box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
-          <div className=" w-full box-border">
+          <div className=" w-full box-border lg:pt-2.5">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">
               {currentData?.tag}
             </h3>

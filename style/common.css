@@ -462,4 +462,15 @@ h3 {
   overflow: hidden;
 }
 
+.detail-wrap {
+  margin-top: 240px;
+  overflow: hidden;
+  min-height: 100vh;
+}
+@media (max-width: 1024px) {
+  .detail-wrap {
+    margin-top: 144px;
+  }
+}
+
 /*# sourceMappingURL=common.css.map */

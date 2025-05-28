@@ -112,10 +112,13 @@ export default function PressMediaDetail() {
     try {
       const url = window.location.href;
       await navigator.clipboard.writeText(url);
-      alert(currentLocale === "ko" ? "링크가 복사되었습니다." : "link copy");
+      alert(
+        currentLocale === "ko"
+          ? "현재 페이지의 URL이 클립보드에 복사되었습니다."
+          : "The URL of the current page has been copied to the clipboard.",
+      );
     } catch (err) {
       console.error("복사 실패:", err);
-      alert("링크 복사에 실패했습니다.");
     }
   };
 

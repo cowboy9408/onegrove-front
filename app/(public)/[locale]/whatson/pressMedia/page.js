@@ -3,7 +3,7 @@
 import React from "react";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
-import { usePathname } from "next/navigation";
+import { notFound, usePathname } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
@@ -11,7 +11,7 @@ import BoardList from "@/app/components/whatson/pm/BoardList";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 
 // fetcher 함수
-const fetcher = (url) => _axios.get(url).then(res => res.data?.data || []);
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function PressMedia() {
   const pathname = usePathname();
@@ -21,9 +21,13 @@ export default function PressMedia() {
   const basePath = pathname ? pathname.split("/").slice(0, 3).join("/") : null;
 
   // SWR 사용
-  const { data: pressList = [], error, isLoading } = useSWR(
+  const {
+    data: pressList = [],
+    error,
+    isLoading,
+  } = useSWR(
     currentLocale ? `/api/v1/press?lang=${currentLocale}` : null,
-    fetcher
+    fetcher,
   );
 
   const pressMediaData = {
@@ -76,7 +80,7 @@ export default function PressMedia() {
   };
 
   if (error) {
-    return <div>목록 불러오기 실패</div>;
+    notFound();
   }
 
   return (
@@ -101,7 +105,9 @@ export default function PressMedia() {
           <BottomList
             data={pressMediaData.bottomList}
             title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
-            subtitle={dict(`whatsOnSubMain.details.insideBottomList.listSubTitle`)}
+            subtitle={dict(
+              `whatsOnSubMain.details.insideBottomList.listSubTitle`,
+            )}
           />
 
           <div className="mt-[60px] xl:mt-[120px]">

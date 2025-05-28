@@ -1,5 +1,5 @@
+import "@/style/editorStyle.css";
 import "./style.scss";
-
 export default function basicEditor({ data }) {
   if (!data) return null;
 

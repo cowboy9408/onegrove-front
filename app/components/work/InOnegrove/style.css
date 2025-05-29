@@ -91,7 +91,7 @@
   width: 34px;
   height: 34px;
 }
-@media only screen and (max-width: 1280px) {
+@media only screen and (max-width: 960px) {
   .worklist .swiper-wrapper {
     padding-top: 0;
   }

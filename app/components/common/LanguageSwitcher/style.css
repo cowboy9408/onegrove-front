@@ -10,7 +10,8 @@
   font-size: inherit;
   color: inherit;
 }
-.headerSwitcher.ant-select-single .ant-select-selector, .headerSwitcher.ant-select-single .ant-select-selector .ant-select-selection-search-input {
+.headerSwitcher.ant-select-single .ant-select-selector,
+.headerSwitcher.ant-select-single .ant-select-selector .ant-select-selection-search-input {
   font-size: inherit;
   color: inherit;
   background: transparent !important;
@@ -35,7 +36,7 @@
   padding-inline-end: 7px;
   margin-left: 2px;
 }
-@media (max-width: 1279px) {
+@media (max-width: 960px) {
   .headerSwitcher.ant-select-single.ant-select-show-arrow .ant-select-selection-item {
     padding-inline-end: 7px;
     margin-left: 4px;

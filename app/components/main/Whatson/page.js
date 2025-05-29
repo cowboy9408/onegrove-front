@@ -31,8 +31,8 @@ export default function WhatsOn({ data }) {
   SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
 
   const container = useRef();
-  const textbox = useRef();
-  const textbox2 = useRef();
+  const whatsOnTitle = useRef();
+  const whatsOnDescription = useRef();
   const imageBox = useRef();
 
   gsap.registerPlugin(ScrollTrigger);
@@ -62,7 +62,7 @@ export default function WhatsOn({ data }) {
         },
       });
 
-      // const boxes = gsap.utils.toArray(".textboxes li img");
+      // const boxes = gsap.utils.toArray(".whatsOnTitlees li img");
 
       // gsap.to(imageBox.current, {
       //   opacity: 1,
@@ -70,14 +70,14 @@ export default function WhatsOn({ data }) {
       //   duration: 11.5,
       //   ease: "power3.out",
       // });
-      gsap.to(textbox.current, {
+      gsap.to(whatsOnTitle.current, {
         opacity: 1,
         scale: 1,
         duration: 1.3,
         delay: 0.3,
         ease: "power1.inOut",
       });
-      gsap.to(textbox.current, {
+      gsap.to(whatsOnTitle.current, {
         opacity: 1,
         scale: 1,
         filter: "blur(0px)",
@@ -87,7 +87,7 @@ export default function WhatsOn({ data }) {
       });
       timeline
         // .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
-        .from(textbox2.current, { opacity: 1, y: 0 }, "<")
+        .from(whatsOnDescription.current, { opacity: 1, y: 0 }, "<")
         // .to(boxes, {
         //   scale: 1.3,
         //   autoAlpha: 0,
@@ -98,8 +98,16 @@ export default function WhatsOn({ data }) {
         //   },
         //   delay: 0,
         // })
-        .to(textbox2.current, { duration: 0.6, y: "-100%", delay: 0.6 }, "<")
-        .to(textbox2.current, { scale: 1, autoAlpha: 0, duration: 0.5 });
+        .to(
+          whatsOnDescription.current,
+          { duration: 0.6, y: "-100%", delay: 0.6 },
+          "<",
+        )
+        .to(whatsOnDescription.current, {
+          scale: 1,
+          autoAlpha: 0,
+          duration: 0.5,
+        });
     });
     return () => ctx.revert();
   }, []);
@@ -125,18 +133,17 @@ export default function WhatsOn({ data }) {
 
         <h2
           className="text-[1.75rem] xl:text-[2.75rem] font-chap font-normal"
-          ref={textbox}
+          ref={whatsOnTitle}
         >
           {data?.whatson?.title}
         </h2>
         <h3
           className="text-f14 xl:text-f20 leading-[150%] font-medium mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
-          ref={textbox2}
+          ref={whatsOnDescription}
         >
           {data?.whatson?.subtitle}
         </h3>
 
-        
         <div className="flex justify-between flex-col xl:flex-row mt-[60px] xl:mt-[40px] gap-[24px] xl:gap-[30px]">
           <div className="xl:w-[56.8%] xl:pt-0 xl:block hidden">
             <Link

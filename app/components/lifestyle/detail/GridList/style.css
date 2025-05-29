@@ -40,7 +40,7 @@
   height: 14px;
   background: rgba(255, 255, 255, 0.2);
 }
-@media (max-width: 1279px) {
+@media (max-width: 960px) {
   .time-table {
     grid-column: span 2;
   }

@@ -3,8 +3,9 @@ import Image from "next/image";
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
-const base64 = 'data:image/jpeg;base64,';
-const blurImg = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mO88B8AAqUB0Y/H4mkAAAAASUVORK5CYII=';
+const base64 = "data:image/jpeg;base64,";
+const blurImg =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mO88B8AAqUB0Y/H4mkAAAAASUVORK5CYII=";
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
@@ -16,11 +17,31 @@ export default function KeyVisual({ data }) {
   const imageRefs = useRef([]); // array of image refs
 
   const keyvisuals = [
-    { src: "/images/main/img_main_visual_1.png", moSrc: "/images/main/img_main_visual_m1.png", alt: data?.keyvisual?.title },
-    { src: "/images/main/img_main_visual_2.png", moSrc: "/images/main/img_main_visual_m2.png", alt: data?.keyvisual?.title },
-    { src: "/images/main/img_main_visual_3.png", moSrc: "/images/main/img_main_visual_m3.png", alt: data?.keyvisual?.title },
-    { src: "/images/main/img_main_visual_4.png", moSrc: "/images/main/img_main_visual_m4.png", alt: data?.keyvisual?.title },
-    { src: "/images/main/img_main_visual_5.png", moSrc: "/images/main/img_main_visual_m5.png", alt: data?.keyvisual?.title },
+    {
+      src: "/images/main/img_main_visual_1.png",
+      moSrc: "/images/main/img_main_visual_m1.png",
+      alt: data?.keyvisual?.title,
+    },
+    {
+      src: "/images/main/img_main_visual_2.png",
+      moSrc: "/images/main/img_main_visual_m2.png",
+      alt: data?.keyvisual?.title,
+    },
+    {
+      src: "/images/main/img_main_visual_3.png",
+      moSrc: "/images/main/img_main_visual_m3.png",
+      alt: data?.keyvisual?.title,
+    },
+    {
+      src: "/images/main/img_main_visual_4.png",
+      moSrc: "/images/main/img_main_visual_m4.png",
+      alt: data?.keyvisual?.title,
+    },
+    {
+      src: "/images/main/img_main_visual_5.png",
+      moSrc: "/images/main/img_main_visual_m5.png",
+      alt: data?.keyvisual?.title,
+    },
   ];
 
   useLayoutEffect(() => {
@@ -28,29 +49,48 @@ export default function KeyVisual({ data }) {
 
     const ctx = gsap.context(() => {
       // fade in/out sequence
-      const tl = gsap.timeline({ repeat: -1, defaults: { ease: "power2.inOut" } });
+      const tl = gsap.timeline({
+        repeat: -1,
+        defaults: { ease: "power2.inOut" },
+      });
 
       keyvisuals.forEach((_, i) => {
-        tl
-          .to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
-          .to(imageRefs.current[i == 4 ? 0 : i+1], { opacity: 1, scale: 1, duration: 8 }, "<")
-          .to(imageRefs.current[i], { scale: 1.25, duration: 3, delay: 6 }, "<");
+        tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
+          .to(
+            imageRefs.current[i == 4 ? 0 : i + 1],
+            { opacity: 1, scale: 1, duration: 8 },
+            "<",
+          )
+          .to(
+            imageRefs.current[i],
+            { scale: 1.25, duration: 3, delay: 6 },
+            "<",
+          );
       });
 
       // Optional: scroll-triggered text animation
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: () => `+=${container.current.scrollHeight / 2}`,
-          pin: true,
-          scrub: 0.3,
-        },
-      })
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top top",
+            end: () => `+=${container.current.scrollHeight / 2}`,
+            pin: true,
+            scrub: 0.3,
+          },
+        })
         .from(textbox.current, { opacity: 1, y: 0 })
         .from(textbox2.current, { opacity: 1, y: 0 }, "<")
-        .to(textbox.current, { y: '-120%', autoAlpha: 0, duration: 4.8, delay: 2.4 }, "<")
-        .to(textbox2.current, { y: '-280%', autoAlpha: 0, duration: 4.9, delay: 0.8 }, "<");
+        .to(
+          textbox.current,
+          { y: "-120%", autoAlpha: 0, duration: 4.8, delay: 2.4 },
+          "<",
+        )
+        .to(
+          textbox2.current,
+          { y: "-280%", autoAlpha: 0, duration: 4.9, delay: 0.8 },
+          "<",
+        );
     });
 
     return () => ctx.revert();
@@ -66,12 +106,15 @@ export default function KeyVisual({ data }) {
               alt={data?.keyvisual?.title || ""}
               width={366}
               height={44}
-              className="w-[279px] xl:w-[366px] h-auto"
+              className="w-[279px] lg:w-[366px] h-auto"
             />
           </div>
         </h1>
-        <h2 className="mt-[12px] xl:mt-[16px] mx-[20px]" ref={textbox2}>
-          <div className="text-[1rem] xl:text-[1.375rem] font-medium opacity-60 text-center" ref={textbox2in}>
+        <h2 className="mt-[12px] lg:mt-[16px] mx-[20px]" ref={textbox2}>
+          <div
+            className="text-[1rem] lg:text-[1.375rem] font-medium opacity-60 text-center"
+            ref={textbox2in}
+          >
             {data?.keyvisual?.subtitle}
           </div>
         </h2>
@@ -89,7 +132,7 @@ export default function KeyVisual({ data }) {
               height={958}
               placeholder="blur"
               blurDataURL={base64 + blurImg}
-              className={`absolute top-0 left-0 hidden xl:block w-full h-full object-cover`}
+              className={`absolute top-0 left-0 hidden lg:block w-full h-full object-cover`}
             />
             <Image
               src={item?.moSrc}
@@ -98,7 +141,7 @@ export default function KeyVisual({ data }) {
               height={800}
               placeholder="blur"
               blurDataURL={base64 + blurImg}
-              className={`absolute top-0 left-0 block xl:hidden w-full h-full object-cover`}
+              className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
             />
           </div>
         ))}

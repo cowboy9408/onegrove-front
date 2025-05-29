@@ -133,17 +133,17 @@ export default function Detail() {
   return (
     <>
       <div className="detail-wrap">
-        <div className="h-full relative xl:w-full xl:max-h-[540px]">
+        <div className="h-full relative lg:w-full lg:max-h-[540px]">
           <div className=" w-full box-border text-center">
-            <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep xl:text-f44">
+            <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep lg:text-f44">
               {dict(`whatsOnSubMain.details.event.${id}.title`)}
             </h1>
-            <p className="mt-[6px] text-f14 text-themeGray66 font-normal xl:mt-2.5 xl:text-f16 opacity-80">
+            <p className="mt-[6px] text-f14 text-themeGray66 font-normal lg:mt-2.5 lg:text-f16 opacity-80">
               {dict(`whatsOnSubMain.details.event.${id}.date`)}
             </p>
           </div>
         </div>
-        <div className="w-full mt-[40px] mx-auto px-5 box-border xl:mt-[100px] xl:w-[1280px] xl:px-[100px]">
+        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px]descriptiondescription lg:px-[100px]">
           <Image
             src={dict(`whatsOnSubMain.details.event.${id}.img`)}
             alt={"img"}
@@ -153,7 +153,7 @@ export default function Detail() {
           />
         </div>
 
-        <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border xl:mt-[100px] mt-[60px]">
+        <div className="w-full mx-auto px-5 max-w-[1280px] box-border lg:mt-[100px] mt-[60px]">
           <div className="w-full xl:max-w-[980px] xl:px-10 mx-auto">
             <div className="editor whitespace-pre-line">
               <h3 className="font-700 text-f32">{editorData?.title}</h3>

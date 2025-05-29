@@ -1444,7 +1444,7 @@ export default function Detail() {
   return (
     <div>
       <div className="detail-wrap">
-        <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border mt-[144px] xl:mt-[240px] ">
+        <div className="w-full mx-auto px-5 max-w-[1280px] box-border mt-[144px] xl:mt-[240px] ">
           <h1 className="text-f28 font-bold text-center xl:text-f44">
             {currentData?.title}
           </h1>

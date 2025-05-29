@@ -28,7 +28,13 @@
   word-break: keep-all;
   color: var(--themeBlack);
 }
-@media (max-width: 1024px) {
+.editor .bn-file-block-content-wrapper {
+  max-width: 100% !important;
+}
+.editor img {
+  width: 100%;
+}
+@media (max-width: 960px) {
   .editor {
     margin-top: 40px;
     text-align: left;

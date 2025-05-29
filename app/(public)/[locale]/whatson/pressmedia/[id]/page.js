@@ -164,7 +164,7 @@ export default function PressMediaDetail() {
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
-      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-5 box-border"></div>
+      <div className="mt-[90px] lg:mt-[70px] mx-auto max-w-[1280px] lg:px-5 box-border"></div>
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
       <BrandBanner lang={currentLocale} data={bannerData} />{" "}
     </div>

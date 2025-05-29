@@ -28,11 +28,17 @@
   word-break: keep-all;
   color: var(--themeBlack);
 }
-@media (max-width: 1279px) {
+@media (max-width: 1024px) {
   .editor {
     margin-top: 40px;
     text-align: left;
     font-size: 16px;
+  }
+  .editor .bn-file-block-content-wrapper {
+    width: 100% !important;
+  }
+  .editor img {
+    width: 100%;
   }
   .editor p,
   .editor strong {

@@ -132,7 +132,7 @@ export default function Detail() {
 
   return (
     <>
-      <div className="whatson-detail detail-wrap box-border">
+      <div className="detail-wrap">
         <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">
             <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep xl:text-f44">

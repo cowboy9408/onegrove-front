@@ -10,17 +10,18 @@
         color: inherit;
       }
     }
-    .ant-select-selector, .ant-select-selector .ant-select-selection-search-input {
+    .ant-select-selector,
+    .ant-select-selector .ant-select-selection-search-input {
       font-size: inherit;
       color: inherit;
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
     }
-    
+
     .ant-select-arrow {
       // margin-right: -6px;
-      .anticon >svg {
+      .anticon > svg {
         margin-left: 5px;
         width: 16px;
         height: 16px;
@@ -31,8 +32,8 @@
         }
       }
 
-      // @media (max-width: 1279px) {
-        display: none;
+      // @media (max-width: 960px) {
+      display: none;
       // }
     }
 
@@ -45,12 +46,11 @@
       }
     }
 
-    @media (max-width: 1279px) {
+    @media (max-width: 960px) {
       &.ant-select-show-arrow {
         .ant-select-selection-item {
           padding-inline-end: 7px;
           margin-left: 4px;
-          
         }
       }
     }

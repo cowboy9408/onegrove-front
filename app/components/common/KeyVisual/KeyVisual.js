@@ -82,14 +82,14 @@ export default function KeyVisual({ data }) {
     <div className="relative h-svh overflow-hidden z-[-1]">
       <div className="key-visual h-svh" ref={container}>
         <div className="text-area">
-          <h1 className="text-[30px] xl:text-f44 textboxes" ref={textbox}>
-            <span className="text-[30px] xl:text-f44 font-chap">
+          <h1 className="text-[30px] lg:text-f44 textboxes" ref={textbox}>
+            <span className="text-[30px] lg:text-f44 font-chap">
               {data?.mainImg?.title}
             </span>
           </h1>
-          <h2 className="text-f14 xl:text-f18 xl:mt-[10px] mx-0" ref={textbox2}>
+          <h2 className="text-f14 lg:text-f18 lg:mt-[10px] mx-0" ref={textbox2}>
             <div
-              className="opacity-80 xl:opacity-90 text-center"
+              className="opacity-80 lg:opacity-90 text-center"
               ref={textbox2in}
             >
               {data?.mainImg?.subtitle}

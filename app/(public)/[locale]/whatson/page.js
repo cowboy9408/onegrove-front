@@ -207,7 +207,7 @@ export default function WhatsonPage({ params }) {
               </div>
             ))}
           </div>
-          <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden lg:max-w-[1280px] lg:px-10 box-border">
+          <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">
             <ListCol3 data={eventList} path={basePath} />
           </div>
         </div>

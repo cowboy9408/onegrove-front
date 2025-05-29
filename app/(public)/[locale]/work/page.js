@@ -127,9 +127,9 @@ export default async function workPage({ params }) {
   };
 
   return (
-    <div className="mx-auto">
+    <div className="">
       <KeyVisual data={workData} />
-      <div className="contant-wrap">
+      <div className="content-wrap">
         <div className="w-full mx-auto xl:max-w-[1760px] box-border">
           <InOnegrove data={workData} />
         </div>
@@ -144,8 +144,8 @@ export default async function workPage({ params }) {
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />
-        <div className="mt-[80px] xl:mt-[150px] px-0 lg:px-[30px] lg:max-w-[1260px] lg:mx-auto"></div>
-        <div className="mt-[80px] xl:mt-[150px]">
+        <div className="mt-[80px] lg:mt-[150px] px-0 lg:px-[30px] xl:max-w-[1260px] lg:mx-auto"></div>
+        <div className="mt-[80px] lg:mt-[150px]">
           <LineBanner data={workData.lineBanner} />
         </div>
       </div>

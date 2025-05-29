@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
-import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import Editor from "@/app/components/common/editor/editor";
 import GridList from "@/app/components/lifestyle/detail/GridList/gridList";
 import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
 import BottomList from "@/app/components/common/BottomList/bottomList";

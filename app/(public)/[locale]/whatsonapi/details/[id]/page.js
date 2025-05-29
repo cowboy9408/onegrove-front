@@ -7,7 +7,7 @@ import { Link } from "@/i18n/routing";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Grid, Navigation, Scrollbar, Autoplay } from "swiper/modules";
 import SwiperCore from "swiper";
-import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import Editor from "@/app/components/common/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { notFound } from "next/navigation";
 

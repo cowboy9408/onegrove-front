@@ -85,9 +85,9 @@ export default function WhatsOn({ data }) {
         delay: 0.7,
         ease: "power1.inOut",
       });
-      timeline
+      // timeline
         // .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
-        .from(whatsOnDescription.current, { opacity: 1, y: 0 }, "<")
+        // .from(whatsOnDescription.current, { opacity: 1, y: 0 }, "<")
         // .to(boxes, {
         //   scale: 1.3,
         //   autoAlpha: 0,
@@ -98,16 +98,16 @@ export default function WhatsOn({ data }) {
         //   },
         //   delay: 0,
         // })
-        .to(
-          whatsOnDescription.current,
-          { duration: 0.6, y: "-100%", delay: 0.6 },
-          "<",
-        )
-        .to(whatsOnDescription.current, {
-          scale: 1,
-          autoAlpha: 0,
-          duration: 0.5,
-        });
+        // .to(
+        //   whatsOnDescription.current,
+        //   { duration: 0.6, y: "-100%", delay: 0.6 },
+        //   "<",
+        // )
+        // .to(whatsOnDescription.current, {
+        //   scale: 1,
+        //   autoAlpha: 0,
+        //   duration: 0.5,
+        // });
     });
     return () => ctx.revert();
   }, []);
@@ -139,7 +139,6 @@ export default function WhatsOn({ data }) {
         </h2>
         <h3
           className="text-f14 xl:text-f20 leading-[150%] font-medium mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
-          ref={whatsOnDescription}
         >
           {data?.whatson?.subtitle}
         </h3>

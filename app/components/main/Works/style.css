@@ -2,25 +2,20 @@
   background: var(--themeDarkGreen);
   color: var(--white);
 }
-
 .works h2 {
   font-family: "ChapRegular";
 }
-
 .works h3 {
   line-height: 140%;
 }
-
 .works .swiper {
   overflow: visible;
 }
-
 .works .swiper-button-prev {
   left: 30px;
   width: 48px;
   height: 48px;
 }
-
 .works .swiper-button-prev::after {
   font-size: 0;
   background-image: url("/images/main/icon_works_next2.svg");
@@ -29,13 +24,11 @@
   height: 100%;
   transform: rotate(180deg);
 }
-
 .works .swiper-button-next {
   right: 30px;
   width: 48px;
   height: 48px;
 }
-
 .works .swiper-button-next::after {
   font-size: 0;
   background-image: url("/images/main/icon_works_next2.svg");
@@ -43,7 +36,6 @@
   width: 100%;
   height: 100%;
 }
-
 @media only screen and (max-width: 1280px) {
   .works .swiper-slide {
     width: auto;
@@ -61,3 +53,5 @@
     height: 24px;
   }
 }
+
+/*# sourceMappingURL=style.css.map */

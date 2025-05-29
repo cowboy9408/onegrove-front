@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
-import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import Editor from "@/app/components/common/editor/editor";
 import GridList from "@/app/components/lifestyle/detail/GridList/gridList";
 import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
 import BottomList from "@/app/components/common/BottomList/bottomList";
@@ -14,9 +14,10 @@ import { notFound } from "next/navigation";
 
 export default function Detail() {
   const { id } = useParams();
-  const [currentData, setCurrentData] = useState(null);
   const dict = useTranslations();
   const currentLocale = useLocale();
+  const [currentData, setCurrentData] = useState(null);
+
   const data = {
     1: {
       title: dict("lifeStyle.lifeStyleDetail.list.1.title"),
@@ -1444,7 +1445,7 @@ export default function Detail() {
   return (
     <div>
       <div className="detail-wrap">
-        <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border mt-[144px] xl:mt-[240px] ">
+        <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border ">
           <h1 className="text-f28 font-bold text-center xl:text-f44">
             {currentData?.title}
           </h1>

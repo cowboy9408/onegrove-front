@@ -9,6 +9,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
 import BottomList from "@/app/components/common/BottomList/bottomList";
+import Nodata from "@/app/components/common/NoData/nodata";
 
 // fetcher 함수
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
@@ -98,6 +99,8 @@ export default function PressMedia() {
 
           {isLoading ? (
             <p className="text-center">로딩 중...</p>
+          ) : pressList === [] ? (
+            <Nodata description={""} lang={currentLocale} />
           ) : (
             <BoardList data={pressList} path={basePath} />
           )}

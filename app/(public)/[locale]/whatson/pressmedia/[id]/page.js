@@ -1,17 +1,16 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 
-import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import Editor from "@/app/components/common/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
 import linkIcon from "@images/whatson/pressMedia/link.svg";
-import { Button } from "antd";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
 
@@ -124,17 +123,12 @@ export default function PressMediaDetail() {
 
   if (isLoading)
     return <div className="mt-[100px] text-center">Loading...</div>;
-  if (error)
-    return (
-      <div className="mt-[100px] text-center text-red-500">
-        데이터를 불러오지 못했습니다.
-      </div>
-    );
+  if (error) return notFound();
   if (!currentData) return <></>;
 
   return (
     <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
-      <div className="lg:pb-[80px] px-5 box-border">
+      <div className="px-5 box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20 text-center">

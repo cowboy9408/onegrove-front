@@ -29,7 +29,7 @@ export default function ListGuide() {
                 className="w-full h-full"
               /> */}
             </div>
-            <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold xl:mt-8 xl:text-f28">
+            <div className="mt-2 text-[3.3333333333333335vw] text-themeBlack font-bold lg:mt-8 lg:text-f28">
               {guideData?.img?.title}
             </div>
             <div className="transition duration-700 ease-in-out opacity-0 dim font-chap text-themeBlack group-hover:opacity-100">

@@ -34,7 +34,7 @@
   white-space: pre-line;
   word-break: keep-all;
 }
-@media (max-width: 1279px) {
+@media (max-width: 960px) {
   .fullimage .text-area {
     bottom: 7.5%;
     width: 100%;

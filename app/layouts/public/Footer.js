@@ -19,7 +19,7 @@ export default function Footer() {
     const footerEle = document.getElementById("footer");
 
     if (pathname.includes("whatson/details/")) {
-      if (window.innerWidth < 1280) {
+      if (window.innerWidth < 960) {
         if (footerEle?.getBoundingClientRect().top - 192 < window.innerHeight) {
           tempIsVisual =
             window.innerHeight - footerEle?.getBoundingClientRect().top + 192;
@@ -35,7 +35,7 @@ export default function Footer() {
         }
       }
     } else if (pathname.includes("whatson/")) {
-      if (window.innerWidth < 1280) {
+      if (window.innerWidth < 960) {
         if (footerEle?.getBoundingClientRect().top - 430 < window.innerHeight) {
           tempIsVisual =
             window.innerHeight - footerEle?.getBoundingClientRect().top + 430;
@@ -51,7 +51,7 @@ export default function Footer() {
         }
       }
     } else {
-      if (window.innerWidth < 1280) {
+      if (window.innerWidth < 960) {
         if (footerEle?.getBoundingClientRect().top - 152 < window.innerHeight) {
           tempIsVisual =
             window.innerHeight - footerEle?.getBoundingClientRect().top + 152;
@@ -104,11 +104,11 @@ export default function Footer() {
   };
   return (
     <footer
-      className="relative xl:mt-0 px-[20px] xl:px-[40px] py-[40px] xl:pt-[60px] xl:pb-[60px] bg-[#E6E2E1]"
+      className="relative lg:mt-0 px-[20px] lg:px-[40px] py-[40px] lg:pt-[60px] lg:pb-[60px] bg-[#E6E2E1]"
       id={"footer"}
     >
       <div
-        className={`${lastScrollTop < 5 && "hidden"} fixed right-[20px] xl:right-[40px] leading-0 z-40`}
+        className={`${lastScrollTop < 5 && "hidden"} fixed right-[20px] lg:right-[40px] leading-0 z-40`}
         style={{
           bottom: `${isVisual}px`,
         }}
@@ -120,15 +120,15 @@ export default function Footer() {
             viewBox="0 0 40 40"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-[28px] xl:w-[40px] h-auto"
+            className="w-[28px] lg:w-[40px] h-auto"
           >
             <rect width="40" height="40" rx="3.2" fill="#3C3A34" />
             <path d="M12 24L20 16L28 24" stroke="#E6E2E1" strokeWidth="2.4" />
           </svg>
         </button>
       </div>
-      <div className="flex flex-col gap-[20px] xl:gap-[18px]">
-        <div className="flex justify-between gap-[12px] xl:gap-[20px] flex-col xl:flex-row">
+      <div className="flex flex-col gap-[20px] lg:gap-[18px]">
+        <div className="flex justify-between gap-[12px] lg:gap-[20px] flex-col lg:flex-row">
           <div>
             <h3>
               <Link href="/">
@@ -137,13 +137,13 @@ export default function Footer() {
                   width={180}
                   height={23}
                   alt={"logo"}
-                  className="w-[140px] xl:w-[180px] h-auto"
+                  className="w-[140px] lg:w-[180px] h-auto"
                 />
               </Link>
             </h3>
           </div>
 
-          <ul className="flex gap-0 xl:gap-[62px] flex-col xl:flex-row">
+          <ul className="flex gap-0 lg:gap-[62px] flex-col xl:flex-row">
             <li>
               <p className="font-medium text-[#3D3935] text-f12 xl:text-f16 leading-[1.375] xl:mt-[4px]">
                 {dict("footer.contact.address.detail")}

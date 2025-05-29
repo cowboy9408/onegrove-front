@@ -45,7 +45,7 @@ export default function Tab({ tabData }) {
   if (!tabData) return;
   return (
     <section
-      className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[60px] xl:pt-[120px] xl:px-[30px] xl:max-w-[1260px] xl:gap-[60px] box-border"
+      className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[60px] lg:pt-[120px] lg:px-[30px] lg:max-w-[1260px] lg:gap-[60px] box-border"
       id={"tab-wrap"}
     >
       <div className="tab-menu-area">
@@ -54,11 +54,11 @@ export default function Tab({ tabData }) {
             <div
               role="button"
               key={id}
-              className={`tab-button w-full h-[42px] leading-[38px] xl:h-[60px] xl:leading-[60px] ${activeTab(tab?.value) ? "border-b-[3px] xl:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
+              className={`tab-button w-full h-[42px] leading-[38px] lg:h-[60px] lg:leading-[60px] ${activeTab(tab?.value) ? "border-b-[3px] lg:border-b-[4px] border-themeBlack" : "border-b border-themeGrayCC"}`}
               onClick={() => onTabClick(tab)}
             >
               <span
-                className={`tab-txt text-f14 xl:text-f16 ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-medium xl:font-semibold"}`}
+                className={`tab-txt text-f14 lg:text-f16 ${activeTab(tab?.value) ? "text-themeBlack font-bold" : "text-themeGrayCC font-medium lg:font-semibold"}`}
               >
                 {tab?.title}
               </span>
@@ -67,7 +67,7 @@ export default function Tab({ tabData }) {
         </div>
       </div>
 
-      <div className="tab-content mt-[32px] xl:mt-[80px]">
+      <div className="tab-content mt-[32px] lg:mt-[80px]">
         {tabData?.map((tab, index) => (
           <div
             key={index}

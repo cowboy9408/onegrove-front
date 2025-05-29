@@ -269,7 +269,7 @@ h3 {
     line-height: 41px;
   }
 
-  @media (max-width: 1279px) {
+  @media (max-width: 960px) {
     min-width: 83px;
     height: 34px;
     padding: 8px 12px;
@@ -312,7 +312,7 @@ h3 {
     word-break: keep-all;
     color: var(--themeBlack);
   }
-  @media (max-width: 1279px) {
+  @media (max-width: 960px) {
     margin-top: 6px;
     p {
       font-size: 16px;

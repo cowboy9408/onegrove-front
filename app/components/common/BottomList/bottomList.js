@@ -7,17 +7,17 @@ export default function BottomList({ data, title, subtitle }) {
   return (
     <div
       className={
-        "bottom-list px-5 w-full mt-[100px] xl:mt-[150px] xl:max-w-[1280px] xl:px-5 xl:mx-auto box-border"
+        "bottom-list px-5 w-full mt-[100px] lg:mt-[150px] max-w-[1280px] lg:px-5 lg:mx-auto box-border"
       }
     >
       <h3
-        className={`font-chap text-center text-f24 border-box xl:text-f32 text-themeBlack`}
+        className={`font-chap text-center text-f24 border-box lg:text-f32 text-themeBlack`}
       >
         {title || data?.title}
       </h3>
       {subtitle && (
         <h4
-          className={`text-center text-f14 mt-[4px] xl:text-f18 xl:mt-0 text-themeBlack font-medium`}
+          className={`text-center text-f14 mt-[4px] lg:text-f18 lg:mt-0 text-themeBlack font-medium`}
         >
           {subtitle || data?.subTitle}
         </h4>
@@ -25,11 +25,11 @@ export default function BottomList({ data, title, subtitle }) {
       <div
         className={`grid grid-cols 1  ${
           (data?.list || data).length === 2
-            ? "xl:grid-cols-2 !gap-[32px]"
+            ? "lg:grid-cols-2 !gap-[32px]"
             : (data?.list || data).length === 3
-              ? "xl:grid-cols-3"
-              : "xl:grid-cols-3"
-        } mx-auto gap-[50px] mt-[40px] box-border xl:mt-[56px]  xl:gap-[20px]   `}
+              ? "lg:grid-cols-3"
+              : "lg:grid-cols-3"
+        } mx-auto gap-[50px] mt-[40px] box-border lg:mt-[56px]  lg:gap-[20px]   `}
       >
         {(data?.list || data).map((item, index) => (
           <Link
@@ -41,10 +41,10 @@ export default function BottomList({ data, title, subtitle }) {
             <div
               className={`${
                 (data?.list || data).length === 2
-                  ? "aspect-[590/396]  xl:max-w-[846px]  xl:max-h-[640px]"
+                  ? "aspect-[590/396]  lg:max-w-[846px]  lg:max-h-[640px]"
                   : (data?.list || data).length === 3
-                    ? "aspect-[387/260] xl:max-w-[555px]  xl:max-h-[372px]"
-                    : "xl:grid-cols-3"
+                    ? "aspect-[387/260] lg:max-w-[555px]  lg:max-h-[372px]"
+                    : "lg:grid-cols-3"
               }
                 relative w-full h-fit overflow-hidden`}
             >
@@ -61,23 +61,23 @@ export default function BottomList({ data, title, subtitle }) {
             <div className={`mt-[20px]`}>
               {item?.flag && (
                 <span
-                  className={`block w-fit px-2 py-1 leading-[1] xl:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  xl:p-[3px_7px]  xl:h-6 font-medium `}
+                  className={`block w-fit px-2 py-1 leading-[1] lg:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  lg:p-[3px_7px]  lg:h-6 font-medium `}
                 >
                   {item?.flag}
                 </span>
               )}
               <p
-                className={`mt-[8px] text-f18 font-semibold text-themeBlack xl:text-f22 break-keep xl:mt-[12px]`}
+                className={`mt-[8px] text-f18 font-semibold text-themeBlack lg:text-f22 break-keep lg:mt-[12px]`}
               >
                 {item.title}
               </p>
               {item?.desc && (
-                <p className="mt-[2px] text-f14 xl:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0 ">
+                <p className="mt-[2px] text-f14 lg:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] lg:mt-0 ">
                   {item.desc}
                 </p>
               )}
               {item?.date && (
-                <p className="mt-[2px] text-f14 xl:text-f16 text-themeGray82 break-keep line-clamp-2 leading-[150%] xl:mt-0">
+                <p className="mt-[2px] text-f14 lg:text-f16 text-themeGray82 break-keep line-clamp-2 leading-[150%] lg:mt-0">
                   {item.date}
                 </p>
               )}

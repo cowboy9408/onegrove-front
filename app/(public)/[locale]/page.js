@@ -136,14 +136,14 @@ export default function MainPage({ params }) {
   };
 
   return (
-    <div className="relative mx-auto xl:min-w-[1280px] xl:px-0 ">
+    <div className="relative mx-auto xl:min-w-[1280px] lg:px-0 ">
       <KeyVisual data={mainData} />
       <div className="content-wrap">
         <Whatson data={mainData} />
         <InOnegrove data={mainData} />
         <Works data={mainData} />
         <BigBanner data={mainData.banner} />
-        <div className="mt-[60px] xl:mt-[120px]">
+        <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner data={mainData.lineBanner} />
         </div>
       </div>

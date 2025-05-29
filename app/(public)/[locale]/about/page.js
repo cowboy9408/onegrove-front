@@ -91,7 +91,7 @@ export default async function aboutPage({ params }) {
             title={dict(`bottomList.listData.title`)}
             subtitle={dict(`bottomList.listData.listSubTitle`)}
           /> */}
-        <div className="mt-[80px] xl:mt-[150px]">
+        <div className="mt-[80px] lg:mt-[150px]">
           <LineBanner data={aboutData.lineBanner} />
         </div>
       </div>

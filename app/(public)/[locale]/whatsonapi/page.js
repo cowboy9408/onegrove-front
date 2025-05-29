@@ -20,7 +20,7 @@ import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
 
-const fetcher = (url) => _axios.get(url).then(res => res.data?.data || []);
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function WhatsonPage({ params }) {
   const pathname = usePathname();
@@ -30,9 +30,13 @@ export default function WhatsonPage({ params }) {
   const dict = useTranslations();
   const currentLocale = useLocale();
 
-  const { data: eventApiList = [], error, isLoading } = useSWR(
+  const {
+    data: eventApiList = [],
+    error,
+    isLoading,
+  } = useSWR(
     currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
-    fetcher
+    fetcher,
   );
 
   const whatsonData = {
@@ -217,7 +221,7 @@ export default function WhatsonPage({ params }) {
               </div>
             ))}
           </div>
-          <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden lg:max-w-[1280px] lg:px-10 box-border">
+          <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">
             <ListCol3 data={eventApiList} path={basePath} />
           </div>
         </div>

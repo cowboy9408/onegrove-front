@@ -5,7 +5,7 @@ import "./style.scss";
 
 export default function GridList({ data, lang }) {
   return (
-    <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-[20px]   xl:px-0 box-border xl:mt-[80px] xl:max-w-[900px] xl:grid-cols-4  xl:gap-[16px]">
+    <div className="grid grid-cols-2 gap-5 w-full mt-10 mx-auto px-[20px]   lg:px-0 box-border lg:mt-[80px] lg:max-w-[900px] lg:grid-cols-4  lg:gap-[16px]">
       {data?.smImg?.map((item, i) => (
         <Image
           src={item?.src}
@@ -21,7 +21,7 @@ export default function GridList({ data, lang }) {
         alt={data?.lgImg?.alt || "large image"}
         width={671}
         height={323}
-        className="col-span-2 w-full xl:col-span-3"
+        className="col-span-2 w-full lg:col-span-3"
       />
       <div className="time-table">
         <ul>
@@ -40,9 +40,9 @@ export default function GridList({ data, lang }) {
                 </>
               ) : (
                 <>
-                  <div className="mt-[12px] xl:mt-[12px] w-full">
+                  <div className="mt-[12px] lg:mt-[12px] w-full">
                     {/*font12*/}
-                    <p className="text-xs xl:text-xs text-themeLGrey text-center">
+                    <p className="text-xs lg:text-xs text-themeLGrey text-center">
                       {lang === "en" ? "BreakTime" : "브레이크타임"}{" "}
                       {item.breakTime}
                     </p>

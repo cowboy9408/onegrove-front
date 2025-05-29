@@ -669,7 +669,7 @@ export default function StoriesDetail() {
         </div>
 
         {/* 공통 : 텍스트 영역 */}
-        <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+        <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
           <div className="w-fit mx-auto lg:max-w-[900px]">
             <Editor data={currentData?.editor} />
           </div>
@@ -692,7 +692,7 @@ export default function StoriesDetail() {
                 </p>
               )}
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor02} />
               </div>
@@ -713,7 +713,7 @@ export default function StoriesDetail() {
                 </div>
               ))}
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px] text-center">
                 <Editor data={currentData?.editor03} />
               </div>
@@ -757,7 +757,7 @@ export default function StoriesDetail() {
               </Swiper>
             </div>
             {/* magoc editor02*/}
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor02} />
               </div>
@@ -778,7 +778,7 @@ export default function StoriesDetail() {
               )}
             </div>
             {/* magoc editor03*/}
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor03} />
               </div>
@@ -799,7 +799,7 @@ export default function StoriesDetail() {
               )}
             </div>
             {/* magoc editor04 */}
-            <div className="w-full mx-auto mt-[60px] box-border  lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border  max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor04} />
               </div>
@@ -825,7 +825,7 @@ export default function StoriesDetail() {
                 </div>
               ))}
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor02} />
               </div>
@@ -866,7 +866,7 @@ export default function StoriesDetail() {
                 ))}
               </Swiper>
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor03} />
               </div>
@@ -885,7 +885,7 @@ export default function StoriesDetail() {
                 </p>
               )}
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor04} />
               </div>
@@ -908,7 +908,7 @@ export default function StoriesDetail() {
               </p>
             </div>
 
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px] whitespace-pre-line">
                 <Editor data={currentData?.editor02} />
               </div>
@@ -926,7 +926,7 @@ export default function StoriesDetail() {
               </p>
             </div>
 
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <Editor data={currentData?.editor03} />
             </div>
             <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
@@ -945,7 +945,7 @@ export default function StoriesDetail() {
                 </div>
               ))}
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor04} />
               </div>
@@ -967,7 +967,7 @@ export default function StoriesDetail() {
                 {currentData?.image2?.caption}
               </p>
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px] whitespace-pre-line">
                 <Editor data={currentData?.editor02} />
               </div>
@@ -988,12 +988,12 @@ export default function StoriesDetail() {
                 </div>
               ))}
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor03} />
               </div>
             </div>
-            <div className="w-full mx-auto mt-[60px] box-border lg:max-w-[1280px] lg:px-10 lg:mt-[80px]">
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
               <div className="w-fit mx-auto lg:max-w-[900px]">
                 <Editor data={currentData?.editor04} />
               </div>
@@ -1049,7 +1049,7 @@ export default function StoriesDetail() {
         title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
         subtitle={dict(`whatsOnSubMain.details.insideBottomList.listSubTitle`)}
       />
-      <div className="mt-[90px] lg:mt-[70px] mx-auto lg:max-w-[1280px] lg:px-5 box-border"></div>
+      <div className="mt-[90px] lg:mt-[70px] mx-auto max-w-[1280px] lg:px-5 box-border"></div>
 
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
       {currentData?.brandBanner?.banner && (

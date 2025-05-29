@@ -112,8 +112,8 @@ export default function Detail() {
             <p className="mt-[6px] text-f14 text-themeGray66 font-normal xl:mt-2.5 xl:text-f16 opacity-80">
               {currentData?.startDate}
               {currentData?.endDate
-                ? ` ~ ${currentData?.endDate}`
-                : `${currentData?.endInput}`}
+                ? `~ ${currentData?.endDate}`
+                : `~ ${currentData?.endInput}`}
             </p>
           </div>
         </div>

@@ -5,24 +5,32 @@ import React, { useEffect, useState } from "react";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
-import ListCol4 from "@/app/components/common/ListCol4/page";
+import ListCol4 from "@/app/components/common/ListCol4Api/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import Nodata from "@/app/components/common/NoData/nodata";
 
-const fetcher = (url) => _axios.get(url).then(res => res.data?.data || []);
+
+
+const fetcher = (url) => _axios.get(url).then(res => res.data || []);
 
 export default function LifeStylePage() {
   const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const dict = useTranslations();
+  const currentLocale = useLocale();
 
-  const { data: lifeStyleApiList = [], error, isLoading } = useSWR(
-    currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
-    fetcher
+
+  const {
+    data: lifeStyleApiList = [],
+    error,
+    isLoading,
+  } = useSWR(
+    currentLocale ? `/api/v1/brand?lang=${currentLocale}` : null,
+    fetcher,
   );
-
 
   const lifeStyleList = [];
   for (let i = 1; i <= 32; i++) {
@@ -143,7 +151,13 @@ export default function LifeStylePage() {
             ))}
           </div>
           <div className="mt-[40px] mx-[20px] xl:mx-auto xl:mt-[60px]">
-            <ListCol4 data={lifeStyleData.list} path={basePath} />
+            {isLoading ? (
+              <p className="text-center">로딩 중...</p>
+            ) : lifeStyleApiList?.data?.length < 1 ? (
+              <Nodata description={""} lang={currentLocale} />
+            ) : (
+              <ListCol4 data={lifeStyleApiList?.data} path={basePath} />
+            )}
           </div>
         </div>
         <BottomList

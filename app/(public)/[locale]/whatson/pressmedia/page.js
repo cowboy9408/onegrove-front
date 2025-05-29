@@ -99,7 +99,7 @@ export default function PressMedia() {
 
           {isLoading ? (
             <p className="text-center">로딩 중...</p>
-          ) : pressList?.length === 0 ? (
+          ) : pressList?.length < 1 ? (
             <Nodata description={""} lang={currentLocale} />
           ) : (
             <BoardList data={pressList} path={basePath} />

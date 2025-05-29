@@ -140,12 +140,13 @@ export default function PressMediaDetail() {
             <p className="mt-2 text-f14 text-themeGray66 font-normal lg:mt-2 lg:text-f16 opacity-80 text-center">
               {currentData?.publishDate}
             </p>
-            <button onClick={copyLink} className="block mx-auto lg:mt-10">
+            <button onClick={copyLink} className="block mx-auto mt-5 lg:mt-10">
               <Image
                 src={linkIcon}
                 alt={"link copy button"}
                 width={40}
                 height={40}
+                className={"w-6 h-6 lg:w-10 lg:h-10"}
               />
             </button>
           </div>

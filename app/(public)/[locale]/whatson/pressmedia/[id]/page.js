@@ -11,7 +11,6 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
 import linkIcon from "@images/whatson/pressMedia/link.svg";
-import { Button } from "antd";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
 

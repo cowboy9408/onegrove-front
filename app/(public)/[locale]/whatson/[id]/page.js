@@ -1,6 +1,5 @@
 "use client";
 
-import { Link } from "@/i18n/routing";
 import { useParams, usePathname } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
@@ -9,7 +8,7 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
 import { notFound } from "next/navigation";
-import Editor from "@/app/components/lifestyle/detail/editor/editor";
+import Editor from "@/app/components/common/editor/editor";
 
 export default function Detail() {
   const dict = useTranslations("");
@@ -70,7 +69,6 @@ export default function Detail() {
     if (!exists) {
       setIsValid(false);
     }
-    console.log(exists.editor);
 
     const test = {
       title: exists?.editor?.title,
@@ -133,7 +131,7 @@ export default function Detail() {
   }
 
   return (
-    <div className="mt-[144px] xl:mt-[240px] ">
+    <>
       <div className="whatson-detail detail-wrap box-border">
         <div className="h-full relative xl:w-full xl:max-h-[540px]">
           <div className=" w-full box-border text-center">
@@ -235,6 +233,6 @@ export default function Detail() {
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
       <BrandBanner lang={currentLocale} data={bannerData} />
-    </div>
+    </>
   );
 }

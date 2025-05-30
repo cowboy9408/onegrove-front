@@ -19,7 +19,7 @@ export default function PressMedia() {
   const dict = useTranslations();
   const currentLocale = useLocale();
 
-  const basePath = pathname ? pathname.split("/").slice(0, 3).join("/") : null;
+  const basePath = pathname ? pathname.split("/").slice(3, 4).join("/") : null;
 
   // SWR 사용
   const {

@@ -16,6 +16,7 @@ const snsIcon = {
 };
 
 export default function BrandInfo({ data }) {
+  console.log(data);
   return (
     <div className="mt-[40px] px-5 box-border text-center xl:mt-[100px]">
       {data?.call && (
@@ -46,19 +47,23 @@ export default function BrandInfo({ data }) {
           </span>
         </a>
       )}
-      {data?.sns.length > 0 && (
+      {data?.sns && (
         <div className="flex mt-[8px] xl:mt-4 justify-center items-center gap-5 xl:mt-5 xl:gap-5 ">
-          {data?.sns?.map((item, index) => (
-            <a key={index} href={item?.link} target="_blank">
-              <Image
-                src={snsIcon[item?.name]}
-                alt={item?.name}
-                width={40}
-                height={40}
-                className="w-[24px] xl:w-[40px]"
-              />
-            </a>
-          ))}
+          {data?.sns?.map((item, index) =>
+            item.link !== "null" ? (
+              <a key={index} href={item?.link} target="_blank">
+                <Image
+                  src={snsIcon[item?.name]}
+                  alt={item?.name}
+                  width={40}
+                  height={40}
+                  className="w-[24px] xl:w-[40px]"
+                />
+              </a>
+            ) : (
+              ""
+            ),
+          )}
         </div>
       )}
     </div>

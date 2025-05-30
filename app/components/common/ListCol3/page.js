@@ -32,9 +32,15 @@ export default function ListCol3({ data, path }) {
               <p className="text-f18 font-semibold lg:text-f20 text-themeBlack break-keep">
                 {item?.title}
               </p>
-              <p className="text-f12 lg:mt-1 text-themeGray82 lg:text-f14">
-                {item?.date}
-              </p>
+              <div className="flex items-center lg:mt-1">
+                <p className="text-themeGray82 font-semibold text-f14 lg:text-f16">
+                  {item?.dday}
+                </p>
+                <p className="relative text-f12 text-themeGray82 lg:text-f16 lg:pl-[21px] before:content-[''] before:block before:absolute before:top-[50%] before:-translate-y-1/2 before:left-[10px] before:w-[1px] before:h-[12px] before:bg-themeGray82">
+                  {item?.startDate}
+                  {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
+                </p>
+              </div>
             </div>
           </Link>
         );

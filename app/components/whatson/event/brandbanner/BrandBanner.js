@@ -15,7 +15,7 @@ export default function BrandBanner({ data, lang }) {
         </p>
       </div>
       <Link
-        href={data?.url}
+        href={`/lifestyle/${data?.url}`}
         className="mt-5 button-basic bg-themeLGrey z-10 lg:mt-0"
       >
         <p className="txt leading-[18px] !font-semibold">

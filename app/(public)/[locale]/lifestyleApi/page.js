@@ -10,17 +10,26 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
+import Pagination from "@/app/components/common/Pagenation/index";
+import { useSearchParams } from "next/navigation"; // useSearchParams를 사용하여 쿼리 파라미터를 가져옴 
 
 
 
 const fetcher = (url) => _axios.get(url).then(res => res.data || []);
 
 export default function LifeStylePage() {
-  const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const dict = useTranslations();
   const currentLocale = useLocale();
+
+
+  const pathname = usePathname(); // usePathname 직접 사용
+  const searchParams = useSearchParams();
+  const pageParam = searchParams.get("page");
+
+  const [page, setPage] = useState(Number(pageParam) || 1);
+  const size = 10;
 
 
   const {
@@ -156,7 +165,26 @@ export default function LifeStylePage() {
             ) : lifeStyleApiList?.data?.length < 1 ? (
               <Nodata description={""} lang={currentLocale} />
             ) : (
-              <ListCol4 data={lifeStyleApiList?.data} path={basePath} />
+              <>
+                <ListCol4 data={lifeStyleApiList?.data} path={basePath} />
+                <Pagination
+                  current={page}
+                  totalPages={Math.ceil(lifeStyleApiList?.pageable.totalElements / size)}
+                  onChange={(page) => {
+                    setPage(page);
+                    // 페이지 변경 시 URL 업데이트
+                    const newParams = new URLSearchParams(searchParams);
+                    newParams.set("page", page);
+                    window.history.replaceState(
+                      null,
+                      "",
+                      `${pathname}?${newParams.toString()}`
+                    );
+                  }
+                  }
+                  maxVisible={5}
+                />
+              </>
             )}
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { notFound, usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import useSWR from "swr";
@@ -38,6 +38,7 @@ export default function WhatsonPage({ params }) {
     currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
     fetcher,
   );
+  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   const whatsonData = {
     mainImg: {
@@ -109,8 +110,6 @@ export default function WhatsonPage({ params }) {
       url: "/about",
     },
   };
-  ``;
-  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   useEffect(() => {
     if (pathname) {
@@ -145,6 +144,9 @@ export default function WhatsonPage({ params }) {
     /* .filter((item) => !hideContent.includes(item.id));*/
     setEventList(bList);
   }, []);
+
+  if (error) return notFound();
+  if (isLoading) return <>loading</>;
 
   return (
     <div className="mx-auto whatson-inside">

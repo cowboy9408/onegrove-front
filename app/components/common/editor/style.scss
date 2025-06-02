@@ -39,7 +39,18 @@
   img {
     width: 100%;
   }
-
+  div[data-content-type="checkListItem"] {
+    p {
+      margin-left: 10px;
+    }
+  }
+  table {
+    width: 100%;
+    border: 1px solid var(--themeGrayCC);
+    td {
+      border: 1px solid var(--themeGrayCC);
+    }
+  }
   //img caption
   .bn-file-caption {
     padding-top: 20px;

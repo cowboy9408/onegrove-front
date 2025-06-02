@@ -154,7 +154,7 @@ export default function PressMediaDetail() {
 
         {/* 공통 : 텍스트 영역 */}
         <div className="w-full mx-auto mt-[100px] box-border lg:max-w-[940px] lg:px-5 lg:mt-[80px]">
-          <div className="w-fit mx-auto lg:max-w-[900px]">
+          <div className="w-full mx-auto lg:max-w-[900px]">
             <Editor data={currentData?.content} />
           </div>
         </div>

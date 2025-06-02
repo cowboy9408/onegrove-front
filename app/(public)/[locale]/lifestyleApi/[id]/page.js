@@ -13,10 +13,9 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useLocale, useTranslations } from "next-intl";
 import { notFound } from "next/navigation";
-import { facebook } from '@images/icon/ic-40-sns-facebook.svg';
+import { facebook } from "@images/icon/ic-40-sns-facebook.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
-
 
 export default function Detail() {
   const { id } = useParams();
@@ -76,31 +75,39 @@ export default function Detail() {
     data: detailData,
     error,
     isLoading,
-  } = useSWR(id ? `/api/v1/brand/detail/${id}?lang=${currentLocale}` : null, fetcher);
-
+  } = useSWR(
+    id ? `/api/v1/brand/detail/${id}?lang=${currentLocale}` : null,
+    fetcher,
+  );
 
   useEffect(() => {
     if (id) {
       console.log(detailData);
+      const snsArr = [
+        { name: "instagram", link: detailData?.instagram || null },
+        { name: "facebook", link: detailData?.facebook || null },
+        { name: "x", link: detailData?.twitter || null },
+        { name: "youtube", link: detailData?.youtube || null },
+        { name: "blog", link: detailData?.blog || null },
+      ].filter((item) => item.link && item.link !== "");
+      console.log(snsArr);
 
       setCurrentData({
         brandInfo: {
           call: detailData?.tel || null,
           address: detailData?.location || null,
           web: detailData?.homeUrl || null,
-          sns: [
-            { name: 'instagram', link: detailData?.instagram || null },
-            { name: 'facebook', link: detailData?.facebook || null },
-            { name: 'x', link: detailData?.twitter || null },
-            { name: 'youtube', link: detailData?.youtube || null },
-            { name: 'blog', link: detailData?.blog || null },
-          ],
+          sns: [...snsArr],
         },
       });
     } else {
       // setCurrentData(null);
     }
   }, [detailData, id]);
+
+  useEffect(() => {
+    console.log(currentLocale.brandInfo);
+  }, [currentData]);
 
   if (isLoading)
     return <div className="mt-[100px] text-center">Loading...</div>;
@@ -138,6 +145,7 @@ export default function Detail() {
         </div>
         <Editor data={detailData?.content} />
         <GridList data={detailData} lang={currentLocale} />
+
         <BrandInfo data={currentData?.brandInfo} />
       </div>
       <BottomList

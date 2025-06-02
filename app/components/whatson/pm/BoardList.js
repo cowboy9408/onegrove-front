@@ -18,7 +18,7 @@ export default function BoardList({ data, path }) {
               <div className="w-fit p-[1px_8px] lg:p-[3px_7px] bg-themeWhite box-border text-f12 text-themeGrey font-medium ">
                 {item?.category}
               </div>
-              <p className="mt-2 text-f14 lg:text-f22  text-ellipsis break-all font-semibold text-themeBlack lg:mt-2.5 line-clamp-2 lg:line-clamp-1 !block">
+              <p className="mt-2 text-f14 lg:text-f22  text-ellipsis break-all font-semibold text-themeBlack lg:mt-2.5 line-clamp-2 lg:line-clamp-1 ">
                 {item?.title}
               </p>
               <p className="mt-1 text-f12 lg:mt-1 text-themeGray82 lg:text-f14">

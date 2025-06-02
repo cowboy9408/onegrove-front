@@ -1,5 +1,6 @@
 .editor {
   max-width: 900px;
+  min-width: 100%;
   width: 100%;
   min-height: fit-content;
   margin: 150px auto 0;
@@ -10,7 +11,9 @@
   color: var(--themeBlack);
   line-height: 150%;
   text-align: center;
-
+  .bn-block-group {
+    width: 100% !important;
+  }
   // default css
   h3 {
     font-size: var(--font-size-32);
@@ -37,6 +40,53 @@
     width: 100%;
   }
 
+  //img caption
+  .bn-file-caption {
+    padding-top: 20px;
+    text-align: left;
+    font-size: var(--font-size-16);
+    color: var(--themeGray66);
+  }
+
+  //custom font
+  .bn-block-content {
+    &[data-type*="f"] {
+      padding: 0 !important;
+    }
+    &:has(.fontsize) {
+      padding: 0 !important;
+    }
+  }
+  .fontsize {
+    .alert-icon-wrapper {
+      display: none !important;
+    }
+    &[data-alert-type="f28"] {
+      font-size: var(--font-size-28);
+    }
+    &[data-alert-type="f24"] {
+      font-size: var(--font-size-24);
+    }
+    &[data-alert-type="f22"] {
+      font-size: var(--font-size-22);
+    }
+    &[data-alert-type="f20"] {
+      font-size: var(--font-size-20);
+    }
+    &[data-alert-type="f18"] {
+      font-size: var(--font-size-18);
+    }
+    &[data-alert-type="f16"] {
+      font-size: var(--font-size-16);
+    }
+    &[data-alert-type="f14"] {
+      font-size: var(--font-size-14);
+    }
+    &[data-alert-type="f12"] {
+      font-size: var(--font-size-12);
+    }
+  }
+
   @media (max-width: 960px) {
     margin-top: 40px;
     text-align: left;
@@ -51,6 +101,11 @@
     p,
     strong {
       font-size: var(--font-size-16);
+    }
+
+    .bn-file-caption {
+      padding-top: 12px;
+      font-size: var(--font-size-12);
     }
   }
 }

@@ -11,11 +11,9 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
 import Pagination from "@/app/components/common/Pagenation/index";
-import { useSearchParams } from "next/navigation"; // useSearchParams를 사용하여 쿼리 파라미터를 가져옴 
+import { useSearchParams } from "next/navigation"; // useSearchParams를 사용하여 쿼리 파라미터를 가져옴
 
-
-
-const fetcher = (url) => _axios.get(url).then(res => res.data || []);
+const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function LifeStylePage() {
   const [basePath, setBasePath] = useState(null);
@@ -23,14 +21,12 @@ export default function LifeStylePage() {
   const dict = useTranslations();
   const currentLocale = useLocale();
 
-
   const pathname = usePathname(); // usePathname 직접 사용
   const searchParams = useSearchParams();
   const pageParam = searchParams.get("page");
 
   const [page, setPage] = useState(Number(pageParam) || 1);
   const size = 10;
-
 
   const {
     data: lifeStyleApiList = [],
@@ -40,16 +36,6 @@ export default function LifeStylePage() {
     currentLocale ? `/api/v1/brand?lang=${currentLocale}` : null,
     fetcher,
   );
-
-  const lifeStyleList = [];
-  for (let i = 1; i <= 32; i++) {
-    lifeStyleList.push({
-      id: i,
-      title: dict(`lifeStyle.lifeStyleList.list.${i}.title`),
-      img: `/images/lifestyle/list-thumb-${i < 10 ? "0" + i : i}.png`,
-      description: dict(`lifeStyle.lifeStyleList.list.${i}.description`),
-    });
-  }
 
   const lifeStyleData = {
     mainImg: {
@@ -69,7 +55,6 @@ export default function LifeStylePage() {
 
     listTitle: "Walk, shop, eat and drink in One Grove",
     listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
-    list: lifeStyleList,
     bottomList: {
       listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
       listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
@@ -167,23 +152,27 @@ export default function LifeStylePage() {
             ) : (
               <>
                 <ListCol4 data={lifeStyleApiList?.data} path={basePath} />
-                <Pagination
-                  current={page}
-                  totalPages={Math.ceil(lifeStyleApiList?.pageable.totalElements / size)}
-                  onChange={(page) => {
-                    setPage(page);
-                    // 페이지 변경 시 URL 업데이트
-                    const newParams = new URLSearchParams(searchParams);
-                    newParams.set("page", page);
-                    window.history.replaceState(
-                      null,
-                      "",
-                      `${pathname}?${newParams.toString()}`
-                    );
-                  }
-                  }
-                  maxVisible={5}
-                />
+                {lifeStyleApiList?.pageable.totalElements >
+                  lifeStyleApiList?.pageable.pageSize && (
+                  <Pagination
+                    current={page}
+                    totalPages={Math.ceil(
+                      lifeStyleApiList?.pageable.totalElements / size,
+                    )}
+                    onChange={(page) => {
+                      setPage(page);
+                      // 페이지 변경 시 URL 업데이트
+                      const newParams = new URLSearchParams(searchParams);
+                      newParams.set("page", page);
+                      window.history.replaceState(
+                        null,
+                        "",
+                        `${pathname}?${newParams.toString()}`,
+                      );
+                    }}
+                    maxVisible={5}
+                  />
+                )}
               </>
             )}
           </div>

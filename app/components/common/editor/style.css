@@ -38,6 +38,16 @@
 .editor img {
   width: 100%;
 }
+.editor div[data-content-type=checkListItem] p {
+  margin-left: 10px;
+}
+.editor table {
+  width: 100%;
+  border: 1px solid var(--themeGrayCC);
+}
+.editor table td {
+  border: 1px solid var(--themeGrayCC);
+}
 .editor .bn-file-caption {
   padding-top: 20px;
   text-align: left;

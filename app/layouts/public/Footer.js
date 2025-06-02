@@ -4,14 +4,14 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function Footer() {
   const dict = useTranslations();
   const [isVisual, setIsVisual] = useState(40);
   const [lastScrollTop, setLastScrollTop] = useState(0);
   const pathname = usePathname();
-
+  const currentLocale = useLocale();
   const headerScrollUpDown = (e) => {
     const scrollTop = window?.scrollY;
     let tempIsVisual = false;
@@ -88,7 +88,6 @@ export default function Footer() {
     setIsVisual(tempIsVisual);
     setLastScrollTop(scrollTop);
   };
-
   useEffect(() => {
     window?.addEventListener("scroll", headerScrollUpDown);
     return () => {
@@ -197,10 +196,10 @@ export default function Footer() {
 
         <ul className="flex justify-between gap-[20px] xl:gap-[30px] items-start xl:items-center border-t border-t-[#D2CDC7] pt-[20px] xl:pt-[25px] flex-col xl:flex-row">
           <li className="flex flex-col gap-[12px] xl:gap-[28px]">
-            <ul className="flex gap-[20px] xl:gap-[32px]">
+            <ul className="flex xm:gap-[20px] xl:gap-[32px] gap-[10px]">
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
+                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16  ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
                   href="/"
                 >
                   {dict("footer.etcmenu.sitemap")}
@@ -208,7 +207,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
+                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16  ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
                   href="/about"
                 >
                   {dict("footer.etcmenu.floor")}
@@ -216,7 +215,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
+                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16  ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
                   href="/about"
                 >
                   {dict("footer.etcmenu.map")}
@@ -224,7 +223,7 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className="font-medium text-[#3D3935] text-f14 xl:text-f16"
+                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16  ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
                   href="/"
                 >
                   {dict("footer.etcmenu.service")}

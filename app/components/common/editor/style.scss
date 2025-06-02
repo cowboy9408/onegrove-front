@@ -61,28 +61,44 @@
     .alert-icon-wrapper {
       display: none !important;
     }
-    &[data-alert-type="f28"] {
+    &[data-alert-type="f28"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-28);
     }
-    &[data-alert-type="f24"] {
+    &[data-alert-type="f24"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-24);
     }
-    &[data-alert-type="f22"] {
+    &[data-alert-type="f22"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-22);
     }
-    &[data-alert-type="f20"] {
+    &[data-alert-type="f20"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-20);
     }
-    &[data-alert-type="f18"] {
+    &[data-alert-type="f18"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-18);
     }
-    &[data-alert-type="f16"] {
+    &[data-alert-type="f16"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-16);
     }
-    &[data-alert-type="f14"] {
+    &[data-alert-type="f14"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-14);
     }
-    &[data-alert-type="f12"] {
+    &[data-alert-type="f12"] .inline-content{
+      font-weight: inherit;
+      color: inherit;
       font-size: var(--font-size-12);
     }
   }

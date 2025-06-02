@@ -158,7 +158,7 @@ export default function LifeStylePage() {
                     current={page}
                     totalPages={Math.ceil(
                       lifeStyleApiList?.pageable.totalElements / size,
-                    ) - 1}
+                    )}
                     onChange={(page) => {
                       setPage(page);
                       // 페이지 변경 시 URL 업데이트

@@ -44,6 +44,39 @@
   font-size: var(--font-size-16);
   color: var(--themeGray66);
 }
+.editor .bn-block-content[data-type*=f] {
+  padding: 0 !important;
+}
+.editor .bn-block-content:has(.fontsize) {
+  padding: 0 !important;
+}
+.editor .fontsize .alert-icon-wrapper {
+  display: none !important;
+}
+.editor .fontsize[data-alert-type=f28] {
+  font-size: var(--font-size-28);
+}
+.editor .fontsize[data-alert-type=f24] {
+  font-size: var(--font-size-24);
+}
+.editor .fontsize[data-alert-type=f22] {
+  font-size: var(--font-size-22);
+}
+.editor .fontsize[data-alert-type=f20] {
+  font-size: var(--font-size-20);
+}
+.editor .fontsize[data-alert-type=f18] {
+  font-size: var(--font-size-18);
+}
+.editor .fontsize[data-alert-type=f16] {
+  font-size: var(--font-size-16);
+}
+.editor .fontsize[data-alert-type=f14] {
+  font-size: var(--font-size-14);
+}
+.editor .fontsize[data-alert-type=f12] {
+  font-size: var(--font-size-12);
+}
 @media (max-width: 960px) {
   .editor {
     margin-top: 40px;

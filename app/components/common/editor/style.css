@@ -1,5 +1,6 @@
 .editor {
   max-width: 900px;
+  min-width: 100%;
   width: 100%;
   min-height: fit-content;
   margin: 150px auto 0;
@@ -9,6 +10,9 @@
   color: var(--themeBlack);
   line-height: 150%;
   text-align: center;
+}
+.editor .bn-block-group {
+  width: 100% !important;
 }
 .editor h3 {
   font-size: var(--font-size-32);
@@ -34,6 +38,12 @@
 .editor img {
   width: 100%;
 }
+.editor .bn-file-caption {
+  padding-top: 20px;
+  text-align: left;
+  font-size: var(--font-size-16);
+  color: var(--themeGray66);
+}
 @media (max-width: 960px) {
   .editor {
     margin-top: 40px;
@@ -49,6 +59,10 @@
   .editor p,
   .editor strong {
     font-size: var(--font-size-16);
+  }
+  .editor .bn-file-caption {
+    padding-top: 12px;
+    font-size: var(--font-size-12);
   }
 }
 

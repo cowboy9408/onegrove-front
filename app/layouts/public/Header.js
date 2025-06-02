@@ -78,7 +78,7 @@ export default function Header() {
 
   useEffect(() => {
     // console.log(pathname);
-    if (((pathname?.includes("lifestyle/") || pathname?.includes("lifestyleApi/") || (pathname?.includes("whatson/") && !pathname?.includes("whatson/pressmedia"))) || pathname?.includes("whatson/pressmedia/"))) {
+    if (((pathname?.includes("lifestyle/") || pathname?.includes("lifestyleApi/") || pathname?.includes("whatsonapi/") || (pathname?.includes("whatson/") && !pathname?.includes("whatson/pressmedia"))) || pathname?.includes("whatson/pressmedia/"))) {
       setIsCurrentDetail(true);
     } else {
       setIsCurrentDetail(false);

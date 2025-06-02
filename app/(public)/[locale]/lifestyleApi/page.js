@@ -26,7 +26,7 @@ export default function LifeStylePage() {
   const pageParam = searchParams.get("page");
 
   const [page, setPage] = useState(Number(pageParam) || 1);
-  const size = 10;
+  const size = 12;
 
   const {
     data: lifeStyleApiList = [],

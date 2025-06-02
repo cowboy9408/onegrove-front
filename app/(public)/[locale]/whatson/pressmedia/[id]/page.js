@@ -95,6 +95,9 @@ export default function PressMediaDetail() {
     if (currentData) {
       console.log("상세 불러오기:", currentData);
     }
+    if (currentData === null) {
+      notFound();
+    }
   }, [currentData]);
 
   useEffect(() => {

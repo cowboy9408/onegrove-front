@@ -29,14 +29,17 @@ export default function ListCol3({ data, path }) {
               />
             </div>
             <div className="mt-4 lg:mt-5">
-              <p className="text-f18 font-semibold lg:text-f20 text-themeBlack break-keep">
+              <p className="text-f18 font-semibold lg:text-f20 text-themeBlack text-ellipsis line-clamp-2 break-keep  ">
                 {item?.title}
               </p>
               <div className="flex items-center lg:mt-1">
-                <p className="text-themeGray82 font-semibold text-f14 lg:text-f16">
-                  {item?.dday}
-                </p>
-                <p className="relative text-f12 text-themeGray82 lg:text-f16 lg:pl-[21px] before:content-[''] before:block before:absolute before:top-[50%] before:-translate-y-1/2 before:left-[10px] before:w-[1px] before:h-[12px] before:bg-themeGray82">
+                {item?.dday !== null && (
+                  <p className="relative  lg:pr-[21px] text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%-1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82">
+                    {item?.dday}
+                  </p>
+                )}
+
+                <p className=" text-f12 align-middle text-themeGray82 lg:text-f16 ">
                   {item?.startDate}
                   {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
                 </p>

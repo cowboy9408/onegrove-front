@@ -18,14 +18,14 @@ export default function ListCol3({ data, path }) {
           >
             {/*{item.id}*/}
             <div
-              className={`relative aspect-[387/260] ${item.close ? "closed" : ""}`}
+              className={`relative aspect-[387/260] bg-themeLGrey overflow-hidden ${item.close ? "closed" : ""}`}
             >
               <Image
                 src={`${item?.img ? item.img : imgUrl}`}
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={387}
                 height={260}
-                className="w-full h-full"
+                className="w-full h-full object-contain scale-100 group-hover:scale-[115%] transition-all duration-500 ease-out"
               />
             </div>
             <div className="mt-4 lg:mt-5">

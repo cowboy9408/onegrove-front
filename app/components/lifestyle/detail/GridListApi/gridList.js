@@ -46,16 +46,16 @@ export default function GridList({ data, lang }) {
       <div className="time-table">
         <ul>
           {['mon', 'thu', 'wed', 'tue', 'fri', 'sat', 'sun'].map((item, index) => (
-            <>
+            <li key={item}>
               {(data?.[item] && data?.[item] !== '') && (
-                <li key={index}>
+                <>
                   <span>{item.toUpperCase()}</span>
                   <span>
                     {data?.[item] || ""}
                   </span>
-                </li>
+                </>
               )}
-            </>
+            </li>
           ))}
 
           {(data?.breakTime && data?.breakTime !== '') && (

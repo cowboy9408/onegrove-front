@@ -1,6 +1,6 @@
 "use client";
 
-import { notFound, useParams } from "next/navigation";
+import { notFound, useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import _axios from "@/app/lib/axios";
@@ -20,6 +20,7 @@ export default function PressMediaDetail() {
   const [isMobile, setIsMobile] = useState(false);
   const currentLocale = useLocale();
   const dict = useTranslations();
+  const router = useRouter();
 
   //todo 추후 베너 데이터
   const bannerData = {
@@ -96,7 +97,9 @@ export default function PressMediaDetail() {
       console.log("상세 불러오기:", currentData);
     }
     if (currentData === null) {
-      notFound();
+      alert("no page ~ !");
+      // todo alert 문구 modify
+      router.push("/whatson/pressmedia");
     }
   }, [currentData]);
 

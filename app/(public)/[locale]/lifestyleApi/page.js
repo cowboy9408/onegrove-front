@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import useSWRInfinite from "swr/infinite";
 import _axios from "@/app/lib/axios";
@@ -10,6 +10,7 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
+import useSWR from "swr";
 
 const size = 16;
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
@@ -20,7 +21,11 @@ export default function LifeStylePage() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [basePath, setBasePath] = useState(null);
-
+  const router = useRouter();
+  const [categoryList, setCategoryList] = useState([]);
+  const [sort, setSort] = useState(""); // 가나다 "" / 최신등록순 createDt
+  const [category, setCategory] = useState(""); // 카테고리 탭
+  const [keyword, setKeyword] = useState(""); // 카테고리 탭
   const {
     data: lifeStyleApiList,
     size: size,
@@ -29,8 +34,14 @@ export default function LifeStylePage() {
     isValidating,
   } = useSWRInfinite(
     (index) =>
-      `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}`,
-    fetcher
+      `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${keyword}`,
+    fetcher,
+  );
+
+  //카테고리 데이터
+  const { data: lifeStyleCategoriesList } = useSWR(
+    `/api/v1/brand/category?lang=${currentLocale}`,
+    fetcher,
   );
 
   const observerRef = useRef();
@@ -49,7 +60,7 @@ export default function LifeStylePage() {
       });
       if (node) observerRef.current.observe(node);
     },
-    [isValidating, allData?.length, totalElements, setSize]
+    [isValidating, allData?.length, totalElements, setSize],
   );
 
   const lifeStyleData = {
@@ -59,13 +70,7 @@ export default function LifeStylePage() {
       title: "LIFESTYLE",
       subtitle: dict("lifeStyle.subtitle"),
     },
-    flag: [
-      { name: "All", active: true },
-      { name: "Shop" },
-      { name: "Eat & Drink" },
-      { name: "Wellness" },
-      { name: "Culture" },
-    ],
+
     listTitle: "Walk, shop, eat and drink in One Grove",
     listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
     bottomList: {
@@ -108,6 +113,43 @@ export default function LifeStylePage() {
     }
   }, [pathname]);
 
+  // 카테고리 데이터
+  useEffect(() => {
+    if (lifeStyleCategoriesList?.data) {
+      const test = lifeStyleCategoriesList?.data.map((item) => ({
+        code: item?.code,
+        value: item?.value,
+        active: false,
+      }));
+
+      setCategoryList([{ code: "", value: "All", active: true }, ...test]);
+    }
+  }, [lifeStyleCategoriesList]);
+
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    const sortVal = searchParams.get("order") || "createDt";
+    const keywordVal = searchParams.get("name") || "";
+    setSort(sortVal);
+    setCategory(cateVal);
+    setKeyword(keywordVal);
+  }, [searchParams]);
+
+  const tabClickHandler = (item, index) => {
+    setCategoryList((prevList) =>
+      prevList.map((it, i) => {
+        return {
+          ...it,
+          active: i === index,
+        };
+      }),
+    );
+    console.log(item.code);
+    router.push(
+      `?lang=${currentLocale}&currentPageNo=${index + 1}&category=${item?.code}&order=${sort}`,
+    );
+  };
+
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
@@ -121,23 +163,27 @@ export default function LifeStylePage() {
           </p>
 
           <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none">
-            {lifeStyleData?.flag?.map((item, index) => (
-              <div
+            {categoryList?.map((item, index) => (
+              <button
                 className={`w-fit flex items-center justify-center ${
                   item?.active
                     ? "bg-themeBlack font-bold text-white border-none"
                     : ""
                 } h-[30px] p-[6px_12px] border rounded border-themeBlack box-border text-f12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
                 key={index}
+                onClick={(e) => {
+                  console.log(item, index, e);
+                  tabClickHandler(item, index);
+                }}
               >
-                <p
+                <span
                   className={`whitespace-nowrap ${
                     item?.active ? "font-bold text-white" : "font-medium"
                   }`}
                 >
-                  {item.name}
-                </p>
-              </div>
+                  {item.value}
+                </span>
+              </button>
             ))}
           </div>
 
@@ -150,7 +196,9 @@ export default function LifeStylePage() {
               <>
                 <ListCol4 data={allData} path={basePath} />
                 <div ref={lastElementRef} className="h-[1px]" />
-                {isValidating && <p className="text-center mt-4">불러오는 중...</p>}
+                {isValidating && (
+                  <p className="text-center mt-4">불러오는 중...</p>
+                )}
               </>
             )}
           </div>

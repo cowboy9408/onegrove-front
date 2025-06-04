@@ -17,13 +17,13 @@ export default function ListCol4({ data, path }) {
             href={`${path}/${item.id}`}
           >
             {/*{item.id}*/}
-            <div className="aspect-[407.5/494]">
+            <div className="aspect-[407.5/494] overflow-hidden">
               <Image
                 src={`${item?.thumbImg?.path}`}
                 alt={`${item?.thumbImg?.path ? "img" : "local img"}`}
                 width={407.5}
                 height={494}
-                className="w-full h-full opacity-100 xl:group-hover:opacity-0 transition duration-700 ease-in-out"
+                className="w-full h-full object-contain opacity-100 scale-100 group-hover:scale-[105%] lg:group-hover:opacity-0 transition-all duration-700 ease-in-out"
               />
             </div>
             <div className="mt-2 text-f14 sm:text-[3.3333333333333335vw] text-themeBlack font-semibold xl:mt-[20px] xl:text-f20">

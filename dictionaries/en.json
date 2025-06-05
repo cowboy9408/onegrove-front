@@ -1254,5 +1254,9 @@
   "Error": {
     "title": "Something went wrong.\n Please try again.",
     "button": "Go to Home"
+  },
+  "common" : {
+    "order" :"최근등록순",
+    "sort" : "가나다순"
   }
 }

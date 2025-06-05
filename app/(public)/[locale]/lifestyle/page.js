@@ -1,7 +1,13 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  useMemo,
+} from "react";
 import useSWRInfinite from "swr/infinite";
 import _axios from "@/app/lib/axios";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
@@ -11,6 +17,8 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
 import useSWR from "swr";
+import { Input } from "antd";
+import { debounce } from "next/dist/server/utils";
 
 const size = 16;
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
@@ -35,7 +43,9 @@ export default function LifeStylePage() {
     isValidating,
   } = useSWRInfinite(
     (index) =>
-      `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${keyword}`,
+      `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${encodeURIComponent(
+        keyword.toString(),
+      )}`,
     fetcher,
   );
 
@@ -149,6 +159,31 @@ export default function LifeStylePage() {
       { scroll: false },
     );
   };
+  //검색어
+  const handleSearch = useMemo(
+    () =>
+      debounce((val) => {
+        router.push(
+          `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
+        );
+      }, 1000),
+    [router, sort, category],
+  );
+
+  //검색 keyup
+  const onSearchKeyUp = useCallback(
+    (e) => {
+      setKeyword(e.currentTarget.value);
+      handleSearch(e.currentTarget.value);
+    },
+    [handleSearch],
+  );
+
+  useEffect(() => {
+    if (keyword) {
+      handleSearch(keyword); // 검색 실행
+    }
+  }, [handleSearch, keyword]);
 
   useEffect(() => {
     const cateVal = searchParams.get("category") || "";
@@ -197,33 +232,47 @@ export default function LifeStylePage() {
             ))}
           </div>
 
-          <div className="flex items-center mt-10 mx-auto px-5 box-border lg:gap-5">
-            <button
-              type="button"
-              className={`text-f12 lg:text-f14 font-normal  `}
-              value={""}
-              onClick={(e) => sortClickHandler(e.currentTarget.value)}
-            >
-              {/*최근 등록순 */}
-              <span
-                className={`text-themeBlack ${sort === "" ? "opacity-100 font-bold" : "opacity-50"}`}
+          <div className="flex items-center flex-wrap lg:justify-between">
+            {/*소팅*/}
+            <div className="flex items-center mt-10 mx-auto px-5 box-border lg:gap-5">
+              <button
+                type="button"
+                className={`text-f12 lg:text-f14 font-normal  `}
+                value={""}
+                onClick={(e) => sortClickHandler(e.currentTarget.value)}
               >
-                {dict("common.order")}
-              </span>
-            </button>
-            <button
-              type="button"
-              className={`relative text-f12 lg:text-f14 font-normal  before:content-[''] before:block before:absolute before:-left-[11px] before:top-[50%] before:-translate-y-1/2 before:w-[1px] before:h-[10px] before:bg-themeGrey `}
-              value={"createDt"}
-              onClick={(e) => sortClickHandler(e.currentTarget.value)}
-            >
-              {/*가나다*/}
-              <span
-                className={`text-themeBlack ${sort === "createDt" ? "opacity-100 font-bold" : "opacity-50"}`}
+                {/*최근 등록순 */}
+                <span
+                  className={`text-themeBlack ${sort === "" ? "opacity-100 font-bold" : "opacity-50"}`}
+                >
+                  {dict("common.order")}
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`relative text-f12 lg:text-f14 font-normal  before:content-[''] before:block before:absolute before:-left-[11px] before:top-[50%] before:-translate-y-1/2 before:w-[1px] before:h-[10px] before:bg-themeGrey `}
+                value={"createDt"}
+                onClick={(e) => sortClickHandler(e.currentTarget.value)}
               >
-                {dict("common.sort")}
-              </span>
-            </button>
+                {/*가나다*/}
+                <span
+                  className={`text-themeBlack ${sort === "createDt" ? "opacity-100 font-bold" : "opacity-50"}`}
+                >
+                  {dict("common.sort")}
+                </span>
+              </button>
+            </div>
+            {/*검색/지도*/}
+            <div className="flex items-center mt-10 mx-auto px-5 box-border lg:gap-5">
+              <Input
+                variant="borderless"
+                placeholder={dict("lifeStyle.placeholder")}
+                onPressEnter={() => console.log("onPressEnter")}
+                value={keyword}
+                onChange={onSearchKeyUp}
+                allowClear
+              />
+            </div>
           </div>
 
           <div className="mt-[40px] mx-[20px] xl:mx-auto xl:mt-[60px]">

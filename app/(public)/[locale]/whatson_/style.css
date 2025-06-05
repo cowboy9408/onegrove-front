@@ -31,7 +31,7 @@
   width: 34px;
   height: 34px;
 }
-@media only screen and (max-width: 1280px) {
+@media only screen and (max-width: 960px) {
   .whatson-inside .swiper .swiper-button-prev {
     top: auto;
     bottom: 0;
@@ -85,7 +85,7 @@
 .detail-wrap.whatson-detail .editor .font-bold + .font-bold {
   margin-top: 20px;
 }
-@media (max-width: 1280px) {
+@media (max-width: 960px) {
   .detail-wrap.whatson-detail .editor h3 {
     font-size: 22px;
   }
@@ -147,7 +147,7 @@
 }
 .whatson-inside-detail.detail-wrap div.img-box {
   width: fit-content;
-  max-width: 1280px;
+  max-width: 960px;
   box-sizing: border-box;
 }
 @media (max-width: 960px) {

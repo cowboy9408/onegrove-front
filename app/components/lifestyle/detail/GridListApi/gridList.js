@@ -12,6 +12,7 @@ export default function GridList({ data, lang }) {
         alt={data?.contentImg1?.classification || "small image"}
         width={426}
         height={426}
+        unoptimized
         className="w-full h-full bg-tehemeGrey object-cover"
       />
       <Image
@@ -19,6 +20,7 @@ export default function GridList({ data, lang }) {
         alt={data?.contentImg2?.classification || "small image"}
         width={426}
         height={426}
+        unoptimized
         className="w-full h-full bg-tehemeGrey object-cover"
       />
       <Image
@@ -26,6 +28,7 @@ export default function GridList({ data, lang }) {
         alt={data?.contentImg3?.classification || "small image"}
         width={426}
         height={426}
+        unoptimized
         className="w-full h-full bg-tehemeGrey object-cover"
       />
       <Image
@@ -33,6 +36,7 @@ export default function GridList({ data, lang }) {
         alt={data?.contentImg4?.classification || "small image"}
         width={426}
         height={426}
+        unoptimized
         className="w-full h-full bg-tehemeGrey object-cover"
       />
 
@@ -41,6 +45,7 @@ export default function GridList({ data, lang }) {
         alt={data?.contentImg5?.classification || "large image"}
         width={671}
         height={323}
+        unoptimized
         className="col-span-2 w-full xl:col-span-3 aspect-[671/323] bg-tehemeGrey object-cover"
       />
       <div className="time-table">

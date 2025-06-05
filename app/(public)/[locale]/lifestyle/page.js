@@ -26,6 +26,7 @@ export default function LifeStylePage() {
   const [sort, setSort] = useState(""); // 가나다 "" / 최신등록순 createDt
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
+  const [sortButton, setSortButton] = useState("");
   const {
     data: lifeStyleApiList,
     size: size,
@@ -126,15 +127,6 @@ export default function LifeStylePage() {
     }
   }, [lifeStyleCategoriesList]);
 
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    const sortVal = searchParams.get("order") || "createDt";
-    const keywordVal = searchParams.get("name") || "";
-    setSort(sortVal);
-    setCategory(cateVal);
-    setKeyword(keywordVal);
-  }, [searchParams]);
-
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -144,12 +136,29 @@ export default function LifeStylePage() {
         };
       }),
     );
-    console.log(item.code);
     router.push(
-      `?lang=${currentLocale}&currentPageNo=${index + 1}&category=${item?.code}&order=${sort}`,
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}&order=${sort}&name=${keyword}`,
       { scroll: false },
     );
   };
+
+  const sortClickHandler = (val) => {
+    setSortButton(val);
+    router.push(
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${val}&name=${keyword}`,
+      { scroll: false },
+    );
+  };
+
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    const sortVal = searchParams.get("order") || ""; //createDt
+    //todo 추후 api 확인하고 디폴트 값 변경 하기
+    const keywordVal = searchParams.get("name") || "";
+    setSort(sortVal);
+    setCategory(cateVal);
+    setKeyword(keywordVal);
+  }, [searchParams]);
 
   return (
     <div className="mx-auto">
@@ -186,6 +195,35 @@ export default function LifeStylePage() {
                 </span>
               </button>
             ))}
+          </div>
+
+          <div className="flex items-center mt-10 mx-auto px-5 box-border lg:gap-5">
+            <button
+              type="button"
+              className={`text-f12 lg:text-f14 font-normal  `}
+              value={""}
+              onClick={(e) => sortClickHandler(e.currentTarget.value)}
+            >
+              {/*최근 등록순 */}
+              <span
+                className={`text-themeBlack ${sort === "" ? "opacity-100 font-bold" : "opacity-50"}`}
+              >
+                {dict("common.order")}
+              </span>
+            </button>
+            <button
+              type="button"
+              className={`relative text-f12 lg:text-f14 font-normal  before:content-[''] before:block before:absolute before:-left-[11px] before:top-[50%] before:-translate-y-1/2 before:w-[1px] before:h-[10px] before:bg-themeGrey `}
+              value={"createDt"}
+              onClick={(e) => sortClickHandler(e.currentTarget.value)}
+            >
+              {/*가나다*/}
+              <span
+                className={`text-themeBlack ${sort === "createDt" ? "opacity-100 font-bold" : "opacity-50"}`}
+              >
+                {dict("common.sort")}
+              </span>
+            </button>
           </div>
 
           <div className="mt-[40px] mx-[20px] xl:mx-auto xl:mt-[60px]">

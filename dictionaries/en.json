@@ -631,6 +631,7 @@
   "lifeStyle" : {
     "title": "Lifestyle",
     "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\n from essential brands to trendy and sensual retailers. ",
+    "placeholder" : "",
     "lifeStyleList":{
       "listTitle": "Walk, shop, eat and drink in One Grove",
       "listSubTitle": "Work, walk, shop, eat and drink in One Grove  ",
@@ -763,15 +764,6 @@
           "title": "JL Orthopedic Clinic",
           "description": "Orthopedics with no lunch breaks, 365 days a year, for busy, demanding patients"
 
-        },
-        "32":{
-          "title": "Fei Hong Lou",
-          "description": "More than just a meal, to be a special memory with someone special."
-
-        }
-      }
-
-    },
    "banner":{
       "list":{
         "1":{
@@ -1257,6 +1249,7 @@
   },
   "common" : {
     "order" :"최근등록순",
-    "sort" : "가나다순"
+    "sort" : "가나다순",
+    "placeholder" : ""
   }
 }

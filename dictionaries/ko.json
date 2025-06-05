@@ -633,6 +633,7 @@
   "lifeStyle" : {
     "title": "Lifestyle",
     "subtitle": "원그로브몰에서는 우리의 삶에 자연스레 함께 하고 있는,\n꼭 필요한 브랜드부터 트렌디하고 감각적인 리테일까지 모두 경험하실 수 있어요.",
+    "placeholder" : "어떤 브랜드를 찾으시나요?",
     "lifeStyleList":{
       "listTitle": "Walk, shop, eat and drink in One Grove",
       "listSubTitle": "일도 산책도 쇼핑도 함께, 오직 원그로브에서",
@@ -1269,6 +1270,7 @@
   },
   "common" : {
     "order" :"최근등록순",
-    "sort" : "가나다순"
+    "sort" : "가나다순",
+    "placeholder" : ""
   }
 }

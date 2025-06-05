@@ -7,11 +7,6 @@ const nextConfig = {
   images: {
     minimumCacheTTL: 60,
     domains: ["d2md7choov3drl.cloudfront.net", "assets.onegrove.kr"],
-    remotePatterns: [
-      { protocol: "http", hostname: "localhost" },
-      { protocol: "https", hostname: "d2md7choov3drl.cloudfront.net" },
-      { protocol: "https", hostname: "assets.onegrove.kr" },
-    ],
   },
   async headers() {
     return [

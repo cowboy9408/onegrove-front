@@ -18,11 +18,14 @@ const nextConfig = {
     ];
   },
   async rewrites() {
+    const isDev = process.env.NODE_ENV !== "production";
+
     return [
       {
         source: "/api/:path*",
-        // 변수명 통일
-        destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/:path*`,
+        destination: isDev
+          ? "https://frontapi-dev.onegrove.kr/api/:path*"
+          : "https://front-api.onegrove.kr/api/:path*",
       },
     ];
   },

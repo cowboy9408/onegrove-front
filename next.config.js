@@ -6,7 +6,7 @@ const nextConfig = {
   experimental: { missingSuspenseWithCSRBailout: false },
   images: {
     minimumCacheTTL: 60,
-    domains: ["d2md7choov3drl.cloudfront.net", "assets.onegrove.kr"],
+    domains: ["assets.onegrove.kr"],
   },
   async headers() {
     return [

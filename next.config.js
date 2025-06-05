@@ -7,6 +7,7 @@ const nextConfig = {
   images: {
     minimumCacheTTL: 60,
     domains: ["assets.onegrove.kr"],
+    unoptimized: true,
   },
   async headers() {
     return [

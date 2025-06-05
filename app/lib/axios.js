@@ -2,7 +2,7 @@ import axios from "axios";
 import { useAuthStore } from "../store/auth";
 
 const _axios = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL, // 환경변수 변경
+  baseURL: process.env.API_BASE_URL, // 환경변수 변경
   headers: {
     "Content-Type": "application/json",
   },

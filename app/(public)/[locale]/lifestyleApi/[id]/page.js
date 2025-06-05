@@ -133,6 +133,7 @@ export default function Detail() {
             alt={detailData?.mainPcImg?.classification || "main image"}
             width={1920}
             height={420}
+            unoptimized
             className="absolute hidden object-cover w-full -translate-x-1/2 -translate-y-1/2 xl:block top-1/2 left-1/2"
           />
           <Image
@@ -140,6 +141,7 @@ export default function Detail() {
             alt={detailData?.mainMoImg?.classification || "main image"}
             width={720}
             height={320}
+            unoptimized
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>

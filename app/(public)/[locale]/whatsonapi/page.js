@@ -170,6 +170,7 @@ export default function WhatsonPage({ params }) {
                       alt={"swiperImg"}
                       width={727}
                       height={502}
+                      unoptimized
                       className="object-cover w-full h-full "
                     />
                   </div>

@@ -646,6 +646,7 @@ export default function StoriesDetail() {
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
+              unoptimized
               className="block mx-auto w-[1920px] h-full lg:w-full lg:h-[86px]"
             />
           </div>

@@ -23,6 +23,7 @@ export default function ListCol4({ data, path }) {
                 alt={`${item?.thumbImg?.path ? "img" : "local img"}`}
                 width={407.5}
                 height={494}
+                unoptimized
                 className="w-full h-full object-contain opacity-100 scale-100 group-hover:scale-[105%] lg:group-hover:opacity-0 transition-all duration-700 ease-in-out"
               />
             </div>

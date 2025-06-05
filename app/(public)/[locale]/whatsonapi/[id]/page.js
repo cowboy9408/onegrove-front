@@ -123,6 +123,7 @@ export default function Detail() {
             alt={"img"}
             width={1080}
             height={715}
+            unoptimized
             className="w-full"
           />
         </div>

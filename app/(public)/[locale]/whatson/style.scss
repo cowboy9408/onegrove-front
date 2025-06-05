@@ -37,7 +37,7 @@
         height: 34px;
       }
     }
-    @media only screen and (max-width: 960px) {
+    @media only screen and (max-width: 1280px) {
       //.swiper-wrapper {
       //  padding-top: 0;
       //  // aspect-ratio: 1.9;
@@ -115,7 +115,7 @@
           margin-top: 20px;
         }
       }
-      @media (max-width: 960px) {
+      @media (max-width: 1280px) {
         h3 {
           font-size: 22px;
         }
@@ -183,7 +183,7 @@
     div {
       &.img-box {
         width: fit-content;
-        max-width: 960px;
+        max-width: 1280px;
         box-sizing: border-box;
         img {
         }

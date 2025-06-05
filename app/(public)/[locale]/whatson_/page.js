@@ -1,10 +1,8 @@
 "use client";
 
-import { notFound, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import useSWR from "swr";
-import _axios from "@/app/lib/axios";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Scrollbar, Autoplay } from "swiper/modules";
 import SwiperCore from "swiper";
@@ -12,7 +10,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import ListCol3 from "@/app/components/common/ListCol3/page";
 import { Link } from "@/i18n/routing";
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -20,25 +18,12 @@ import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
 
-const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
-
 export default function WhatsonPage({ params }) {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const [eventList, setEventList] = useState([]);
   const dict = useTranslations();
-  const currentLocale = useLocale();
-
-  const {
-    data: eventApiList = [],
-    error,
-    isLoading,
-  } = useSWR(
-    currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
-    fetcher,
-  );
-  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   const whatsonData = {
     mainImg: {
@@ -110,6 +95,8 @@ export default function WhatsonPage({ params }) {
       url: "/about",
     },
   };
+  ``;
+  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   useEffect(() => {
     if (pathname) {
@@ -130,7 +117,12 @@ export default function WhatsonPage({ params }) {
     allEvents.push({
       id: i,
       title: <>{dict(`whatsOnSubMain.details.event.${i}.title`)}</>,
-      date: <>{dict(`whatsOnSubMain.details.event.${i}.date`)}</>,
+      startDate: (
+        <>{dict(`whatsOnSubMain.details.event.${i}.date`).split("-")[0]}</>
+      ),
+      endDate: (
+        <>~{dict(`whatsOnSubMain.details.event.${i}.date`).split("-")[1]}</>
+      ),
       img: `/images/whatson/list${i}.png`,
       close: closedCheck?.includes(i),
     });
@@ -144,9 +136,6 @@ export default function WhatsonPage({ params }) {
     /* .filter((item) => !hideContent.includes(item.id));*/
     setEventList(bList);
   }, []);
-
-  if (error) return notFound();
-  if (isLoading) return <>loading</>;
 
   return (
     <div className="mx-auto whatson-inside">
@@ -170,7 +159,6 @@ export default function WhatsonPage({ params }) {
                       alt={"swiperImg"}
                       width={727}
                       height={502}
-                      unoptimized
                       className="object-cover w-full h-full "
                     />
                   </div>
@@ -225,7 +213,7 @@ export default function WhatsonPage({ params }) {
             ))}
           </div>
           <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">
-            <ListCol3 data={eventApiList} path={basePath} />
+            <ListCol3 data={eventList} path={basePath} />
           </div>
         </div>
 

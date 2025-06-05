@@ -19,6 +19,9 @@ import Nodata from "@/app/components/common/NoData/nodata";
 import useSWR from "swr";
 import { Input } from "antd";
 import { debounce } from "next/dist/server/utils";
+import Image from "next/image";
+import map from "@images/icon/map.svg";
+import Search from "antd/es/input/Search";
 
 const size = 16;
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
@@ -165,6 +168,7 @@ export default function LifeStylePage() {
       debounce((val) => {
         router.push(
           `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
+          { scroll: false },
         );
       }, 1000),
     [router, sort, category],
@@ -232,9 +236,9 @@ export default function LifeStylePage() {
             ))}
           </div>
 
-          <div className="flex items-center flex-wrap lg:justify-between">
+          <div className="flex items-center flex-wrap lg:justify-between lg:mt-10 mx-auto">
             {/*소팅*/}
-            <div className="flex items-center mt-10 mx-auto px-5 box-border lg:gap-5">
+            <div className="flex items-center  box-border lg:gap-5">
               <button
                 type="button"
                 className={`text-f12 lg:text-f14 font-normal  `}
@@ -263,15 +267,41 @@ export default function LifeStylePage() {
               </button>
             </div>
             {/*검색/지도*/}
-            <div className="flex items-center mt-10 mx-auto px-5 box-border lg:gap-5">
-              <Input
+            <div className="flex items-center box-border lg:gap-5">
+              <Search
                 variant="borderless"
                 placeholder={dict("lifeStyle.placeholder")}
                 onPressEnter={() => console.log("onPressEnter")}
                 value={keyword}
                 onChange={onSearchKeyUp}
                 allowClear
+                enterButton
               />
+              <Input
+                placeholder={dict("lifeStyle.placeholder")}
+                onPressEnter={() => console.log("onPressEnter")}
+                value={keyword}
+                onChange={onSearchKeyUp}
+                allowClear
+                enterButton={map}
+                variant="underlined"
+              />
+
+              <button
+                className="lg:w-[24px] lg:h-[24px]"
+                type={"button"}
+                onClick={(e) => {
+                  e.preventDefault();
+                }}
+              >
+                <Image
+                  src={map}
+                  width={24}
+                  height={24}
+                  alt={"map"}
+                  className="w-full h-full"
+                />
+              </button>
             </div>
           </div>
 

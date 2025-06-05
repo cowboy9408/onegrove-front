@@ -25,7 +25,7 @@ export default function ListCol3({ data, path }) {
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={387}
                 height={260}
-                className="w-full h-full object-contain scale-100 group-hover:scale-[115%] transition-all duration-500 ease-out"
+                className="w-full h-full object-cover scale-100 group-hover:scale-[115%] transition-all duration-500 ease-out"
               />
             </div>
             <div className="mt-4 lg:mt-5">

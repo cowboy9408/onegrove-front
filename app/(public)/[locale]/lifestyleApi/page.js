@@ -147,6 +147,7 @@ export default function LifeStylePage() {
     console.log(item.code);
     router.push(
       `?lang=${currentLocale}&currentPageNo=${index + 1}&category=${item?.code}&order=${sort}`,
+      { scroll: false },
     );
   };
 

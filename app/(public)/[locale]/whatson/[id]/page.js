@@ -143,7 +143,7 @@ export default function Detail() {
             </p>
           </div>
         </div>
-        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px]descriptiondescription lg:px-[100px]">
+        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px]descriptiondescription lg:px-[100px] max-w-[1900px]">
           <Image
             src={dict(`whatsOnSubMain.details.event.${id}.img`)}
             alt={"img"}

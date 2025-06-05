@@ -97,8 +97,11 @@ export default function PressMediaDetail() {
       console.log("상세 불러오기:", currentData);
     }
     if (currentData === null) {
-      alert("no page ~ !");
-      // todo alert 문구 modify
+      alert(
+        currentLocale === "en"
+          ? "The page you are looking for does not exist."
+          : "페이지가 존재하지 않습니다.",
+      );
       router.push("/whatson/pressmedia");
     }
   }, [currentData]);

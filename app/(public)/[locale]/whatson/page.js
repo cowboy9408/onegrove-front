@@ -117,7 +117,12 @@ export default function WhatsonPage({ params }) {
     allEvents.push({
       id: i,
       title: <>{dict(`whatsOnSubMain.details.event.${i}.title`)}</>,
-      date: <>{dict(`whatsOnSubMain.details.event.${i}.date`)}</>,
+      startDate: (
+        <>{dict(`whatsOnSubMain.details.event.${i}.date`).split("-")[0]}</>
+      ),
+      endDate: (
+        <>~{dict(`whatsOnSubMain.details.event.${i}.date`).split("-")[1]}</>
+      ),
       img: `/images/whatson/list${i}.png`,
       close: closedCheck?.includes(i),
     });

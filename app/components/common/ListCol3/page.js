@@ -36,14 +36,15 @@ export default function ListCol3({ data, path }) {
                 {item?.dday !== null ||
                   (item?.dday !== "" && (
                     <p className="relative  lg:pr-[21px] text-themeGray82 font-semibold text-f14 align-middle lg:text-f16">
-                      {/* after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%-1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 */}
+                    
+                    {/* after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%-1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 */}
                       {item?.dday}
                     </p>
                   ))}
 
                 <p className=" text-f12 align-middle text-themeGray82 lg:text-f16 ">
                   {item?.startDate}
-                  {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
+                  {item?.endDate ? item?.endDate : `~ ${item?.endInput}`}
                   {/*   {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}*/}
                 </p>
               </div>

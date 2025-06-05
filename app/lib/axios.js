@@ -3,21 +3,17 @@ import { useAuthStore } from "../store/auth";
 
 const getBaseURL = () => {
   if (typeof window === "undefined") {
-    // 서버사이드 (SSR 시점)
-    return process.env.NEXT_PUBLIC_API_BASE_URL || "https://front-api.onegrove.kr";
-  }
-
-  const hostname = window.location.hostname;
-
-  if (hostname.includes("localhost")) {
-    return "https://frontapi-dev.onegrove.kr";
-  } else if (hostname.includes("front-dev.onegrove.kr")) {
-    return "https://frontapi-dev.onegrove.kr";
-  } else if (hostname.includes("onegrove.kr")) {
+    // 서버 사이드: fallback to production
     return "https://front-api.onegrove.kr";
   }
 
-  return "https://front-api.onegrove.kr"; // fallback
+  const host = window.location.host;
+
+  if (host.includes("localhost") || host.includes("front-dev.onegrove.kr")) {
+    return "https://frontapi-dev.onegrove.kr";
+  }
+
+  return "https://front-api.onegrove.kr";
 };
 
 const _axios = axios.create({

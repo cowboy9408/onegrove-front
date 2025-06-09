@@ -1,0 +1,18 @@
+.map-page {
+  width: 100vw;
+  /* height: 100vh; */
+  margin-top: 120px;
+}
+
+.floorItem {
+  text-align: center;
+  padding: 30px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.floorItem:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+

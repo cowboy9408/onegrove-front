@@ -2,7 +2,7 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 
-export default function BottomList({ data, title, subtitle }) {
+export default function BottomList({ data, title, subtitle, path }) {
   return (
     <div
       className={
@@ -35,7 +35,7 @@ export default function BottomList({ data, title, subtitle }) {
             key={index}
             data-id={item?.id}
             className={`w-full h-full group relative`}
-            href={`whatson/${item.id}`}
+            href={path !== "whatson" ? `/whatson/${item?.id}` : `${item?.id}`}
           >
             <div
               className={`${
@@ -58,26 +58,27 @@ export default function BottomList({ data, title, subtitle }) {
             </div>
 
             <div className={`mt-[20px]`}>
-              {item?.flag && (
-                <span
-                  className={`block w-fit px-2 py-1 leading-[1] lg:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  lg:p-[3px_7px]  lg:h-6 font-medium `}
-                >
-                  {item?.flag}
-                </span>
-              )}
+              {/*{item?.flag && (*/}
+              {/* */}
+              {/*)}*/}
+
+              <span
+                className={`block w-fit px-2 py-1 leading-[1] lg:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  lg:p-[3px_7px]  lg:h-6 font-medium `}
+              >
+                Event&Promotion
+              </span>
               <p
                 className={`mt-[8px] text-f18 font-semibold text-themeBlack lg:text-f22 break-keep lg:mt-[12px]`}
               >
                 {item.title}
               </p>
               <div className="flex items-center lg:mt-1">
-                {item?.dday !== null ||
-                  (item?.dday !== "" && (
-                    <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16">
-                      {/*  lg:pr-[21px] after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%-1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 */}
-                      {item?.dday}
-                    </p>
-                  ))}
+                {item?.dday !== null && item?.dday !== "" && (
+                  <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 lg:pr-[21px] after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
+                    {/**/}
+                    {item?.dday}
+                  </p>
+                )}
 
                 <p className=" text-f12 align-middle text-themeGray82 lg:text-f16 ">
                   {item?.startDate}

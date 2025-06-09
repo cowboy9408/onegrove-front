@@ -27,7 +27,6 @@ import { event } from "next/dist/build/output/log";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
-const size = 16;
 export default function LifeStylePage() {
   const dict = useTranslations();
   const currentLocale = useLocale();
@@ -70,8 +69,9 @@ export default function LifeStylePage() {
 
   const observerRef = useRef();
 
-  const allData = lifeStyleApiList?.flatMap((page) => page?.data || []);
-  const totalElements = lifeStyleApiList?.[0]?.pageable?.totalElements || 0;
+  const allData = lifeStyleApiList?.flatMap((page) => page || []);
+
+  const totalElements = lifeStyleApiList?.pageable?.totalElements || 0;
 
   const lastElementRef = useCallback(
     (node) => {
@@ -87,23 +87,7 @@ export default function LifeStylePage() {
     [isValidating, allData?.length, totalElements, setSize],
   );
 
-  const lifeStyleData = {
-    mainImg: {
-      src: "/images/lifestyle/kv.png",
-      alt: "lifestyle",
-      title: "LIFESTYLE",
-      subtitle: dict("lifeStyle.subtitle"),
-    },
-
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: "lifestyle",
-      title: dict("lifeStyle.lineBanner.title"),
-      desc: dict("lifeStyle.lineBanner.desc"),
-      url: "/about",
-    },
-  };
-
+  //pathname
   useEffect(() => {
     if (pathname) {
       const desiredPath = pathname.match(/\/[^/]+$/);
@@ -187,6 +171,23 @@ export default function LifeStylePage() {
     setCategory(cateVal);
     setKeyword(keywordVal);
   }, [searchParams]);
+
+  const lifeStyleData = {
+    mainImg: {
+      src: "/images/lifestyle/kv.png",
+      alt: "lifestyle",
+      title: "LIFESTYLE",
+      subtitle: dict("lifeStyle.subtitle"),
+    },
+
+    lineBanner: {
+      src: "/images/main/linebanner.png",
+      alt: "lifestyle",
+      title: dict("lifeStyle.lineBanner.title"),
+      desc: dict("lifeStyle.lineBanner.desc"),
+      url: "/about",
+    },
+  };
 
   return (
     <div className="mx-auto">

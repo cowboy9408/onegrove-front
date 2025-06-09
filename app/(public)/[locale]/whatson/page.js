@@ -25,7 +25,6 @@ const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 export default function WhatsonPage({ params }) {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState(null);
-  const [isReady, setIsReady] = useState(false);
   const [eventList, setEventList] = useState([]);
   const dict = useTranslations();
   const currentLocale = useLocale();
@@ -40,7 +39,23 @@ export default function WhatsonPage({ params }) {
     fetcher,
   );
 
+  const { data: eventCategoryList } = useSWR(
+    currentLocale ? `/api/v1/event-promotion/category` : null,
+    fetcher,
+  );
+
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
+
+  useEffect(() => {
+    if (pathname) {
+      const desiredPath = pathname.match(/\/[^/]+$/);
+      if (desiredPath) {
+        setBasePath(desiredPath[0]);
+      } else {
+        setBasePath(pathname);
+      }
+    }
+  }, [pathname]);
 
   const whatsonData = {
     mainImg: {
@@ -49,18 +64,6 @@ export default function WhatsonPage({ params }) {
       title: dict("whatsOnSubMain.title"),
       subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
     },
-
-    flag: [
-      { name: "All", active: true },
-      { name: "Shop" },
-      { name: "Eat & Drink" },
-      { name: "Wellness" },
-      { name: "Culture" },
-      { name: "Kids" },
-      { name: "Green" },
-      { name: "Family" },
-      { name: "Picnic" },
-    ],
 
     swiperData: [
       {
@@ -112,40 +115,6 @@ export default function WhatsonPage({ params }) {
       url: "/about",
     },
   };
-
-  useEffect(() => {
-    if (pathname) {
-      const desiredPath = pathname.match(/\/[^/]+$/);
-      if (desiredPath) {
-        setBasePath(desiredPath[0]);
-      } else {
-        setBasePath(pathname);
-      }
-      setIsReady(true);
-    }
-  }, [pathname]);
-
-  const allEvents = [];
-  const closedCheck = [1, 3, 8, 7];
-  //const hideContent = [9, 10, 11]
-  for (let i = 1; i <= 14; i++) {
-    allEvents.push({
-      id: i,
-      title: <>{dict(`whatsOnSubMain.details.event.${i}.title`)}</>,
-      date: <>{dict(`whatsOnSubMain.details.event.${i}.date`)}</>,
-      img: `/images/whatson/list${i}.png`,
-      close: closedCheck?.includes(i),
-    });
-  }
-
-  useEffect(() => {
-    const bList = [
-      ...allEvents.filter((item) => !item.close),
-      ...allEvents.filter((item) => item.close),
-    ];
-    /* .filter((item) => !hideContent.includes(item.id));*/
-    setEventList(bList);
-  }, []);
 
   if (error) return notFound();
   if (isLoading) return <>loading</>;

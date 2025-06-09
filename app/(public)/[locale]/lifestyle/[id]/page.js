@@ -150,7 +150,9 @@ export default function Detail() {
 
         <BrandInfo data={currentData?.brandInfo} />
       </div>
+      {window.location.pathname}
       <BottomList
+        path={window.location.pathname}
         data={data.bottomList}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}

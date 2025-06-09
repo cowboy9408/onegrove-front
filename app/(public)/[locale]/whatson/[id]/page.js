@@ -20,19 +20,14 @@ export default function Detail() {
   const { id } = useParams();
   const currentLocale = useLocale();
   const pathname = usePathname(); // usePathname 직접 사용
-  const [basePath, setBasePath] = useState(null);
-  const [isReady, setIsReady] = useState(false);
+  const [basePath, setBasePath] = useState("");
   const [eventBottomList, setEventBottomList] = useState([]); // 하단 이벤트 리스트
 
   useEffect(() => {
     if (pathname) {
-      const desiredPath = pathname.match(/\/[^/]+$/);
-      if (desiredPath) {
-        setBasePath(desiredPath[0]);
-      } else {
-        setBasePath(pathname);
-      }
-      setIsReady(true);
+      const segments = pathname.split("/").filter(Boolean);
+      console.log(segments[0]);
+      setBasePath(segments[0]);
     }
   }, [pathname]);
 
@@ -53,7 +48,7 @@ export default function Detail() {
 
   //하단 이벤트 리스트 api
   const { data: eventRandomList } = useSWR(
-    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
   );
 
@@ -136,6 +131,7 @@ export default function Detail() {
         {/*)}*/}
       </div>
       <BottomList
+        path={basePath}
         data={eventBottomList}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}

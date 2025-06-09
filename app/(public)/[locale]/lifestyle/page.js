@@ -21,11 +21,11 @@ import { Input } from "antd";
 import { debounce } from "next/dist/server/utils";
 import Image from "next/image";
 import map from "@images/icon/map.svg";
-import Search from "antd/es/input/Search";
+import searchBlack from "@images/icon/ic-search.svg";
+import "./style.scss";
 
-const size = 16;
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
-
+const size = 16;
 export default function LifeStylePage() {
   const dict = useTranslations();
   const currentLocale = useLocale();
@@ -38,6 +38,7 @@ export default function LifeStylePage() {
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
   const [sortButton, setSortButton] = useState("");
+
   const {
     data: lifeStyleApiList,
     size: size,
@@ -191,8 +192,7 @@ export default function LifeStylePage() {
 
   useEffect(() => {
     const cateVal = searchParams.get("category") || "";
-    const sortVal = searchParams.get("order") || ""; //createDt
-    //todo 추후 api 확인하고 디폴트 값 변경 하기
+    const sortVal = searchParams.get("order") || "";
     const keywordVal = searchParams.get("name") || "";
     setSort(sortVal);
     setCategory(cateVal);
@@ -212,6 +212,7 @@ export default function LifeStylePage() {
           </p>
 
           <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none">
+            {/*카테고리 리스트*/}
             {categoryList?.map((item, index) => (
               <button
                 className={`w-fit flex items-center justify-center ${
@@ -236,12 +237,12 @@ export default function LifeStylePage() {
             ))}
           </div>
 
-          <div className="flex items-center flex-wrap lg:justify-between lg:mt-10 mx-auto">
+          <div className="flex items-center flex-wrap px-5 lg:px-0 gap-y-5 lg:justify-between mt-10 mx-auto">
             {/*소팅*/}
-            <div className="flex items-center  box-border lg:gap-5">
+            <div className="flex items-center box-border gap-4 lg:gap-5 flex-1 xm:w-full xm:flex-auto lg:flex-[0_0_auto] lg:w-fit">
               <button
                 type="button"
-                className={`text-f12 lg:text-f14 font-normal  `}
+                className={`text-f12 lg:text-f14 font-normal`}
                 value={""}
                 onClick={(e) => sortClickHandler(e.currentTarget.value)}
               >
@@ -254,7 +255,7 @@ export default function LifeStylePage() {
               </button>
               <button
                 type="button"
-                className={`relative text-f12 lg:text-f14 font-normal  before:content-[''] before:block before:absolute before:-left-[11px] before:top-[50%] before:-translate-y-1/2 before:w-[1px] before:h-[10px] before:bg-themeGrey `}
+                className={`relative text-f12 lg:text-f14 font-normal  before:content-[''] before:block before:absolute before:-left-[8px] lg:before:-left-[11px] before:top-[50%] before:-translate-y-1/2 before:w-[1px] before:h-[10px] before:bg-themeGrey `}
                 value={"createDt"}
                 onClick={(e) => sortClickHandler(e.currentTarget.value)}
               >
@@ -267,24 +268,30 @@ export default function LifeStylePage() {
               </button>
             </div>
             {/*검색/지도*/}
-            <div className="flex items-center box-border lg:gap-5">
-              <Search
-                variant="borderless"
-                placeholder={dict("lifeStyle.placeholder")}
-                onPressEnter={() => console.log("onPressEnter")}
-                value={keyword}
-                onChange={onSearchKeyUp}
-                allowClear
-                enterButton
-              />
+            <div className="flex items-center box-border lg:gap-5 flex-1 lg:flex-[0_0_auto] h-[30px]">
               <Input
+                rootClassName={"custom-input"}
                 placeholder={dict("lifeStyle.placeholder")}
                 onPressEnter={() => console.log("onPressEnter")}
                 value={keyword}
                 onChange={onSearchKeyUp}
                 allowClear
-                enterButton={map}
                 variant="underlined"
+                suffix={
+                  <span>
+                    <Image
+                      onClick={() => {
+                        console.log("search");
+                      }}
+                      src={searchBlack}
+                      alt="search_black"
+                      priority
+                      className="max-w-[20px] cursor-pointer w-[20px] h-[20px] "
+                      width={20}
+                      height={20}
+                    />
+                  </span>
+                }
               />
 
               <button
@@ -305,11 +312,14 @@ export default function LifeStylePage() {
             </div>
           </div>
 
-          <div className="mt-[40px] mx-[20px] xl:mx-auto xl:mt-[60px]">
+          <div className="mt-[20px] mx-[20px] xl:mx-auto">
             {isLoading && !allData?.length ? (
               <p className="text-center">로딩 중...</p>
             ) : !allData?.length ? (
-              <Nodata description={""} lang={currentLocale} />
+              <Nodata
+                description={dict("lifeStyle.nodata")}
+                lang={currentLocale}
+              />
             ) : (
               <>
                 <ListCol4 data={allData} path={basePath} />

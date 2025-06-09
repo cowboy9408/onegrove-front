@@ -631,7 +631,8 @@
   "lifeStyle" : {
     "title": "Lifestyle",
     "subtitle": "At One Grove Mall, you'll find the brands that are a natural part of our lives,\n from essential brands to trendy and sensual retailers. ",
-    "placeholder" : "",
+    "placeholder" : "Looking for a brand?",
+    "nodata" : "There are no brands available yet.",
     "lifeStyleList": {
       "listTitle": "Walk, shop, eat and drink in One Grove",
       "listSubTitle": "Work, walk, shop, eat and drink in One Grove"
@@ -891,8 +892,8 @@
     "button": "Go to Home"
   },
   "common" : {
-    "order" :"최근등록순",
-    "sort" : "가나다순",
+    "order" :"Latest Order",
+    "sort" : "A to Z Order",
     "placeholder" : ""
   }
 }

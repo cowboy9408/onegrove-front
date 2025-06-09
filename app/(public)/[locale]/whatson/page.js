@@ -1,7 +1,7 @@
 "use client";
 
 import { notFound, usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
@@ -20,6 +20,7 @@ import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
 import { router } from "next/client";
+import useSWRInfinite from "swr/infinite";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
@@ -34,10 +35,16 @@ export default function WhatsonPage({ params }) {
   //list
   const {
     data: eventApiList = [],
+    size: size,
+    setSize,
     error,
     isLoading,
-  } = useSWR(
-    currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
+    isValidating,
+  } = useSWRInfinite(
+    (index) =>
+      currentLocale
+        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}`
+        : null,
     fetcher,
   );
   //category
@@ -46,7 +53,25 @@ export default function WhatsonPage({ params }) {
     fetcher,
   );
 
-  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
+  const observerRef = useRef();
+
+  const allData = eventApiList?.flatMap((page) => page || []);
+  console.log(allData, "allData");
+  const totalElements = eventApiList?.pageable?.totalElements || 0;
+
+  const lastElementRef = useCallback(
+    (node) => {
+      if (isValidating) return;
+      if (observerRef.current) observerRef.current.disconnect();
+      observerRef.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && allData?.length < totalElements) {
+          setSize((prev) => prev + 1);
+        }
+      });
+      if (node) observerRef.current.observe(node);
+    },
+    [isValidating, allData?.length, totalElements, setSize],
+  );
 
   useEffect(() => {
     if (pathname) {
@@ -86,6 +111,7 @@ export default function WhatsonPage({ params }) {
     );
   };
 
+  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
   const whatsonData = {
     mainImg: {
       src: "/images/whatson/kv.png",
@@ -216,7 +242,8 @@ export default function WhatsonPage({ params }) {
                 className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
                 key={index}
                 onClick={(e) => {
-                  console.log(item, index, e);
+                  //console.log(item, index, e);
+                  //todo category update 요청하기
                   tabClickHandler(item, index);
                 }}
               >
@@ -230,6 +257,8 @@ export default function WhatsonPage({ params }) {
           </div>
           <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">
             <ListCol3 data={eventApiList} path={basePath} />
+            <div ref={lastElementRef} className="h-[1px]" />
+            {isValidating && <p className="text-center mt-4">불러오는 중...</p>}
           </div>
         </div>
 

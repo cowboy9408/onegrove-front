@@ -34,7 +34,7 @@ export default function LifeStylePage() {
   const searchParams = useSearchParams();
   const [basePath, setBasePath] = useState(null);
   const router = useRouter();
-  const [categoryList, setCategoryList] = useState([]);
+  const [categoryList, setCategoryList] = useState([]); //category list
   const [sort, setSort] = useState(""); // 가나다 "" / 최신등록순 createDt
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
@@ -212,7 +212,7 @@ export default function LifeStylePage() {
                 } h-[30px] p-[6px_12px] border rounded border-themeBlack box-border text-f12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
                 key={index}
                 onClick={(e) => {
-                  console.log(item, index, e);
+                  //console.log(item, index, e);
                   tabClickHandler(item, index);
                 }}
               >

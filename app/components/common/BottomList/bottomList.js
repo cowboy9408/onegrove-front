@@ -3,7 +3,7 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title, subtitle }) {
-  //
+  console.log(data, 123123213123);
   return (
     <div
       className={
@@ -34,9 +34,9 @@ export default function BottomList({ data, title, subtitle }) {
         {(data?.list || data).map((item, index) => (
           <Link
             key={index}
-            href={item?.url}
-            //href={`/`}
-            className="w-full h-full group"
+            data-id={item?.id}
+            className={`w-full h-full group relative`}
+            href={`whatson/${item.id}`}
           >
             <div
               className={`${
@@ -49,7 +49,7 @@ export default function BottomList({ data, title, subtitle }) {
                 relative w-full h-fit overflow-hidden`}
             >
               <Image
-                src={item?.src}
+                src={item?.thumbImg}
                 alt={item?.title}
                 width={846}
                 height={560}
@@ -71,16 +71,21 @@ export default function BottomList({ data, title, subtitle }) {
               >
                 {item.title}
               </p>
-              {item?.desc && (
-                <p className="mt-[2px] text-f14 lg:text-f18 text-themeGray82 break-keep line-clamp-2 leading-[150%] lg:mt-0 ">
-                  {item.desc}
+              <div className="flex items-center lg:mt-1">
+                {item?.dday !== null ||
+                  (item?.dday !== "" && (
+                    <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16">
+                      {/*  lg:pr-[21px] after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%-1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 */}
+                      {item?.dday}
+                    </p>
+                  ))}
+
+                <p className=" text-f12 align-middle text-themeGray82 lg:text-f16 ">
+                  {item?.startDate}
+                  {/* {item?.endDate ? item?.endDate : `~ ${item?.endInput}`} */}
+                  {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
                 </p>
-              )}
-              {item?.date && (
-                <p className="mt-[2px] text-f14 lg:text-f16 text-themeGray82 break-keep line-clamp-2 leading-[150%] lg:mt-0">
-                  {item.date}
-                </p>
-              )}
+              </div>
             </div>
           </Link>
         ))}

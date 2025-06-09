@@ -23,6 +23,7 @@ import Image from "next/image";
 import map from "@images/icon/map.svg";
 import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
+import { event } from "next/dist/build/output/log";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
 const size = 16;
@@ -38,6 +39,7 @@ export default function LifeStylePage() {
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
   const [sortButton, setSortButton] = useState("");
+  const [eventBottomList, setEventBottomList] = useState([]);
 
   const {
     data: lifeStyleApiList,
@@ -120,6 +122,14 @@ export default function LifeStylePage() {
       setCategoryList([{ code: "", value: "All", active: true }, ...test]);
     }
   }, [lifeStyleCategoriesList]);
+
+  useEffect(() => {
+    if (eventRandomList?.data) {
+      setEventBottomList(eventRandomList?.data);
+    }
+
+    console.log(eventRandomList?.data);
+  }, [eventRandomList]);
 
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
@@ -312,11 +322,11 @@ export default function LifeStylePage() {
           </div>
         </div>
 
-        {/*<BottomList*/}
-        {/*  data={eventRandomList}*/}
-        {/*  title={dict(`bottomList.listData.listTitle`)}*/}
-        {/*  subtitle={dict(`bottomList.listData.listSubTitle`)}*/}
-        {/*/>*/}
+        <BottomList
+          data={eventBottomList}
+          title={dict(`bottomList.listData.listTitle`)}
+          subtitle={dict(`bottomList.listData.listSubTitle`)}
+        />
         <div className="mt-[80px] xl:mt-[150px]">
           <LineBanner data={lifeStyleData.lineBanner} />
         </div>

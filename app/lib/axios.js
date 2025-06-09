@@ -3,7 +3,6 @@ import { useAuthStore } from "../store/auth";
 
 const getBaseURL = () => {
   if (typeof window === "undefined") {
-    // 서버 사이드: fallback to production
     return "https://front-api.onegrove.kr";
   }
 

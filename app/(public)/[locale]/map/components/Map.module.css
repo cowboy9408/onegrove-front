@@ -1,0 +1,16 @@
+.map {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.floorList {
+  width: 20%;
+  height: 100%;
+  border-right: 2px solid whitesmoke;
+  overflow-y: auto;
+}
+
+#viewer .map:first-child{
+  display: none;
+}

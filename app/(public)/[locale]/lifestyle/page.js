@@ -39,7 +39,6 @@ export default function LifeStylePage() {
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
   const [sortButton, setSortButton] = useState("");
-  const [eventBottomList, setEventBottomList] = useState([]);
 
   const {
     data: lifeStyleApiList,
@@ -107,12 +106,6 @@ export default function LifeStylePage() {
       setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
     }
   }, [lifeStyleCategoriesList]);
-
-  useEffect(() => {
-    if (eventRandomList) {
-      setEventBottomList(eventRandomList);
-    }
-  }, [eventRandomList]);
 
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
@@ -201,7 +194,13 @@ export default function LifeStylePage() {
             {dict("lifeStyle.lifeStyleList.listSubTitle")}
           </p>
 
-          <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none">
+          <div
+            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none"
+            style={{
+              scrollbarWidth: "none",
+              msOverflowStyle: "none",
+            }}
+          >
             {/*카테고리 리스트*/}
             {categoryList?.map((item, index) => (
               <button
@@ -323,7 +322,7 @@ export default function LifeStylePage() {
         </div>
 
         <BottomList
-          data={eventBottomList}
+          data={eventRandomList}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

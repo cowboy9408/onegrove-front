@@ -18,7 +18,7 @@ const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 export default function Detail() {
   const dict = useTranslations("");
   const { id } = useParams();
-  const currentLocale = useLocale();
+  const currentLocale = useLocale(); /**/
   const pathname = usePathname(); // usePathname 직접 사용
   const [basePath, setBasePath] = useState("");
   const [eventBottomList, setEventBottomList] = useState([]); // 하단 이벤트 리스트

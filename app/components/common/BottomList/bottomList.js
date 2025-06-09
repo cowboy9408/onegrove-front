@@ -3,6 +3,8 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title, subtitle, path }) {
+  console.log(data);
+
   return (
     <div
       className={
@@ -52,7 +54,7 @@ export default function BottomList({ data, title, subtitle, path }) {
                 alt={item?.title}
                 width={846}
                 height={560}
-                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
+                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full h-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
               />
             </div>
 

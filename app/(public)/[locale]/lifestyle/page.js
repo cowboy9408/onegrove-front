@@ -17,13 +17,12 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
 import useSWR from "swr";
-import { Input } from "antd";
+import { Input, Modal } from "antd";
 import { debounce } from "next/dist/server/utils";
 import Image from "next/image";
 import map from "@images/icon/map.svg";
 import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
-import { event } from "next/dist/build/output/log";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
@@ -39,6 +38,7 @@ export default function LifeStylePage() {
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
   const [sortButton, setSortButton] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const {
     data: lifeStyleApiList,
@@ -65,6 +65,10 @@ export default function LifeStylePage() {
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
   );
+
+  useEffect(() => {
+    console.log(eventRandomList);
+  }, [eventRandomList]);
 
   const observerRef = useRef();
 
@@ -164,6 +168,19 @@ export default function LifeStylePage() {
     setCategory(cateVal);
     setKeyword(keywordVal);
   }, [searchParams]);
+
+  //modal
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
 
   const lifeStyleData = {
     mainImg: {
@@ -288,6 +305,7 @@ export default function LifeStylePage() {
                 type={"button"}
                 onClick={(e) => {
                   e.preventDefault();
+                  showModal();
                 }}
               >
                 <Image
@@ -298,6 +316,24 @@ export default function LifeStylePage() {
                   className="w-full h-full"
                 />
               </button>
+              <Modal
+                title="Basic Modal"
+                closable={{ "aria-label": "Custom Close Button" }}
+                open={isModalOpen}
+                onOk={handleOk}
+                onCancel={handleCancel}
+                centered
+                width={{
+                  xs: "90%",
+                  sm: "80%",
+                  md: "70%",
+                  lg: "60%",
+                  xl: "50%",
+                  xxl: "40%",
+                }}
+              >
+                <p>modal</p>
+              </Modal>
             </div>
           </div>
 
@@ -322,7 +358,7 @@ export default function LifeStylePage() {
         </div>
 
         <BottomList
-          data={eventRandomList}
+          data={eventRandomList || []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

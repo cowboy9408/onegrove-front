@@ -60,7 +60,7 @@ export default function PressMedia() {
           alt: "lifestyle",
           title: <>{dict(`bottomList.listData.list.2.title`)}</>,
           desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-          url: "/whatson/2",
+          url: "/whatson/14",
         },
         {
           id: 4,
@@ -69,7 +69,7 @@ export default function PressMedia() {
           alt: "lifestyle",
           title: <>{dict(`bottomList.listData.list.4.title`)}</>,
           desc: <>{dict(`bottomList.listData.list.4.desc`)}</>,
-          url: "/whatson/4",
+          url: "/whatson/16",
         },
         {
           id: 5,
@@ -78,7 +78,7 @@ export default function PressMedia() {
           alt: "lifestyle",
           title: <>{dict(`bottomList.listData.list.5.title`)}</>,
           desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/5",
+          url: "/whatson/17",
         },
       ],
     },

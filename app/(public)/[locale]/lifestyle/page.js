@@ -1,7 +1,13 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  useMemo,
+} from "react";
 import useSWRInfinite from "swr/infinite";
 import _axios from "@/app/lib/axios";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
@@ -11,10 +17,15 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
 import useSWR from "swr";
+import { Input } from "antd";
+import { debounce } from "next/dist/server/utils";
+import Image from "next/image";
+import map from "@images/icon/map.svg";
+import searchBlack from "@images/icon/ic-search.svg";
+import "./style.scss";
 
-const size = 16;
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
-
+const size = 16;
 export default function LifeStylePage() {
   const dict = useTranslations();
   const currentLocale = useLocale();
@@ -26,6 +37,8 @@ export default function LifeStylePage() {
   const [sort, setSort] = useState(""); // 가나다 "" / 최신등록순 createDt
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
+  const [sortButton, setSortButton] = useState("");
+
   const {
     data: lifeStyleApiList,
     size: size,
@@ -34,7 +47,9 @@ export default function LifeStylePage() {
     isValidating,
   } = useSWRInfinite(
     (index) =>
-      `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${keyword}`,
+      `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${encodeURIComponent(
+        keyword.toString(),
+      )}`,
     fetcher,
   );
 
@@ -126,15 +141,6 @@ export default function LifeStylePage() {
     }
   }, [lifeStyleCategoriesList]);
 
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    const sortVal = searchParams.get("order") || "createDt";
-    const keywordVal = searchParams.get("name") || "";
-    setSort(sortVal);
-    setCategory(cateVal);
-    setKeyword(keywordVal);
-  }, [searchParams]);
-
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -144,12 +150,54 @@ export default function LifeStylePage() {
         };
       }),
     );
-    console.log(item.code);
     router.push(
-      `?lang=${currentLocale}&currentPageNo=${index + 1}&category=${item?.code}&order=${sort}`,
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}&order=${sort}&name=${keyword}`,
       { scroll: false },
     );
   };
+
+  const sortClickHandler = (val) => {
+    setSortButton(val);
+    router.push(
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${val}&name=${keyword}`,
+      { scroll: false },
+    );
+  };
+  //검색어
+  const handleSearch = useMemo(
+    () =>
+      debounce((val) => {
+        router.push(
+          `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
+          { scroll: false },
+        );
+      }, 1000),
+    [router, sort, category],
+  );
+
+  //검색 keyup
+  const onSearchKeyUp = useCallback(
+    (e) => {
+      setKeyword(e.currentTarget.value);
+      handleSearch(e.currentTarget.value);
+    },
+    [handleSearch],
+  );
+
+  useEffect(() => {
+    if (keyword) {
+      handleSearch(keyword); // 검색 실행
+    }
+  }, [handleSearch, keyword]);
+
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    const sortVal = searchParams.get("order") || "";
+    const keywordVal = searchParams.get("name") || "";
+    setSort(sortVal);
+    setCategory(cateVal);
+    setKeyword(keywordVal);
+  }, [searchParams]);
 
   return (
     <div className="mx-auto">
@@ -164,6 +212,7 @@ export default function LifeStylePage() {
           </p>
 
           <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none">
+            {/*카테고리 리스트*/}
             {categoryList?.map((item, index) => (
               <button
                 className={`w-fit flex items-center justify-center ${
@@ -188,11 +237,89 @@ export default function LifeStylePage() {
             ))}
           </div>
 
-          <div className="mt-[40px] mx-[20px] xl:mx-auto xl:mt-[60px]">
+          <div className="flex items-center flex-wrap px-5 lg:px-0 gap-y-5 lg:justify-between mt-10 mx-auto">
+            {/*소팅*/}
+            <div className="flex items-center box-border gap-4 lg:gap-5 flex-1 xm:w-full xm:flex-auto lg:flex-[0_0_auto] lg:w-fit">
+              <button
+                type="button"
+                className={`text-f12 lg:text-f14 font-normal`}
+                value={""}
+                onClick={(e) => sortClickHandler(e.currentTarget.value)}
+              >
+                {/*최근 등록순 */}
+                <span
+                  className={`text-themeBlack ${sort === "" ? "opacity-100 font-bold" : "opacity-50"}`}
+                >
+                  {dict("common.order")}
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`relative text-f12 lg:text-f14 font-normal  before:content-[''] before:block before:absolute before:-left-[8px] lg:before:-left-[11px] before:top-[50%] before:-translate-y-1/2 before:w-[1px] before:h-[10px] before:bg-themeGrey `}
+                value={"createDt"}
+                onClick={(e) => sortClickHandler(e.currentTarget.value)}
+              >
+                {/*가나다*/}
+                <span
+                  className={`text-themeBlack ${sort === "createDt" ? "opacity-100 font-bold" : "opacity-50"}`}
+                >
+                  {dict("common.sort")}
+                </span>
+              </button>
+            </div>
+            {/*검색/지도*/}
+            <div className="flex items-center box-border lg:gap-5 flex-1 lg:flex-[0_0_auto] h-[30px]">
+              <Input
+                rootClassName={"custom-input"}
+                placeholder={dict("lifeStyle.placeholder")}
+                onPressEnter={() => console.log("onPressEnter")}
+                value={keyword}
+                onChange={onSearchKeyUp}
+                allowClear
+                variant="underlined"
+                suffix={
+                  <span>
+                    <Image
+                      onClick={() => {
+                        console.log("search");
+                      }}
+                      src={searchBlack}
+                      alt="search_black"
+                      priority
+                      className="max-w-[20px] cursor-pointer w-[20px] h-[20px] "
+                      width={20}
+                      height={20}
+                    />
+                  </span>
+                }
+              />
+
+              <button
+                className="lg:w-[24px] lg:h-[24px]"
+                type={"button"}
+                onClick={(e) => {
+                  e.preventDefault();
+                }}
+              >
+                <Image
+                  src={map}
+                  width={24}
+                  height={24}
+                  alt={"map"}
+                  className="w-full h-full"
+                />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-[20px] mx-[20px] xl:mx-auto">
             {isLoading && !allData?.length ? (
               <p className="text-center">로딩 중...</p>
             ) : !allData?.length ? (
-              <Nodata description={""} lang={currentLocale} />
+              <Nodata
+                description={dict("lifeStyle.nodata")}
+                lang={currentLocale}
+              />
             ) : (
               <>
                 <ListCol4 data={allData} path={basePath} />

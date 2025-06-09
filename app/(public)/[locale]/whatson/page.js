@@ -13,14 +13,14 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import ListCol3 from "@/app/components/common/ListCol3/page";
 import { Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
-
+import useSWRInfinite from "swr/infinite";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
-import { router } from "next/client";
-import useSWRInfinite from "swr/infinite";
+import Nodata from "@/app/components/common/NoData/nodata";
+import ListCol4 from "@/app/components/common/ListCol4Api/page";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
@@ -31,6 +31,7 @@ export default function WhatsonPage({ params }) {
   const router = useRouter();
   const [basePath, setBasePath] = useState(null);
   const [categoryList, setCategoryList] = useState([]);
+  const [category, setCategory] = useState("");
 
   //list
   const {
@@ -56,7 +57,6 @@ export default function WhatsonPage({ params }) {
   const observerRef = useRef();
 
   const allData = eventApiList?.flatMap((page) => page || []);
-  console.log(allData, "allData");
   const totalElements = eventApiList?.pageable?.totalElements || 0;
 
   const lastElementRef = useCallback(
@@ -256,9 +256,22 @@ export default function WhatsonPage({ params }) {
             ))}
           </div>
           <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">
-            <ListCol3 data={eventApiList} path={basePath} />
-            <div ref={lastElementRef} className="h-[1px]" />
-            {isValidating && <p className="text-center mt-4">불러오는 중...</p>}
+            {isLoading && !allData?.length ? (
+              <p className="text-center">로딩 중...</p>
+            ) : !allData?.length ? (
+              <Nodata
+                description={dict("lifeStyle.nodata")}
+                lang={currentLocale}
+              />
+            ) : (
+              <>
+                <ListCol3 data={allData} path={basePath} />
+                <div ref={lastElementRef} className="h-[1px]" />
+                {isValidating && (
+                  <p className="text-center mt-4">불러오는 중...</p>
+                )}
+              </>
+            )}
           </div>
         </div>
 

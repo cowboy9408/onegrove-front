@@ -30,44 +30,6 @@ export default function Detail() {
       desc: dict("lifeStyle.lineBanner.desc"),
       url: "/about",
     },
-    listTitle: "Walk, shop, eat and drink in One Grove",
-
-    bottomList: {
-      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
-      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
-      list: [
-        {
-          //디-라이프스타일
-          id: 2,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list2.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-          url: "/whatson/14",
-        },
-        {
-          //교보
-          id: 4,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/banner/kyobobook.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.4.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.4.desc`)}</>,
-          url: "/whatson/16",
-        },
-        {
-          // 라운지엑스
-          id: 5,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list5.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/17",
-        },
-      ],
-    },
   };
 
   //상세 api
@@ -80,9 +42,14 @@ export default function Detail() {
     fetcher,
   );
 
+  //하단 이벤트 리스트
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
+    fetcher,
+  );
+
   useEffect(() => {
     if (id) {
-      console.log(detailData);
       const snsArr = [
         { name: "instagram", link: detailData?.instagram || null },
         { name: "facebook", link: detailData?.facebook || null },
@@ -145,15 +112,16 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <Editor data={detailData?.content} />
+        <div className="px-5 box-border w-full">
+          <Editor data={detailData?.content} />
+        </div>
+
         <GridList data={detailData} lang={currentLocale} />
 
         <BrandInfo data={currentData?.brandInfo} />
       </div>
-      {window.location.pathname}
       <BottomList
-        path={window.location.pathname}
-        data={data.bottomList}
+        data={eventRandomList}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />

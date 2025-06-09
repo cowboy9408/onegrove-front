@@ -59,6 +59,12 @@ export default function LifeStylePage() {
     fetcher,
   );
 
+  //하단 이벤트 리스트
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
+    fetcher,
+  );
+
   const observerRef = useRef();
 
   const allData = lifeStyleApiList?.flatMap((page) => page?.data || []);
@@ -86,32 +92,6 @@ export default function LifeStylePage() {
       subtitle: dict("lifeStyle.subtitle"),
     },
 
-    listTitle: "Walk, shop, eat and drink in One Grove",
-    listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
-    bottomList: {
-      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
-      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
-      list: [
-        {
-          id: 2,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list2.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-          url: "/whatson/14",
-        },
-        {
-          id: 5,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list5.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/17",
-        },
-      ],
-    },
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: "lifestyle",
@@ -205,10 +185,10 @@ export default function LifeStylePage() {
       <div className="content-wrap">
         <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
           <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
-            {lifeStyleData.listTitle}
+            {dict("lifeStyle.lifeStyleList.listTitle")}
           </h3>
           <p className="text-themeBlack font-medium text-center text-f14 xl:text-f18">
-            {lifeStyleData.listSubTitle}
+            {dict("lifeStyle.lifeStyleList.listSubTitle")}
           </p>
 
           <div className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none">
@@ -332,11 +312,11 @@ export default function LifeStylePage() {
           </div>
         </div>
 
-        <BottomList
-          data={lifeStyleData.bottomList}
-          title={lifeStyleData.bottomList.listTitle}
-          subtitle={lifeStyleData.bottomList.listSubTitle}
-        />
+        {/*<BottomList*/}
+        {/*  data={eventRandomList}*/}
+        {/*  title={dict(`bottomList.listData.listTitle`)}*/}
+        {/*  subtitle={dict(`bottomList.listData.listSubTitle`)}*/}
+        {/*/>*/}
         <div className="mt-[80px] xl:mt-[150px]">
           <LineBanner data={lifeStyleData.lineBanner} />
         </div>

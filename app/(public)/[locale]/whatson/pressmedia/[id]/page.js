@@ -92,6 +92,7 @@ export default function PressMediaDetail() {
     }
   }, [id]);
 
+  //en과 ko의 데이터가 다른 경우
   useEffect(() => {
     if (currentData) {
       console.log("상세 불러오기:", currentData);

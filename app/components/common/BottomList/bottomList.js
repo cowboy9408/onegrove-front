@@ -3,7 +3,6 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title, subtitle }) {
-  console.log(data, 123123213123);
   return (
     <div
       className={
@@ -24,14 +23,14 @@ export default function BottomList({ data, title, subtitle }) {
       )}
       <div
         className={`grid grid-cols 1  ${
-          (data?.list || data).length === 2
+          data.length === 2
             ? "lg:grid-cols-2 !gap-[32px]"
-            : (data?.list || data).length === 3
+            : data.length === 3
               ? "lg:grid-cols-3"
               : "lg:grid-cols-3"
         } mx-auto gap-[50px] mt-[40px] box-border lg:mt-[56px]  lg:gap-[20px]   `}
       >
-        {(data?.list || data).map((item, index) => (
+        {data.map((item, index) => (
           <Link
             key={index}
             data-id={item?.id}
@@ -40,9 +39,9 @@ export default function BottomList({ data, title, subtitle }) {
           >
             <div
               className={`${
-                (data?.list || data).length === 2
+                data.length === 2
                   ? "aspect-[590/396]  lg:max-w-[846px]  lg:max-h-[640px]"
-                  : (data?.list || data).length === 3
+                  : data.length === 3
                     ? "aspect-[387/260] lg:max-w-[555px]  lg:max-h-[372px]"
                     : "lg:grid-cols-3"
               }

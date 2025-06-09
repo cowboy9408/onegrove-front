@@ -331,7 +331,8 @@ h3 {
 .detail-wrap {
   margin-top: 240px;
   overflow: hidden;
-  min-height: 100vh;
+  //min-height: 100vh;
+  //todo 임시 주석
   @media (max-width: 1024px) {
     margin-top: 144px;
   }

@@ -25,7 +25,8 @@ import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
 import { event } from "next/dist/build/output/log";
 
-const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+
 const size = 16;
 export default function LifeStylePage() {
   const dict = useTranslations();
@@ -124,11 +125,9 @@ export default function LifeStylePage() {
   }, [lifeStyleCategoriesList]);
 
   useEffect(() => {
-    if (eventRandomList?.data) {
-      setEventBottomList(eventRandomList?.data);
+    if (eventRandomList) {
+      setEventBottomList(eventRandomList);
     }
-
-    console.log(eventRandomList?.data);
   }, [eventRandomList]);
 
   const tabClickHandler = (item, index) => {

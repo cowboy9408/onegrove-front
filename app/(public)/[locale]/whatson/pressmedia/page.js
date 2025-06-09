@@ -25,7 +25,7 @@ export default function PressMedia() {
       : pathname.split("/").slice(2, 4).join("/")
     : null;
 
-  // SWR 사용
+  // listData api
   const {
     data: pressList = [],
     error,

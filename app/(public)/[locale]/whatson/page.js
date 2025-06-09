@@ -30,6 +30,7 @@ export default function WhatsonPage({ params }) {
   const dict = useTranslations();
   const currentLocale = useLocale();
 
+  //list
   const {
     data: eventApiList = [],
     error,
@@ -38,6 +39,7 @@ export default function WhatsonPage({ params }) {
     currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
     fetcher,
   );
+
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   const whatsonData = {

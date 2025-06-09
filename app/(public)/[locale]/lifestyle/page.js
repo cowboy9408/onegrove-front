@@ -84,7 +84,7 @@ export default function LifeStylePage() {
           alt: "lifestyle",
           title: <>{dict(`bottomList.listData.list.2.title`)}</>,
           desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-          url: "/whatson/2",
+          url: "/whatson/14",
         },
         {
           id: 5,
@@ -93,7 +93,7 @@ export default function LifeStylePage() {
           alt: "lifestyle",
           title: <>{dict(`bottomList.listData.list.5.title`)}</>,
           desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/5",
+          url: "/whatson/17",
         },
       ],
     },

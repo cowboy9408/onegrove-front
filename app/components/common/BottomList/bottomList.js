@@ -52,35 +52,32 @@ export default function BottomList({ data, title, subtitle, path }) {
                 alt={item?.title}
                 width={846}
                 height={560}
-                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full h-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
+                className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] w-full object-fill scale-100 group-hover:scale-110 transition duration-500 ease-out "
               />
-              {/* todo h-full 케이스 제거 리스트 페이지와 하단 리스트 이미지 사이즈가 상이하여 임시로 삽입한 클래스입니다. 추후 제거 예정입니다. 참고 부탁드립니다.*/}
             </div>
 
             <div className={`mt-[20px]`}>
-              {/*{item?.flag && (*/}
-              {/* */}
-              {/*)}*/}
-
+              {/*todo inside 케이스 업데이트 필요함*/}
+              {/*{path === "details" &&} */}
               <span
                 className={`block w-fit px-2 py-1 leading-[1] lg:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  lg:p-[3px_7px]  lg:h-6 font-medium `}
               >
                 Event&Promotion
               </span>
               <p
-                className={`mt-[8px] text-f18 font-semibold text-themeBlack lg:text-f22 break-keep lg:mt-[12px]`}
+                className={`mt-[8px] text-f18 font-semibold text-themeBlack lg:text-f22 lg:mt-[12px] text-ellipsis line-clamp-2 break-keep `}
               >
                 {item.title}
               </p>
               <div className="flex items-center lg:mt-1">
                 {item?.dday !== null && item?.dday !== "" && (
-                  <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 lg:pr-[21px] after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
+                  <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 pr-[21px] after:content-[''] after:block after:absolute after:top-[50%]  after:-translate-y-[calc(50%)]  lg:after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
                     {/**/}
                     {item?.dday}
                   </p>
                 )}
 
-                <p className=" text-f12 align-middle text-themeGray82 lg:text-f16 ">
+                <p className=" text-f14 align-middle text-themeGray82 lg:text-f16 ">
                   {item?.startDate}
                   {/* {item?.endDate ? item?.endDate : `~ ${item?.endInput}`} */}
                   {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}

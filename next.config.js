@@ -26,12 +26,18 @@ const nextConfig = {
         destination: isDev
           ? "https://frontapi-dev.onegrove.kr/api/:path*"
           : "https://front-api.onegrove.kr/api/:path*",
+        basePath: false
       },
+      // {
+      //   source: 'https://data.maps.dabeeo.com/api/v1/map/latest-version',
+      //   destination: `https://data.maps.dabeeo.com/api/v1/map/latest-version`,
+      //   basePath: false
+      // }
     ];
   },
-  // env: {
-  //   NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
-  // },
+  env: {
+    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  },
 };
 
 module.exports = withNextIntl(nextConfig);

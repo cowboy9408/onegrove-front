@@ -98,13 +98,13 @@ export default function LifeStylePage() {
   // 카테고리 데이터
   useEffect(() => {
     if (lifeStyleCategoriesList?.data) {
-      const test = lifeStyleCategoriesList?.data.map((item) => ({
+      const newCate = lifeStyleCategoriesList?.data.map((item) => ({
         code: item?.code,
         value: item?.value,
         active: false,
       }));
 
-      setCategoryList([{ code: "", value: "All", active: true }, ...test]);
+      setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
     }
   }, [lifeStyleCategoriesList]);
 

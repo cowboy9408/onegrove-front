@@ -1,6 +1,6 @@
 "use client";
 
-import { notFound, usePathname } from "next/navigation";
+import { notFound, usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import useSWR from "swr";
@@ -19,15 +19,17 @@ import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
+import { router } from "next/client";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function WhatsonPage({ params }) {
-  const pathname = usePathname();
-  const [basePath, setBasePath] = useState(null);
-  const [eventList, setEventList] = useState([]);
   const dict = useTranslations();
   const currentLocale = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [basePath, setBasePath] = useState(null);
+  const [categoryList, setCategoryList] = useState([]);
 
   //list
   const {
@@ -38,7 +40,7 @@ export default function WhatsonPage({ params }) {
     currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
     fetcher,
   );
-
+  //category
   const { data: eventCategoryList } = useSWR(
     currentLocale ? `/api/v1/event-promotion/category` : null,
     fetcher,
@@ -56,6 +58,33 @@ export default function WhatsonPage({ params }) {
       }
     }
   }, [pathname]);
+
+  useEffect(() => {
+    if (eventCategoryList) {
+      const newCate = eventCategoryList?.map((item) => ({
+        code: item?.code,
+        value: item?.value,
+        active: false,
+      }));
+      console.log(newCate, "new cate");
+      setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
+    }
+  }, [eventCategoryList]);
+
+  const tabClickHandler = (item, index) => {
+    setCategoryList((prevList) =>
+      prevList.map((it, i) => {
+        return {
+          ...it,
+          active: i === index,
+        };
+      }),
+    );
+    router.push(
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}`,
+      { scroll: false },
+    );
+  };
 
   const whatsonData = {
     mainImg: {
@@ -182,17 +211,21 @@ export default function WhatsonPage({ params }) {
               msOverflowStyle: "none",
             }}
           >
-            {whatsonData?.flag?.map((item, index) => (
-              <div
+            {categoryList?.map((item, index) => (
+              <button
                 className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
                 key={index}
+                onClick={(e) => {
+                  console.log(item, index, e);
+                  tabClickHandler(item, index);
+                }}
               >
-                <p
+                <span
                   className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
                 >
-                  {item.name}
-                </p>
-              </div>
+                  {item.value}
+                </span>
+              </button>
             ))}
           </div>
           <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">

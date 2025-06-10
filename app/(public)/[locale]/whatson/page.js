@@ -1,6 +1,11 @@
 "use client";
 
-import { notFound, usePathname, useRouter } from "next/navigation";
+import {
+  notFound,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import useSWR from "swr";
@@ -32,6 +37,7 @@ export default function WhatsonPage({ params }) {
   const [basePath, setBasePath] = useState(null);
   const [categoryList, setCategoryList] = useState([]);
   const [category, setCategory] = useState("");
+  const searchParams = useSearchParams();
 
   //list
   const {
@@ -91,10 +97,14 @@ export default function WhatsonPage({ params }) {
         value: item?.value,
         active: false,
       }));
-      console.log(newCate, "new cate");
       setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
     }
   }, [eventCategoryList]);
+
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    setCategory(cateVal);
+  }, [searchParams]);
 
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
@@ -105,6 +115,8 @@ export default function WhatsonPage({ params }) {
         };
       }),
     );
+    console.log(item?.code);
+
     router.push(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}`,
       { scroll: false },
@@ -242,7 +254,7 @@ export default function WhatsonPage({ params }) {
                 className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
                 key={index}
                 onClick={(e) => {
-                  //console.log(item, index, e);
+                  console.log(item, index, e);
                   //todo category update 요청하기
                   tabClickHandler(item, index);
                 }}

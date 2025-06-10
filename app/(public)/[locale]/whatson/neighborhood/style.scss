@@ -1,0 +1,16 @@
+.custom-popover {
+  &.ant-popover {
+    .ant-popover-inner {
+      border-radius: 0 !important;
+      border: 1px solid var(--themeLGrey);
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .ant-btn {
+      padding: 0;
+      span {
+        font-family: Pretendard, ChapRegular, sans-serif;
+      }
+    }
+  }
+}

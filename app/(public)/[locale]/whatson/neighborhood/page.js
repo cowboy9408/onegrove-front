@@ -10,6 +10,7 @@ import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
 import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
 import Image from "next/image";
+import "./style.scss";
 
 export default function Neighborhood({ item }) {
   const dict = useTranslations();
@@ -68,13 +69,11 @@ export default function Neighborhood({ item }) {
     },
   };
 
-  //import bike from "@images/whatson/neighborhood/icon/ic_bike.svg";
-  // import car from "@images/whatson/neighborhood/icon/ic_car.svg";
-  // import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
-  // import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
-
-  const imgArr = {
+  const iconImg = {
     walk: walk,
+    car: car,
+    subway: subway,
+    bike: bike,
   };
 
   const mapRule = dict
@@ -83,7 +82,7 @@ export default function Neighborhood({ item }) {
       id: item?.value,
       name: item?.name,
       desc: item?.desc,
-      img: item?.value,
+      img: iconImg[item?.value],
     }));
 
   return (
@@ -93,24 +92,24 @@ export default function Neighborhood({ item }) {
         <Popover
           rootClassName="custom-popover"
           content={
-            <>
+            <div className="flex flex-col gap-[11px]">
               {mapRule.map((item) => (
                 <div className="flex items-center" key={item.id}>
-                  <Image
-                    src={item?.img}
-                    alt={item.name}
-                    width={20}
-                    height={20}
-                  />
-                  <span className="mr-1 text-f12 font-semibold text-themeBlack">
-                    {item?.name}
+                  <span className="flex items-center text-f12 font-semibold text-themeBlack min-w-[56px]">
+                    <Image
+                      src={item?.img}
+                      alt={item.name}
+                      width={20}
+                      height={20}
+                    />
+                    <span className="ml-1">{item?.name}</span>
                   </span>
-                  <span className="mr-3 text-f12 text-themeGray66">
+                  <span className="ml-3 text-f12 text-themeGray66">
                     {item?.desc}
                   </span>
                 </div>
               ))}
-            </>
+            </div>
           }
           trigger={trigger}
           open={open}
@@ -119,7 +118,9 @@ export default function Neighborhood({ item }) {
         >
           <Button type="button" className="">
             <div className="flex items-center gap-1">
-              <span>{dict("whatsOnSubMain.neighborhood.popoutTxt")}</span>
+              <span className="text-f14 text-themeGray66">
+                {dict("whatsOnSubMain.neighborhood.popoutTxt")}
+              </span>
               <Image
                 src={question}
                 width={18}

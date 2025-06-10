@@ -286,8 +286,113 @@
         "listTitle" : "One Grove Newsroom",
         "listDesc" : "지금 가장 주목받는 이야기들을 소개합니다."
       }
+    },
+    "neighborhood" : {
+      "title" : "Neighborhood",
+      "subTitle" : "Experience a new way of working at One Grove,\nwhere spacious offices and thoughtful amenities come together seamlessly.",
+      "popoutTxt" : "교통수단 표시 기준",
+      "mapRule" : [
+        {
+          "name": "도보",
+          "value" : "walk",
+          "desc": "원그로브 반경 1.5km 이하"
+        },
+        {
+          "name": "자전거",
+          "value" : "bike",
+          "desc": "원그로브 반경 2km 이하"
+        },
+        {
+          "name": "지하철",
+          "value" : "subway",
+          "desc": "원그로브와 이웃 시설 간 직선 거리 2km 이상"
+        },
+        {
+          "name": "자동차",
+          "value" : "car",
+          "desc": "원그로브 반경 1km 이상 또는 도보 1km 이상"
+        }
+      ],
+      "mapList" : [
+        {
+          "title": "서울식물원",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            },
+            {
+              "name": "car" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "코엑스마곡",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "LG사이언스파크",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            },
+            {
+              "name": "subway" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "스페이스K",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "김포국제공항",
+          "vehicle" : [
+            {
+              "name": "bike" ,
+              "active" : true
+            },
+            {
+              "name": "subway" ,
+              "active" : true
+            },
+            {
+              "name": "car" ,
+              "active" : true
+            }
+          ]
+        }
+      ]
     }
-
   },
   "lifeStyle" : {
     "title": "Lifestyle",

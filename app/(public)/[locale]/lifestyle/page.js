@@ -100,13 +100,13 @@ export default function LifeStylePage() {
 
   // 카테고리 데이터
   useEffect(() => {
-    if (lifeStyleCategoriesList?.data) {
-      const newCate = lifeStyleCategoriesList?.data.map((item) => ({
+    if (lifeStyleCategoriesList) {
+      const newCate = lifeStyleCategoriesList.map((item) => ({
         code: item?.code,
         value: item?.value,
         active: false,
       }));
-
+      console.log(newCate);
       setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
     }
   }, [lifeStyleCategoriesList]);
@@ -243,7 +243,7 @@ export default function LifeStylePage() {
             ))}
           </div>
 
-          <div className="flex items-center flex-wrap px-5 lg:px-0 gap-y-5 lg:justify-between mt-10 mx-auto">
+          <div className="flex items-center flex-wrap px-5 xl:px-0 gap-y-5 justify-between mt-10 mx-auto">
             {/*소팅*/}
             <div className="flex items-center box-border gap-4 lg:gap-5 flex-1 xm:w-full xm:flex-auto lg:flex-[0_0_auto] lg:w-fit">
               <button

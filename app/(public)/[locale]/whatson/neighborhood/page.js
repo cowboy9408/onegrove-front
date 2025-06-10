@@ -9,6 +9,7 @@ import car from "@images/whatson/neighborhood/icon/ic_car.svg";
 import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
 import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
+import map from "@images/whatson/neighborhood/map-bg.jpg";
 import Image from "next/image";
 import "./style.scss";
 
@@ -75,7 +76,7 @@ export default function Neighborhood({ item }) {
     subway: subway,
     bike: bike,
   };
-
+  //popover contents
   const mapRule = dict
     .raw("whatsOnSubMain.neighborhood.mapRule")
     .map((item) => ({
@@ -85,57 +86,116 @@ export default function Neighborhood({ item }) {
       img: iconImg[item?.value],
     }));
 
+  // list map pin
+  const mapList = dict
+    .raw("whatsOnSubMain.neighborhood.mapList")
+    .map((item) => ({
+      id: item?.title,
+      title: item?.title,
+      vehicle: item?.vehicle?.map((jtem) => ({
+        icon: iconImg[jtem?.name],
+        active: jtem?.active,
+      })),
+    }));
+  console.log(mapList, "maplist");
   return (
     <div className="mx-auto">
       <KeyVisual data={neighborhoodData} />
       <div className="content-wrap">
-        <Popover
-          rootClassName="custom-popover"
-          content={
-            <div className="flex flex-col gap-[11px]">
-              {mapRule.map((item) => (
-                <div className="flex items-center" key={item.id}>
-                  <span className="flex items-center text-f12 font-semibold text-themeBlack min-w-[56px]">
-                    <Image
-                      src={item?.img}
-                      alt={item.name}
-                      width={20}
-                      height={20}
-                    />
-                    <span className="ml-1">{item?.name}</span>
-                  </span>
-                  <span className="ml-3 text-f12 text-themeGray66">
-                    {item?.desc}
-                  </span>
-                </div>
-              ))}
-            </div>
-          }
-          trigger={trigger}
-          open={open}
-          onOpenChange={handleOpenChange}
-          arrow={false}
-        >
-          <Button type="button" className="">
-            <div className="flex items-center gap-1">
-              <span className="text-f14 text-themeGray66">
-                {dict("whatsOnSubMain.neighborhood.popoutTxt")}
-              </span>
+        <div className="w-full pt-[60px] lg:pt-[150px] mx-auto max-w-[1240px] px-5 box-border overflow-hidden">
+          <h3 className="text-f24 lg:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-5 tracking-chap64">
+            {dict("whatsOnSubMain.neighborhood.title")}
+          </h3>
+          <p className="text-themeBlack font-medium text-center text-f14 lg:text-f18">
+            {dict("whatsOnSubMain.neighborhood.listTitle")}
+          </p>
+
+          <div className="flex flex-wrap lg:mt-[58px]">
+            <div className="max-w-[800px] w-full h-full flex-auto ">
               <Image
-                src={question}
-                width={18}
-                height={18}
-                alt={dict("whatsOnSubMain.neighborhood.popoutTxt")}
-                className="w-[18px] h-[18px]"
+                src={map}
+                alt={"map"}
+                width={800}
+                height={480}
+                className={"w-full max-w-[800px]"}
               />
             </div>
-          </Button>
-        </Popover>
-        <ul>
-          <li></li>
-        </ul>
+            <div className="relative flex-1 lg:pt-[41px]">
+              <Popover
+                rootClassName="custom-popover"
+                content={
+                  <div className="flex flex-col gap-[11px]">
+                    {mapRule.map((item) => (
+                      <div className="flex items-center" key={item.id}>
+                        <span className="flex items-center text-f12 font-semibold text-themeBlack min-w-[56px]">
+                          <Image
+                            src={item?.img}
+                            alt={item.name}
+                            width={20}
+                            height={20}
+                          />
+                          <span className="ml-1">{item?.name}</span>
+                        </span>
+                        <span className="ml-3 text-f12 text-themeGray66">
+                          {item?.desc}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                }
+                trigger={trigger}
+                open={open}
+                onOpenChange={handleOpenChange}
+                arrow={false}
+              >
+                <Button type="button" className="custom-popover-button">
+                  <div className="flex items-center gap-1">
+                    <span className="text-f14 text-themeGray66">
+                      {dict("whatsOnSubMain.neighborhood.popoutTxt")}
+                    </span>
+                    <Image
+                      src={question}
+                      width={18}
+                      height={18}
+                      alt={dict("whatsOnSubMain.neighborhood.popoutTxt")}
+                      className="w-[18px] h-[18px]"
+                    />
+                  </div>
+                </Button>
+              </Popover>
+              <ul className="box-border border-b border-themeWhite">
+                {mapList.map((item) => (
+                  <li key={item.id} className="border-t border-themeWhite">
+                    <button
+                      className="flex justify-between items-center w-full lg:p-[20px_12px] box-border  "
+                      type="button"
+                      onClick={() => {}}
+                    >
+                      <p>{item.title}</p>
+                      <span className="flex gap-2 ">
+                        {item?.vehicle?.map((jt, i) => (
+                          <Image
+                            src={jt?.icon}
+                            alt={"icon"}
+                            width={20}
+                            height={20}
+                            key={i}
+                          />
+                        ))}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <ul>
+            <li></li>
+          </ul>
+        </div>
+        <div className="w-full max-w-[1240px] px-5"></div>
       </div>
-      <div className="w-full max-w-[1240px] px-5"></div>
     </div>
   );
 }

@@ -8,9 +8,15 @@
     }
     .ant-btn {
       padding: 0;
-      span {
-        font-family: Pretendard, ChapRegular, sans-serif;
-      }
     }
+  }
+}
+.custom-popover-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 !important;
+  span {
+    font-family: Pretendard, ChapRegular, sans-serif !important;
   }
 }

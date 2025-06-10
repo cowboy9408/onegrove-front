@@ -7,8 +7,15 @@
 .custom-popover.ant-popover .ant-btn {
   padding: 0;
 }
-.custom-popover.ant-popover .ant-btn span {
-  font-family: Pretendard, ChapRegular, sans-serif;
+
+.custom-popover-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 !important;
+}
+.custom-popover-button span {
+  font-family: Pretendard, ChapRegular, sans-serif !important;
 }
 
 /*# sourceMappingURL=style.css.map */

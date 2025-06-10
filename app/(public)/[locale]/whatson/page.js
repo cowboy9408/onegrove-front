@@ -101,11 +101,6 @@ export default function WhatsonPage({ params }) {
     }
   }, [eventCategoryList]);
 
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    setCategory(cateVal);
-  }, [searchParams]);
-
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -115,7 +110,6 @@ export default function WhatsonPage({ params }) {
         };
       }),
     );
-    console.log(item?.code);
 
     router.push(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}`,
@@ -123,6 +117,10 @@ export default function WhatsonPage({ params }) {
     );
   };
 
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    setCategory(cateVal);
+  }, [searchParams]);
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
   const whatsonData = {
     mainImg: {

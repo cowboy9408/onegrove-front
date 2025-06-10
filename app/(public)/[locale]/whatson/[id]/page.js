@@ -11,66 +11,23 @@ import { notFound } from "next/navigation";
 import Editor from "@/app/components/common/editor/editor";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
+import { router } from "next/client";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function Detail() {
   const dict = useTranslations("");
   const { id } = useParams();
+  const currentLocale = useLocale(); /**/
   const pathname = usePathname(); // usePathname 직접 사용
-  const [basePath, setBasePath] = useState(null);
-  const [isReady, setIsReady] = useState(false);
-  const [bList, setBList] = useState([]);
-  const [isValid, setIsValid] = useState(true);
-  const currentLocale = useLocale();
-
-  const bottomList = [
-    {
-      //디라이프스타일
-      id: 2,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/banner/thelifestyle.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.2.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-      url: "/whatson/14",
-    },
-
-    {
-      //교보
-      id: 4,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/banner/kyobobook.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.4.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.4.desc`)}</>,
-      url: "/whatson/16",
-    },
-    {
-      //팀홀튼 > 라운지 엑스로 변경
-      id: 5,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/whatson/list5.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-      url: "/whatson/17",
-    },
-  ];
-
-  useEffect(() => {
-    setBList(bottomList.filter((item) => item.id !== Number(id)).slice(-3, 4));
-  }, [id]);
+  const [basePath, setBasePath] = useState("");
+  const [eventBottomList, setEventBottomList] = useState([]); // 하단 이벤트 리스트
 
   useEffect(() => {
     if (pathname) {
-      const desiredPath = pathname.match(/\/[^/]+$/);
-      if (desiredPath) {
-        setBasePath(desiredPath[0]);
-      } else {
-        setBasePath(pathname);
-      }
-      setIsReady(true);
+      const segments = pathname.split("/").filter(Boolean);
+      console.log(segments[0]);
+      setBasePath(segments[0]);
     }
   }, [pathname]);
 
@@ -79,6 +36,7 @@ export default function Detail() {
   //   notFound(); // Next.js가 404 페이지로 redirect
   //   return null;
   // }
+
   const {
     data: currentData,
     error,
@@ -87,6 +45,13 @@ export default function Detail() {
     id ? `/api/v1/event-promotion/${id}?lang=${currentLocale}` : null,
     fetcher,
   );
+
+  //하단 이벤트 리스트 api
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
+    fetcher,
+  );
+
   const bannerData = {
     title: currentData?.brandName,
     desc: currentData?.brandDescription,
@@ -94,11 +59,30 @@ export default function Detail() {
     img: currentData?.bannerImgPc,
     moImg: currentData?.bannerImgMo,
   };
+
+  //하단 이벤트 리스트
+  useEffect(() => {
+    if (eventRandomList) {
+      console.log(eventRandomList?.data, eventRandomList);
+      setEventBottomList(eventRandomList);
+    }
+  }, [eventRandomList]);
+
+  //en과 ko의 데이터가 다른 경우
   useEffect(() => {
     if (currentData) {
       console.log("상세 불러오기:", currentData);
     }
+    if (currentData === null) {
+      alert(
+        currentLocale === "en"
+          ? "The page you are looking for does not exist."
+          : "페이지가 존재하지 않습니다.",
+      );
+      router.push(`${pathname}?lang=${currentLocale}`);
+    }
   }, [currentData]);
+
   if (error) return notFound();
   if (isLoading) return <>loading</>;
   return (
@@ -147,7 +131,8 @@ export default function Detail() {
         {/*)}*/}
       </div>
       <BottomList
-        data={bList}
+        path={basePath}
+        data={eventBottomList}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />

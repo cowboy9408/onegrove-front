@@ -33,20 +33,17 @@ export default function ListCol3({ data, path }) {
               <p className="text-f18 font-semibold lg:text-f20 text-themeBlack text-ellipsis line-clamp-2 break-keep  ">
                 {item?.title}
               </p>
-              <div className="flex items-center lg:mt-1">
-                {item?.dday !== null ||
-                  (item?.dday !== "" && (
-                    <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16">
-                    
-                    {/*  lg:pr-[21px] after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[calc(50%-1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 */}
-                      {item?.dday}
-                    </p>
-                  ))}
+              <div className="flex items-center lg:mt-1 max-h-[24px]">
+                {item?.dday !== null && item?.dday !== "" && (
+                  <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 pr-[21px] after:content-[''] after:block after:absolute after:top-[50%] after:-translate-y-[50%] lg:after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
+                    {item?.dday}
+                  </p>
+                )}
 
-                <p className=" text-f12 align-middle text-themeGray82 lg:text-f16 ">
+                <p className=" text-f14 align-middle text-themeGray82 lg:text-f16   ">
                   {item?.startDate}
                   {/* {item?.endDate ? item?.endDate : `~ ${item?.endInput}`} */}
-                    {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
+                  {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
                 </p>
               </div>
             </div>

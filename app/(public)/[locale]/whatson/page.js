@@ -1,7 +1,7 @@
 "use client";
 
-import { notFound, usePathname } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { notFound, usePathname, useRouter } from "next/navigation";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
@@ -13,33 +13,105 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import ListCol3 from "@/app/components/common/ListCol3/page";
 import { Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
-
+import useSWRInfinite from "swr/infinite";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
+import Nodata from "@/app/components/common/NoData/nodata";
+import ListCol4 from "@/app/components/common/ListCol4Api/page";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function WhatsonPage({ params }) {
-  const pathname = usePathname();
-  const [basePath, setBasePath] = useState(null);
-  const [isReady, setIsReady] = useState(false);
-  const [eventList, setEventList] = useState([]);
   const dict = useTranslations();
   const currentLocale = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [basePath, setBasePath] = useState(null);
+  const [categoryList, setCategoryList] = useState([]);
+  const [category, setCategory] = useState("");
 
+  //list
   const {
     data: eventApiList = [],
+    size: size,
+    setSize,
     error,
     isLoading,
-  } = useSWR(
-    currentLocale ? `/api/v1/event-promotion?lang=${currentLocale}` : null,
+    isValidating,
+  } = useSWRInfinite(
+    (index) =>
+      currentLocale
+        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}`
+        : null,
     fetcher,
   );
-  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
+  //category
+  const { data: eventCategoryList } = useSWR(
+    currentLocale ? `/api/v1/event-promotion/category` : null,
+    fetcher,
+  );
 
+  const observerRef = useRef();
+
+  const allData = eventApiList?.flatMap((page) => page || []);
+  const totalElements = eventApiList?.pageable?.totalElements || 0;
+
+  const lastElementRef = useCallback(
+    (node) => {
+      if (isValidating) return;
+      if (observerRef.current) observerRef.current.disconnect();
+      observerRef.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && allData?.length < totalElements) {
+          setSize((prev) => prev + 1);
+        }
+      });
+      if (node) observerRef.current.observe(node);
+    },
+    [isValidating, allData?.length, totalElements, setSize],
+  );
+
+  useEffect(() => {
+    if (pathname) {
+      const desiredPath = pathname.match(/\/[^/]+$/);
+      if (desiredPath) {
+        setBasePath(desiredPath[0]);
+      } else {
+        setBasePath(pathname);
+      }
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    if (eventCategoryList) {
+      const newCate = eventCategoryList?.map((item) => ({
+        code: item?.code,
+        value: item?.value,
+        active: false,
+      }));
+      console.log(newCate, "new cate");
+      setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
+    }
+  }, [eventCategoryList]);
+
+  const tabClickHandler = (item, index) => {
+    setCategoryList((prevList) =>
+      prevList.map((it, i) => {
+        return {
+          ...it,
+          active: i === index,
+        };
+      }),
+    );
+    router.push(
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}`,
+      { scroll: false },
+    );
+  };
+
+  SwiperCore.use([Navigation, Scrollbar, Autoplay]);
   const whatsonData = {
     mainImg: {
       src: "/images/whatson/kv.png",
@@ -47,18 +119,6 @@ export default function WhatsonPage({ params }) {
       title: dict("whatsOnSubMain.title"),
       subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
     },
-
-    flag: [
-      { name: "All", active: true },
-      { name: "Shop" },
-      { name: "Eat & Drink" },
-      { name: "Wellness" },
-      { name: "Culture" },
-      { name: "Kids" },
-      { name: "Green" },
-      { name: "Family" },
-      { name: "Picnic" },
-    ],
 
     swiperData: [
       {
@@ -110,40 +170,6 @@ export default function WhatsonPage({ params }) {
       url: "/about",
     },
   };
-
-  useEffect(() => {
-    if (pathname) {
-      const desiredPath = pathname.match(/\/[^/]+$/);
-      if (desiredPath) {
-        setBasePath(desiredPath[0]);
-      } else {
-        setBasePath(pathname);
-      }
-      setIsReady(true);
-    }
-  }, [pathname]);
-
-  const allEvents = [];
-  const closedCheck = [1, 3, 8, 7];
-  //const hideContent = [9, 10, 11]
-  for (let i = 1; i <= 14; i++) {
-    allEvents.push({
-      id: i,
-      title: <>{dict(`whatsOnSubMain.details.event.${i}.title`)}</>,
-      date: <>{dict(`whatsOnSubMain.details.event.${i}.date`)}</>,
-      img: `/images/whatson/list${i}.png`,
-      close: closedCheck?.includes(i),
-    });
-  }
-
-  useEffect(() => {
-    const bList = [
-      ...allEvents.filter((item) => !item.close),
-      ...allEvents.filter((item) => item.close),
-    ];
-    /* .filter((item) => !hideContent.includes(item.id));*/
-    setEventList(bList);
-  }, []);
 
   if (error) return notFound();
   if (isLoading) return <>loading</>;
@@ -211,21 +237,41 @@ export default function WhatsonPage({ params }) {
               msOverflowStyle: "none",
             }}
           >
-            {whatsonData?.flag?.map((item, index) => (
-              <div
+            {categoryList?.map((item, index) => (
+              <button
                 className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
                 key={index}
+                onClick={(e) => {
+                  //console.log(item, index, e);
+                  //todo category update 요청하기
+                  tabClickHandler(item, index);
+                }}
               >
-                <p
+                <span
                   className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
                 >
-                  {item.name}
-                </p>
-              </div>
+                  {item.value}
+                </span>
+              </button>
             ))}
           </div>
           <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">
-            <ListCol3 data={eventApiList} path={basePath} />
+            {isLoading && !allData?.length ? (
+              <p className="text-center">로딩 중...</p>
+            ) : !allData?.length ? (
+              <Nodata
+                description={dict("lifeStyle.nodata")}
+                lang={currentLocale}
+              />
+            ) : (
+              <>
+                <ListCol3 data={allData} path={basePath} />
+                <div ref={lastElementRef} className="h-[1px]" />
+                {isValidating && (
+                  <p className="text-center mt-4">불러오는 중...</p>
+                )}
+              </>
+            )}
           </div>
         </div>
 

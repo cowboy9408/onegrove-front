@@ -1,14 +1,28 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations, useLocale } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
 import FullImage from "@/app/components/work/FullImage/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import _axios from "@/app/lib/axios";
+import useSWR from "swr";
 import React from "react";
 
-export default async function workPage({ params }) {
-  const dict = await getTranslations();
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+
+export default function WorkPage({ params }) {
+  const dict = useTranslations();
+  const currentLocale = useLocale();
   const { locale } = params;
+
+  //하단 이벤트 리스트
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
+    fetcher,
+  );
+  
   const workData = {
     mainImg: {
       src: "/images/work/bg_work.png",
@@ -139,8 +153,13 @@ export default async function workPage({ params }) {
         <div>
           <FullImage data={workData.outdoor} />
         </div>
-        <BottomList
+        {/* <BottomList
           data={workData.bottomList}
+          title={dict(`bottomList.listData.listTitle`)}
+          subtitle={dict(`bottomList.listData.listSubTitle`)}
+        /> */}
+        <BottomList
+          data={eventRandomList || []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

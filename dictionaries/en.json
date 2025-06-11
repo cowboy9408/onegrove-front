@@ -290,32 +290,32 @@
     "neighborhood" : {
       "title" : "Neighborhood",
       "subTitle" : "Experience a new way of working at One Grove,\nwhere spacious offices and thoughtful amenities come together seamlessly.",
-      "popoutTxt" : "교통수단 표시 기준",
+      "popoutTxt" : "Guidelines for Transportation",
       "mapRule" : [
         {
-          "name": "도보",
+          "name": "Walking",
           "value" : "walk",
-          "desc": "원그로브 반경 1.5km 이하"
+          "desc": "Within a 1.5 km radius of One Grove"
         },
         {
-          "name": "자전거",
+          "name": "Bicycle",
           "value" : "bike",
-          "desc": "원그로브 반경 2km 이하"
+          "desc": "Within a 2 km radius of One Grove"
         },
         {
-          "name": "지하철",
+          "name": "Subway",
           "value" : "subway",
-          "desc": "원그로브와 이웃 시설 간 직선 거리 2km 이상"
+          "desc": "Over 2 km straight-line distance from One Grove"
         },
         {
-          "name": "자동차",
+          "name": "Driving",
           "value" : "car",
-          "desc": "원그로브 반경 1km 이상 또는 도보 1km 이상"
+          "desc": "Over 1 km from One Grove, by radius or on foot"
         }
       ],
       "mapList" : [
         {
-          "title": "서울식물원",
+          "title": "Seoul Botanic Park",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -332,7 +332,7 @@
           ]
         },
         {
-          "title": "코엑스마곡",
+          "title": "Coex Magok",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -345,7 +345,7 @@
           ]
         },
         {
-          "title": "LG사이언스파크",
+          "title": "LG Science Park",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -362,7 +362,7 @@
           ]
         },
         {
-          "title": "스페이스K",
+          "title": "Space K",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -375,7 +375,7 @@
           ]
         },
         {
-          "title": "김포국제공항",
+          "title": "Gimpo Airport",
           "vehicle" : [
             {
               "name": "bike" ,

@@ -17,15 +17,19 @@
 .custom-popover-button span {
   font-family: Pretendard, ChapRegular, sans-serif !important;
 }
+@media (max-width: 960px) {
+  .custom-popover-button {
+    position: absolute;
+  }
+}
 
 [class^=pin] {
-  z-index: 1;
+  z-index: 30;
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  outline: 1px solid red;
 }
 
 .pin-1 {
@@ -53,14 +57,37 @@
   left: 18px;
 }
 
-.map-wrap {
-  transition: opacity 0.3s ease-in-out 0.2s;
+.map-wrap img {
+  transition: opacity 0.3s ease-in-out 0s;
 }
-.map-wrap.fade-out {
-  opacity: 0.5 !important;
+.map-wrap img.fade-out {
+  transition: opacity 0.3s ease-in-out 0s;
+  opacity: 0 !important;
 }
-.map-wrap.fade-in {
+.map-wrap img.fade-in {
+  transition: opacity 0.3s ease-in-out 0.3s;
   opacity: 1 !important;
+}
+
+.custom-map-swiper {
+  box-sizing: border-box;
+  overflow-y: visible;
+}
+.custom-map-swiper .swiper-pagination {
+  top: auto !important;
+  bottom: -2px !important;
+  z-index: 10;
+  height: fit-content;
+  line-height: 1 !important;
+}
+.custom-map-swiper .swiper-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--themeWhite);
+  opacity: 1;
+}
+.custom-map-swiper .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: var(--themeBlack);
 }
 
 /*# sourceMappingURL=style.css.map */

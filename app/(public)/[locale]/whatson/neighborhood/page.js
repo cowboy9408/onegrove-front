@@ -4,12 +4,14 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Popover } from "antd";
+import { Swiper, SwiperSlide } from "swiper/react";
 import bike from "@images/whatson/neighborhood/icon/ic_bike.svg";
 import car from "@images/whatson/neighborhood/icon/ic_car.svg";
 import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
 import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
 import map from "@images/whatson/neighborhood/map-bg.jpg";
+import moMap from "@images/whatson/neighborhood/mo-map-bg.png";
 import pin from "@images/whatson/neighborhood/icon/pin.svg";
 import seoulPlant from "@images/whatson/neighborhood/seoulPlant.png";
 import coexMagoc from "@images/whatson/neighborhood/coexMagoc.png";
@@ -18,16 +20,22 @@ import spaceK from "@images/whatson/neighborhood/spaceK.png";
 import airport from "@images/whatson/neighborhood/airport.png";
 import Image from "next/image";
 import "./style.scss";
+import SwiperCore from "swiper";
+import { Navigation, Scrollbar, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/grid";
+import "swiper/css/pagination";
 
-export default function Neighborhood({ item }) {
+export default function Neighborhood() {
+  SwiperCore.use([Pagination]);
   const dict = useTranslations();
   const [isMobile, setIsMobile] = useState(true);
   const [open, setOpen] = useState(false);
   const [trigger, setTrigger] = useState("hover");
   const [mapBg, setMapBg] = useState(map);
   const [mapValue, setMapValue] = useState("");
-  const [isFading, setIsFading] = useState(false);
-  const [opacity, setOpacity] = useState(1);
+  const [isFading, setIsFading] = useState(true);
 
   //popover event ( todo hide 처리 할 건지 )
   const hide = () => {
@@ -123,28 +131,32 @@ export default function Neighborhood({ item }) {
       })),
     }));
 
+  // mobile swiper list
+  const swiperSize = 3;
+  const swiperItems = Array.from(
+    { length: Math.ceil(mapList.length / swiperSize) },
+    (_, index) => mapList.slice(index * swiperSize, (index + 1) * swiperSize),
+  );
   // 지도 기본 이미지
-  const defaultMap = map; // 기본지도이미지
+  const defaultMap = map;
 
   //pin click event
   const pinClickHandler = (value) => {
     const selectedImage =
       mapBgImg.find((item) => item.key === value)?.image || defaultMap;
+    setIsFading(false);
     setMapBg(mapValue === value ? defaultMap : selectedImage);
-    setMapValue(mapValue === value ? null : value);
+    setMapValue(mapValue === value ? "" : value);
   };
 
   //img click event
   const handleImageClick = () => {
-    if (mapBg !== defaultMap) {
-      //
-    }
+    setIsFading(true);
   };
 
   useEffect(() => {
-    console.log(mapBg, mapValue);
-  }, [mapBg, mapValue]);
-
+    console.log({ mapBg, mapValue, isFading });
+  }, [mapBg, mapValue, isFading]);
   return (
     <div className="mx-auto">
       <KeyVisual data={neighborhoodData} />
@@ -156,28 +168,27 @@ export default function Neighborhood({ item }) {
           <p className="text-themeBlack font-medium text-center text-f14 lg:text-f18">
             {dict("whatsOnSubMain.neighborhood.listTitle")}
           </p>
-          {/*//pc버전*/}
-          <div className="flex flex-wrap lg:mt-[58px]">
-            <div className="relative max-w-[800px] w-full h-full flex-auto">
-              <div className={`relative`}>
-                <Image
-                  src={mapBg}
-                  alt={"map"}
-                  width={800}
-                  height={480}
-                  className={`w-full max-w-[800px] z-0`}
-                  onClick={handleImageClick}
-                />
+
+          <div className="flex flex-wrap flex-col lg:mt-[58px] lg:flex-row">
+            {/*/pc버전 지도*/}
+            <div className="hidden lg:flex relative min-w-[600px] w-full h-full flex-1 ">
+              <div className={`relative map-wrap `}>
                 <Image
                   src={defaultMap}
                   alt={"map"}
                   width={800}
                   height={480}
-                  className={`w-full max-w-[800px] z-0 absolute top-0 left-0 -z-10`}
+                  className={`w-full lg:max-w-[800px] absolute top-0 left-0  z-1`}
+                />
+                <Image
+                  src={mapBg}
+                  alt={"map"}
+                  width={800}
+                  height={480}
+                  className={`w-full max-w-[800px] z-10 relative  ${isFading ? "fade-out" : "fade-in"} `}
                   onClick={handleImageClick}
                 />
               </div>
-
               {mapList.map((item, index) => (
                 <button
                   type="button"
@@ -186,6 +197,8 @@ export default function Neighborhood({ item }) {
                   onClick={() => {
                     pinClickHandler(item.id);
                   }}
+                  onMouseEnter={() => setIsFading(true)}
+                  onMouseLeave={() => setIsFading(false)}
                 >
                   <Image src={pin} alt={"pin"} width={40} height={40} />
                   <span className="font-bold text-f12 text-themeblack">
@@ -194,7 +207,17 @@ export default function Neighborhood({ item }) {
                 </button>
               ))}
             </div>
-            <div className="relative flex-1 lg:pt-[41px]">
+            {/*mo버전 지도*/}
+            <div className="relative w-full h-full flex-1">
+              <Image
+                src={moMap}
+                alt={"map"}
+                width={320}
+                height={192}
+                className={`w-full block h-full`}
+              />
+            </div>
+            <div className="relative mt-6 lg:mt-0 lg:pt-[41px] lg:flex-auto min-w-full pt-[30px]">
               <Popover
                 rootClassName="custom-popover"
                 content={
@@ -224,7 +247,7 @@ export default function Neighborhood({ item }) {
               >
                 <Button type="button" className="custom-popover-button">
                   <div className="flex items-center gap-1">
-                    <span className="text-f14 text-themeGray66">
+                    <span className="text-f12 lg:text-f14 text-themeGray66">
                       {dict("whatsOnSubMain.neighborhood.popoutTxt")}
                     </span>
                     <Image
@@ -232,13 +255,13 @@ export default function Neighborhood({ item }) {
                       width={18}
                       height={18}
                       alt={dict("whatsOnSubMain.neighborhood.popoutTxt")}
-                      className="w-[18px] h-[18px]"
+                      className="w-[14px] h-[14px] lg:w-[18px] lg:h-[18px]"
                     />
                   </div>
                 </Button>
               </Popover>
               {/*pc list todo 추후 window scroll 확인하기*/}
-              <ul className="box-border border-b border-themeWhite max-h-[440px] overflow-y-auto">
+              <ul className="box-border border-b border-themeWhite max-h-[440px] overflow-y-auto hidden lg:block">
                 {mapList.map((item) => (
                   <li key={item.id} className="border-t border-themeWhite">
                     <button
@@ -262,6 +285,55 @@ export default function Neighborhood({ item }) {
                   </li>
                 ))}
               </ul>
+
+              <div className="lg:hidden overflow-hidden">
+                <Swiper
+                  spaceBetween={8}
+                  slidesPerView={"auto"}
+                  pagination={{
+                    // 페이지네이션 활성화
+                    clickable: true, // 페이지네이션 버튼 클릭 가능하게 할지 말지
+                  }}
+                  speed={600}
+                  className={"custom-map-swiper"}
+                >
+                  {swiperItems?.map((sl, index) => (
+                    <SwiperSlide
+                      key={index}
+                      className="w-full h-full  pb-[28px]"
+                    >
+                      <ul className="box-border border-b border-themeWhite ">
+                        {sl.map((item) => (
+                          <li
+                            key={item.id}
+                            className="border-t border-themeWhite py-4 px-2"
+                          >
+                            <button
+                              className="flex justify-between items-center w-full lg:p-[20px_12px] box-border  "
+                              type="button"
+                            >
+                              <p className="text-f14 text-themeBlack font-semibold">
+                                {item.title}
+                              </p>
+                              <span className="flex gap-[6px] pl-5">
+                                {item?.vehicle?.map((jt, i) => (
+                                  <Image
+                                    src={jt?.icon}
+                                    alt={"icon"}
+                                    width={16}
+                                    height={16}
+                                    key={i}
+                                  />
+                                ))}
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
             </div>
           </div>
 

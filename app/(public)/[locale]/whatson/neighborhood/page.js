@@ -35,6 +35,7 @@ export default function Neighborhood() {
   const [trigger, setTrigger] = useState("hover");
   const [mapImg, setMapImg] = useState(null);
   const [mapValue, setMapValue] = useState("");
+  const [hoverVal, setHoverVal] = useState("");
 
   //popover event ( todo hide 처리 할 건지 )
   const hide = () => {
@@ -141,26 +142,24 @@ export default function Neighborhood() {
 
   //pin click event
   const pinClickHandler = (value) => {
-    const selectedImage = document.querySelector(`[data-map=${value}]`);
-    setMapImg(selectedImage);
+    // const selectedImage = document.querySelector(`[data-map=${value}]`);
+    // setMapImg(selectedImage);
     setMapValue(mapValue === value ? "" : value);
   };
 
   //img click event
   const handleImageClick = (val) => {
-    console.log("imgclick", val);
     setMapValue((prev) => prev === val && "");
     //
   };
 
   const pinEvent = (val) => {
-    console.log("mouseEnter", val);
     setMapValue(val);
   };
 
-  useEffect(() => {}, [mapValue, mapImg]);
-
-  useEffect(() => {}, [mapValue]);
+  useEffect(() => {
+    setHoverVal(mapValue);
+  }, [mapValue]);
   return (
     <div className="mx-auto">
       <KeyVisual data={neighborhoodData} />
@@ -194,7 +193,7 @@ export default function Neighborhood() {
                     height={480}
                     key={item.id}
                     data-map={item?.id}
-                    className={`absolute top-0 left-0 z-20 opacity-0 ${mapValue === item?.id ? "fade-in" : "fade-out"}`}
+                    className={`absolute top-0 left-0 z-20 opacity-0 ${hoverVal === item?.id ? "fade-in" : "fade-out"}`}
                     onClick={() => {
                       handleImageClick(item?.id);
                     }}
@@ -285,7 +284,10 @@ export default function Neighborhood() {
                 {mapList.map((item) => (
                   <li key={item.id} className="border-t border-themeWhite">
                     <button
-                      className="flex justify-between items-center w-full box-border lg:p-[20px_12px] hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
+                      className={`
+                      flex justify-between items-center w-full box-border lg:p-[20px_12px]   hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300
+                      ${hoverVal === item?.id ? "bg-themeWhite transition-all duration-300" : "bg-white transition-all duration-300"} 
+                      `}
                       type="button"
                       onClick={() => {
                         console.log("click");

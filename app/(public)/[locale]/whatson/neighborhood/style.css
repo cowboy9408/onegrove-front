@@ -18,4 +18,49 @@
   font-family: Pretendard, ChapRegular, sans-serif !important;
 }
 
+[class^=pin] {
+  z-index: 1;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  outline: 1px solid red;
+}
+
+.pin-1 {
+  top: 22px;
+  right: 53px;
+}
+
+.pin-2 {
+  top: 138px;
+  left: 472px;
+}
+
+.pin-3 {
+  top: 233px;
+  right: 68px;
+}
+
+.pin-4 {
+  right: 112px;
+  bottom: 129px;
+}
+
+.pin-5 {
+  top: 107px;
+  left: 18px;
+}
+
+.map-wrap {
+  transition: opacity 0.3s ease-in-out 0.2s;
+}
+.map-wrap.fade-out {
+  opacity: 0.5 !important;
+}
+.map-wrap.fade-in {
+  opacity: 1 !important;
+}
+
 /*# sourceMappingURL=style.css.map */

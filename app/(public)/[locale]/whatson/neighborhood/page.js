@@ -10,6 +10,12 @@ import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
 import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
 import map from "@images/whatson/neighborhood/map-bg.jpg";
+import pin from "@images/whatson/neighborhood/icon/pin.svg";
+import seoulPlant from "@images/whatson/neighborhood/seoulPlant.png";
+import coexMagoc from "@images/whatson/neighborhood/coexMagoc.png";
+import lgPark from "@images/whatson/neighborhood/lgPark.png";
+import spaceK from "@images/whatson/neighborhood/spaceK.png";
+import airport from "@images/whatson/neighborhood/airport.png";
 import Image from "next/image";
 import "./style.scss";
 
@@ -18,9 +24,17 @@ export default function Neighborhood({ item }) {
   const [isMobile, setIsMobile] = useState(true);
   const [open, setOpen] = useState(false);
   const [trigger, setTrigger] = useState("hover");
+  const [mapBg, setMapBg] = useState(map);
+  const [mapValue, setMapValue] = useState("");
+  const [isFading, setIsFading] = useState(false);
+  const [opacity, setOpacity] = useState(1);
+
+  //popover event ( todo hide 처리 할 건지 )
   const hide = () => {
     setOpen(false);
   };
+
+  //popover open
   const handleOpenChange = (newOpen) => {
     setOpen(newOpen);
   };
@@ -34,15 +48,14 @@ export default function Neighborhood({ item }) {
         setIsMobile(true);
       }
     };
-
     handleResize();
     window.addEventListener("resize", handleResize);
-
     return () => {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
 
+  //mobile 감지 후 popover trigger 형식 변환
   useEffect(() => {
     if (isMobile) {
       //mobile
@@ -53,6 +66,7 @@ export default function Neighborhood({ item }) {
     }
   }, [isMobile]);
 
+  //  todo 추후 삭제 데이터
   const neighborhoodData = {
     mainImg: {
       src: "/images/lifestyle/kv.png",
@@ -70,12 +84,23 @@ export default function Neighborhood({ item }) {
     },
   };
 
+  // 공통 아이콘
   const iconImg = {
     walk: walk,
     car: car,
     subway: subway,
     bike: bike,
   };
+
+  // 맵 이미지
+  const mapBgImg = [
+    { key: "seoulPlant", image: seoulPlant },
+    { key: "coexMagoc", image: coexMagoc },
+    { key: "lgPark", image: lgPark },
+    { key: "spaceK", image: spaceK },
+    { key: "airport", image: airport },
+  ];
+
   //popover contents
   const mapRule = dict
     .raw("whatsOnSubMain.neighborhood.mapRule")
@@ -86,18 +111,40 @@ export default function Neighborhood({ item }) {
       img: iconImg[item?.value],
     }));
 
-  // list map pin
+  // list map pin list
   const mapList = dict
     .raw("whatsOnSubMain.neighborhood.mapList")
     .map((item) => ({
-      id: item?.title,
+      id: item?.value,
       title: item?.title,
       vehicle: item?.vehicle?.map((jtem) => ({
         icon: iconImg[jtem?.name],
         active: jtem?.active,
       })),
     }));
-  console.log(mapList, "maplist");
+
+  // 지도 기본 이미지
+  const defaultMap = map; // 기본지도이미지
+
+  //pin click event
+  const pinClickHandler = (value) => {
+    const selectedImage =
+      mapBgImg.find((item) => item.key === value)?.image || defaultMap;
+    setMapBg(mapValue === value ? defaultMap : selectedImage);
+    setMapValue(mapValue === value ? null : value);
+  };
+
+  //img click event
+  const handleImageClick = () => {
+    if (mapBg !== defaultMap) {
+      //
+    }
+  };
+
+  useEffect(() => {
+    console.log(mapBg, mapValue);
+  }, [mapBg, mapValue]);
+
   return (
     <div className="mx-auto">
       <KeyVisual data={neighborhoodData} />
@@ -109,16 +156,43 @@ export default function Neighborhood({ item }) {
           <p className="text-themeBlack font-medium text-center text-f14 lg:text-f18">
             {dict("whatsOnSubMain.neighborhood.listTitle")}
           </p>
-
+          {/*//pc버전*/}
           <div className="flex flex-wrap lg:mt-[58px]">
-            <div className="max-w-[800px] w-full h-full flex-auto ">
-              <Image
-                src={map}
-                alt={"map"}
-                width={800}
-                height={480}
-                className={"w-full max-w-[800px]"}
-              />
+            <div className="relative max-w-[800px] w-full h-full flex-auto">
+              <div className={`relative`}>
+                <Image
+                  src={mapBg}
+                  alt={"map"}
+                  width={800}
+                  height={480}
+                  className={`w-full max-w-[800px] z-0`}
+                  onClick={handleImageClick}
+                />
+                <Image
+                  src={defaultMap}
+                  alt={"map"}
+                  width={800}
+                  height={480}
+                  className={`w-full max-w-[800px] z-0 absolute top-0 left-0 -z-10`}
+                  onClick={handleImageClick}
+                />
+              </div>
+
+              {mapList.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`pin-${index + 1}`}
+                  onClick={() => {
+                    pinClickHandler(item.id);
+                  }}
+                >
+                  <Image src={pin} alt={"pin"} width={40} height={40} />
+                  <span className="font-bold text-f12 text-themeblack">
+                    {item?.title}
+                  </span>
+                </button>
+              ))}
             </div>
             <div className="relative flex-1 lg:pt-[41px]">
               <Popover
@@ -163,7 +237,8 @@ export default function Neighborhood({ item }) {
                   </div>
                 </Button>
               </Popover>
-              <ul className="box-border border-b border-themeWhite">
+              {/*pc list todo 추후 window scroll 확인하기*/}
+              <ul className="box-border border-b border-themeWhite max-h-[440px] overflow-y-auto">
                 {mapList.map((item) => (
                   <li key={item.id} className="border-t border-themeWhite">
                     <button

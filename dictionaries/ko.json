@@ -320,6 +320,7 @@
       "mapList" : [
         {
           "title": "서울식물원",
+          "value" : "seoulPlant",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -337,6 +338,7 @@
         },
         {
           "title": "코엑스마곡",
+          "value" : "coexMagoc",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -350,6 +352,7 @@
         },
         {
           "title": "LG사이언스파크",
+          "value" : "lgPark",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -367,6 +370,7 @@
         },
         {
           "title": "스페이스K",
+          "value" : "spaceK",
           "vehicle" : [
             {
               "name": "walk" ,
@@ -380,6 +384,7 @@
         },
         {
           "title": "김포국제공항",
+          "value" : "airport",
           "vehicle" : [
             {
               "name": "bike" ,

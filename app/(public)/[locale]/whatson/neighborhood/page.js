@@ -3,7 +3,7 @@
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Popover } from "antd";
+import { Button, Modal, Popover } from "antd";
 import { Swiper, SwiperSlide } from "swiper/react";
 import bike from "@images/whatson/neighborhood/icon/ic_bike.svg";
 import car from "@images/whatson/neighborhood/icon/ic_car.svg";
@@ -36,6 +36,8 @@ export default function Neighborhood() {
   const [mapImg, setMapImg] = useState(null);
   const [mapValue, setMapValue] = useState("");
   const [hoverVal, setHoverVal] = useState("");
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   //popover event ( todo hide 처리 할 건지 )
   const hide = () => {
@@ -150,16 +152,31 @@ export default function Neighborhood() {
   //img click event
   const handleImageClick = (val) => {
     setMapValue((prev) => prev === val && "");
-    //
   };
 
+  //hover시 데이터 담김
   const pinEvent = (val) => {
     setMapValue(val);
   };
 
+  //mapValue 변경 감지
   useEffect(() => {
     setHoverVal(mapValue);
   }, [mapValue]);
+
+  //modal //todo 추후 작업 예정
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <div className="mx-auto">
       <KeyVisual data={neighborhoodData} />
@@ -205,7 +222,9 @@ export default function Neighborhood() {
                     type="button"
                     key={item.id}
                     className={`pin-${index + 1} z-30`}
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.preventDefault();
+                      showModal();
                       pinClickHandler(item.id);
                     }}
                     onMouseEnter={() => pinEvent(item.id)}
@@ -364,6 +383,25 @@ export default function Neighborhood() {
           </div>
         </div>
         <div className="w-full max-w-[1240px] px-5">desc</div>
+
+        <Modal
+          title="Basic Modal"
+          closable={{ "aria-label": "Custom Close Button" }}
+          open={isModalOpen}
+          onOk={handleOk}
+          onCancel={handleCancel}
+          centered
+          width={{
+            xs: "90%",
+            sm: "80%",
+            md: "70%",
+            lg: "60%",
+            xl: "50%",
+            xxl: "40%",
+          }}
+        >
+          <p>modal</p>
+        </Modal>
       </div>
     </div>
   );

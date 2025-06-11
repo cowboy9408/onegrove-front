@@ -9,6 +9,9 @@
     .ant-btn {
       padding: 0;
     }
+    @media (max-width: 960px) {
+      margin-top: -10px !important;
+    }
   }
 }
 .custom-popover-button {
@@ -16,11 +19,12 @@
   top: 0;
   right: 0;
   padding: 0 !important;
+  height: 21px;
   span {
     font-family: Pretendard, ChapRegular, sans-serif !important;
   }
   @media (max-width: 960px) {
-    position: absolute;
+    height: 18px;
   }
 }
 

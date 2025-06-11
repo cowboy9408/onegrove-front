@@ -169,9 +169,9 @@ export default function Neighborhood() {
             {dict("whatsOnSubMain.neighborhood.listTitle")}
           </p>
 
-          <div className="flex flex-wrap flex-col lg:mt-[58px] lg:flex-row">
+          <div className="flex flex-wrap flex-col mt-10 lg:mt-[58px] lg:flex-row">
             {/*/pc버전 지도*/}
-            <div className="hidden lg:flex relative min-w-[600px] w-full h-full flex-1 ">
+            <div className="hidden lg:flex relative w-full h-full flex-1 max-w-[calc(800/1200*100%)]">
               <div className={`relative map-wrap `}>
                 <Image
                   src={defaultMap}
@@ -188,27 +188,27 @@ export default function Neighborhood() {
                   className={`w-full max-w-[800px] z-10 relative  ${isFading ? "fade-out" : "fade-in"} `}
                   onClick={handleImageClick}
                 />
+                {mapList.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    className={`pin-${index + 1}`}
+                    onClick={() => {
+                      pinClickHandler(item.id);
+                    }}
+                    onMouseEnter={() => setIsFading(true)}
+                    onMouseLeave={() => setIsFading(false)}
+                  >
+                    <Image src={pin} alt={"pin"} width={40} height={40} />
+                    <span className="font-bold text-f12 text-themeblack">
+                      {item?.title}
+                    </span>
+                  </button>
+                ))}
               </div>
-              {mapList.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  className={`pin-${index + 1}`}
-                  onClick={() => {
-                    pinClickHandler(item.id);
-                  }}
-                  onMouseEnter={() => setIsFading(true)}
-                  onMouseLeave={() => setIsFading(false)}
-                >
-                  <Image src={pin} alt={"pin"} width={40} height={40} />
-                  <span className="font-bold text-f12 text-themeblack">
-                    {item?.title}
-                  </span>
-                </button>
-              ))}
             </div>
             {/*mo버전 지도*/}
-            <div className="relative w-full h-full flex-1">
+            <div className="relative w-full h-full flex-1 lg:hidden block ">
               <Image
                 src={moMap}
                 alt={"map"}
@@ -217,11 +217,11 @@ export default function Neighborhood() {
                 className={`w-full block h-full`}
               />
             </div>
-            <div className="relative mt-6 lg:mt-0 lg:pt-[41px] lg:flex-auto min-w-full pt-[30px]">
+            <div className="relative flex-1 w-full max-w-full lg:max-w-[calc(400/1200*100%)] mt-6 lg:mt-0 lg:pt-[41px] lg:pl-3 pt-[30px] ">
               <Popover
                 rootClassName="custom-popover"
                 content={
-                  <div className="flex flex-col gap-[11px]">
+                  <div className="flex flex-col gap-3 lg:gap-[11px]">
                     {mapRule.map((item) => (
                       <div className="flex items-center" key={item.id}>
                         <span className="flex items-center text-f12 font-semibold text-themeBlack min-w-[56px]">
@@ -230,8 +230,11 @@ export default function Neighborhood() {
                             alt={item.name}
                             width={20}
                             height={20}
+                            className="w-4 h-4 lg:w-5 lg:h-5"
                           />
-                          <span className="ml-1">{item?.name}</span>
+                          <span className="ml-1 text-f12 font-bold">
+                            {item?.name}
+                          </span>
                         </span>
                         <span className="ml-3 text-f12 text-themeGray66">
                           {item?.desc}
@@ -241,6 +244,7 @@ export default function Neighborhood() {
                   </div>
                 }
                 trigger={trigger}
+                placement="bottomRight"
                 open={open}
                 onOpenChange={handleOpenChange}
                 arrow={false}
@@ -261,7 +265,10 @@ export default function Neighborhood() {
                 </Button>
               </Popover>
               {/*pc list todo 추후 window scroll 확인하기*/}
-              <ul className="box-border border-b border-themeWhite max-h-[440px] overflow-y-auto hidden lg:block">
+              <ul
+                className="box-border border-b border-themeWhite max-h-[440px]
+               w-full overflow-y-auto hidden lg:block "
+              >
                 {mapList.map((item) => (
                   <li key={item.id} className="border-t border-themeWhite">
                     <button
@@ -286,7 +293,7 @@ export default function Neighborhood() {
                 ))}
               </ul>
 
-              <div className="lg:hidden overflow-hidden">
+              <div className="w-full lg:hidden overflow-hidden ">
                 <Swiper
                   spaceBetween={8}
                   slidesPerView={"auto"}
@@ -336,12 +343,8 @@ export default function Neighborhood() {
               </div>
             </div>
           </div>
-
-          <ul>
-            <li></li>
-          </ul>
         </div>
-        <div className="w-full max-w-[1240px] px-5"></div>
+        <div className="w-full max-w-[1240px] px-5">desc</div>
       </div>
     </div>
   );

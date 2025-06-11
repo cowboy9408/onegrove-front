@@ -7,19 +7,25 @@
 .custom-popover.ant-popover .ant-btn {
   padding: 0;
 }
+@media (max-width: 960px) {
+  .custom-popover.ant-popover {
+    margin-top: -10px !important;
+  }
+}
 
 .custom-popover-button {
   position: absolute;
   top: 0;
   right: 0;
   padding: 0 !important;
+  height: 21px;
 }
 .custom-popover-button span {
   font-family: Pretendard, ChapRegular, sans-serif !important;
 }
 @media (max-width: 960px) {
   .custom-popover-button {
-    position: absolute;
+    height: 18px;
   }
 }
 

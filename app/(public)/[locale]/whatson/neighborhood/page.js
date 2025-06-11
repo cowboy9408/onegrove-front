@@ -272,7 +272,7 @@ export default function Neighborhood() {
                 {mapList.map((item) => (
                   <li key={item.id} className="border-t border-themeWhite">
                     <button
-                      className="flex justify-between items-center w-full lg:p-[20px_12px] box-border  "
+                      className="flex justify-between items-center w-full box-border lg:p-[20px_12px] hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
                       type="button"
                       onClick={() => {}}
                     >
@@ -316,7 +316,7 @@ export default function Neighborhood() {
                             className="border-t border-themeWhite py-4 px-2"
                           >
                             <button
-                              className="flex justify-between items-center w-full lg:p-[20px_12px] box-border  "
+                              className="flex justify-between items-center w-full lg:p-[20px_12px] box-border hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
                               type="button"
                             >
                               <p className="text-f14 text-themeBlack font-semibold">

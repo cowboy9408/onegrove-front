@@ -33,9 +33,8 @@ export default function Neighborhood() {
   const [isMobile, setIsMobile] = useState(true);
   const [open, setOpen] = useState(false);
   const [trigger, setTrigger] = useState("hover");
-  const [mapBg, setMapBg] = useState(map);
+  const [mapImg, setMapImg] = useState(null);
   const [mapValue, setMapValue] = useState("");
-  const [isFading, setIsFading] = useState(true);
 
   //popover event ( todo hide 처리 할 건지 )
   const hide = () => {
@@ -142,21 +141,21 @@ export default function Neighborhood() {
 
   //pin click event
   const pinClickHandler = (value) => {
-    const selectedImage =
-      mapBgImg.find((item) => item.key === value)?.image || defaultMap;
-    setIsFading(false);
-    setMapBg(mapValue === value ? defaultMap : selectedImage);
+    const selectedImage = document.querySelector(`[data-map=${value}]`);
+    setMapImg(selectedImage);
     setMapValue(mapValue === value ? "" : value);
   };
 
   //img click event
-  const handleImageClick = () => {
-    setIsFading(true);
+  const handleImageClick = (val) => {
+    console.log("imgclick", val);
+    setMapValue((prev) => prev === val && "");
+    //
   };
 
-  useEffect(() => {
-    console.log({ mapBg, mapValue, isFading });
-  }, [mapBg, mapValue, isFading]);
+  useEffect(() => {}, [mapValue, mapImg]);
+
+  useEffect(() => {}, [mapValue]);
   return (
     <div className="mx-auto">
       <KeyVisual data={neighborhoodData} />
@@ -171,33 +170,42 @@ export default function Neighborhood() {
 
           <div className="flex flex-wrap flex-col mt-10 lg:mt-[58px] lg:flex-row">
             {/*/pc버전 지도*/}
-            <div className="hidden lg:flex relative w-full h-full flex-1 max-w-[calc(800/1200*100%)]">
-              <div className={`relative map-wrap `}>
+            <div className="hidden lg:flex w-full h-full flex-1 max-w-[calc(800/1200*100%)]">
+              <div
+                className={`relative map-wrap w-full h-full lg:max-w-[800px] lg:max-h-[480px] aspect-[800/480]`}
+              >
                 <Image
                   src={defaultMap}
                   alt={"map"}
                   width={800}
                   height={480}
-                  className={`w-full lg:max-w-[800px] absolute top-0 left-0  z-1`}
+                  className={`w-full lg:max-w-[800px] absolute top-0 left-0 z-10`}
                 />
-                <Image
-                  src={mapBg}
-                  alt={"map"}
-                  width={800}
-                  height={480}
-                  className={`w-full max-w-[800px] z-10 relative  ${isFading ? "fade-out" : "fade-in"} `}
-                  onClick={handleImageClick}
-                />
+                {mapList.map((item) => (
+                  <Image
+                    src={mapBgImg.find((it) => it.key === item?.id)?.image}
+                    alt={item?.title}
+                    width={800}
+                    height={480}
+                    key={item.id}
+                    data-map={item?.id}
+                    className={`absolute top-0 left-0 z-20 opacity-0 ${mapValue === item?.id ? "fade-in" : "fade-out"}`}
+                    onClick={() => {
+                      handleImageClick(item?.id);
+                    }}
+                  />
+                ))}
+
                 {mapList.map((item, index) => (
                   <button
                     type="button"
                     key={item.id}
-                    className={`pin-${index + 1}`}
+                    className={`pin-${index + 1} z-30`}
                     onClick={() => {
                       pinClickHandler(item.id);
                     }}
-                    onMouseEnter={() => setIsFading(true)}
-                    onMouseLeave={() => setIsFading(false)}
+                    // onMouseEnter={() => setIsFading(true)}
+                    // onMouseLeave={() => setIsFading(false)}
                   >
                     <Image src={pin} alt={"pin"} width={40} height={40} />
                     <span className="font-bold text-f12 text-themeblack">

@@ -153,6 +153,11 @@ export default function Neighborhood() {
     //
   };
 
+  const pinEvent = (val) => {
+    console.log("mouseEnter", val);
+    setMapValue(val);
+  };
+
   useEffect(() => {}, [mapValue, mapImg]);
 
   useEffect(() => {}, [mapValue]);
@@ -204,8 +209,8 @@ export default function Neighborhood() {
                     onClick={() => {
                       pinClickHandler(item.id);
                     }}
-                    // onMouseEnter={() => setIsFading(true)}
-                    // onMouseLeave={() => setIsFading(false)}
+                    onMouseEnter={() => pinEvent(item.id)}
+                    onMouseLeave={() => pinEvent("")}
                   >
                     <Image src={pin} alt={"pin"} width={40} height={40} />
                     <span className="font-bold text-f12 text-themeblack">
@@ -282,7 +287,11 @@ export default function Neighborhood() {
                     <button
                       className="flex justify-between items-center w-full box-border lg:p-[20px_12px] hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
                       type="button"
-                      onClick={() => {}}
+                      onClick={() => {
+                        console.log("click");
+                      }}
+                      onMouseEnter={() => pinEvent(item.id)}
+                      onMouseLeave={() => pinEvent("")}
                     >
                       <p>{item.title}</p>
                       <span className="flex gap-2 ">

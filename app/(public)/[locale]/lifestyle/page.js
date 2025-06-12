@@ -320,8 +320,8 @@ export default function LifeStylePage() {
               <Modal
                 closable={{ "aria-label": "Custom Close Button" }}
                 open={isModalOpen}
-                // onOk={handleOk}
-                // onCancel={handleCancel}
+                onOk={handleOk}
+                onCancel={handleCancel}
                 centered
                 width={{
                   xs: "90%",

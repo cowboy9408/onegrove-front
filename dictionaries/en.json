@@ -286,8 +286,113 @@
         "listTitle" : "One Grove Newsroom",
         "listDesc" : "지금 가장 주목받는 이야기들을 소개합니다."
       }
+    },
+    "neighborhood" : {
+      "title" : "Neighborhood",
+      "subTitle" : "Experience a new way of working at One Grove,\nwhere spacious offices and thoughtful amenities come together seamlessly.",
+      "popoutTxt" : "Guidelines for Transportation",
+      "mapRule" : [
+        {
+          "name": "Walking",
+          "value" : "walk",
+          "desc": "Within a 1.5 km radius of One Grove"
+        },
+        {
+          "name": "Bicycle",
+          "value" : "bike",
+          "desc": "Within a 2 km radius of One Grove"
+        },
+        {
+          "name": "Subway",
+          "value" : "subway",
+          "desc": "Over 2 km straight-line distance from One Grove"
+        },
+        {
+          "name": "Driving",
+          "value" : "car",
+          "desc": "Over 1 km from One Grove, by radius or on foot"
+        }
+      ],
+      "mapList" : [
+        {
+          "title": "Seoul Botanic Park",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            },
+            {
+              "name": "car" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "Coex Magok",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "LG Science Park",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            },
+            {
+              "name": "subway" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "Space K",
+          "vehicle" : [
+            {
+              "name": "walk" ,
+              "active" : true
+            },
+            {
+              "name": "bike" ,
+              "active" : true
+            }
+          ]
+        },
+        {
+          "title": "Gimpo Airport",
+          "vehicle" : [
+            {
+              "name": "bike" ,
+              "active" : true
+            },
+            {
+              "name": "subway" ,
+              "active" : true
+            },
+            {
+              "name": "car" ,
+              "active" : true
+            }
+          ]
+        }
+      ]
     }
-
   },
   "lifeStyle" : {
     "title": "Lifestyle",

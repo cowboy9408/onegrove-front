@@ -14,6 +14,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4Api/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import MapPage from "@/app/components/mappage/page";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
 import useSWR from "swr";
@@ -300,39 +301,39 @@ export default function LifeStylePage() {
                 }
               />
 
-              {/*<button*/}
-              {/*  className="lg:w-[24px] lg:h-[24px]"*/}
-              {/*  type={"button"}*/}
-              {/*  onClick={(e) => {*/}
-              {/*    e.preventDefault();*/}
-              {/*    showModal();*/}
-              {/*  }}*/}
-              {/*>*/}
-              {/*  <Image*/}
-              {/*    src={map}*/}
-              {/*    width={24}*/}
-              {/*    height={24}*/}
-              {/*    alt={"map"}*/}
-              {/*    className="w-full h-full"*/}
-              {/*  />*/}
-              {/*</button>*/}
+              <button
+                className="lg:w-[24px] lg:h-[24px]"
+                type={"button"}
+                onClick={(e) => {
+                  e.preventDefault();
+                  showModal();
+                }}
+              >
+                <Image
+                  src={map}
+                  width={24}
+                  height={24}
+                  alt={"map"}
+                  className="w-full h-full"
+                />
+              </button>
               <Modal
-                title="Basic Modal"
                 closable={{ "aria-label": "Custom Close Button" }}
                 open={isModalOpen}
-                onOk={handleOk}
-                onCancel={handleCancel}
+                // onOk={handleOk}
+                // onCancel={handleCancel}
                 centered
                 width={{
                   xs: "90%",
-                  sm: "80%",
-                  md: "70%",
-                  lg: "60%",
-                  xl: "50%",
-                  xxl: "40%",
+                  sm: "90%",
+                  md: "90%",
+                  lg: "90%",
+                  xl: "90%",
+                  xxl: "90%",
                 }}
+                footer=""
               >
-                <p>modal</p>
+                <MapPage />
               </Modal>
             </div>
           </div>

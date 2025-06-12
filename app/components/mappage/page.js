@@ -64,35 +64,35 @@ function MapPage() {
         }
 
         const mapOption = {
-          controlRangeOption : {
-              zoom : {
-                  min:7,
-                  max:20
-              },
-              rotate : {
-                  min:30,
-                  max:50
-              },
-              tilt : {
-                  min:30,
-                  max:50
-              },
-          },
-          mouseOption : {
-              enableZoom : true,
-              enableRotate : true,
-              enablePan : true,
-              buttonOption : {
-                  left : 'PAN',
-                  middle : 'ZOOM',
-                  right : 'ROTATE'
-              }
-          },
-          touchOption : {
-              enableZoom : true,
-              enableRotate : true,
-              enablePan : true,
-          }
+          // controlRangeOption : {
+          //     zoom : {
+          //         min:7,
+          //         max:20
+          //     },
+          //     rotate : {
+          //         min:30,
+          //         max:50
+          //     },
+          //     tilt : {
+          //         min:30,
+          //         max:50
+          //     },
+          // },
+          // mouseOption : {
+          //     enableZoom : true,
+          //     enableRotate : true,
+          //     enablePan : true,
+          //     buttonOption : {
+          //         left : 'PAN',
+          //         middle : 'ZOOM',
+          //         right : 'ROTATE'
+          //     }
+          // },
+          // touchOption : {
+          //     enableZoom : true,
+          //     enableRotate : true,
+          //     enablePan : true,
+          // }
         }; // 필요 시 지도 옵션을 설정합니다.
 
         // 지도 라이브러리의 showMap 함수를 호출하여 지도를 실제로 화면에 표시합니다.

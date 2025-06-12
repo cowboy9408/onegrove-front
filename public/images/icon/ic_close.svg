@@ -1,0 +1,8 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_3049_9176" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+<rect width="40" height="40" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_3049_9176)">
+<path d="M10.4754 31.4715L8.53125 29.5273L18.0588 19.9994L8.53125 10.4715L10.4754 8.52734L20.0033 18.0548L29.5312 8.52734L31.4754 10.4715L21.9479 19.9994L31.4754 29.5273L29.5312 31.4715L20.0033 21.944L10.4754 31.4715Z" fill="#3C3A34"/>
+</g>
+</svg>

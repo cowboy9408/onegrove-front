@@ -337,3 +337,37 @@ h3 {
     margin-top: 144px;
   }
 }
+
+//login modal
+.login-modal {
+  box-sizing: border-box;
+  .ant-modal-content {
+    padding: 40px 40px 80px;
+  }
+  .ant-modal-close {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.bullet-list {
+  li {
+    position: relative;
+    font-size: 12px;
+    color: var(--themeGray82);
+    padding-left: 11px;
+    &:before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      align-items: center;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--themeGray82);
+    }
+  }
+}

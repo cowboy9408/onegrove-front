@@ -24,13 +24,13 @@ export default function PressMediaDetail() {
   const router = useRouter();
 
   //todo 추후 베너 데이터
-  const bannerData = {
-    title: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.title`),
-    desc: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.desc`),
-    url: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.url`),
-    img: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.img`),
-    moImg: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.moImg`),
-  };
+  // const bannerData = {
+  //   title: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.title`),
+  //   desc: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.desc`),
+  //   url: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.url`),
+  //   img: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.img`),
+  //   moImg: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.moImg`),
+  // };
 
   const lineBanner = {
     src: "/images/main/linebanner.png",

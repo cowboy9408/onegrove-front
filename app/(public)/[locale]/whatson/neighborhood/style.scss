@@ -94,3 +94,20 @@
     }
   }
 }
+
+.map-detail {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease-in-out,
+    opacity 0.3s ease-in-out 0.2s;
+  &.open {
+    max-height: max-content;
+    opacity: 1;
+    overflow: visible;
+    transition:
+      max-height 0.3s ease-in-out,
+      opacity 0.3s ease-in-out 0.2s;
+  }
+}

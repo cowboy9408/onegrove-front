@@ -41,16 +41,15 @@ export default function Neighborhood() {
   const [isMobile, setIsMobile] = useState(true);
   const [open, setOpen] = useState(false);
   const [trigger, setTrigger] = useState("hover");
-  const [mapImg, setMapImg] = useState(null);
+  const [basePath, setBasePath] = useState("");
+
   const [mapValue, setMapValue] = useState("");
   const [hoverVal, setHoverVal] = useState("");
-  const [basePath, setBasePath] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [detail, setDetail] = useState("seoulPlant");
+  const [detailView, setDetailView] = useState(false);
 
   useEffect(() => {
     if (pathname) {
-      console.log(pathname);
       const segments = pathname.split("/").filter(Boolean);
       setBasePath(segments[0]);
     }
@@ -163,10 +162,12 @@ export default function Neighborhood() {
 
   //pin click event
   const pinClickHandler = (value) => {
-    // const selectedImage = document.querySelector(`[data-map=${value}]`);
-    // setMapImg(selectedImage);
-    setMapValue(mapValue === value ? "" : value);
-    setDetail(mapValue);
+    console.log("pinclick", value);
+    if (mapValue === value && detailView) {
+      return;
+    }
+    setDetailView(!detailView);
+    setMapValue(value);
   };
 
   //img click event
@@ -175,15 +176,23 @@ export default function Neighborhood() {
   };
 
   //hover시 데이터 담김
-  const pinEvent = (val) => {
-    setMapValue(val);
+  const mapHoverEvent = (val) => {
+    setHoverVal(val);
   };
+
+  useEffect(() => {
+    if (mapValue !== hoverVal) {
+    }
+  }, [mapValue, hoverVal]);
 
   //mapValue 변경 감지
   useEffect(() => {
-    console.log(detail);
-    setHoverVal(mapValue);
+    console.log("map value 감지", mapValue);
   }, [mapValue]);
+
+  // useEffect(() => {
+  //   console.log("map value 감지", hoverVal);
+  // }, [hoverVal]);
 
   //modal //todo 추후 작업 예정
   const showModal = () => {
@@ -232,9 +241,9 @@ export default function Neighborhood() {
                     key={item.id}
                     data-map={item?.id}
                     className={`absolute top-0 left-0 z-20 opacity-0 ${hoverVal === item?.id ? "fade-in" : "fade-out"}`}
-                    onClick={() => {
-                      handleImageClick(item?.id);
-                    }}
+                    // onClick={() => {
+                    //   handleImageClick(item?.id);
+                    // }}
                   />
                 ))}
 
@@ -247,8 +256,8 @@ export default function Neighborhood() {
                       e.preventDefault();
                       pinClickHandler(item.id);
                     }}
-                    onMouseEnter={() => pinEvent(item.id)}
-                    onMouseLeave={() => pinEvent("")}
+                    // onMouseEnter={() => mapHoverEvent(item.id)}
+                    // onMouseLeave={() => mapHoverEvent("")}
                   >
                     <Image src={pin} alt={"pin"} width={40} height={40} />
                     <span className="font-bold text-f12 text-themeblack">
@@ -332,8 +341,8 @@ export default function Neighborhood() {
                         console.log("click");
                         showModal();
                       }}
-                      onMouseEnter={() => pinEvent(item.id)}
-                      onMouseLeave={() => pinEvent("")}
+                      onMouseEnter={() => mapHoverEvent(item.id)}
+                      onMouseLeave={() => mapHoverEvent("")}
                     >
                       <p>{item.title}</p>
                       <span className="flex gap-2 ">
@@ -403,22 +412,40 @@ export default function Neighborhood() {
             </div>
           </div>
         </div>
-        <div className="w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto">
-          <Link href={`${pathname}/1`}>
+        {/*list detail*/}
+        <div
+          className={`w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto `}
+        >
+          <div className={`${detailView ? "hidden" : "block"}`}>
+            <Image src={airport} alt={"listimg"} width={1200} height={500} />
+            <div className={`flex items-center mt-5 `}>
+              <p className="text-f22 font-semibold">One Glove </p>
+            </div>
+
+            <p className="mt-1 text-f18 text-themeGrey">default</p>
+          </div>
+          <Link
+            href={`${pathname}/1`}
+            className={`map-detail ${detailView ? "open" : ""}`}
+          >
             <Image
               src={"/images/whatson/neighborhood/seoulPlant/listImg.png"}
               alt={"listimg"}
               width={1200}
               height={500}
             />
-            <div className="flex items-center mt-5">
+            <div className={`flex items-center mt-5 `}>
               <p className="text-f22 font-semibold">
-                {mapList.find((item) => item.id === detail)?.title}
+                {
+                  mapList.find(
+                    (item) => item.id === mapValue ?? item.id === "seoulPlant",
+                  )?.title
+                }
               </p>
               <ul className="flex gap-[16px] ml-5">
                 {mapList
                   .find(
-                    (item) => item.id === hoverVal || item.id === "seoulPlant",
+                    (item) => item.id === mapValue || item.id === "seoulPlant",
                   )
                   .vehicle.map((j, i) => (
                     <li key={i} className="flex items-center gap-1">

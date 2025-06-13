@@ -65,7 +65,7 @@ export default function PressMedia() {
     mainImg: {
       title: dict("whatsOnSubMain.pressMedia.title"),
       subtitle: <>{dict("whatsOnSubMain.pressMedia.subTitle")}</>,
-      src: "/images/whatson/kv.png",
+      src: "/images/pressmedia/kv.png",
       alt: dict("whatsOnSubMain.title"),
     },
     lineBanner: {

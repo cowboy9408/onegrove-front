@@ -145,7 +145,7 @@ export default function Header() {
               </Link>
 
               <ul className="transform hidden opacity-0 bg-opacity-0 w-[195px] group-hover:block group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-in-out duration-700
-                absolute top-full left-[50%] translate-x-[-50%] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
                 <li className={`text-left w-[171px] text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
                   <Link
                     className={`text-left`}

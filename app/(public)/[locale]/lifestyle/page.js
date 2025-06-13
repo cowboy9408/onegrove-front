@@ -26,6 +26,7 @@ import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcher2 = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function LifeStylePage() {
   const dict = useTranslations();
@@ -52,7 +53,7 @@ export default function LifeStylePage() {
       `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${encodeURIComponent(
         keyword.toString(),
       )}`,
-    fetcher,
+    fetcher2,
   );
 
   //카테고리 데이터
@@ -72,10 +73,10 @@ export default function LifeStylePage() {
   }, [eventRandomList]);
 
   const observerRef = useRef();
+  const allData = lifeStyleApiList?.flatMap((page) => page?.data || []) || [];
+  const totalElements = lifeStyleApiList?.[0]?.pageable?.totalElements || 0;
 
-  const allData = lifeStyleApiList?.flatMap((page) => page || []);
-
-  const totalElements = lifeStyleApiList?.pageable?.totalElements || 0;
+  // console.log("allData", lifeStyleApiList, allData, totalElements);
 
   const lastElementRef = useCallback(
     (node) => {
@@ -107,7 +108,7 @@ export default function LifeStylePage() {
         value: item?.value,
         active: false,
       }));
-      console.log(newCate);
+      // console.log(newCate);
       setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
     }
   }, [lifeStyleCategoriesList]);
@@ -301,7 +302,7 @@ export default function LifeStylePage() {
                 }
               />
 
-              <button
+              {/* <button
                 className="lg:w-[24px] lg:h-[24px]"
                 type={"button"}
                 onClick={(e) => {
@@ -316,7 +317,7 @@ export default function LifeStylePage() {
                   alt={"map"}
                   className="w-full h-full"
                 />
-              </button>
+              </button> */}
               <Modal
                 closable={{ "aria-label": "Custom Close Button" }}
                 open={isModalOpen}
@@ -350,9 +351,9 @@ export default function LifeStylePage() {
               <>
                 <ListCol4 data={allData} path={basePath} />
                 <div ref={lastElementRef} className="h-[1px]" />
-                {isValidating && (
+                {/* {isValidating && (
                   <p className="text-center mt-4">불러오는 중...</p>
-                )}
+                )} */}
               </>
             )}
           </div>

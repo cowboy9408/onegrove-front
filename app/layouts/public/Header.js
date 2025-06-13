@@ -110,7 +110,7 @@ export default function Header() {
     >
       <nav className="relative flex justify-between mx-[20px] h-[84px] lg:mx-[40px] lg:h-[100px] pt-[22px] lg:pt-[23px] z-1 delay-0 duration-0">
         <div className="flex items-center gap-[50px]">
-          <div className="flex h-[50px] lg:h-[77px] items-center shrink-0 duration-0 delay-0">
+          <div className="relative flex h-[50px] lg:h-[77px] items-center shrink-0 duration-0 delay-0">
             <Link href="/" onClick={() => setIsActive(false)}>
               <Image
                 src={
@@ -129,7 +129,7 @@ export default function Header() {
           <ul
             className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 lg:relative lg:left-auto lg:top-auto lg:bg-transparent lg:duration-0 delay-0 flex flex-col lg:flex-row leading-[120px] lg:gap-[28px] lg:items-center`}
           >
-            <li className="mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
+            <li className="relative group mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -143,8 +143,30 @@ export default function Header() {
               >
                 {dict("header.menu.whatson")}
               </Link>
+
+              <ul className="transform hidden opacity-0 bg-opacity-0 w-[195px] group-hover:block group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-in-out duration-700
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
+                <li className={`text-left w-[171px] text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                  <Link
+                    className={`text-left`}
+                    href="/whatson"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.event")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                  <Link
+                    className={`text-left`}
+                    href="/whatson/pressmedia"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.pressmedia")}
+                  </Link>
+                </li>
+              </ul>
             </li>
-            <li className="mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
+            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -161,7 +183,7 @@ export default function Header() {
             </li>
 
             {/* { currentLocale !== 'en' && ( */}
-            <li className="mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
+            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                     before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -177,7 +199,7 @@ export default function Header() {
               </Link>
             </li>
             {/* )} */}
-            <li className="mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
+            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1

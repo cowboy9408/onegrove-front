@@ -144,10 +144,20 @@ export default function Header() {
                 {dict("header.menu.whatson")}
               </Link>
 
-              <ul className="hidden group-hover:block absolute top-full left-[50%] translate-x-[-50%] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
-                <li className={`text-[16px] font-medium text-center p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+              <ul className="transform hidden opacity-0 bg-opacity-0 w-[195px] group-hover:block group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-in-out duration-700
+                absolute top-full left-[50%] translate-x-[-50%] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
+                <li className={`text-left w-[171px] text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
                   <Link
-                    className={`whitespace-nowrap`}
+                    className={`text-left`}
+                    href="/whatson"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.event")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                  <Link
+                    className={`text-left`}
                     href="/whatson/pressmedia"
                     onClick={() => setIsActive(false)}
                   >

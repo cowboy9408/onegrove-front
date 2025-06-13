@@ -182,7 +182,7 @@ export default function WhatsonPage({ params }) {
   };
 
   if (error) return notFound();
-  if (isLoading) return <>loading</>;
+  if (isLoading) return <></>;
 
   return (
     <div className="mx-auto whatson-inside">

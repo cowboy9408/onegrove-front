@@ -128,7 +128,7 @@ function MapPage() {
 
   return (
     <div className="map-page relative h-[calc(100vh-340px)]">
-      {loading && <div>Loading...</div>}
+      {loading && <div></div>}
 
       {/* <div style={{ marginBottom: 12 }}>
         <button onClick={() => setCount((c) => (c === 1 ? 2 : 1))}>

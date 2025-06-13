@@ -128,7 +128,7 @@ export default function PressMedia() {
           </p>
 
           {isLoading ? (
-            <p className="text-center">로딩 중...</p>
+            <p className="text-center"></p>
           ) : pressList?.data?.length < 1 ? (
             <Nodata description={""} lang={currentLocale} />
           ) : (

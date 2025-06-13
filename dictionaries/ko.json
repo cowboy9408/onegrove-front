@@ -779,7 +779,11 @@
       "about": "About",
       "leasing": "Leasing",
       "guestservice": "Guest Services",
-      "login": "로그인"
+      "login": "로그인",
+      "event": "Event & Promotion",
+      "stories": "Stories of One Grove",
+      "neighborhood": "Neighborhood",
+      "pressmedia": "Press & Media"
     }
   },
   "footer": {

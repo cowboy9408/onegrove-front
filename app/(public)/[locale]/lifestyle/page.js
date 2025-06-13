@@ -302,7 +302,7 @@ export default function LifeStylePage() {
                 }
               />
 
-              <button
+              {/* <button
                 className="lg:w-[24px] lg:h-[24px]"
                 type={"button"}
                 onClick={(e) => {
@@ -317,7 +317,7 @@ export default function LifeStylePage() {
                   alt={"map"}
                   className="w-full h-full"
                 />
-              </button>
+              </button> */}
               <Modal
                 closable={{ "aria-label": "Custom Close Button" }}
                 open={isModalOpen}

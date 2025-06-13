@@ -33,7 +33,7 @@ export default function BoardList({ data, path }) {
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={208}
                 height={140}
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover"
               />
             </div>
           </Link>

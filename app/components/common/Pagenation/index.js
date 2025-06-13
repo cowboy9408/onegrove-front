@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Pagination({
   current = 1,
   totalPages = 1,
@@ -18,31 +20,43 @@ export default function Pagination({
   }
 
   return (
-    <div className="mt-6 flex items-center justify-center gap-1 text-sm">
+    <div className="mt-[40px] flex items-center justify-center gap-1 text-sm">
       <button
         onClick={() => goToPage(1)}
         disabled={current === 1}
-        className="rounded border px-2 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-40 dark:text-gray-300 dark:hover:bg-gray-800"
+        className="px-1 lg:px-2 py-1 hover:bg-gray-100 disabled:opacity-40"
       >
-        ≪
+        <Image
+          src={"/images/icon/ic_double_arrow_left.svg"}
+          alt={"first"}
+          width={24}
+          height={24}
+          className="w-[20px] lg:w-[24px]"
+        />
       </button>
 
       <button
         onClick={() => goToPage(current - 1)}
         disabled={current === 1}
-        className="rounded border px-2 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-40 dark:text-gray-300 dark:hover:bg-gray-800"
+        className="px-1 lg:px-2 py-1 hover:bg-gray-100 disabled:opacity-40"
       >
-        &lt;
+        <Image
+          src={"/images/icon/ic_arrow_left.svg"}
+          alt={"first"}
+          width={24}
+          height={24}
+          className="w-[20px] lg:w-[24px]"
+        />
       </button>
 
       {pages.map((page) => (
         <button
           key={page}
           onClick={() => goToPage(page)}
-          className={`rounded border px-3 py-1 ${
+          className={`px-[9px] py-[2px] lg:px-[13px] lg:py-[6px] text-[12px] lg:text-[16px] ${
             page === current
-              ? "bg-black font-semibold text-white dark:bg-white dark:text-black"
-              : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+              ? "bg-[#3C3A34] font-bold text-white "
+              : "text-gray-700 hover:bg-gray-100"
           }`}
         >
           {page}
@@ -52,17 +66,29 @@ export default function Pagination({
       <button
         onClick={() => goToPage(current + 1)}
         disabled={current === totalPages}
-        className="rounded border px-2 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-40 dark:text-gray-300 dark:hover:bg-gray-800"
+        className="px-1 lg:px-2 py-1 hover:bg-gray-100 disabled:opacity-40"
       >
-        &gt;
+        <Image
+          src={"/images/icon/ic_arrow_right.svg"}
+          alt={"right"}
+          width={24}
+          height={24}
+          className="w-[20px] lg:w-[24px]"
+        />
       </button>
 
       <button
         onClick={() => goToPage(totalPages)}
         disabled={current === totalPages}
-        className="rounded border px-2 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-40 dark:text-gray-300 dark:hover:bg-gray-800"
+        className="px-1 lg:px-2 py-1 hover:bg-gray-100 disabled:opacity-40"
       >
-        ≫
+        <Image
+          src={"/images/icon/ic_double_arrow_right.svg"}
+          alt={"last"}
+          width={24}
+          height={24}
+          className="w-[20px] lg:w-[24px]"
+        />
       </button>
     </div>
   );

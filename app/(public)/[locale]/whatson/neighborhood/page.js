@@ -33,6 +33,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { motion, AnimatePresence } from "framer-motion";
+import useSWR from "swr";
+import _axios from "@/app/lib/axios";
+import BottomList from "@/app/components/common/BottomList/bottomList";
+
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function Neighborhood() {
   SwiperCore.use([Pagination]);
@@ -48,6 +53,11 @@ export default function Neighborhood() {
   const [hoverVal, setHoverVal] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [detailView, setDetailView] = useState(false);
+
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
+    fetcher,
+  );
 
   useEffect(() => {
     if (pathname) {
@@ -384,10 +394,10 @@ export default function Neighborhood() {
                         {sl.map((item) => (
                           <li
                             key={item.id}
-                            className="border-t border-themeWhite py-4 px-2"
+                            className="border-t border-themeWhite "
                           >
                             <button
-                              className="flex justify-between items-center w-full lg:p-[20px_12px] box-border hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
+                              className="flex justify-between items-center w-full py-4 px-2 lg:p-[20px_12px]  box-border hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
                               type="button"
                             >
                               <p className="text-f14 text-themeBlack font-semibold">
@@ -417,7 +427,7 @@ export default function Neighborhood() {
         </div>
         {/*list detail*/}
         <div
-          className={`w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto `}
+          className={`w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto hidden lg:block `}
         >
           <AnimatePresence mode="wait">
             {!detailView && mapValue === "" && (
@@ -506,6 +516,13 @@ export default function Neighborhood() {
             )}
           </AnimatePresence>
         </div>
+
+        <BottomList
+          data={eventRandomList || []}
+          title={dict(`bottomList.listData.listTitle`)}
+          subtitle={dict(`bottomList.listData.listSubTitle`)}
+        />
+
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner data={neighborhoodData?.lineBanner} />
         </div>

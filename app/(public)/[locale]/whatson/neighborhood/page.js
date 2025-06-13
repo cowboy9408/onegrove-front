@@ -452,7 +452,7 @@ export default function Neighborhood() {
                 className="map-detail open"
               >
                 <Link
-                  href={`${pathname}/1`}
+                  href={`${pathname}/seoulPlant`}
                   className={`map-detail ${detailView ? "open" : ""}`}
                 >
                   <Image

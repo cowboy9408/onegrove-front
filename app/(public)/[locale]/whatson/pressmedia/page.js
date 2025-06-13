@@ -35,6 +35,12 @@ export default function PressMedia() {
     fetcher,
   );
 
+  //하단 이벤트 리스트
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
+    fetcher,
+  );
+
   const pressMediaData = {
     mainImg: {
       title: dict("whatsOnSubMain.pressMedia.title"),
@@ -110,11 +116,9 @@ export default function PressMedia() {
           )}
 
           <BottomList
-            data={pressMediaData.bottomList}
-            title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
-            subtitle={dict(
-              `whatsOnSubMain.details.insideBottomList.listSubTitle`,
-            )}
+            data={eventRandomList || []}
+            title={dict(`bottomList.listData.listTitle`)}
+            subtitle={dict(`bottomList.listData.listSubTitle`)}
           />
 
           <div className="mt-[60px] xl:mt-[120px]">

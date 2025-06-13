@@ -109,4 +109,18 @@
   transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out 0.2s;
 }
 
+.custom-modal {
+  box-sizing: border-box;
+}
+.custom-modal .ant-modal-content {
+  padding: 100px 150px;
+  box-sizing: border-box;
+}
+.custom-modal .ant-modal-close {
+  top: 40px;
+  right: 40px;
+  width: 40px;
+  height: 40px;
+}
+
 /*# sourceMappingURL=style.css.map */

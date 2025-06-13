@@ -19,6 +19,7 @@ import car from "@images/whatson/neighborhood/icon/ic_car.svg";
 import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
 import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
+import icoClose from "@images/icon/ic_close.svg";
 
 import map from "@images/whatson/neighborhood/map-bg.jpg";
 import moMap from "@images/whatson/neighborhood/mo-map-bg.png";
@@ -53,6 +54,8 @@ export default function Neighborhood() {
   const [hoverVal, setHoverVal] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [detailView, setDetailView] = useState(false);
+
+  const [currentData, setCurrentData] = useState(null);
 
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
@@ -201,14 +204,39 @@ export default function Neighborhood() {
   //mapValue 변경 감지
   useEffect(() => {
     console.log("map value 감지", mapValue);
+    if (mapValue) {
+      const detailAllData = dict
+        .raw(`whatsOnSubMain.neighborhood.detail`)
+        .find((item) => item.id === mapValue);
+      console.log(detailAllData, "1122121321312");
+
+      setCurrentData(
+        detailAllData
+          ? {
+              title: detailAllData?.title,
+              subTitle: detailAllData?.subTitle,
+              imgCaption: detailAllData?.imgCaption,
+              description: detailAllData?.description,
+              link: detailAllData?.link,
+              img: `/images/whatson/neighborhood/${mapValue}/img.png`,
+            }
+          : null,
+      );
+    }
   }, [mapValue]);
+
+  useEffect(() => {
+    console.log(currentData);
+  }, [currentData]);
 
   // useEffect(() => {
   //   console.log("map value 감지", hoverVal);
   // }, [hoverVal]);
 
   //modal //todo 추후 작업 예정
-  const showModal = () => {
+  const showModal = (val) => {
+    console.log(val);
+    setMapValue(val);
     setIsModalOpen(true);
   };
 
@@ -351,8 +379,7 @@ export default function Neighborhood() {
                       `}
                       type="button"
                       onClick={() => {
-                        console.log("click");
-                        showModal();
+                        showModal(item.id);
                       }}
                       onMouseEnter={() => mapHoverEvent(item.id)}
                       onMouseLeave={() => mapHoverEvent("")}
@@ -399,6 +426,7 @@ export default function Neighborhood() {
                             <button
                               className="flex justify-between items-center w-full py-4 px-2 lg:p-[20px_12px]  box-border hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
                               type="button"
+                              onClick={showModal}
                             >
                               <p className="text-f14 text-themeBlack font-semibold">
                                 {item.title}
@@ -502,7 +530,7 @@ export default function Neighborhood() {
                         ))}
                     </ul>
                   </div>
-
+                  {/*todo 픽스나면 데이터 변경할 것 */}
                   <p className="mt-1 text-f18 text-themeGrey">
                     서울식물원은 식물원과 공원이 유기적으로 결합된 공원 속
                     식물원으로 지속가능한 녹색도시 서울의 미래상을 제시하고,
@@ -527,22 +555,69 @@ export default function Neighborhood() {
           <LineBanner data={neighborhoodData?.lineBanner} />
         </div>
         <Modal
-          title="Basic Modal"
+          rootClassName="custom-modal"
+          title={
+            <div className="w-full mx-auto px-5 max-w-[1280px] box-border ">
+              <h1 className="text-f28 font-bold text-center xl:text-f44">
+                {currentData?.title}
+              </h1>
+              <p className="text-f18 text-themeBlack text-center font-bold lg:mt-2.5">
+                {currentData?.subTitle}
+              </p>
+            </div>
+          }
           closable={{ "aria-label": "Custom Close Button" }}
+          closeIcon={
+            <Image
+              src={icoClose}
+              width={40}
+              height={40}
+              alt="close"
+              className="lg:w-10 lg:h-10"
+            />
+          }
           open={isModalOpen}
           onOk={handleOk}
           onCancel={handleCancel}
-          centered
+          footer={null}
           width={{
             xs: "90%",
             sm: "80%",
             md: "70%",
-            lg: "60%",
-            xl: "50%",
-            xxl: "40%",
+            lg: "80%",
+            xl: "1200px",
+            xxl: "1200px",
           }}
         >
-          <p>modal</p>
+          <div>
+            <div className="mt-10 lg:mt-[60px] ">
+              <Image
+                src={currentData?.img}
+                alt={"img"}
+                width={1080}
+                height={678}
+                className="w-full"
+              />
+              {currentData?.imgCaption && (
+                <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
+                  {currentData?.imgCaption}
+                </p>
+              )}
+            </div>
+            <p className="mt-[60px] lg:mt-[60px] lg:max-w-[900px] w-full mx-auto text-f20 font-normal text-themeblack whitespace-pre-line">
+              {currentData?.description}
+            </p>
+
+            <a
+              href={currentData?.link}
+              target={"_blank"}
+              className="button-basic bg-themeBlack hover:bg-themeBlack mt-8 lg:mt-10 mx-auto"
+            >
+              <span className="txt">
+                {dict("whatsOnSubMain.neighborhood.detailLinkBtn")}
+              </span>
+            </a>
+          </div>
         </Modal>
       </div>
     </div>

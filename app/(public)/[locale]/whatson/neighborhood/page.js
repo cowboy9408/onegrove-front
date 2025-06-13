@@ -32,6 +32,7 @@ import airport from "@images/whatson/neighborhood/airport.jpg";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Neighborhood() {
   SwiperCore.use([Pagination]);
@@ -164,10 +165,12 @@ export default function Neighborhood() {
   const pinClickHandler = (value) => {
     console.log("pinclick", value);
     if (mapValue === value && detailView) {
+      setDetailView(false); // 동일 핀 클릭 시 닫기
+      setMapValue("");
       return;
     }
-    setDetailView(!detailView);
     setMapValue(value);
+    setDetailView(true);
   };
 
   //img click event
@@ -416,62 +419,92 @@ export default function Neighborhood() {
         <div
           className={`w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto `}
         >
-          <div className={`${detailView ? "hidden" : "block"}`}>
-            <Image src={airport} alt={"listimg"} width={1200} height={500} />
-            <div className={`flex items-center mt-5 `}>
-              <p className="text-f22 font-semibold">One Glove </p>
-            </div>
+          <AnimatePresence mode="wait">
+            {!detailView && mapValue === "" && (
+              <motion.div
+                key="default-view"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Image
+                  src={"/images/whatson/neighborhood/oneglove/listImg.png"}
+                  alt="listimg"
+                  width={1200}
+                  height={500}
+                />
+                <div className="flex items-center mt-5">
+                  <p className="text-f22 font-semibold">One Glove</p>
+                </div>
+                <p className="mt-1 text-f18 text-themeGrey">default</p>
+              </motion.div>
+            )}
 
-            <p className="mt-1 text-f18 text-themeGrey">default</p>
-          </div>
-          <Link
-            href={`${pathname}/1`}
-            className={`map-detail ${detailView ? "open" : ""}`}
-          >
-            <Image
-              src={"/images/whatson/neighborhood/seoulPlant/listImg.png"}
-              alt={"listimg"}
-              width={1200}
-              height={500}
-            />
-            <div className={`flex items-center mt-5 `}>
-              <p className="text-f22 font-semibold">
-                {
-                  mapList.find(
-                    (item) => item.id === mapValue ?? item.id === "seoulPlant",
-                  )?.title
-                }
-              </p>
-              <ul className="flex gap-[16px] ml-5">
-                {mapList
-                  .find(
-                    (item) => item.id === mapValue || item.id === "seoulPlant",
-                  )
-                  .vehicle.map((j, i) => (
-                    <li key={i} className="flex items-center gap-1">
-                      <Image
-                        src={j?.icon}
-                        width={20}
-                        height={20}
-                        key={i}
-                        alt={"icon"}
-                      />
-                      <span className="text-f16 text-themeblack font-medium">
-                        {j.time}
-                      </span>
-                    </li>
-                  ))}
-              </ul>
-            </div>
+            {/* 변경*/}
+            {detailView && (
+              <motion.div
+                key={mapValue}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="map-detail open"
+              >
+                <Link
+                  href={`${pathname}/1`}
+                  className={`map-detail ${detailView ? "open" : ""}`}
+                >
+                  <Image
+                    src={"/images/whatson/neighborhood/seoulPlant/listImg.png"}
+                    alt={"listimg"}
+                    width={1200}
+                    height={500}
+                  />
+                  <div className={`flex items-center mt-5 `}>
+                    <p className="text-f22 font-semibold">
+                      {
+                        mapList.find(
+                          (item) =>
+                            item.id === mapValue ?? item.id === "seoulPlant",
+                        )?.title
+                      }
+                    </p>
+                    <ul className="flex gap-[16px] ml-5">
+                      {mapList
+                        .find(
+                          (item) =>
+                            item.id === mapValue || item.id === "seoulPlant",
+                        )
+                        .vehicle.map((j, i) => (
+                          <li key={i} className="flex items-center gap-1">
+                            <Image
+                              src={j?.icon}
+                              width={20}
+                              height={20}
+                              key={i}
+                              alt={"icon"}
+                            />
+                            <span className="text-f16 text-themeblack font-medium">
+                              {j.time}
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
 
-            <p className="mt-1 text-f18 text-themeGrey">
-              서울식물원은 식물원과 공원이 유기적으로 결합된 공원 속 식물원으로
-              지속가능한 녹색도시 서울의 미래상을 제시하고, 국내·외 기관과의
-              교환 및 증식을 통해 식물 8천종 이상 보유를 목표로 성장해 나아가고
-              있습니다. 서울식물원은 크게 4개(열린숲, 호수원, 습지원, 주제원)의
-              구역으로 나누어져 있으며 각각의 구역마다 고유의 특성을 갖춰 식 ...
-            </p>
-          </Link>
+                  <p className="mt-1 text-f18 text-themeGrey">
+                    서울식물원은 식물원과 공원이 유기적으로 결합된 공원 속
+                    식물원으로 지속가능한 녹색도시 서울의 미래상을 제시하고,
+                    국내·외 기관과의 교환 및 증식을 통해 식물 8천종 이상 보유를
+                    목표로 성장해 나아가고 있습니다. 서울식물원은 크게
+                    4개(열린숲, 호수원, 습지원, 주제원)의 구역으로 나누어져
+                    있으며 각각의 구역마다 고유의 특성을 갖춰 식 ...
+                  </p>
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner data={neighborhoodData?.lineBanner} />

@@ -11,12 +11,16 @@ import Editor from "@/app/components/common/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { notFound } from "next/navigation";
 
+import { useLocale, useTranslations } from "next-intl";
+import useSWR from "swr";
+import _axios from "@/app/lib/axios";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
 import "../../style.scss";
-import { useTranslations } from "next-intl";
+
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function StoriesDetail() {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
@@ -26,6 +30,21 @@ export default function StoriesDetail() {
   const [isMobile, setIsMobile] = useState(false);
   const dict = useTranslations();
   const [isValid, setIsValid] = useState(true);
+  const currentLocale = useLocale();
+  const [eventBottomList, setEventBottomList] = useState([]); 
+
+  //하단 이벤트 리스트 api
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
+    fetcher,
+  );
+
+  useEffect(() => {
+    if (eventRandomList) {
+      console.log(eventRandomList?.data, eventRandomList);
+      setEventBottomList(eventRandomList);
+    }
+  }, [eventRandomList]);
 
   const listData = {
     title: "Where everyday moments become stories",
@@ -1046,7 +1065,7 @@ export default function StoriesDetail() {
 
       {/*하단 리스트 영역*/}
       <BottomList
-        data={bList}
+        data={eventBottomList}
         title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
         subtitle={dict(`whatsOnSubMain.details.insideBottomList.listSubTitle`)}
       />

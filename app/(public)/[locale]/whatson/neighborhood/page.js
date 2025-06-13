@@ -2,42 +2,59 @@
 
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import React, { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button, Modal, Popover } from "antd";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Link } from "@/i18n/routing";
+import SwiperCore from "swiper";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/grid";
+import "swiper/css/pagination";
+import "./style.scss";
+
 import bike from "@images/whatson/neighborhood/icon/ic_bike.svg";
 import car from "@images/whatson/neighborhood/icon/ic_car.svg";
 import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
 import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
+
 import map from "@images/whatson/neighborhood/map-bg.jpg";
 import moMap from "@images/whatson/neighborhood/mo-map-bg.png";
 import pin from "@images/whatson/neighborhood/icon/pin.svg";
-import seoulPlant from "@images/whatson/neighborhood/seoulPlant.png";
-import coexMagoc from "@images/whatson/neighborhood/coexMagoc.png";
-import lgPark from "@images/whatson/neighborhood/lgPark.png";
-import spaceK from "@images/whatson/neighborhood/spaceK.png";
-import airport from "@images/whatson/neighborhood/airport.png";
+import seoulPlant from "@images/whatson/neighborhood/seoulPlant.jpg";
+import coexMagoc from "@images/whatson/neighborhood/coexMagoc.jpg";
+import lgPark from "@images/whatson/neighborhood/lgPark.jpg";
+import spaceK from "@images/whatson/neighborhood/spaceK.jpg";
+import airport from "@images/whatson/neighborhood/airport.jpg";
+
 import Image from "next/image";
-import "./style.scss";
-import SwiperCore from "swiper";
-import { Navigation, Scrollbar, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/grid";
-import "swiper/css/pagination";
+import { usePathname } from "next/navigation";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 export default function Neighborhood() {
   SwiperCore.use([Pagination]);
   const dict = useTranslations();
+  const pathname = usePathname(); // usePathname 직접 사용
+  const currentLocale = useLocale(); /**/
   const [isMobile, setIsMobile] = useState(true);
   const [open, setOpen] = useState(false);
   const [trigger, setTrigger] = useState("hover");
   const [mapImg, setMapImg] = useState(null);
   const [mapValue, setMapValue] = useState("");
   const [hoverVal, setHoverVal] = useState("");
-
+  const [basePath, setBasePath] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [detail, setDetail] = useState("seoulPlant");
+
+  useEffect(() => {
+    if (pathname) {
+      console.log(pathname);
+      const segments = pathname.split("/").filter(Boolean);
+      setBasePath(segments[0]);
+    }
+  }, [pathname]);
 
   //popover event ( todo hide 처리 할 건지 )
   const hide = () => {
@@ -127,9 +144,10 @@ export default function Neighborhood() {
     .map((item) => ({
       id: item?.value,
       title: item?.title,
+      ListImg: `@images/whatson/neighborhood/icon/${item?.value}/listImg.png`,
       vehicle: item?.vehicle?.map((jtem) => ({
         icon: iconImg[jtem?.name],
-        active: jtem?.active,
+        time: jtem?.time,
       })),
     }));
 
@@ -139,6 +157,7 @@ export default function Neighborhood() {
     { length: Math.ceil(mapList.length / swiperSize) },
     (_, index) => mapList.slice(index * swiperSize, (index + 1) * swiperSize),
   );
+
   // 지도 기본 이미지
   const defaultMap = map;
 
@@ -147,6 +166,7 @@ export default function Neighborhood() {
     // const selectedImage = document.querySelector(`[data-map=${value}]`);
     // setMapImg(selectedImage);
     setMapValue(mapValue === value ? "" : value);
+    setDetail(mapValue);
   };
 
   //img click event
@@ -161,6 +181,7 @@ export default function Neighborhood() {
 
   //mapValue 변경 감지
   useEffect(() => {
+    console.log(detail);
     setHoverVal(mapValue);
   }, [mapValue]);
 
@@ -224,7 +245,6 @@ export default function Neighborhood() {
                     className={`pin-${index + 1} z-30`}
                     onClick={(e) => {
                       e.preventDefault();
-                      showModal();
                       pinClickHandler(item.id);
                     }}
                     onMouseEnter={() => pinEvent(item.id)}
@@ -310,6 +330,7 @@ export default function Neighborhood() {
                       type="button"
                       onClick={() => {
                         console.log("click");
+                        showModal();
                       }}
                       onMouseEnter={() => pinEvent(item.id)}
                       onMouseLeave={() => pinEvent("")}
@@ -382,8 +403,52 @@ export default function Neighborhood() {
             </div>
           </div>
         </div>
-        <div className="w-full max-w-[1240px] px-5">desc</div>
+        <div className="w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto">
+          <Link href={`${pathname}/1`}>
+            <Image
+              src={"/images/whatson/neighborhood/seoulPlant/listImg.png"}
+              alt={"listimg"}
+              width={1200}
+              height={500}
+            />
+            <div className="flex items-center mt-5">
+              <p className="text-f22 font-semibold">
+                {mapList.find((item) => item.id === detail)?.title}
+              </p>
+              <ul className="flex gap-[16px] ml-5">
+                {mapList
+                  .find(
+                    (item) => item.id === hoverVal || item.id === "seoulPlant",
+                  )
+                  .vehicle.map((j, i) => (
+                    <li key={i} className="flex items-center gap-1">
+                      <Image
+                        src={j?.icon}
+                        width={20}
+                        height={20}
+                        key={i}
+                        alt={"icon"}
+                      />
+                      <span className="text-f16 text-themeblack font-medium">
+                        {j.time}
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
 
+            <p className="mt-1 text-f18 text-themeGrey">
+              서울식물원은 식물원과 공원이 유기적으로 결합된 공원 속 식물원으로
+              지속가능한 녹색도시 서울의 미래상을 제시하고, 국내·외 기관과의
+              교환 및 증식을 통해 식물 8천종 이상 보유를 목표로 성장해 나아가고
+              있습니다. 서울식물원은 크게 4개(열린숲, 호수원, 습지원, 주제원)의
+              구역으로 나누어져 있으며 각각의 구역마다 고유의 특성을 갖춰 식 ...
+            </p>
+          </Link>
+        </div>
+        <div className="mt-[60px] lg:mt-[120px]">
+          <LineBanner data={neighborhoodData?.lineBanner} />
+        </div>
         <Modal
           title="Basic Modal"
           closable={{ "aria-label": "Custom Close Button" }}

@@ -179,9 +179,11 @@ export default function Neighborhood() {
     console.log("pinclick", value);
     if (mapValue === value && detailView) {
       setDetailView(false); // 동일 핀 클릭 시 닫기
+      setHoverVal("");
       setMapValue("");
       return;
     }
+    setHoverVal(value);
     setMapValue(value);
     setDetailView(true);
   };
@@ -191,9 +193,16 @@ export default function Neighborhood() {
     setMapValue((prev) => prev === val && "");
   };
 
-  //hover시 데이터 담김
-  const mapHoverEvent = (val) => {
-    setHoverVal(val);
+  // 호버 이벤트: 클릭된 상태 고려
+  const mapHoverEvent = (val, isLeaving = false) => {
+    console.log("hover", val);
+    if (isLeaving && mapValue) {
+      // 클릭된 상태면 hoverVal을 mapValue로 유지
+      setHoverVal(mapValue);
+    } else {
+      // 호버 시 val 설정, 호버 해제 시 mapValue가 있으면 유지
+      setHoverVal(val || mapValue);
+    }
   };
 
   useEffect(() => {
@@ -208,7 +217,6 @@ export default function Neighborhood() {
       const detailAllData = dict
         .raw(`whatsOnSubMain.neighborhood.detail`)
         .find((item) => item.id === mapValue);
-      console.log(detailAllData, "1122121321312");
 
       setCurrentData(
         detailAllData
@@ -224,14 +232,6 @@ export default function Neighborhood() {
       );
     }
   }, [mapValue]);
-
-  useEffect(() => {
-    console.log(currentData);
-  }, [currentData]);
-
-  // useEffect(() => {
-  //   console.log("map value 감지", hoverVal);
-  // }, [hoverVal]);
 
   //modal //todo 추후 작업 예정
   const showModal = (val) => {
@@ -282,9 +282,9 @@ export default function Neighborhood() {
                     key={item.id}
                     data-map={item?.id}
                     className={`absolute top-0 left-0 z-20 opacity-0 ${hoverVal === item?.id ? "fade-in" : "fade-out"}`}
-                    // onClick={() => {
-                    //   handleImageClick(item?.id);
-                    // }}
+                    onClick={() => {
+                      handleImageClick(item?.id);
+                    }}
                   />
                 ))}
 
@@ -295,10 +295,14 @@ export default function Neighborhood() {
                     className={`pin-${index + 1} z-30`}
                     onClick={(e) => {
                       e.preventDefault();
+                      console.log(detailView, item?.id);
+                      mapHoverEvent(item?.id);
                       pinClickHandler(item.id);
                     }}
-                    // onMouseEnter={() => mapHoverEvent(item.id)}
-                    // onMouseLeave={() => mapHoverEvent("")}
+                    onMouseEnter={() => mapHoverEvent(item.id)}
+                    onMouseLeave={() =>
+                      mapHoverEvent(detailView ? item?.id : "")
+                    }
                   >
                     <Image src={pin} alt={"pin"} width={40} height={40} />
                     <span className="font-bold text-f12 text-themeblack">

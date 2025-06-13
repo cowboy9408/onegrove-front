@@ -71,7 +71,7 @@
   opacity: 0 !important;
 }
 .map-wrap img.fade-in {
-  transition: opacity 0.3s ease-in-out 0.3s;
+  transition: opacity 0.3s ease-in-out;
   opacity: 1 !important;
 }
 

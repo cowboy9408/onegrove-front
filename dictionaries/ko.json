@@ -324,15 +324,15 @@
           "vehicle" : [
             {
               "name": "walk" ,
-              "active" : true
+              "time" : "18분"
             },
             {
               "name": "bike" ,
-              "active" : true
+              "time": "6분"
             },
             {
               "name": "car" ,
-              "active" : true
+              "time" : "6분"
             }
           ]
         },
@@ -342,11 +342,11 @@
           "vehicle" : [
             {
               "name": "walk" ,
-              "active" : true
+              "time" : "18분"
             },
             {
               "name": "bike" ,
-              "active" : true
+              "time" : "18분"
             }
           ]
         },
@@ -356,15 +356,15 @@
           "vehicle" : [
             {
               "name": "walk" ,
-              "active" : true
+              "time" : "18분"
             },
             {
               "name": "bike" ,
-              "active" : true
+              "time" : "18분"
             },
             {
               "name": "subway" ,
-              "active" : true
+              "time" : "18분"
             }
           ]
         },
@@ -374,11 +374,11 @@
           "vehicle" : [
             {
               "name": "walk" ,
-              "active" : true
+              "time" : "18분"
             },
             {
               "name": "bike" ,
-              "active" : true
+              "time" : "18분"
             }
           ]
         },
@@ -388,15 +388,15 @@
           "vehicle" : [
             {
               "name": "bike" ,
-              "active" : true
+              "time" : "18분"
             },
             {
               "name": "subway" ,
-              "active" : true
+              "time" : "18분"
             },
             {
               "name": "car" ,
-              "active" : true
+              "time" : "18분"
             }
           ]
         }

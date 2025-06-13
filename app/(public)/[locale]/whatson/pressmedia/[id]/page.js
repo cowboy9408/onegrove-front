@@ -10,6 +10,7 @@ import Editor from "@/app/components/common/editor/editor";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
+import LineBanner from "@/app/components/common/LineBanner/page";
 import linkIcon from "@images/whatson/pressMedia/link.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
@@ -29,6 +30,14 @@ export default function PressMediaDetail() {
     url: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.url`),
     img: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.img`),
     moImg: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.moImg`),
+  };
+
+  const lineBanner = {
+    src: "/images/main/linebanner.png",
+    alt: "lifestyle",
+    title: dict("lifeStyle.lineBanner.title"),
+    desc: dict("lifeStyle.lineBanner.desc"),
+    url: "/about",
   };
   //todo 공통 하단 리스트
   const bottomList = [
@@ -81,6 +90,12 @@ export default function PressMediaDetail() {
     error,
     isLoading,
   } = useSWR(id ? `/api/v1/press/${id}?lang=${currentLocale}` : null, fetcher);
+
+  //하단 이벤트 리스트
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
+    fetcher,
+  );
 
   useEffect(() => {
     if (id) {
@@ -171,13 +186,17 @@ export default function PressMediaDetail() {
       </div>
       {/*하단 리스트 영역*/}
       <BottomList
-        data={bList}
+        data={eventRandomList || []}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
       <div className="mt-[90px] lg:mt-[70px] mx-auto max-w-[1280px] lg:px-5 box-border"></div>
       {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
-      <BrandBanner lang={currentLocale} data={bannerData} />{" "}
+      {/* <BrandBanner lang={currentLocale} data={bannerData} />{" "} */}
+
+      <div className="mt-[80px] xl:mt-[150px]">
+        <LineBanner data={lineBanner} />
+      </div>
     </div>
   );
 }

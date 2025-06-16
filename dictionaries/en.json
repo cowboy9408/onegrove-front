@@ -670,6 +670,20 @@
   "common" : {
     "order" :"Latest Order",
     "sort" : "A to Z Order",
-    "placeholder" : ""
+    "placeholder" : "",
+    "login" : {
+      "title" : "입주사 로그인",
+      "idPlaceholder" : "아이디를 입력해주세요.",
+      "pwPlaceholder" : "비밀번호를 입력해주세요",
+      "button" : "로그인",
+      "notice" : "본 서비스는 원그로브 입주사 회원과 관리자 전용 서비스로\n입주사 매니저의 승인을 받은 회원에 한하여 로그인이 가능합니다.",
+      "listTitle" : "로그인에 어려움이 있으신가요?",
+      "pwChangeBtn": "비밀번호 변경",
+      "list": {
+        "desc1" :"입주사 회원가입 / 매니저 승인 문의 : 02-1111-2222",
+        "desc2" :"ID / PW를 잊어버리신 경우 각 입주사별 관리자에게 문의 바랍니다."
+      }
+    }
+
   }
 }

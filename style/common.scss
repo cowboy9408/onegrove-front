@@ -371,3 +371,13 @@ h3 {
     }
   }
 }
+
+//antd style hidden
+.ant-input-outlined:hover,
+.ant-input-outlined:focus,
+.ant-input-outlined:focus-within {
+  border-color: var(--themeLGrey) !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  background-color: #ffffff !important;
+}

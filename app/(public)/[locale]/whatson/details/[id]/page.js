@@ -600,6 +600,208 @@ export default function StoriesDetail() {
         },
       },
     },
+    6: {
+      name: <>{dict(`whatsOnSubMain.details.inside.6.name`)}</>,
+      tag: <>{dict(`whatsOnSubMain.details.inside.6.tag`)}</>,
+      title: <>{dict(`whatsOnSubMain.details.inside.6.title`)}</>,
+      date: "2025. 06. 14",
+      image1: {
+        img: {
+          src: "/images/whatson/detail/brand/brand1.png",
+          width: "1200",
+          height: "753",
+        },
+      },
+      image2: [
+        {
+          src: "/images/whatson/detail/brand/brand2.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img2Caption`)}</>,
+          width: "1080",
+          height: "598",
+        },
+        {
+          src: "/images/whatson/detail/brand/brand3.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img2_2Caption`)}</>,
+          width: "1080",
+          height: "598",
+        },
+      ],
+      image3: [
+        {
+          src: "/images/whatson/detail/brand/brand4.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img3Caption`)}</>,
+          width: "1080",
+          height: "598",
+        },
+        {
+          src: "/images/whatson/detail/brand/brand5.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img3_2Caption`)}</>,
+          width: "1080",
+          height: "598",
+        },
+      ],
+      image4: {
+        img: {
+          src: "/images/whatson/detail/brand/brand6.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.1.img4Caption`)}</>,
+          width: "900",
+          height: "540",
+        },
+      },
+      image5: [
+        {
+          src: "/images/whatson/detail/brand/brand7.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img5Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+        {
+          src: "/images/whatson/detail/brand/brand8.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img5_2Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+      ],
+      image6: [
+        {
+          src: "/images/whatson/detail/brand/brand9.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img6Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+        {
+          src: "/images/whatson/detail/brand/brand10.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img6_2Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+      ],
+      image7: [
+        {
+          src: "/images/whatson/detail/brand/brand11.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img7Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+        {
+          src: "/images/whatson/detail/brand/brand12.png",
+          caption: <>{dict(`whatsOnSubMain.details.inside.6.img7_2Caption`)}</>,
+          width: "1080",
+          height: "540",
+        },
+      ],
+      bigBottomLogo: {
+        src: "/images/whatson/detail/brand/brand13.png",
+        width: "900",
+        height: "450",
+      },
+      editor: (
+        <>
+          <h3 className="text-left">
+            <>{dict(`whatsOnSubMain.details.inside.6.editor01.h3`)}</>
+          </h3>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor01.p1`)}</p>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor01.p2`)}</p>
+          <br />
+          <p className="whitespace-pre-line">
+            {dict(`whatsOnSubMain.details.inside.6.editor01.p3`)}
+          </p>
+        </>
+      ),
+      editor02: (
+        <>
+          <h3 className="text-left">
+            {dict(`whatsOnSubMain.details.inside.6.editor02.h3`)}
+          </h3>
+          <br />
+          <p className="whitespace-pre-line !break-all">
+            {dict(`whatsOnSubMain.details.inside.6.editor02.p`)}
+          </p>
+        </>
+      ),
+      editor03: (
+        <>
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor03.p`)}</p>
+        </>
+      ),
+      editor04: (
+        <>
+          <h4 className="text-left"><span className="bg-[#f4dfeb]">📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4`)}</span></h4>
+          <p><span className="bg-[#fbf3db]">{dict(`whatsOnSubMain.details.inside.6.editor04.p`)}</span></p><br />
+          <h4 className="text-left"><span className="bg-[#f4dfeb]">📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4_2`)}</span></h4>
+          <p><span className="bg-[#fbf3db]">{dict(`whatsOnSubMain.details.inside.6.editor04.p2`)}</span></p><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor04.p3`)}</p><br /><br />
+          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor04.h3`)}</h3><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor04.p4`)}</p>
+        </>
+      ),
+      editor05: (
+        <>
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor05.p`)}</p><br />
+          <p className="font-bold">{dict(`whatsOnSubMain.details.inside.6.editor05.p1`)}</p><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor05.p2`)}</p>
+        </>
+      ),
+      editor06: (
+        <>
+          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor06.h3`)}</h3><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p`)}</p>
+          <ul className="list-disc">
+            <li className="text-left ml-[20px]">📺 {dict(`whatsOnSubMain.details.inside.6.editor06.li1`)}</li>
+            <li className="text-left ml-[20px]">☕ {dict(`whatsOnSubMain.details.inside.6.editor06.li2`)}</li>
+            <li className="text-left ml-[20px]">⌚ {dict(`whatsOnSubMain.details.inside.6.editor06.li3`)}</li>
+            <li className="text-left ml-[20px]">🔊 {dict(`whatsOnSubMain.details.inside.6.editor06.li4`)}</li>
+            <li className="text-left ml-[20px]">📱 {dict(`whatsOnSubMain.details.inside.6.editor06.li5`)}</li>
+            <li className="text-left ml-[20px]">💨 {dict(`whatsOnSubMain.details.inside.6.editor06.li6`)}</li>
+            <li className="text-left ml-[20px]">✨ {dict(`whatsOnSubMain.details.inside.6.editor06.li7`)}</li>
+            <li className="text-left ml-[20px]">🔥 {dict(`whatsOnSubMain.details.inside.6.editor06.li8`)}</li>
+            <li className="text-left ml-[20px]">🪵 {dict(`whatsOnSubMain.details.inside.6.editor06.li9`)}</li>
+            <li className="text-left ml-[20px]">🌳 {dict(`whatsOnSubMain.details.inside.6.editor06.li10`)}</li>
+          </ul><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p1`)}</p><br /><br />
+
+          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor06.h3_2`)}</h3><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p2`)}</p><br />
+          <p className="font-bold">🎁 {dict(`whatsOnSubMain.details.inside.6.editor06.p3`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p4`)}</p><br />
+          <p className="font-bold">💡 {dict(`whatsOnSubMain.details.inside.6.editor06.p5`)}</p>
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p6`)}</p><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p7`)}</p>
+        </>
+      ),
+      editor07: (
+        <>
+          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor07.h3`)}</h3><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor07.p`)}</p><br />
+          <ul>
+            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li1`)}</li>
+            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li2`)}</li>
+            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li3`)}</li>
+            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li4`)}</li>
+            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li5`)}</li>
+            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li6`)}</li>
+            <li className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor07.li7`)}</li>
+          </ul><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor07.p1`)}</p>
+        </>
+      ),
+      logoImage: "/images/whatson/detail/kyobo/pattern-1.svg",
+      logoImageBottom: "/images/whatson/detail/kyobo/pattern-bottom-1.svg",
+      moLogoImage: "/images/whatson/detail/kyobo/mo-pattern-1.svg",
+      moLogoImageBottom: "/images/whatson/detail/kyobo/mo-pattern-bottom-1.svg",
+      brandBanner: {
+        banner: {
+          img: "/images/whatson/detail/kyobo/brandBanner.png",
+          moImg: "/images/whatson/detail/kyobo/mobrandbanner.png",
+          title: "Enhancing Your Work and Life in One Grove",
+          desc: <>{dict(`whatsOnSubMain.details.inside.6.banner`)}</>,
+          url: "/about",
+          button: "Plan Your Visit ",
+        },
+      },
+    },
   };
 
   useEffect(() => {
@@ -632,6 +834,10 @@ export default function StoriesDetail() {
     // fallback을 사용하여 notFound를 렌더링
     notFound(); // Next.js가 404 페이지로 redirect
     return null;
+  }
+
+  if( Number(id) > 6 || !Number(id)) {
+    return (<div />)
   }
 
   return (
@@ -1020,7 +1226,134 @@ export default function StoriesDetail() {
             </div>
           </>
         )}
-
+        {id === "6" && (
+          <>
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+              {currentData?.image2.map((image, index) => (
+                <div key={index} className="lg:flex-[0_50%]">
+                  <Image
+                    src={image?.src}
+                    alt={"img"}
+                    width={image?.width}
+                    height={image?.width}
+                    className="w-fill h-auto block"
+                  />
+                  <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    {image?.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor02} />
+              </div>
+            </div>
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+              {currentData?.image3.map((image, index) => (
+                <div key={index} className="lg:flex-[0_50%]">
+                  <Image
+                    src={image?.src}
+                    alt={"img"}
+                    width={image?.width}
+                    height={image?.width}
+                    className="w-fill h-auto block"
+                  />
+                  <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    {image?.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px] text-center">
+                <Editor data={currentData?.editor03} />
+              </div>
+            </div>
+            <div className="w-fit max-w-[1280px] mt-[60px] box-border lg:px-10 lg:mt-[80px] lg:mx-auto">
+              <Image
+                src={currentData?.image4?.img?.src}
+                alt={"img"}
+                width={900}
+                height={currentData?.image4?.img?.height}
+                className="w-fill h-auto block mx-auto"
+              />
+              {currentData?.image4?.img?.caption && (
+                <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                  {currentData?.image4?.img?.caption}
+                </p>
+              )}
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor04} />
+              </div>
+            </div>
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+              {currentData?.image5.map((image, index) => (
+                <div key={index} className="lg:flex-[0_50%]">
+                  <Image
+                    src={image?.src}
+                    alt={"img"}
+                    width={image?.width}
+                    height={image?.width}
+                    className="w-fill h-auto block"
+                  />
+                  <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    {image?.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor05} />
+              </div>
+            </div>
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+              {currentData?.image6.map((image, index) => (
+                <div key={index} className="lg:flex-[0_50%]">
+                  <Image
+                    src={image?.src}
+                    alt={"img"}
+                    width={image?.width}
+                    height={image?.width}
+                    className="w-fill h-auto block"
+                  />
+                  <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    {image?.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor06} />
+              </div>
+            </div>
+            <div className="flex flex-row gap-2 w-fit max-w-[1280px] mt-[60px] mx-auto lg:px-10 box-border lg:mt-[80px]">
+              {currentData?.image7.map((image, index) => (
+                <div key={index} className="lg:flex-[0_50%]">
+                  <Image
+                    src={image?.src}
+                    alt={"img"}
+                    width={image?.width}
+                    height={image?.width}
+                    className="w-fill h-auto block"
+                  />
+                  <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-[20px] leading-[150%] opacity-80">
+                    {image?.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+              <div className="w-fit mx-auto lg:max-w-[900px]">
+                <Editor data={currentData?.editor07} />
+              </div>
+            </div>
+          </>
+        )}
         {/*하단 공통 bigBottomLogo*/}
         <div className="w-fit max-w-[940px] mt-[60px] mx-auto lg:px-5 box-border lg:mt-[90px]">
           <Image

@@ -3,7 +3,10 @@ import _axios from "@/app/lib/axios";
 import { useAuthStore } from "@/app/store/auth";
 import icoClose from "@images/icon/ic_close.svg";
 import logo from "@images/logo-login.svg";
-import { Modal } from "antd";
+import { Modal, Input } from "antd";
+import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons";
+import eyeOff from "@images/icon/ico-visibility_off.svg";
+import eyeOn from "@images/icon/ico-visibility_on.svg";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
@@ -96,16 +99,18 @@ export function LoginModalProvider({ children }) {
               }}
             >
               <div className="flex flex-col gap-[12px] max-w-[400px] w-full mx-auto">
-                <input
-                  placeholder="Email"
+                <Input
+                  placeholder={dict("common.login.idPlaceholder")}
                   onChange={(e) => setUsername(e.target.value)}
                   className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
                 />
-                <input
-                  type="password"
-                  placeholder="Password"
-                  onChange={(e) => setPassword(e.target.value)}
+                <Input.Password
                   className="p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+                  placeholder={dict("common.login.pwPlaceholder")}
+                  iconRender={(visible) => (
+                    <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
+                  )}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
                 <button
                   onClick={handleLogin}

@@ -17,6 +17,7 @@ export function LoginModalProvider({ children }) {
   const [password, setPassword] = useState("");
   const setAccessToken = useAuthStore((state) => state.setAccessToken);
   const [modalOpen, setModalOpen] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     setIsMounted(true);
@@ -27,17 +28,24 @@ export function LoginModalProvider({ children }) {
     data.append("username", username);
     data.append("password", password);
 
-    const res = await _axios.post("/api/v1/auth/login", data, {
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-    });
-
-    if (res.status === 200) {
-      setAccessToken(res.data.accessToken);
-      setModalOpen(false);
-    } else {
-      alert("Login failed");
+    try {
+      const res = await _axios.post("/api/v1/auth/login", data, {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+      });
+      if (res.status === 200) {
+        setAccessToken(res.data.accessToken);
+        setModalOpen(false);
+        setErrorMessage("");
+      }
+    } catch (error) {
+      if (error.status === 400) {
+        console.log(error.response.data.message);
+        setErrorMessage(error.response.data.message);
+      } else {
+        alert("Login failed");
+      }
     }
   };
 
@@ -105,6 +113,12 @@ export function LoginModalProvider({ children }) {
                 >
                   {dict("common.login.button")}
                 </button>
+
+                <p
+                  className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-4 mx-auto text-center font-f14 text-themeRed`}
+                >
+                  {errorMessage}
+                </p>
               </div>
               <div className="max-w-[400px] w-full mx-auto lg:mt-10 ">
                 <p className="text-f14 text-themeBlack font-medium">

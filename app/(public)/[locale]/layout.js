@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { setRequestLocale } from "next-intl/server";
 import Footer from "../../layouts/public/Footer";
 import Header from "../../layouts/public/Header";
+import { LoginModalProvider } from "@/app/context/LoginModalProvider";
 
 export async function generateStaticParams() {
   return ["ko", "en"].map((locale) => ({ locale }));
@@ -79,9 +80,11 @@ export default async function RootLayout({ children, params: { locale } }) {
       <body>
         <NextIntlClientProvider messages={messages}>
           <Header locale={locale} />
-          <main className="min-h-[calc(100vh-320px)] overflow-hidden lg:min-h-[calc(100vh-294px)]">
-            {children}
-          </main>
+          <LoginModalProvider>
+            <main className="min-h-[calc(100vh-320px)] overflow-hidden lg:min-h-[calc(100vh-294px)]">
+              {children}
+            </main>
+          </LoginModalProvider>
           <Footer />
         </NextIntlClientProvider>
       </body>

@@ -36,3 +36,12 @@ next-env.d.ts
 /public/robots.txt
 /public/sitemap.xml
 /public/sitemap-0.xml
+/.idea/.gitignore
+/.idea/git_toolbox_blame.xml
+/.idea/git_toolbox_prj.xml
+/.idea/misc.xml
+/.idea/modules.xml
+/.idea/onegrove.iml
+/.idea/prettier.xml
+/.idea/vcs.xml
+/.idea/watcherTasks.xml

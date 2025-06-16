@@ -3,7 +3,9 @@ import _axios from "@/app/lib/axios";
 import { useAuthStore } from "@/app/store/auth";
 import icoClose from "@images/icon/ic_close.svg";
 import logo from "@images/logo-login.svg";
-import { Modal } from "antd";
+import { Modal, Input } from "antd";
+import eyeOff from "@images/icon/ico-visibility_off.svg";
+import eyeOn from "@images/icon/ico-visibility_on.svg";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
@@ -17,6 +19,7 @@ export function LoginModalProvider({ children }) {
   const [password, setPassword] = useState("");
   const setAccessToken = useAuthStore((state) => state.setAccessToken);
   const [modalOpen, setModalOpen] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     setIsMounted(true);
@@ -27,17 +30,24 @@ export function LoginModalProvider({ children }) {
     data.append("username", username);
     data.append("password", password);
 
-    const res = await _axios.post("/api/v1/auth/login", data, {
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-    });
-
-    if (res.status === 200) {
-      setAccessToken(res.data.accessToken);
-      setModalOpen(false);
-    } else {
-      alert("Login failed");
+    try {
+      const res = await _axios.post("/api/v1/auth/login", data, {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+      });
+      if (res.status === 200) {
+        setAccessToken(res.data.accessToken);
+        setModalOpen(false);
+        setErrorMessage("");
+      }
+    } catch (error) {
+      if (error.status === 400) {
+        console.log(error.response.data.message);
+        setErrorMessage(error.response.data.message);
+      } else {
+        alert("Login failed");
+      }
     }
   };
 
@@ -88,16 +98,18 @@ export function LoginModalProvider({ children }) {
               }}
             >
               <div className="flex flex-col gap-[12px] max-w-[400px] w-full mx-auto">
-                <input
-                  placeholder="Email"
+                <Input
+                  placeholder={dict("common.login.idPlaceholder")}
                   onChange={(e) => setUsername(e.target.value)}
                   className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
                 />
-                <input
-                  type="password"
-                  placeholder="Password"
-                  onChange={(e) => setPassword(e.target.value)}
+                <Input.Password
                   className="p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+                  placeholder={dict("common.login.pwPlaceholder")}
+                  iconRender={(visible) => (
+                    <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
+                  )}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
                 <button
                   onClick={handleLogin}
@@ -105,13 +117,19 @@ export function LoginModalProvider({ children }) {
                 >
                   {dict("common.login.button")}
                 </button>
+
+                <p
+                  className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-4 mx-auto text-center font-f14 text-themeRed`}
+                >
+                  {errorMessage}
+                </p>
               </div>
               <div className="max-w-[400px] w-full mx-auto lg:mt-10 ">
                 <p className="text-f14 text-themeBlack font-medium">
                   {dict("common.login.notice")}
                 </p>
                 <p className="lg:mt-5 text-f12 font-bold theme-black">
-                  {dict("common.login.listTItle")}
+                  {dict("common.login.listTitle")}
                 </p>
                 <ul className="bullet-list mt-1">
                   <li>{dict("common.login.list.desc1")}</li>

@@ -4,7 +4,6 @@ import { useAuthStore } from "@/app/store/auth";
 import icoClose from "@images/icon/ic_close.svg";
 import logo from "@images/logo-login.svg";
 import { Modal, Input } from "antd";
-import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons";
 import eyeOff from "@images/icon/ico-visibility_off.svg";
 import eyeOn from "@images/icon/ico-visibility_on.svg";
 import { useTranslations } from "next-intl";
@@ -130,7 +129,7 @@ export function LoginModalProvider({ children }) {
                   {dict("common.login.notice")}
                 </p>
                 <p className="lg:mt-5 text-f12 font-bold theme-black">
-                  {dict("common.login.listTItle")}
+                  {dict("common.login.listTitle")}
                 </p>
                 <ul className="bullet-list mt-1">
                   <li>{dict("common.login.list.desc1")}</li>

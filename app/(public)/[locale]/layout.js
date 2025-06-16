@@ -6,6 +6,7 @@ import { setRequestLocale } from "next-intl/server";
 import Footer from "../../layouts/public/Footer";
 import Header from "../../layouts/public/Header";
 import { LoginModalProvider } from "@/app/context/LoginModalProvider";
+import { PwChangeModalProvider } from "@/app/context/PwChangeModalProvider";
 
 export async function generateStaticParams() {
   return ["ko", "en"].map((locale) => ({ locale }));
@@ -81,9 +82,11 @@ export default async function RootLayout({ children, params: { locale } }) {
         <NextIntlClientProvider messages={messages}>
           <Header locale={locale} />
           <LoginModalProvider>
-            <main className="min-h-[calc(100vh-320px)] overflow-hidden lg:min-h-[calc(100vh-294px)]">
-              {children}
-            </main>
+            <PwChangeModalProvider>
+              <main className="min-h-[calc(100vh-320px)] overflow-hidden lg:min-h-[calc(100vh-294px)]">
+                {children}
+              </main>
+            </PwChangeModalProvider>
           </LoginModalProvider>
           <Footer />
         </NextIntlClientProvider>

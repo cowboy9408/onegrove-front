@@ -18,28 +18,46 @@ export default function NeighborhoodDetail() {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const [currentData, setCurrentData] = useState(null);
-  const [eventBottomList, setEventBottomList] = useState([]);
+
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
   );
 
-  const data = {};
-
-  useEffect(() => {
-    if (eventRandomList) {
-      console.log(eventRandomList?.data, eventRandomList);
-      setEventBottomList(eventRandomList);
-    }
-  }, [eventRandomList]);
+  const data = {
+    lineBanner: {
+      src: "/images/main/linebanner.png",
+      alt: dict("about.lineBanner.title"),
+      title: dict("about.lineBanner.title"),
+      desc: dict("about.lineBanner.desc"),
+      url: "/about",
+    },
+  };
 
   useEffect(() => {
     if (id) {
-      setCurrentData(data[id]);
-    } else {
-      setCurrentData(null);
+      const detailAllData = dict
+        .raw(`whatsOnSubMain.neighborhood.detail`)
+        .find((item) => item.id === id);
+
+      setCurrentData(
+        detailAllData
+          ? {
+              title: detailAllData?.title,
+              subTitle: detailAllData?.subTitle,
+              imgCaption: detailAllData?.imgCaption,
+              description: detailAllData?.description,
+              link: detailAllData?.link,
+              img: `/images/whatson/neighborhood/${id}/img.png`,
+            }
+          : null,
+      );
     }
   }, [id]);
+
+  useEffect(() => {
+    console.log(currentData, "data");
+  }, [currentData]);
 
   if (currentData === undefined) {
     console.log("currentData is null", currentData);
@@ -52,33 +70,47 @@ export default function NeighborhoodDetail() {
   }
 
   return (
-    <div>
-      <div className="detail-wrap">
+    <div className="detail-wrap">
+      <div className="max-w-[1120px] w-full px-5 box-border mx-auto">
         <div className="w-full mx-auto px-5 max-w-[1280px] box-border ">
           <h1 className="text-f28 font-bold text-center xl:text-f44">
             {currentData?.title}
           </h1>
-          <p>{currentData.desc}</p>
+          <p className="text-f18 text-themeBlack text-center font-bold lg:mt-2.5">
+            {currentData.subTitle}
+          </p>
         </div>
 
-        <div className="relative w-full h-full min-h-[160px] aspect-[360/160] xl:aspect-[1920/420] mt-[40px] overflow-hidden xl:max-h-[420px] xl:mt-[120px] ">
+        <div className="mt-10 lg:mt-20 ">
           <Image
-            src={currentData?.img.src}
-            alt={currentData?.img.alt}
+            src={currentData?.img}
+            alt={"img"}
             width={1080}
             height={678}
-            className="absolute hidden object-cover w-full -translate-x-1/2 -translate-y-1/2 xl:block top-1/2 left-1/2"
+            className="w-full"
           />
-          {currentData?.img?.caption && (
+          {currentData?.imgCaption && (
             <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
-              {currentData?.img?.caption}
+              {currentData?.imgCaption}
             </p>
           )}
         </div>
-        <p>{currentData?.text}</p>
+        <p className="mt-[60px] lg:mt-[100px] lg:max-w-[900px] w-full mx-auto text-f20 font-normal text-themeblack whitespace-pre-line">
+          {currentData?.description}
+        </p>
+
+        <a
+          href={currentData.link}
+          target={"_blank"}
+          className="button-basic bg-themeBlack hover:bg-themeBlack mt-8 lg:mt-10 mx-auto"
+        >
+          <span className="txt">
+            {dict("whatsOnSubMain.neighborhood.detailLinkBtn")}
+          </span>
+        </a>
       </div>
       <BottomList
-        data={eventBottomList}
+        data={eventRandomList || []}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />

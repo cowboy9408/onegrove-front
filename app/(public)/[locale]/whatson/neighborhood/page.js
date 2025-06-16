@@ -19,6 +19,7 @@ import car from "@images/whatson/neighborhood/icon/ic_car.svg";
 import walk from "@images/whatson/neighborhood/icon/ic_walk.svg";
 import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
+import icoClose from "@images/icon/ic_close.svg";
 
 import map from "@images/whatson/neighborhood/map-bg.jpg";
 import moMap from "@images/whatson/neighborhood/mo-map-bg.png";
@@ -32,6 +33,12 @@ import airport from "@images/whatson/neighborhood/airport.jpg";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import { motion, AnimatePresence } from "framer-motion";
+import useSWR from "swr";
+import _axios from "@/app/lib/axios";
+import BottomList from "@/app/components/common/BottomList/bottomList";
+
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function Neighborhood() {
   SwiperCore.use([Pagination]);
@@ -41,16 +48,22 @@ export default function Neighborhood() {
   const [isMobile, setIsMobile] = useState(true);
   const [open, setOpen] = useState(false);
   const [trigger, setTrigger] = useState("hover");
-  const [mapImg, setMapImg] = useState(null);
+  const [basePath, setBasePath] = useState("");
+
   const [mapValue, setMapValue] = useState("");
   const [hoverVal, setHoverVal] = useState("");
-  const [basePath, setBasePath] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [detail, setDetail] = useState("seoulPlant");
+  const [detailView, setDetailView] = useState(false);
+
+  const [currentData, setCurrentData] = useState(null);
+
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
+    fetcher,
+  );
 
   useEffect(() => {
     if (pathname) {
-      console.log(pathname);
       const segments = pathname.split("/").filter(Boolean);
       setBasePath(segments[0]);
     }
@@ -163,10 +176,16 @@ export default function Neighborhood() {
 
   //pin click event
   const pinClickHandler = (value) => {
-    // const selectedImage = document.querySelector(`[data-map=${value}]`);
-    // setMapImg(selectedImage);
-    setMapValue(mapValue === value ? "" : value);
-    setDetail(mapValue);
+    console.log("pinclick", value);
+    if (mapValue === value && detailView) {
+      setDetailView(false); // 동일 핀 클릭 시 닫기
+      setHoverVal("");
+      setMapValue("");
+      return;
+    }
+    setHoverVal(value);
+    setMapValue(value);
+    setDetailView(true);
   };
 
   //img click event
@@ -174,19 +193,50 @@ export default function Neighborhood() {
     setMapValue((prev) => prev === val && "");
   };
 
-  //hover시 데이터 담김
-  const pinEvent = (val) => {
-    setMapValue(val);
+  // 호버 이벤트: 클릭된 상태 고려
+  const mapHoverEvent = (val, isLeaving = false) => {
+    console.log("hover", val);
+    if (isLeaving && mapValue) {
+      // 클릭된 상태면 hoverVal을 mapValue로 유지
+      setHoverVal(mapValue);
+    } else {
+      // 호버 시 val 설정, 호버 해제 시 mapValue가 있으면 유지
+      setHoverVal(val || mapValue);
+    }
   };
+
+  useEffect(() => {
+    if (mapValue !== hoverVal) {
+    }
+  }, [mapValue, hoverVal]);
 
   //mapValue 변경 감지
   useEffect(() => {
-    console.log(detail);
-    setHoverVal(mapValue);
+    console.log("map value 감지", mapValue);
+    if (mapValue) {
+      const detailAllData = dict
+        .raw(`whatsOnSubMain.neighborhood.detail`)
+        .find((item) => item.id === mapValue);
+
+      setCurrentData(
+        detailAllData
+          ? {
+              title: detailAllData?.title,
+              subTitle: detailAllData?.subTitle,
+              imgCaption: detailAllData?.imgCaption,
+              description: detailAllData?.description,
+              link: detailAllData?.link,
+              img: `/images/whatson/neighborhood/${mapValue}/img.png`,
+            }
+          : null,
+      );
+    }
   }, [mapValue]);
 
   //modal //todo 추후 작업 예정
-  const showModal = () => {
+  const showModal = (val) => {
+    console.log(val);
+    setMapValue(val);
     setIsModalOpen(true);
   };
 
@@ -245,10 +295,14 @@ export default function Neighborhood() {
                     className={`pin-${index + 1} z-30`}
                     onClick={(e) => {
                       e.preventDefault();
+                      console.log(detailView, item?.id);
+                      mapHoverEvent(item?.id);
                       pinClickHandler(item.id);
                     }}
-                    onMouseEnter={() => pinEvent(item.id)}
-                    onMouseLeave={() => pinEvent("")}
+                    onMouseEnter={() => mapHoverEvent(item.id)}
+                    onMouseLeave={() =>
+                      mapHoverEvent(detailView ? item?.id : "")
+                    }
                   >
                     <Image src={pin} alt={"pin"} width={40} height={40} />
                     <span className="font-bold text-f12 text-themeblack">
@@ -329,11 +383,10 @@ export default function Neighborhood() {
                       `}
                       type="button"
                       onClick={() => {
-                        console.log("click");
-                        showModal();
+                        showModal(item.id);
                       }}
-                      onMouseEnter={() => pinEvent(item.id)}
-                      onMouseLeave={() => pinEvent("")}
+                      onMouseEnter={() => mapHoverEvent(item.id)}
+                      onMouseLeave={() => mapHoverEvent("")}
                     >
                       <p>{item.title}</p>
                       <span className="flex gap-2 ">
@@ -372,11 +425,12 @@ export default function Neighborhood() {
                         {sl.map((item) => (
                           <li
                             key={item.id}
-                            className="border-t border-themeWhite py-4 px-2"
+                            className="border-t border-themeWhite "
                           >
                             <button
-                              className="flex justify-between items-center w-full lg:p-[20px_12px] box-border hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
+                              className="flex justify-between items-center w-full py-4 px-2 lg:p-[20px_12px]  box-border hover:bg-themeWhite transition-all duration-300 hover:transition-all hover:duration-300"
                               type="button"
+                              onClick={showModal}
                             >
                               <p className="text-f14 text-themeBlack font-semibold">
                                 {item.title}
@@ -403,69 +457,171 @@ export default function Neighborhood() {
             </div>
           </div>
         </div>
-        <div className="w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto">
-          <Link href={`${pathname}/1`}>
-            <Image
-              src={"/images/whatson/neighborhood/seoulPlant/listImg.png"}
-              alt={"listimg"}
-              width={1200}
-              height={500}
-            />
-            <div className="flex items-center mt-5">
-              <p className="text-f22 font-semibold">
-                {mapList.find((item) => item.id === detail)?.title}
-              </p>
-              <ul className="flex gap-[16px] ml-5">
-                {mapList
-                  .find(
-                    (item) => item.id === hoverVal || item.id === "seoulPlant",
-                  )
-                  .vehicle.map((j, i) => (
-                    <li key={i} className="flex items-center gap-1">
-                      <Image
-                        src={j?.icon}
-                        width={20}
-                        height={20}
-                        key={i}
-                        alt={"icon"}
-                      />
-                      <span className="text-f16 text-themeblack font-medium">
-                        {j.time}
-                      </span>
-                    </li>
-                  ))}
-              </ul>
-            </div>
+        {/*list detail*/}
+        <div
+          className={`w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto hidden lg:block `}
+        >
+          <AnimatePresence mode="wait">
+            {!detailView && mapValue === "" && (
+              <motion.div
+                key="default-view"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Image
+                  src={"/images/whatson/neighborhood/oneglove/listImg.png"}
+                  alt="listimg"
+                  width={1200}
+                  height={500}
+                />
+                <div className="flex items-center mt-5">
+                  <p className="text-f22 font-semibold">One Glove</p>
+                </div>
+                <p className="mt-1 text-f18 text-themeGrey">default</p>
+              </motion.div>
+            )}
 
-            <p className="mt-1 text-f18 text-themeGrey">
-              서울식물원은 식물원과 공원이 유기적으로 결합된 공원 속 식물원으로
-              지속가능한 녹색도시 서울의 미래상을 제시하고, 국내·외 기관과의
-              교환 및 증식을 통해 식물 8천종 이상 보유를 목표로 성장해 나아가고
-              있습니다. 서울식물원은 크게 4개(열린숲, 호수원, 습지원, 주제원)의
-              구역으로 나누어져 있으며 각각의 구역마다 고유의 특성을 갖춰 식 ...
-            </p>
-          </Link>
+            {/* 변경*/}
+            {detailView && (
+              <motion.div
+                key={mapValue}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="map-detail open"
+              >
+                <Link
+                  href={`${pathname}/seoulPlant`}
+                  className={`map-detail ${detailView ? "open" : ""}`}
+                >
+                  <Image
+                    src={"/images/whatson/neighborhood/seoulPlant/listImg.png"}
+                    alt={"listimg"}
+                    width={1200}
+                    height={500}
+                  />
+                  <div className={`flex items-center mt-5 `}>
+                    <p className="text-f22 font-semibold">
+                      {
+                        mapList.find(
+                          (item) =>
+                            item.id === mapValue ?? item.id === "seoulPlant",
+                        )?.title
+                      }
+                    </p>
+                    <ul className="flex gap-[16px] ml-5">
+                      {mapList
+                        .find(
+                          (item) =>
+                            item.id === mapValue || item.id === "seoulPlant",
+                        )
+                        .vehicle.map((j, i) => (
+                          <li key={i} className="flex items-center gap-1">
+                            <Image
+                              src={j?.icon}
+                              width={20}
+                              height={20}
+                              key={i}
+                              alt={"icon"}
+                            />
+                            <span className="text-f16 text-themeblack font-medium">
+                              {j.time}
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                  {/*todo 픽스나면 데이터 변경할 것 */}
+                  <p className="mt-1 text-f18 text-themeGrey">
+                    서울식물원은 식물원과 공원이 유기적으로 결합된 공원 속
+                    식물원으로 지속가능한 녹색도시 서울의 미래상을 제시하고,
+                    국내·외 기관과의 교환 및 증식을 통해 식물 8천종 이상 보유를
+                    목표로 성장해 나아가고 있습니다. 서울식물원은 크게
+                    4개(열린숲, 호수원, 습지원, 주제원)의 구역으로 나누어져
+                    있으며 각각의 구역마다 고유의 특성을 갖춰 식 ...
+                  </p>
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
+
+        <BottomList
+          data={eventRandomList || []}
+          title={dict(`bottomList.listData.listTitle`)}
+          subtitle={dict(`bottomList.listData.listSubTitle`)}
+        />
+
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner data={neighborhoodData?.lineBanner} />
         </div>
         <Modal
-          title="Basic Modal"
+          rootClassName="custom-modal"
+          title={
+            <div className="w-full mx-auto px-5 max-w-[1280px] box-border ">
+              <h1 className="text-f28 font-bold text-center xl:text-f44">
+                {currentData?.title}
+              </h1>
+              <p className="text-f18 text-themeBlack text-center font-bold lg:mt-2.5">
+                {currentData?.subTitle}
+              </p>
+            </div>
+          }
           closable={{ "aria-label": "Custom Close Button" }}
+          closeIcon={
+            <Image
+              src={icoClose}
+              width={40}
+              height={40}
+              alt="close"
+              className="lg:w-10 lg:h-10"
+            />
+          }
           open={isModalOpen}
           onOk={handleOk}
           onCancel={handleCancel}
-          centered
+          footer={null}
           width={{
             xs: "90%",
             sm: "80%",
             md: "70%",
-            lg: "60%",
-            xl: "50%",
-            xxl: "40%",
+            lg: "80%",
+            xl: "1200px",
+            xxl: "1200px",
           }}
         >
-          <p>modal</p>
+          <div>
+            <div className="mt-10 lg:mt-[60px] ">
+              <Image
+                src={currentData?.img}
+                alt={"img"}
+                width={1080}
+                height={678}
+                className="w-full"
+              />
+              {currentData?.imgCaption && (
+                <p className="text-themeGray66 text-f12 xl:text-f16 font-normal mt-[12px] xl:mt-5 leading-[150%] opacity-80">
+                  {currentData?.imgCaption}
+                </p>
+              )}
+            </div>
+            <p className="mt-[60px] lg:mt-[60px] lg:max-w-[900px] w-full mx-auto text-f20 font-normal text-themeblack whitespace-pre-line">
+              {currentData?.description}
+            </p>
+
+            <a
+              href={currentData?.link}
+              target={"_blank"}
+              className="button-basic bg-themeBlack hover:bg-themeBlack mt-8 lg:mt-10 mx-auto"
+            >
+              <span className="txt">
+                {dict("whatsOnSubMain.neighborhood.detailLinkBtn")}
+              </span>
+            </a>
+          </div>
         </Modal>
       </div>
     </div>

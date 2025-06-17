@@ -3,9 +3,14 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title, subtitle, path }) {
-  if (data.length < 1) {
+  if (!data) {
     return <></>;
   }
+  // console.log(data);
+  // if (data?.length < 1) {
+  //   return <></>;
+  // }
+
   return (
     <div
       className={
@@ -26,9 +31,9 @@ export default function BottomList({ data, title, subtitle, path }) {
       )}
       <div
         className={`grid grid-cols 1  ${
-          data.length === 2
+          data?.length === 2
             ? "lg:grid-cols-2 !gap-[32px]"
-            : data.length === 3
+            : data?.length === 3
               ? "lg:grid-cols-3"
               : "lg:grid-cols-3"
         } mx-auto gap-[50px] mt-[40px] box-border lg:mt-[56px]  lg:gap-[20px]   `}
@@ -38,7 +43,13 @@ export default function BottomList({ data, title, subtitle, path }) {
             key={index}
             data-id={item?.id}
             className={`w-full h-full group relative`}
-            href={path !== "whatson" ? `/whatson/${item?.id}` : `${item?.id}`}
+            href={
+              path === ""
+                ? `/whatson/${item?.id}`
+                : path === "whatson"
+                  ? `${item?.id}`
+                  : ""
+            }
           >
             <div
               className={`${

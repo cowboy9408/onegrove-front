@@ -3,6 +3,9 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title, subtitle, path }) {
+  if (data.length < 1) {
+    return <></>;
+  }
   return (
     <div
       className={

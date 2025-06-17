@@ -382,8 +382,11 @@
             "02": "당신의 가능성이 자라나는 숲, 원그로브"
           }
         }
+      },
+      "insideBottomList": {
+        "listTitle": "Where everyday moments become stories",
+        "listSubTitle": "원그로브, 일상의 순간이 이야기가 되는 곳"
       }
-
     },
     "pressMedia" : {
       "title" : "Press & Media",

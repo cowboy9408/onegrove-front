@@ -19,7 +19,6 @@ import ListCol2 from "@/app/components/whatson/stories/ListCol2";
 
 // fetcher 함수
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
-const fetcher2 = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
 export default function PressMedia() {
   const pathname = usePathname();
@@ -51,8 +50,10 @@ export default function PressMedia() {
   //하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
-    fetcher2,
+    fetcher,
   );
+
+  console.log(eventRandomList?.data);
 
   useEffect(() => {
     console.log(storiesList);
@@ -118,15 +119,11 @@ export default function PressMedia() {
             </>
           )}
 
-          {eventRandomList?.length > 1 ? (
-            <BottomList
-              data={eventRandomList || []}
-              title={dict(`bottomList.listData.listTitle`)}
-              subtitle={dict(`bottomList.listData.listSubTitle`)}
-            />
-          ) : (
-            <></>
-          )}
+          <BottomList
+            data={eventRandomList?.data || []}
+            title={dict(`bottomList.listData.listTitle`)}
+            subtitle={dict(`bottomList.listData.listSubTitle`)}
+          />
 
           <div className="mt-[60px] xl:mt-[120px]">
             <LineBanner

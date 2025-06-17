@@ -3,7 +3,7 @@ import { Link } from "@/i18n/routing";
 import "./style.scss";
 export default function ListCol2({ data, path }) {
   return (
-    <div className="grid grid-cols-2 gap-5 mt-10 px-5 lg:mt-[52px] w-full max-w-[1240px] mx-auto h-fit overflow-hidden ">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-10 px-5 lg:mt-[52px] w-full max-w-[1240px] mx-auto h-fit overflow-hidden ">
       {data?.map((item, index) => {
         // 임시 이미지
         const imgUrl = `${item?.thumbImg?.path}`;
@@ -11,7 +11,7 @@ export default function ListCol2({ data, path }) {
           <Link
             key={index}
             data-id={item?.id}
-            className="relative flex flex-col items-center justify-center w-full lg:w-[590px] lg:h-[396px]  py-4 px-2 gap-4 lg:p-10 lg:gap-5 group overflow-hidden box-border "
+            className="relative flex flex-col items-center justify-center w-full min-h-[215px] h-full lg:w-[590px] lg:h-[396px]  py-4 px-2 gap-4 lg:p-10 lg:gap-5 group overflow-hidden box-border "
             href={`${path}/${item.id}`}
           >
             <div
@@ -31,7 +31,7 @@ export default function ListCol2({ data, path }) {
               <div className="w-fit p-[1px_8px] lg:p-[3px_7px] bg-themeWhite box-border text-f12 text-themeGrey font-medium mx-auto">
                 {item?.category}
               </div>
-              <p className="mt-2 lg:mt-3 lg:text-f26 text-ellipsis break-all font-bold text-themeWhite line-clamp-2 lg:line-clamp-2 box-border-box ">
+              <p className="mt-2 lg:mt-3 text-f20 lg:text-f26 text-ellipsis break-all font-bold text-themeWhite line-clamp-2 box-border-box ">
                 {item?.title}
               </p>
             </div>

@@ -12,6 +12,18 @@ export function middleware(request) {
   const intlResponse = intlMiddleware(request);
   if (intlResponse) return intlResponse;
 
+  const nextLocale = request.cookies.get('NEXT_LOCALE')?.value;
+  const response = intlResponse ?? NextResponse.next();
+
+  if (!nextLocale) {
+    response.cookies.set('NEXT_LOCALE', 'ko', {
+      path: '/',
+      domain: '.onegrove.kr',
+      sameSite: 'none',
+      secure: true
+    });
+  }
+
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathname.startsWith(route)
   );

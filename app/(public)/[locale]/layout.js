@@ -1,13 +1,9 @@
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
-import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import Footer from "../../layouts/public/Footer";
 import Header from "../../layouts/public/Header";
-import { LoginModalProvider } from "@/app/context/LoginModalProvider";
-import { PwChangeModalProvider } from "@/app/context/PwChangeModalProvider";
-import { Pw30DaysChangeModalProvider } from "@/app/context/Pw30DaysChangeModalProvider";
 
 export async function generateStaticParams() {
   return ["ko", "en"].map((locale) => ({ locale }));
@@ -82,15 +78,9 @@ export default async function RootLayout({ children, params: { locale } }) {
       <body>
         <NextIntlClientProvider messages={messages}>
           <Header locale={locale} />
-          <LoginModalProvider>
-            <PwChangeModalProvider>
-              <Pw30DaysChangeModalProvider>
-                <main className="min-h-[calc(100vh-320px)] overflow-hidden lg:min-h-[calc(100vh-294px)]">
-                  {children}
-                </main>
-              </Pw30DaysChangeModalProvider>
-            </PwChangeModalProvider>
-          </LoginModalProvider>
+          <main className="min-h-[calc(100vh-320px)] overflow-hidden lg:min-h-[calc(100vh-294px)]">
+            {children}
+          </main>
           <Footer />
         </NextIntlClientProvider>
       </body>

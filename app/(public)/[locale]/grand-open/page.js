@@ -34,17 +34,17 @@ export default function GrandOpen() {
   const [eventBottomList, setEventBottomList] = useState([]); 
 
   //하단 이벤트 리스트 api
-  const { data: eventRandomList } = useSWR(
-    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
-    fetcher,
-  );
+  // const { data: eventRandomList } = useSWR(
+  //   `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
+  //   fetcher,
+  // );
 
-  useEffect(() => {
-    if (eventRandomList) {
-      console.log(eventRandomList?.data, eventRandomList);
-      setEventBottomList(eventRandomList);
-    }
-  }, [eventRandomList]);
+  // useEffect(() => {
+  //   if (eventRandomList) {
+  //     console.log(eventRandomList?.data, eventRandomList);
+  //     setEventBottomList(eventRandomList);
+  //   }
+  // }, [eventRandomList]);
 
   const listData = {
     title: "Where everyday moments become stories",

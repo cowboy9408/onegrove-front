@@ -98,7 +98,7 @@
       "desc": "Make your day special at One Grove, the only forest in the city."
     },
     "details" : {
-      "stories" : {
+      "inside" : {
         "1":{
           "name": "Kyobo",
           "tag": "Inside One Grove",
@@ -364,7 +364,10 @@
             "02": "당신의 가능성이 자라나는 숲, 원그로브"
           }
         }
-
+      },
+      "insideBottomList": {
+        "listTitle": "Where everyday moments become stories",
+        "listSubTitle": "One Grove, where everyday moments become stories"
       }
     },
     "pressMedia" : {

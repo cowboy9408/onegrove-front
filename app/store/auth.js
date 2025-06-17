@@ -1,6 +1,7 @@
 import Cookies from "js-cookie";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import _axios from "../lib/axios";
 
 const accessToken = "accessToken";
 
@@ -25,6 +26,16 @@ export const useAuthStore = create(
         Cookies.remove(accessToken, {
           sameSite: "strict",
         });
+
+        try {
+          _axios.post("/api/v1/auth/invalidate-refresh");
+        } catch (error) {
+          console.error(error);
+        }
+      },
+      initAuth: false,
+      setInitAuth: (state) => {
+        set({ initAuth: state });
       },
       _hasHydrated: false,
       setHasHydrated: (state) => {

@@ -20,6 +20,7 @@ const _axios = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+  withCredentials: true,
 });
 
 // 요청 인터셉터
@@ -42,7 +43,7 @@ _axios.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
       try {
-        const response = await axios.post("/api/auth/refresh");
+        const response = await axios.post("/api/v1/auth/refresh");
         const newAccessToken = response.data.accessToken;
         useAuthStore.getState().setAccessToken(newAccessToken);
         originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
@@ -53,7 +54,7 @@ _axios.interceptors.response.use(
       }
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export default _axios;

@@ -91,6 +91,12 @@
         "title": "The most delicious coffee served by robots, lounge’x\n",
         "description":
         "Lounge’x is a one-of-a-kind cafe with a mission to “discover and spread the formula for better coffee, every time”. We explore the essence and taste of coffee in a new way every day, and we work with over 50 baristas, from champion baristas to a head roaster with 16 years of experience, Dr. Kaist, coffee robotics researchers, and more to create the ultimate coffee experience.\n"
+      },
+      "6": {
+        "subTitle": "Inside One Grove",
+        "title": "One Grove Grand Open",
+        "description":
+        "2025년 6월, 원그로브(One Grove)라는 숲이 드디어 활짝 열립니다. 하나(One)의 작은 숲(Grove), 원그로브는 마곡이라는 도심 속에 자연과 문화, 비즈니스와 일상이 자연스럽게 어우러지는 숲이 되고자 문을 열었습니다. 원그로브 곳곳을 더욱 즐겁게 돌아볼 수 있도록, 6월 14일부터 30일까지 ‘원그로브 피크닉 맵(One Grove Picnic Map)’ 이벤트를 준비했어요."
       }
     },
     "lineBanner": {
@@ -493,6 +499,10 @@
     "lifeStyleList": {
       "listTitle": "Walk, shop, eat and drink in One Grove",
       "listSubTitle": "Work, walk, shop, eat and drink in One Grove"
+    },
+    "lineBanner":{
+      "title":"Enhancing Your Work and Life in One Grove",
+      "desc":"지금, 원그로브에서 일상의 가치를 새롭게 만나보세요!"
     }
   },
   "work": {

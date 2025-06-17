@@ -18,9 +18,13 @@ export function PwChangeModalProvider({ children }) {
   const [isMounted, setIsMounted] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [currentPw, setCurrentPw] = useState("");
+
+  const [passwordCheck, setPasswordCheck] = useState("");
   const setAccessToken = useAuthStore((state) => state.setAccessToken);
   const [modalOpen, setModalOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [disabled, setDisabled] = useState(true);
 
   useEffect(() => {
     setIsMounted(true);
@@ -60,12 +64,23 @@ export function PwChangeModalProvider({ children }) {
     setModalOpen(false);
   };
 
+  // button disabld 임시 코드
+  useEffect(() => {
+    const isValid =
+      currentPw &&
+      password &&
+      passwordCheck &&
+      password !== currentPw &&
+      password === passwordCheck;
+    setDisabled(!isValid);
+  }, [currentPw, password, passwordCheck]);
+
   return (
     <PwChangeModalContext.Provider value={{ showPwChangeModal }}>
       {children}
       {isMounted &&
         createPortal(
-          <div className="flex flex-col gap-[12px] max-w-[600px] mx-auto ">
+          <div className="flex flex-col gap-3 max-w-[600px] mx-auto ">
             <Modal
               rootClassName="login-modal"
               title={
@@ -98,17 +113,17 @@ export function PwChangeModalProvider({ children }) {
                 xxl: "40%",
               }}
             >
-              <div className="flex flex-col gap-[12px] max-w-[400px] w-full mx-auto">
+              <div className="flex flex-col gap-2 lg:gap-3 max-w-[400px] w-full mx-auto">
                 <Input.Password
-                  className="p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+                  className="p-2 lg:p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
                   placeholder={dict("common.login.pwPlaceholder")}
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
                   )}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => setCurrentPw(e.target.value)}
                 />
                 <Input.Password
-                  className="lg:mt-4 p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+                  className="p-2 lg:mt-4 lg:p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
                   placeholder={dict("common.login.pwPlaceholder")}
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
@@ -119,30 +134,31 @@ export function PwChangeModalProvider({ children }) {
                   {dict("common.login.pwChangeRule")}
                 </p>
                 <Input.Password
-                  className="lg:mt-4 p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+                  className="p-2 lg:mt-4 lg:p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
                   placeholder={dict("common.login.pwPlaceholder")}
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
                   )}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => setPasswordCheck(e.target.value)}
                 />
                 <button
                   onClick={handleLogin}
-                  className="lg:max-w-[400px] w-full lg:h-10 bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:!bg-themewhite disabled:!text-themeGrey"
+                  disabled={disabled}
+                  className="lg:max-w-[400px] w-full lg:h-10  h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:bg-themeWhite disabled:!text-themeGrey"
                 >
                   {dict("common.login.pwChangeBtn")}
                 </button>
                 <p
-                  className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-4 mx-auto text-center font-f14 text-themeRed`}
+                  className={`${errorMessage === "" ? "hidden" : "block h-min"} pt-3 lg:pt-4 mx-auto text-center font-f14 text-themeRed`}
                 >
                   {errorMessage}
                 </p>
               </div>
-              <div className="max-w-[400px] w-full mx-auto lg:mt-10 ">
-                <p className="text-f14 text-themeBlack font-medium">
+              <div className="max-w-[400px] w-full mx-auto mt-6 lg:mt-10 ">
+                <p className="text-f12 lg:text-f14 text-themeBlack font-medium">
                   {dict("common.login.pwChangeNotice")}
                 </p>
-                <p className="lg:mt-5 text-f12 font-bold theme-black">
+                <p className="mt-3 lg:mt-5 text-f12 font-bold theme-black">
                   {dict("common.login.listTitle")}
                 </p>
                 <ul className="bullet-list mt-1">

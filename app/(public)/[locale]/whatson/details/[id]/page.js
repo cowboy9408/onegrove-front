@@ -50,34 +50,34 @@ export default function StoriesDetail() {
     title: "Where everyday moments become stories",
     list: [
       {
-        id: 1,
+        id: "details/1",
         flag: "Stories of One Grove",
-        src: "/images/whatson/detail/kyobo/kyobo.png",
+        thumbImg: "/images/whatson/detail/kyobo/kyobo.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.1.title`)}</>,
         url: "/whatson/details/1",
       },
       {
-        id: 2,
+        id: "details/2",
         flag: "Stories of One Grove",
-        src: "/images/whatson/detail/magoc/magoc.png",
+        thumbImg: "/images/whatson/detail/magoc/magoc.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.2.title`)}</>,
         url: "/whatson/details/2",
       },
 
       {
-        id: 3,
+        id: "details/3",
         flag: "Stories of One Grove",
-        src: "/images/whatson/detail/magoc/list-img03.png",
+        thumbImg: "/images/whatson/detail/magoc/list-img03.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.3.title`)}</>,
         url: "/whatson/details/3",
       },
       {
-        id: 4,
+        id: "details/4",
         flag: "Stories of One Grove",
-        src: "/images/whatson/detail/vips/thumbnail.png",
+        thumbImg: "/images/whatson/detail/vips/thumbnail.png",
         alt: "what's on inside",
         title: <>{dict(`whatsOnSubMain.details.inside.4.title`)}</>,
         url: "/whatson/details/4",
@@ -1398,7 +1398,7 @@ export default function StoriesDetail() {
 
       {/*하단 리스트 영역*/}
       <BottomList
-        data={eventBottomList}
+        data={bList}
         title={dict(`whatsOnSubMain.details.insideBottomList.listTitle`)}
         subtitle={dict(`whatsOnSubMain.details.insideBottomList.listSubTitle`)}
       />

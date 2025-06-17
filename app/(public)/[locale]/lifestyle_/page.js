@@ -1,28 +1,188 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  useMemo,
+} from "react";
+import useSWRInfinite from "swr/infinite";
+import _axios from "@/app/lib/axios";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
-import ListCol4 from "@/app/components/common/ListCol4/page";
+import ListCol4 from "@/app/components/common/ListCol4Api/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { useTranslations } from "next-intl";
+import MapPage from "@/app/components/mappage/page";
+import { useTranslations, useLocale } from "next-intl";
+import Nodata from "@/app/components/common/NoData/nodata";
+import useSWR from "swr";
+import { Input, Modal } from "antd";
+import { debounce } from "next/dist/server/utils";
+import Image from "next/image";
+import map from "@images/icon/map.svg";
+import searchBlack from "@images/icon/ic-search.svg";
+import "./style.scss";
+
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcher2 = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function LifeStylePage() {
-  const pathname = usePathname(); // usePathname 직접 사용
-  const [basePath, setBasePath] = useState(null);
-  const [isReady, setIsReady] = useState(false);
   const dict = useTranslations();
+  const currentLocale = useLocale();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [basePath, setBasePath] = useState(null);
+  const router = useRouter();
+  const [categoryList, setCategoryList] = useState([]); //category list
+  const [sort, setSort] = useState(""); // 가나다 "" / 최신등록순 createDt
+  const [category, setCategory] = useState(""); // 카테고리 탭
+  const [keyword, setKeyword] = useState(""); // 카테고리 탭
+  const [sortButton, setSortButton] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const lifeStyleList = [];
-  for (let i = 1; i <= 32; i++) {
-    lifeStyleList.push({
-      id: i,
-      title: dict(`lifeStyle.lifeStyleList.list.${i}.title`),
-      img: `/images/lifestyle/list-thumb-${i < 10 ? "0" + i : i}.png`,
-      description: dict(`lifeStyle.lifeStyleList.list.${i}.description`),
-    });
-  }
+  const {
+    data: lifeStyleApiList,
+    size: size,
+    setSize,
+    isLoading,
+    isValidating,
+  } = useSWRInfinite(
+    (index) =>
+      `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${encodeURIComponent(
+        keyword.toString(),
+      )}`,
+    fetcher2,
+  );
+
+  //카테고리 데이터
+  const { data: lifeStyleCategoriesList } = useSWR(
+    `/api/v1/brand/category?lang=${currentLocale}`,
+    fetcher,
+  );
+
+  //하단 이벤트 리스트
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
+    fetcher,
+  );
+
+  useEffect(() => {
+    console.log(eventRandomList);
+  }, [eventRandomList]);
+
+  const observerRef = useRef();
+  const allData = lifeStyleApiList?.flatMap((page) => page?.data || []) || [];
+  const totalElements = lifeStyleApiList?.[0]?.pageable?.totalElements || 0;
+
+  // console.log("allData", lifeStyleApiList, allData, totalElements);
+
+  const lastElementRef = useCallback(
+    (node) => {
+      if (isValidating) return;
+      if (observerRef.current) observerRef.current.disconnect();
+      observerRef.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && allData?.length < totalElements) {
+          setSize((prev) => prev + 1);
+        }
+      });
+      if (node) observerRef.current.observe(node);
+    },
+    [isValidating, allData?.length, totalElements, setSize],
+  );
+
+  //pathname
+  useEffect(() => {
+    if (pathname) {
+      const desiredPath = pathname.match(/\/[^/]+$/);
+      setBasePath(desiredPath ? desiredPath[0] : pathname);
+    }
+  }, [pathname]);
+
+  // 카테고리 데이터
+  useEffect(() => {
+    if (lifeStyleCategoriesList) {
+      const newCate = lifeStyleCategoriesList.map((item) => ({
+        code: item?.code,
+        value: item?.value,
+        active: false,
+      }));
+      // console.log(newCate);
+      setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
+    }
+  }, [lifeStyleCategoriesList]);
+
+  const tabClickHandler = (item, index) => {
+    setCategoryList((prevList) =>
+      prevList.map((it, i) => {
+        return {
+          ...it,
+          active: i === index,
+        };
+      }),
+    );
+    router.push(
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}&order=${sort}&name=${keyword}`,
+      { scroll: false },
+    );
+  };
+
+  const sortClickHandler = (val) => {
+    setSortButton(val);
+    router.push(
+      `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${val}&name=${keyword}`,
+      { scroll: false },
+    );
+  };
+  //검색어
+  const handleSearch = useMemo(
+    () =>
+      debounce((val) => {
+        router.push(
+          `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
+          { scroll: false },
+        );
+      }, 1000),
+    [router, sort, category],
+  );
+
+  //검색 keyup
+  const onSearchKeyUp = useCallback(
+    (e) => {
+      setKeyword(e.currentTarget.value);
+      handleSearch(e.currentTarget.value);
+    },
+    [handleSearch],
+  );
+
+  useEffect(() => {
+    if (keyword) {
+      handleSearch(keyword); // 검색 실행
+    }
+  }, [handleSearch, keyword]);
+
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    const sortVal = searchParams.get("order") || "";
+    const keywordVal = searchParams.get("name") || "";
+    setSort(sortVal);
+    setCategory(cateVal);
+    setKeyword(keywordVal);
+  }, [searchParams]);
+
+  //modal
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
 
   const lifeStyleData = {
     mainImg: {
@@ -32,44 +192,6 @@ export default function LifeStylePage() {
       subtitle: dict("lifeStyle.subtitle"),
     },
 
-    flag: [
-      { name: "All", active: true },
-      { name: "Shop" },
-      { name: "Eat & Drink" },
-      { name: "Wellness" },
-      { name: "Culture" },
-    ],
-
-    listTitle: "Walk, shop, eat and drink in One Grove",
-    listSubTitle: dict("lifeStyle.lifeStyleList.listSubTitle"),
-    list: lifeStyleList,
-    bottomList: {
-      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
-      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
-      list: [
-        {
-          //디-라이프스타일
-          id: 2,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list2.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-          url: "/whatson/14",
-        },
-
-        {
-          // 라운지엑스
-          id: 5,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list5.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/17",
-        },
-      ],
-    },
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: "lifestyle",
@@ -79,67 +201,168 @@ export default function LifeStylePage() {
     },
   };
 
-  useEffect(() => {
-    if (pathname) {
-      const desiredPath = pathname.match(/\/[^/]+$/);
-      if (desiredPath) {
-        setBasePath(desiredPath[0]);
-      } else {
-        setBasePath(pathname);
-      }
-      setIsReady(true);
-    }
-  }, [pathname]);
-
-  // 데이터와 경로 준비 확인
-  // if (
-  //   !isReady ||
-  //   !lifeStyleData ||
-  //   !lifeStyleData.list ||
-  //   !Array.isArray(lifeStyleData.list)
-  // ) {
-  //   return <div>Loading...</div>;}
-
   return (
     <div className="mx-auto">
       <KeyVisual data={lifeStyleData} />
       <div className="content-wrap">
-        <div className="w-full pt-[60px] lg:pt-[150px] mx-auto lg:max-w-[1260px] lg:px-[30px] lg:mx-auto lg:mp-20 box-border overflow-hidden">
-          <h3 className="text-f24 lg:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
-            {lifeStyleData.listTitle}
+        <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
+          <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
+            {dict("lifeStyle.lifeStyleList.listTitle")}
           </h3>
-          <p className="text-themeBlack font-medium text-center text-f14 lg:text-f18">
-            {lifeStyleData.listSubTitle}
+          <p className="text-themeBlack font-medium text-center text-f14 xl:text-f18">
+            {dict("lifeStyle.lifeStyleList.listSubTitle")}
           </p>
+
           <div
-            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] lg:px-0 mt-[24px] lg:gap-[16px] lg:mt-[20px] scrollbar-none "
+            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none"
             style={{
               scrollbarWidth: "none",
               msOverflowStyle: "none",
             }}
           >
-            {lifeStyleData?.flag?.map((item, index) => (
-              <div
-                className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack font-bold text-white border-none" : ""}
-                h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
+            {/*카테고리 리스트*/}
+            {categoryList?.map((item, index) => (
+              <button
+                className={`w-fit flex items-center justify-center ${
+                  item?.active
+                    ? "bg-themeBlack font-bold text-white border-none"
+                    : ""
+                } h-[30px] p-[6px_12px] border rounded border-themeBlack box-border text-f12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
                 key={index}
+                onClick={(e) => {
+                  //console.log(item, index, e);
+                  tabClickHandler(item, index);
+                }}
               >
-                <p
-                  className={`whitespace-nowrap ${item?.active ? "font-bold text-white" : "font-medium"}`}
+                <span
+                  className={`whitespace-nowrap ${
+                    item?.active ? "font-bold text-white" : "font-medium"
+                  }`}
                 >
-                  {item.name}
-                </p>
-              </div>
+                  {item.value}
+                </span>
+              </button>
             ))}
           </div>
-          <div className="mt-[40px] mx-[20px] lg:mx-auto lg:mt-[60px]">
-            <ListCol4 data={lifeStyleData.list} path={basePath} />
+
+          <div className="flex items-center flex-wrap px-5 xl:px-0 gap-y-5 justify-between mt-10 mx-auto">
+            {/*소팅*/}
+            <div className="flex items-center box-border gap-4 lg:gap-5 flex-1 xm:w-full xm:flex-auto lg:flex-[0_0_auto] lg:w-fit">
+              <button
+                type="button"
+                className={`text-f12 lg:text-f14 font-normal`}
+                value={""}
+                onClick={(e) => sortClickHandler(e.currentTarget.value)}
+              >
+                {/*최근 등록순 */}
+                <span
+                  className={`text-themeBlack ${sort === "" ? "opacity-100 font-bold" : "opacity-50"}`}
+                >
+                  {dict("common.order")}
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`relative text-f12 lg:text-f14 font-normal  before:content-[''] before:block before:absolute before:-left-[8px] lg:before:-left-[11px] before:top-[50%] before:-translate-y-1/2 before:w-[1px] before:h-[10px] before:bg-themeGrey `}
+                value={"createDt"}
+                onClick={(e) => sortClickHandler(e.currentTarget.value)}
+              >
+                {/*가나다*/}
+                <span
+                  className={`text-themeBlack ${sort === "createDt" ? "opacity-100 font-bold" : "opacity-50"}`}
+                >
+                  {dict("common.sort")}
+                </span>
+              </button>
+            </div>
+            {/*검색/지도*/}
+            <div className="flex items-center box-border lg:gap-5 flex-1 lg:flex-[0_0_auto] h-[30px]">
+              <Input
+                rootClassName={"custom-input"}
+                placeholder={dict("lifeStyle.placeholder")}
+                onPressEnter={() => console.log("onPressEnter")}
+                value={keyword}
+                onChange={onSearchKeyUp}
+                allowClear
+                variant="underlined"
+                suffix={
+                  <span>
+                    <Image
+                      onClick={() => {
+                        console.log("search");
+                      }}
+                      src={searchBlack}
+                      alt="search_black"
+                      priority
+                      className="max-w-[20px] cursor-pointer w-[20px] h-[20px] "
+                      width={20}
+                      height={20}
+                    />
+                  </span>
+                }
+              />
+
+              <button
+                className="lg:w-[24px] lg:h-[24px]"
+                type={"button"}
+                onClick={(e) => {
+                  e.preventDefault();
+                  showModal();
+                }}
+              >
+                <Image
+                  src={map}
+                  width={24}
+                  height={24}
+                  alt={"map"}
+                  className="w-full h-full"
+                />
+              </button>
+              <Modal
+                closable={{ "aria-label": "Custom Close Button" }}
+                open={isModalOpen}
+                onOk={handleOk}
+                onCancel={handleCancel}
+                centered
+                width={{
+                  xs: "90%",
+                  sm: "90%",
+                  md: "90%",
+                  lg: "90%",
+                  xl: "90%",
+                  xxl: "90%",
+                }}
+                footer=""
+              >
+                <MapPage />
+              </Modal>
+            </div>
+          </div>
+
+          <div className="mt-[20px] mx-[20px] xl:mx-auto">
+            {isLoading && !allData?.length ? (
+              <p className="text-center">로딩 중...</p>
+            ) : !allData?.length ? (
+              <Nodata
+                description={dict("lifeStyle.nodata")}
+                lang={currentLocale}
+              />
+            ) : (
+              <>
+                <ListCol4 data={allData} path={basePath} />
+                <div ref={lastElementRef} className="h-[1px]" />
+                {/* {isValidating && (
+                  <p className="text-center mt-4">불러오는 중...</p>
+                )} */}
+              </>
+            )}
           </div>
         </div>
+
         <BottomList
-          data={lifeStyleData.bottomList}
-          title={lifeStyleData.bottomList.listTitle}
-          subtitle={lifeStyleData.bottomList.listSubTitle}
+          data={eventRandomList || []}
+          title={dict(`bottomList.listData.listTitle`)}
+          subtitle={dict(`bottomList.listData.listSubTitle`)}
         />
         <div className="mt-[80px] xl:mt-[150px]">
           <LineBanner data={lifeStyleData.lineBanner} />

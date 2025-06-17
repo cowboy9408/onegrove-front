@@ -69,20 +69,23 @@ export default function BottomList({ data, title, subtitle, path }) {
               >
                 {item.title}
               </p>
-              <div className="flex items-center lg:mt-1">
-                {item?.dday !== null && item?.dday !== "" && (
-                  <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 pr-[21px] after:content-[''] after:block after:absolute after:top-[50%]  after:-translate-y-[calc(50%)]  lg:after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
-                    {/**/}
-                    {item?.dday}
-                  </p>
-                )}
+              {item?.startDate && (item?.endDate || item?.endInput) && (
+                <div className="flex items-center lg:mt-1">
+                  {item?.dday !== null && item?.dday !== "" && (
+                    <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 pr-[21px] after:content-[''] after:block after:absolute after:top-[50%]  after:-translate-y-[calc(50%)]  lg:after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
+                      {/**/}
+                      {item?.dday}
+                    </p>
+                  )}
 
-                <p className=" text-f14 align-middle text-themeGray82 lg:text-f16 ">
-                  {item?.startDate}
-                  {/* {item?.endDate ? item?.endDate : `~ ${item?.endInput}`} */}
-                  {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
-                </p>
-              </div>
+                  <p className=" text-f14 align-middle text-themeGray82 lg:text-f16 ">
+                    {item?.startDate}
+                    {/* {item?.endDate ? item?.endDate : `~ ${item?.endInput}`} */}
+                    {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
+                  </p>
+                </div>
+              )}
+              
             </div>
           </Link>
         ))}

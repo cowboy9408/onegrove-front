@@ -3,10 +3,10 @@ import Image from "next/image";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { useAuthStore } from "@/app/store/auth";
 import { Link } from "@/i18n/routing";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import { setCookie } from 'cookies-next';
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 
 export default function Header() {
@@ -23,27 +23,24 @@ export default function Header() {
   const router = useRouter();
   const currentLocale = useLocale();
 
-  const headerScrollUpDown = (e) => {
-    const headerEle = document.querySelector(".header");
+  const headerScrollUpDown = useCallback((e) => {
     const scrollTop = window?.scrollY;
-    // 스크롤이 최상단에 있을 때는 header-down 클래스를 제거
+
     if (scrollTop < 600) {
       setIsScrollUp(false);
     } else {
       if (!isActive) {
-        if (scrollTop > lastScrollTop) {
-          setIsScrollUp(true);
-        } else if (scrollTop < lastScrollTop) {
-          setIsScrollUp(false);
-        }
+        setIsScrollUp(scrollTop < lastScrollTop ? false : true);
       } else {
         setIsScrollUp(false);
       }
     }
-
-    // 마지막 스크롤 위치 업데이트
     setLastScrollTop(scrollTop);
-  };
+  }, [lastScrollTop, isActive]);
+
+  useEffect(() => {
+    setCookie('locale', currentLocale);
+  }, [currentLocale]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -70,15 +67,18 @@ export default function Header() {
   }, [accessToken]);
 
   useEffect(() => {
-    window?.addEventListener("scroll", headerScrollUpDown);
+    window.addEventListener("scroll", headerScrollUpDown);
     return () => {
-      window?.removeEventListener("scroll", headerScrollUpDown);
+      window.removeEventListener("scroll", headerScrollUpDown);
     };
-  }, [lastScrollTop, isActive, headerScrollUpDown]);
+  }, [headerScrollUpDown]);
+
+  // visual 없이 header가 바로 보여야할 pathList
+  const DetailPathList = ["grand-open", "map", "lifestyle/", "lifestyle_/", "whatson/pressmedia/", "whatson/details/"];
 
   useEffect(() => {
     // console.log(pathname);
-    if (((pathname?.includes("grand-open") || pathname?.includes("map") || pathname?.includes("lifestyle/") || pathname?.includes("lifestyleApi/") || pathname?.includes("whatson_/") || (pathname?.includes("whatson/") && !pathname?.includes("whatson/pressmedia"))) || pathname?.includes("whatson/pressmedia/"))) {
+    if (DetailPathList.some((item) => pathname?.includes(item)) || ((pathname?.includes("whatson/") || pathname?.includes("whatson_/")) && !pathname?.includes("whatson/pressmedia"))) {
       setIsCurrentDetail(true);
     } else {
       setIsCurrentDetail(false);

@@ -171,6 +171,14 @@ export default function WhatsonPage({ params }) {
         img: "/images/whatson/swiper-img-loungex.png",
         url: "/whatson/details/5",
       },
+      {
+        id: "grandOpen",
+        subTitle: <>{dict("whatsOnSubMain.swiperData.6.subTitle")}</>,
+        title: <>{dict("whatsOnSubMain.swiperData.6.title")}</>,
+        description: <>{dict("whatsOnSubMain.swiperData.6.description")}</>,
+        img: "/images/whatson/detail/brand/brand1.png",
+        url: "/grand-open",
+      },
     ],
     lineBanner: {
       src: "/images/main/linebanner.png",

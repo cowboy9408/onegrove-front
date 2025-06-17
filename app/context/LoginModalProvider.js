@@ -20,7 +20,7 @@ export function LoginModalProvider({ children }) {
   const setAccessToken = useAuthStore((state) => state.setAccessToken);
   const [modalOpen, setModalOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-
+  const [disabled, setDisabled] = useState(true);
   useEffect(() => {
     setIsMounted(true);
   }, []);
@@ -58,6 +58,11 @@ export function LoginModalProvider({ children }) {
   const closeLoginModal = () => {
     setModalOpen(false);
   };
+
+  // button disabld 임시 코드
+  useEffect(() => {
+    setDisabled(!(username && password));
+  }, [username, password]);
 
   return (
     <LoginModalContext.Provider value={{ showLoginModal }}>
@@ -97,7 +102,7 @@ export function LoginModalProvider({ children }) {
                 xxl: "40%",
               }}
             >
-              <div className="flex flex-col gap-[12px] max-w-[400px] w-full mx-auto">
+              <div className="flex flex-col gap-2 gap-[12px] max-w-[400px] w-full mx-auto">
                 <Input
                   placeholder={dict("common.login.idPlaceholder")}
                   onChange={(e) => setUsername(e.target.value)}
@@ -112,8 +117,9 @@ export function LoginModalProvider({ children }) {
                   onChange={(e) => setPassword(e.target.value)}
                 />
                 <button
+                  disabled={disabled}
                   onClick={handleLogin}
-                  className="lg:max-w-[400px] w-full lg:h-10 bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:!bg-themewhite disabled:!text-themeGrey"
+                  className="lg:max-w-[400px] w-full lg:h-10  h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:bg-themeWhite disabled:!text-themeGrey"
                 >
                   {dict("common.login.button")}
                 </button>
@@ -124,11 +130,11 @@ export function LoginModalProvider({ children }) {
                   {errorMessage}
                 </p>
               </div>
-              <div className="max-w-[400px] w-full mx-auto lg:mt-10 ">
-                <p className="text-f14 text-themeBlack font-medium">
+              <div className="max-w-[400px] w-full mx-auto mt-6 lg:mt-10 ">
+                <p className="text-f12 lg:text-f14 text-themeBlack font-medium">
                   {dict("common.login.notice")}
                 </p>
-                <p className="lg:mt-5 text-f12 font-bold theme-black">
+                <p className="mt-[12px] lg:mt-5 text-f12 font-bold theme-black">
                   {dict("common.login.listTitle")}
                 </p>
                 <ul className="bullet-list mt-1">

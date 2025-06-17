@@ -99,6 +99,14 @@
       "title": "Enhancing Your Work and Life in One Grove",
       "desc": "지금, 원그로브에서 일상의 가치를 새롭게 만나보세요!"
     },
+    "stories" : {
+      "title" : "STORIES OF ONE GROVE",
+      "subTitle": "당신의 가능성이 자라나는 숲, 원그로브\n도시 한가운데 숨어있는 이 숲에서 매일 조금씩 즐거워지는 일상을 경험해보세요.",
+      "list" : {
+        "listTitle" : "Where everyday moments become stories",
+        "listDesc" : "유일하고도 새로운 이야기들로 가득한 원그로브 곳곳을 소개합니다."
+      }
+    },
     "details" : {
       "inside" : {
         "1":{
@@ -374,11 +382,8 @@
             "02": "당신의 가능성이 자라나는 숲, 원그로브"
           }
         }
-      },
-      "insideBottomList" :{
-        "listTitle": "Stories of One Grove",
-        "listSubTitle" : "원그로브, 일상의 순간이 이야기가 되는 곳"
       }
+
     },
     "pressMedia" : {
       "title" : "Press & Media",

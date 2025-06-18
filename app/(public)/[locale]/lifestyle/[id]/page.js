@@ -112,7 +112,7 @@ export default function Detail() {
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>
-        <div className="px-5 box-border w-full">
+        <div className="px-5 box-border w-full max-w-[900px] ">
           <Editor data={detailData?.content} />
         </div>
 

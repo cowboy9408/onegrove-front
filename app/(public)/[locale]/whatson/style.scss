@@ -131,12 +131,9 @@
       }
     }
   }
-}
-
-.whatson-inside-detail {
-  min-height: 1500px;
-  &.detail-wrap {
-    // 내부 스와이퍼
+  //스토리지 오브 원그로브
+  &.inside-detail {
+    min-height: 1500px;
     .swiper {
       overflow: visible;
       .swiper-button-prev {
@@ -174,19 +171,17 @@
 
         .swiper-button-next {
           margin-top: -12px;
-          right: 0px;
+          right: 0;
           width: 24px;
           height: 24px;
         }
       }
     }
-    div {
-      &.img-box {
-        width: fit-content;
-        max-width: 1280px;
-        box-sizing: border-box;
-        img {
-        }
+    .img-box {
+      width: fit-content;
+      max-width: 1280px;
+      box-sizing: border-box;
+      img {
       }
     }
     @media (max-width: 960px) {

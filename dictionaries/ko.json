@@ -105,6 +105,12 @@
       "list" : {
         "listTitle" : "Where everyday moments become stories",
         "listDesc" : "유일하고도 새로운 이야기들로 가득한 원그로브 곳곳을 소개합니다."
+      },
+      "detail": {
+        "bottomList" : {
+          "title" : "Stories of One Grove",
+          "subTitle" : "원그로브, 일상의 순간이 이야기가 되는 곳"
+        }
       }
     },
     "details" : {

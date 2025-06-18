@@ -147,7 +147,7 @@ export default function Header() {
           </div>
           <ul
             className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-[calc(100vh_-_83px)] lg:h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 lg:relative lg:left-auto lg:top-auto lg:bg-transparent lg:duration-0 delay-0
-              lg:flex lg:flex-row leading-[120px] lg:gap-[28px] lg:items-center overflow-y-auto`}
+              lg:flex lg:flex-row leading-[120px] lg:gap-[28px] lg:items-center overflow-y-auto lg:overflow-visible`}
           >
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link

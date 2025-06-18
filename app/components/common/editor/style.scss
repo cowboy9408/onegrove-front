@@ -1,6 +1,4 @@
 .editor {
-  max-width: 900px;
-  min-width: auto;
   width: 100%;
   min-height: fit-content;
   margin: 150px auto 0;
@@ -14,30 +12,45 @@
   .bn-block-group {
     width: 100% !important;
   }
+  h1 {
+    font-weight: 700;
+  }
+  h2 {
+    font-weight: 700;
+  }
   // default css
   h3 {
     font-size: var(--font-size-32);
     font-weight: 700;
     word-break: keep-all;
     color: var(--themeBlack);
+    strong {
+      font-size: var(--font-size-32);
+    }
   }
   p {
     font-size: var(--font-size-20);
     word-break: keep-all;
     color: var(--themeBlack);
+    &:empty {
+      height: 30px;
+    }
   }
   strong {
-    display: block;
+    //display: block;
     font-weight: 700;
     font-size: var(--font-size-20);
     word-break: keep-all;
     color: var(--themeBlack);
   }
   .bn-file-block-content-wrapper {
+    width: 100%;
     max-width: 100% !important;
   }
+
   img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
   }
   div[data-content-type="checkListItem"] {
     p {
@@ -61,6 +74,7 @@
 
   //custom font
   .bn-block-content {
+    margin-top: 0;
     &[data-type*="f"] {
       padding: 0 !important;
     }
@@ -111,6 +125,19 @@
       font-weight: inherit;
       color: inherit;
       font-size: var(--font-size-12);
+    }
+  }
+
+  // 2열
+  .bn-block-column-list {
+    width: 100%;
+    margin: 0 auto;
+    gap: 20px;
+    .bn-block-column {
+      padding: 0;
+      .bn-block-content {
+        margin-top: 0;
+      }
     }
   }
 

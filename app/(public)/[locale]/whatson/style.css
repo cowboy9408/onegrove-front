@@ -99,19 +99,18 @@
     font-size: 16px;
   }
 }
-
-.whatson-inside-detail {
+.detail-wrap.inside-detail {
   min-height: 1500px;
 }
-.whatson-inside-detail.detail-wrap .swiper {
+.detail-wrap.inside-detail .swiper {
   overflow: visible;
 }
-.whatson-inside-detail.detail-wrap .swiper .swiper-button-prev {
+.detail-wrap.inside-detail .swiper .swiper-button-prev {
   left: 30px;
   width: 48px;
   height: 48px;
 }
-.whatson-inside-detail.detail-wrap .swiper .swiper-button-prev::after {
+.detail-wrap.inside-detail .swiper .swiper-button-prev::after {
   font-size: 0;
   background-image: url("/images/main/icon_works_next2.svg");
   background-size: 100% 100%;
@@ -119,12 +118,12 @@
   height: 100%;
   transform: rotate(180deg);
 }
-.whatson-inside-detail.detail-wrap .swiper .swiper-button-next {
+.detail-wrap.inside-detail .swiper .swiper-button-next {
   right: 30px;
   width: 48px;
   height: 48px;
 }
-.whatson-inside-detail.detail-wrap .swiper .swiper-button-next::after {
+.detail-wrap.inside-detail .swiper .swiper-button-next::after {
   font-size: 0;
   background-image: url("/images/main/icon_works_next2.svg");
   background-size: 100% 100%;
@@ -132,26 +131,26 @@
   height: 100%;
 }
 @media only screen and (max-width: 1280px) {
-  .whatson-inside-detail.detail-wrap .swiper .swiper-button-prev {
+  .detail-wrap.inside-detail .swiper .swiper-button-prev {
     margin-top: -12px;
     left: 0px;
     width: 24px;
     height: 24px;
   }
-  .whatson-inside-detail.detail-wrap .swiper .swiper-button-next {
+  .detail-wrap.inside-detail .swiper .swiper-button-next {
     margin-top: -12px;
-    right: 0px;
+    right: 0;
     width: 24px;
     height: 24px;
   }
 }
-.whatson-inside-detail.detail-wrap div.img-box {
+.detail-wrap.inside-detail .img-box {
   width: fit-content;
   max-width: 1280px;
   box-sizing: border-box;
 }
 @media (max-width: 960px) {
-  .whatson-inside-detail.detail-wrap {
+  .detail-wrap.inside-detail {
     width: fit-content;
     max-width: 100%;
     margin: 80px auto 0;

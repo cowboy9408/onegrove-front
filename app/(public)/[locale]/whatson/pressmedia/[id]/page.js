@@ -17,7 +17,6 @@ const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
 
 export default function PressMediaDetail() {
   const { id } = useParams();
-  const [bList, setBList] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
   const currentLocale = useLocale();
   const dict = useTranslations();
@@ -40,49 +39,6 @@ export default function PressMediaDetail() {
     url: "/about",
   };
   //todo 공통 하단 리스트
-  const bottomList = [
-    {
-      //디라이프스타일
-      id: 2,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/banner/thelifestyle.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.2.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-      url: "/whatson/14",
-    },
-
-    {
-      //교보
-      id: 4,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/banner/kyobobook.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.4.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.4.desc`)}</>,
-      url: "/whatson/16",
-    },
-    {
-      //팀홀튼 > 라운지 엑스로 변경
-      id: 5,
-      flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-      src: "/images/whatson/list5.png",
-      alt: "lifestyle",
-      title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-      desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-      url: "/whatson/17",
-    },
-    // {
-    //   //뱅션
-    //   id: 11,
-    //   flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-    //   src: "/images/whatson/list11.png",
-    //   alt: "lifestyle",
-    //   title: <>{dict(`whatsOnSubMain.details.event.11.title`)}</>,
-    //   desc: <>{dict(`whatsOnSubMain.details.event.11.editor.title`)}</>,
-    //   url: "/whatson/11",
-    // },
-  ];
 
   //상세 api
   const {
@@ -96,16 +52,6 @@ export default function PressMediaDetail() {
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
   );
-
-  useEffect(() => {
-    if (id) {
-      setBList(
-        bottomList.filter((item) => item.id !== Number(id)).slice(-3, 4),
-      );
-    } else {
-      setBList([]);
-    }
-  }, [id]);
 
   //en과 ko의 데이터가 다른 경우
   useEffect(() => {

@@ -53,8 +53,6 @@ export default function PressMedia() {
     fetcher,
   );
 
-  console.log(eventRandomList?.data);
-
   useEffect(() => {
     console.log(storiesList);
   }, [storiesList]);

@@ -101,11 +101,14 @@
         color: var(--themeBlack);
       }
       p {
-        text-align: left;
-        font-size: 20px;
-        line-height: 150%;
-        word-break: keep-all;
-        color: var(--themeBlack);
+        &:not(.bn-file-caption) {
+          text-align: left;
+          font-size: 20px;
+          line-height: 150%;
+          word-break: keep-all;
+          color: var(--themeBlack);
+        }
+
         .text-32 {
           font-size: var(--font-size-32);
         }
@@ -133,10 +136,12 @@
   }
 }
 
+// 스토리지오브원그로브
 .inside-detail {
+  margin-top: 150px;
   min-height: 1500px;
   &.detail-wrap {
-    // 내부 스와이퍼
+    // 내부 스와이퍼 커스텀
     .swiper {
       overflow: visible;
       .swiper-button-prev {
@@ -180,13 +185,22 @@
         }
       }
     }
-    div {
-      &.img-box {
-        width: fit-content;
-        max-width: 1280px;
-        box-sizing: border-box;
-        img {
+    // 에디터 커스텀
+    .editor {
+      margin-top: 120px;
+      // 2열 컨텐츠
+      .bn-block-column-list {
+        margin: 80px auto 0;
+        .bn-block-column {
+          .bn-file-block-content-wrapper {
+            width: 100% !important;
+          }
         }
+      }
+      [data-content-type]:not([data-content-type="image"]) {
+        outline: 1px solid black;
+        max-width: 900px;
+        margin: 0 auto;
       }
     }
     @media (max-width: 960px) {

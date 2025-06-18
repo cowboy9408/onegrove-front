@@ -76,7 +76,7 @@ export default function StoriesDetail() {
 
   return (
     <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
-      <div className="detail-wrap inside-detail whatson-detail">
+      <div className="detail-wrap inside-detail">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">
@@ -120,7 +120,7 @@ export default function StoriesDetail() {
         </div>
 
         {/* 공통 : 스와이프 이전 영역 하단 스와이퍼 없는 경우 컨텐츠는 1개 */}
-        <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+        <div className="w-full mx-auto mt-[60px] box-border max-w-[1240px] px-5 lg:mt-[80px]">
           <Editor data={storiesDetail?.content} />
         </div>
 
@@ -163,10 +163,7 @@ export default function StoriesDetail() {
         {/* 스와이프 이후 컨텐츠 */}
         {storiesDetail?.addContent && (
           <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
-            <div
-              className="w-fit mx-auto lg:max-w-[900px]"
-              dangerouslySetInnerHTML={{ __html: storiesDetail?.addContent }}
-            ></div>
+            <Editor data={storiesDetail?.addContent} />
           </div>
         )}
 

@@ -6,7 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useEffect, useState, useCallback } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { setCookie } from 'cookies-next';
+import { setCookie } from "cookies-next";
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 
 export default function Header() {
@@ -23,23 +23,26 @@ export default function Header() {
   const router = useRouter();
   const currentLocale = useLocale();
 
-  const headerScrollUpDown = useCallback((e) => {
-    const scrollTop = window?.scrollY;
+  const headerScrollUpDown = useCallback(
+    (e) => {
+      const scrollTop = window?.scrollY;
 
-    if (scrollTop < 600) {
-      setIsScrollUp(false);
-    } else {
-      if (!isActive) {
-        setIsScrollUp(scrollTop < lastScrollTop ? false : true);
-      } else {
+      if (scrollTop < 600) {
         setIsScrollUp(false);
+      } else {
+        if (!isActive) {
+          setIsScrollUp(scrollTop < lastScrollTop ? false : true);
+        } else {
+          setIsScrollUp(false);
+        }
       }
-    }
-    setLastScrollTop(scrollTop);
-  }, [lastScrollTop, isActive]);
+      setLastScrollTop(scrollTop);
+    },
+    [lastScrollTop, isActive],
+  );
 
   useEffect(() => {
-    setCookie('locale', currentLocale);
+    setCookie("locale", currentLocale);
   }, [currentLocale]);
 
   useEffect(() => {
@@ -74,14 +77,24 @@ export default function Header() {
   }, [headerScrollUpDown]);
 
   // visual 없이 header가 바로 보여야할 pathList
-  const DetailPathList = ["grand-open", "map", "lifestyle/", "lifestyle_/", "whatson/pressmedia/", "whatson/details/", "whatson_/stories/"];
+  const DetailPathList = [
+    "grand-open",
+    "map",
+    "lifestyle/",
+    "lifestyle_/",
+    "whatson/pressmedia/",
+    "whatson/details/",
+    "whatson/stories/",
+  ];
 
   useEffect(() => {
     // console.log(pathname);
     if (
       DetailPathList.some((item) => pathname?.includes(item)) ||
-      (
-        (pathname?.includes("whatson/") || pathname?.includes("whatson_/")) && !pathname?.includes("whatson/pressmedia") && !pathname?.includes("whatson_/stories"))) {
+      ((pathname?.includes("whatson/") || pathname?.includes("whatson_/")) &&
+        !pathname?.includes("whatson/pressmedia") &&
+        !pathname?.includes("whatson_/stories"))
+    ) {
       setIsCurrentDetail(true);
     } else {
       setIsCurrentDetail(false);
@@ -111,7 +124,9 @@ export default function Header() {
         ${isActive && isMobile ? "before:opacity-100 before:bg-themeBlack lg:before:bg-white" : ""}
       `}
     >
-      <nav className={`relative flex justify-between mx-[20px] h-[84px] lg:mx-[40px] lg:h-[100px] pt-[22px] lg:pt-[23px] z-1 delay-0 duration-0 ${isScrollUp && "hidden"}`}>
+      <nav
+        className={`relative flex justify-between mx-[20px] h-[84px] lg:mx-[40px] lg:h-[100px] pt-[22px] lg:pt-[23px] z-1 delay-0 duration-0 ${isScrollUp && "hidden"}`}
+      >
         <div className="flex items-center gap-[50px]">
           <div className="relative flex h-[50px] lg:h-[77px] items-center shrink-0 duration-0 delay-0">
             <Link href="/" onClick={() => setIsActive(false)}>
@@ -148,9 +163,13 @@ export default function Header() {
               </Link>
 
               {/* 서브메뉴 */}
-              <ul className="transform opacity-0 w-[195px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
-                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+              <ul
+                className="transform opacity-0 w-[195px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]"
+              >
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/whatson"
@@ -159,16 +178,20 @@ export default function Header() {
                     {dict("header.menu.event")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
-                    href="/whatson_/stories"
+                    href="/whatson/stories"
                     onClick={() => setIsActive(false)}
                   >
                     {dict("header.menu.stories")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/whatson/neighborhood"
@@ -177,7 +200,9 @@ export default function Header() {
                     {dict("header.menu.neighborhood")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}
+                >
                   <Link
                     className={`text-left`}
                     href="/whatson/pressmedia"
@@ -203,9 +228,13 @@ export default function Header() {
                 {dict("header.menu.lifestyle")}
               </Link>
               {/* 서브메뉴 */}
-              <ul className="transform opacity-0 w-[126px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
-                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+              <ul
+                className="transform opacity-0 w-[126px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]"
+              >
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/lifestyle"
@@ -214,7 +243,9 @@ export default function Header() {
                     {dict("header.menu.lifeAll")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/lifestyle?category=br0101"
@@ -223,7 +254,9 @@ export default function Header() {
                     {dict("header.menu.lifeShop")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/lifestyle?category=br0102"
@@ -232,7 +265,9 @@ export default function Header() {
                     {dict("header.menu.lifeEat")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}
+                >
                   <Link
                     className={`text-left`}
                     href="/lifestyle?category=br0103"
@@ -241,7 +276,9 @@ export default function Header() {
                     {dict("header.menu.lifeWellness")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}
+                >
                   <Link
                     className={`text-left`}
                     href="/lifestyle?category=br0104"
@@ -269,9 +306,13 @@ export default function Header() {
                 {dict("header.menu.work")}
               </Link>
               {/* 서브메뉴 */}
-              <ul className="transform opacity-0 w-[155px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
-                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+              <ul
+                className="transform opacity-0 w-[155px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]"
+              >
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/work/guestservices"
@@ -280,7 +321,9 @@ export default function Header() {
                     {dict("header.menu.guestservice")}
                   </Link>
                 </li>
-                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/work/guestservices"
@@ -289,7 +332,9 @@ export default function Header() {
                     - {dict("header.menu.resister")}
                   </Link>
                 </li>
-                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/work/guestservices"
@@ -317,9 +362,13 @@ export default function Header() {
               </Link>
 
               {/* 서브메뉴 */}
-              <ul className="transform opacity-0 w-[139px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
-                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+              <ul
+                className="transform opacity-0 w-[139px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]"
+              >
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/about"
@@ -328,7 +377,9 @@ export default function Header() {
                     {dict("header.menu.getting")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left`}
                     href="/about"

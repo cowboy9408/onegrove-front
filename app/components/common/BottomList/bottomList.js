@@ -53,9 +53,9 @@ export default function BottomList({ data, title, subtitle, path }) {
           >
             <div
               className={`${
-                data.length === 2
+                data?.length === 2
                   ? "aspect-[590/396]  lg:max-w-[846px]  lg:max-h-[640px]"
-                  : data.length === 3
+                  : data?.length === 3
                     ? "aspect-[387/260] lg:max-w-[555px]  lg:max-h-[372px]"
                     : "lg:grid-cols-3"
               }
@@ -76,27 +76,30 @@ export default function BottomList({ data, title, subtitle, path }) {
               <span
                 className={`block w-fit px-2 py-1 leading-[1] lg:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  lg:p-[3px_7px]  lg:h-6 font-medium `}
               >
-                Event&Promotion
+                {item.category ? item.category : "Event&Promotion"}
               </span>
               <p
                 className={`mt-[8px] text-f18 font-semibold text-themeBlack lg:text-f22 lg:mt-[12px] text-ellipsis line-clamp-2 break-keep `}
               >
                 {item.title}
               </p>
-              <div className="flex items-center lg:mt-1">
-                {item?.dday !== null && item?.dday !== "" && (
-                  <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 pr-[21px] after:content-[''] after:block after:absolute after:top-[50%]  after:-translate-y-[calc(50%)]  lg:after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
-                    {/**/}
-                    {item?.dday}
-                  </p>
-                )}
+              {item?.startDate && (
+                <div className="flex items-center lg:mt-1">
+                  {item?.dday !== null && item?.dday !== "" && (
+                    <p className="relative text-themeGray82 font-semibold text-f14 align-middle lg:text-f16 pr-[21px] after:content-[''] after:block after:absolute after:top-[50%]  after:-translate-y-[calc(50%)]  lg:after:-translate-y-[calc(50%+1px)] after:right-[10px] after:w-[1px] after:h-[12px] after:bg-themeGray82 ">
+                      {item?.dday}
+                    </p>
+                  )}
 
-                <p className=" text-f14 align-middle text-themeGray82 lg:text-f16 ">
-                  {item?.startDate}
-                  {/* {item?.endDate ? item?.endDate : `~ ${item?.endInput}`} */}
-                  {item?.endDate ? `~ ${item?.endDate}` : `~ ${item?.endInput}`}
-                </p>
-              </div>
+                  <p className=" text-f14 align-middle text-themeGray82 lg:text-f16 ">
+                    {item?.startDate}
+                    {/* {item?.endDate ? item?.endDate : `~ ${item?.endInput}`} */}
+                    {item?.endDate
+                      ? `~ ${item?.endDate}`
+                      : `~ ${item?.endInput}`}
+                  </p>
+                </div>
+              )}
             </div>
           </Link>
         ))}

@@ -129,8 +129,7 @@ export default function Header() {
           <ul
             className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 lg:relative lg:left-auto lg:top-auto lg:bg-transparent lg:duration-0 delay-0 flex flex-col lg:flex-row leading-[120px] lg:gap-[28px] lg:items-center`}
           >
-            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
-              {/* group */}
+            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -145,15 +144,34 @@ export default function Header() {
                 {dict("header.menu.whatson")}
               </Link>
 
+              {/* 서브메뉴 */}
               <ul className="transform opacity-0 w-[195px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
                 absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
-                <li className={`text-left w-[171px] text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
                   <Link
                     className={`text-left`}
                     href="/whatson"
                     onClick={() => setIsActive(false)}
                   >
                     {dict("header.menu.event")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/whatson_/stories"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.stories")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/whatson/neighborhood"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.neighborhood")}
                   </Link>
                 </li>
                 <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
@@ -167,7 +185,7 @@ export default function Header() {
                 </li>
               </ul>
             </li>
-            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
+            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -181,10 +199,59 @@ export default function Header() {
               >
                 {dict("header.menu.lifestyle")}
               </Link>
+              {/* 서브메뉴 */}
+              <ul className="transform opacity-0 w-[126px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/lifestyle"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.lifeAll")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/lifestyle?category=br0101"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.lifeShop")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/lifestyle?category=br0102"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.lifeEat")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                  <Link
+                    className={`text-left`}
+                    href="/lifestyle?category=br0103"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.lifeWellness")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50`}>
+                  <Link
+                    className={`text-left`}
+                    href="/lifestyle?category=br0104"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.lifeCulture")}
+                  </Link>
+                </li>
+              </ul>
             </li>
 
             {/* { currentLocale !== 'en' && ( */}
-            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
+            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                     before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -198,9 +265,40 @@ export default function Header() {
               >
                 {dict("header.menu.work")}
               </Link>
+              {/* 서브메뉴 */}
+              <ul className="transform opacity-0 w-[155px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/work/guestservices"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.guestservice")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/work/guestservices"
+                    onClick={() => setIsActive(false)}
+                  >
+                    - {dict("header.menu.resister")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/work/guestservices"
+                    onClick={() => setIsActive(false)}
+                  >
+                    - {dict("header.menu.amenity")}
+                  </Link>
+                </li>
+              </ul>
             </li>
             {/* )} */}
-            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto">
+            <li className="relative mx-[20px] h-[58px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
@@ -214,6 +312,29 @@ export default function Header() {
               >
                 {dict("header.menu.about")}
               </Link>
+
+              {/* 서브메뉴 */}
+              <ul className="transform opacity-0 w-[139px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]">
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/about"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.getting")}
+                  </Link>
+                </li>
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                  <Link
+                    className={`text-left`}
+                    href="/about"
+                    onClick={() => setIsActive(false)}
+                  >
+                    {dict("header.menu.contectus")}
+                  </Link>
+                </li>
+              </ul>
             </li>
           </ul>
         </div>

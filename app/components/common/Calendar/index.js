@@ -24,31 +24,31 @@ export default function CommonCalendar({
 }) {
   return (
     <div className="bg-white">
-    <Calendar
-      localizer={localizer}
-      events={events}
-      startAccessor="start"
-      endAccessor="end"
-      selectable
-      style={{ minHeight: 600 }}
-      onSelectEvent={onSelectEvent}
-      onSelectSlot={onSelectSlot}
-      popup
-      views={["month", "week", "day"]}
-      messages={{
-        next: "다음",
-        previous: "이전",
-        today: "오늘",
-        month: "월",
-        week: "주",
-        day: "일",
-      }}
-      components={{
-        toolbar: CustomToolbar,
-      }}
-      timeslots={2}
-      step={30}
-    />
+      <Calendar
+        localizer={localizer}
+        events={events}
+        startAccessor="start"
+        endAccessor="end"
+        selectable
+        style={{ minHeight: 600 }}
+        onSelectEvent={onSelectEvent}
+        onSelectSlot={onSelectSlot}
+        popup
+        views={["month", "week", "day"]}
+        messages={{
+          next: "다음",
+          previous: "이전",
+          today: "오늘",
+          month: "월",
+          week: "주",
+          day: "일",
+        }}
+        components={{
+          toolbar: CustomToolbar,
+        }}
+        timeslots={2}
+        step={30}
+      />
     </div>
   );
 }

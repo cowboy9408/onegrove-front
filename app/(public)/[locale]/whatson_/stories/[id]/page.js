@@ -29,7 +29,7 @@ export default function StoriesDetail() {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const [isMobile, setIsMobile] = useState(false);
-  const [storiesDetail, setStoriesDetail] = useState([]);
+  const [storiesStoriesDetail, setStoriesDetail] = useState([]);
   const [path, setPath] = useState("");
 
   console.log(id);
@@ -90,13 +90,13 @@ export default function StoriesDetail() {
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">
-              {storiesDetail?.category}
+              {storiesStoriesDetail?.category}
             </h3>
             <h1 className="mt-3 text-f28 font-bold text-black break-words break-keep lg:mt-1 lg:text-f40">
-              {storiesDetail?.title}
+              {storiesStoriesDetail?.title}
             </h1>
             <p className="mt-2 text-f14 text-themeGray66 font-normal lg:mt-1 lg:text-f16 opacity-80">
-              {storiesDetail?.startDt}
+              {storiesStoriesDetail?.startDt}
             </p>
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function StoriesDetail() {
           style={{
             backgroundImage: isMobile
               ? ``
-              : `url(${storiesDetail?.patternTopPc?.path})`,
+              : `url(${storiesStoriesDetail?.patternTopPc?.path})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
@@ -115,8 +115,8 @@ export default function StoriesDetail() {
             <Image
               src={
                 isMobile
-                  ? storiesDetail?.patternTopMo?.path
-                  : storiesDetail?.patternTopPc?.path
+                  ? storiesStoriesDetail?.patternTopMo?.path
+                  : storiesStoriesDetail?.patternTopPc?.path
               }
               alt={"img"}
               width={isMobile ? 360 : 1920}
@@ -124,18 +124,18 @@ export default function StoriesDetail() {
               unoptimized
               className="block mx-auto w-[1920px] h-full lg:w-full lg:h-[86px]"
             />
-            {storiesDetail?.patternTopMo?.path}{" "}
-            {storiesDetail?.patternTopPc?.path}
+            {storiesStoriesDetail?.patternTopMo?.path}{" "}
+            {storiesStoriesDetail?.patternTopPc?.path}
           </div>
         </div>
 
         {/* 공통 : 스와이프 이전 영역 하단 스와이퍼 없는 경우 컨텐츠는 1개 */}
         <div className="w-full mx-auto mt-[60px] box-border max-w-[1240px] px-5 lg:mt-[80px]">
-          <Editor data={storiesDetail?.content} />
+          <Editor data={storiesStoriesDetail?.content} />
         </div>
 
         {/*스와이퍼 영역*/}
-        {storiesDetail?.storiesImgList?.length > 0 && (
+        {storiesStoriesDetail?.storiesImgList?.length > 0 && (
           <div className="w-full mt-[60px] lg:max-w-full lg:mt-[80px] lg:mx-auto lg:px-20">
             {/* 슬라이드 영역 */}
             <Swiper
@@ -150,7 +150,7 @@ export default function StoriesDetail() {
                 },
               }}
             >
-              {storiesDetail?.storiesImgList?.map((sl, index) => (
+              {storiesStoriesDetail?.storiesImgList?.map((sl, index) => (
                 <SwiperSlide key={index} className="!w-[280px] lg:!w-[836px]">
                   <div className="overflow-hidden">
                     <Image
@@ -171,9 +171,9 @@ export default function StoriesDetail() {
         )}
 
         {/* 스와이프 이후 컨텐츠 */}
-        {storiesDetail?.addContent && (
+        {storiesStoriesDetail?.addContent && (
           <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
-            <Editor data={storiesDetail?.addContent} />
+            <Editor data={storiesStoriesDetail?.addContent} />
           </div>
         )}
 
@@ -183,7 +183,7 @@ export default function StoriesDetail() {
           style={{
             backgroundImage: isMobile
               ? ``
-              : `url(${storiesDetail?.patternBottomPc?.path})`,
+              : `url(${storiesStoriesDetail?.patternBottomPc?.path})`,
             backgroundSize: isMobile ? "100% 61px" : "100% 86px",
           }}
         >
@@ -191,16 +191,16 @@ export default function StoriesDetail() {
             <Image
               src={
                 isMobile
-                  ? storiesDetail?.patternBottomMo?.path
-                  : storiesDetail?.patternBottomPc?.path
+                  ? storiesStoriesDetail?.patternBottomMo?.path
+                  : storiesStoriesDetail?.patternBottomPc?.path
               }
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
               className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-full lg:h-[86px] bg-red"
             />
-            {storiesDetail?.patternBottomMo?.path}{" "}
-            {storiesDetail?.patternBottomPc?.path}
+            {storiesStoriesDetail?.patternBottomMo?.path}{" "}
+            {storiesStoriesDetail?.patternBottomPc?.path}
           </div>
         </div>
       </div>

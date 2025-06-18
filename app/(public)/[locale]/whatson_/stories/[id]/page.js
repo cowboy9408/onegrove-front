@@ -29,7 +29,6 @@ export default function StoriesDetail() {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const [isMobile, setIsMobile] = useState(false);
-  const [storiesStoriesDetail, setStoriesDetail] = useState([]);
   const [path, setPath] = useState("");
 
   console.log(id);

@@ -8,6 +8,7 @@ import logo from "@images/logo-login.svg";
 import { Input, Modal } from "antd";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -19,6 +20,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [disabled, setDisabled] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setIsMounted(true);
@@ -82,7 +84,10 @@ export function LoginModal({ open, onClose, onSuccess }) {
             height={40}
             alt="close"
             className="lg:w-10 lg:h-10"
-            onClick={onClose}
+            onClick={() => {
+              onClose();
+              router.push("/work");
+            }}
           />
         }
         width={{

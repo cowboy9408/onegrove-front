@@ -32,15 +32,29 @@ export default function StoriesDetail() {
   const [storiesDetail, setStoriesDetail] = useState([]);
   const [path, setPath] = useState("");
 
-  //todo 하단 스토리지 오브 원그로브 리스트 작업 예정
+  console.log(id);
+
   const { data: storiesRandomList } = useSWR(
     `/api/v1/stories/random?lang=${currentLocale}&id=${id}&rand=3`,
     fetcher,
   );
 
-  const { data: storiesStoriesDetail } = useSWR(
-    `/api/v1/stories/detail/${id}?lang=${currentLocale}`,
+  // const { data: storiesStoriesDetail } = useSWR(
+  //   id ? `/api/v1/stories/detail/${id}?lang=${currentLocale}` : null,
+  //   fetcher,
+  // );
+
+  const {
+    data: storiesStoriesDetail,
+    error,
+    isLoading,
+  } = useSWR(
+    id ? `/api/v1/stories/detail/${id}?lang=${currentLocale}` : null,
     fetcher,
+    {
+      revalidateOnMount: true,
+      onError: (err) => console.log("SWR Error:", err),
+    },
   );
 
   useEffect(() => {
@@ -51,18 +65,14 @@ export default function StoriesDetail() {
     if (storiesStoriesDetail) {
       setStoriesDetail(storiesStoriesDetail);
     } else {
-      //loading...
-      //notFound();
+      if (error) {
+        console.log("Error:", error);
+      }
+      if (isLoading) {
+        return <>LOADING</>;
+      }
     }
   }, [storiesStoriesDetail]);
-  useEffect(() => {
-    if (storiesRandomList) {
-      console.log(storiesRandomList.length);
-    } else {
-      //loading...
-      //notFound();
-    }
-  }, [storiesRandomList]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1280px)");

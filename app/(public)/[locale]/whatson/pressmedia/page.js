@@ -42,7 +42,9 @@ export default function PressMedia() {
     error,
     isLoading,
   } = useSWR(
-    currentLocale ? `/api/v1/press?lang=${currentLocale}&currentPageNo=${page}` : null,
+    currentLocale
+      ? `/api/v1/press?lang=${currentLocale}&currentPageNo=${page}`
+      : null,
     fetcher,
   );
 
@@ -53,7 +55,7 @@ export default function PressMedia() {
   );
 
   useEffect(() => {
-    console.log(pressList)
+    console.log(pressList);
   }, [pressList]);
 
   useEffect(() => {
@@ -74,39 +76,6 @@ export default function PressMedia() {
       title: dict("whatsOnSubMain.lineBanner.title"),
       desc: dict("whatsOnSubMain.lineBanner.desc"),
       url: "/about",
-    },
-    bottomList: {
-      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
-      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
-      list: [
-        {
-          id: 2,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list2.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-          url: "/whatson/14",
-        },
-        {
-          id: 4,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/banner/kyobobook.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.4.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.4.desc`)}</>,
-          url: "/whatson/16",
-        },
-        {
-          id: 5,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list5.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/17",
-        },
-      ],
     },
   };
 
@@ -135,26 +104,27 @@ export default function PressMedia() {
             <>
               <BoardList data={pressList?.data} path={basePath} />
               <Pagination
-                current = {pressList?.pageable?.currentPageNo || 1}
-                totalPages = {pressList?.pageable?.totalPages || 1}
-                onChange = {(pageNumber) => {
+                current={pressList?.pageable?.currentPageNo || 1}
+                totalPages={pressList?.pageable?.totalPages || 1}
+                onChange={(pageNumber) => {
                   const params = new URLSearchParams(searchParams);
-                  params.set('page', pageNumber.toString());
+                  params.set("page", pageNumber.toString());
                   router.push(`${pathname}?${params.toString()}`);
                 }}
-                maxVisible = {5}
+                maxVisible={5}
               />
             </>
           )}
 
-          { eventRandomList?.length > 1 ? (
+          {eventRandomList?.length > 1 ? (
             <BottomList
               data={eventRandomList || []}
               title={dict(`bottomList.listData.listTitle`)}
               subtitle={dict(`bottomList.listData.listSubTitle`)}
             />
-          ) : (<></>)}
-          
+          ) : (
+            <></>
+          )}
 
           <div className="mt-[60px] xl:mt-[120px]">
             <LineBanner

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import "./style.scss";
 export default function BoardList({ data, path }) {
+  console.log(path);
   return (
     <div className="mt-10 px-5 lg:mt-[52px] w-full max-w-[1320px] mx-auto h-fit overflow-hidden border-b border-themeWhite">
       {data?.map((item, index) => {

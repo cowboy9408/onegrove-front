@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";
@@ -31,7 +31,7 @@ export default function StoriesDetail() {
   const dict = useTranslations();
   const [isValid, setIsValid] = useState(true);
   const currentLocale = useLocale();
-  const [eventBottomList, setEventBottomList] = useState([]); 
+  const [eventBottomList, setEventBottomList] = useState([]);
 
   //하단 이벤트 리스트 api
   const { data: eventRandomList } = useSWR(
@@ -728,62 +728,144 @@ export default function StoriesDetail() {
       ),
       editor04: (
         <>
-          <h4 className="text-left"><span className="bg-[#f4dfeb]">📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4`)}</span></h4>
-          <p><span className="bg-[#fbf3db]">{dict(`whatsOnSubMain.details.inside.6.editor04.p`)}</span></p><br />
-          <h4 className="text-left"><span className="bg-[#f4dfeb]">📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4_2`)}</span></h4>
-          <p><span className="bg-[#fbf3db]">{dict(`whatsOnSubMain.details.inside.6.editor04.p2`)}</span></p><br />
-          <p>{dict(`whatsOnSubMain.details.inside.6.editor04.p3`)}</p><br /><br />
-          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor04.h3`)}</h3><br />
+          <h4 className="text-left">
+            <span className="bg-[#f4dfeb]">
+              📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4`)}
+            </span>
+          </h4>
+          <p>
+            <span className="bg-[#fbf3db]">
+              {dict(`whatsOnSubMain.details.inside.6.editor04.p`)}
+            </span>
+          </p>
+          <br />
+          <h4 className="text-left">
+            <span className="bg-[#f4dfeb]">
+              📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4_2`)}
+            </span>
+          </h4>
+          <p>
+            <span className="bg-[#fbf3db]">
+              {dict(`whatsOnSubMain.details.inside.6.editor04.p2`)}
+            </span>
+          </p>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor04.p3`)}</p>
+          <br />
+          <br />
+          <h3 className="text-left">
+            {dict(`whatsOnSubMain.details.inside.6.editor04.h3`)}
+          </h3>
+          <br />
           <p>{dict(`whatsOnSubMain.details.inside.6.editor04.p4`)}</p>
         </>
       ),
       editor05: (
         <>
-          <p>{dict(`whatsOnSubMain.details.inside.6.editor05.p`)}</p><br />
-          <p className="font-bold">{dict(`whatsOnSubMain.details.inside.6.editor05.p1`)}</p><br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor05.p`)}</p>
+          <br />
+          <p className="font-bold">
+            {dict(`whatsOnSubMain.details.inside.6.editor05.p1`)}
+          </p>
+          <br />
           <p>{dict(`whatsOnSubMain.details.inside.6.editor05.p2`)}</p>
         </>
       ),
       editor06: (
         <>
-          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor06.h3`)}</h3><br />
+          <h3 className="text-left">
+            {dict(`whatsOnSubMain.details.inside.6.editor06.h3`)}
+          </h3>
+          <br />
           <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p`)}</p>
           <ul className="list-disc">
-            <li className="text-left ml-[20px]">📺 {dict(`whatsOnSubMain.details.inside.6.editor06.li1`)}</li>
-            <li className="text-left ml-[20px]">☕ {dict(`whatsOnSubMain.details.inside.6.editor06.li2`)}</li>
-            <li className="text-left ml-[20px]">⌚ {dict(`whatsOnSubMain.details.inside.6.editor06.li3`)}</li>
-            <li className="text-left ml-[20px]">🔊 {dict(`whatsOnSubMain.details.inside.6.editor06.li4`)}</li>
-            <li className="text-left ml-[20px]">📱 {dict(`whatsOnSubMain.details.inside.6.editor06.li5`)}</li>
-            <li className="text-left ml-[20px]">💨 {dict(`whatsOnSubMain.details.inside.6.editor06.li6`)}</li>
-            <li className="text-left ml-[20px]">✨ {dict(`whatsOnSubMain.details.inside.6.editor06.li7`)}</li>
-            <li className="text-left ml-[20px]">🔥 {dict(`whatsOnSubMain.details.inside.6.editor06.li8`)}</li>
-            <li className="text-left ml-[20px]">🪵 {dict(`whatsOnSubMain.details.inside.6.editor06.li9`)}</li>
-            <li className="text-left ml-[20px]">🌳 {dict(`whatsOnSubMain.details.inside.6.editor06.li10`)}</li>
-          </ul><br />
-          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p1`)}</p><br /><br />
+            <li className="text-left ml-[20px]">
+              📺 {dict(`whatsOnSubMain.details.inside.6.editor06.li1`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              ☕ {dict(`whatsOnSubMain.details.inside.6.editor06.li2`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              ⌚ {dict(`whatsOnSubMain.details.inside.6.editor06.li3`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              🔊 {dict(`whatsOnSubMain.details.inside.6.editor06.li4`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              📱 {dict(`whatsOnSubMain.details.inside.6.editor06.li5`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              💨 {dict(`whatsOnSubMain.details.inside.6.editor06.li6`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              ✨ {dict(`whatsOnSubMain.details.inside.6.editor06.li7`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              🔥 {dict(`whatsOnSubMain.details.inside.6.editor06.li8`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              🪵 {dict(`whatsOnSubMain.details.inside.6.editor06.li9`)}
+            </li>
+            <li className="text-left ml-[20px]">
+              🌳 {dict(`whatsOnSubMain.details.inside.6.editor06.li10`)}
+            </li>
+          </ul>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p1`)}</p>
+          <br />
+          <br />
 
-          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor06.h3_2`)}</h3><br />
-          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p2`)}</p><br />
-          <p className="font-bold">🎁 {dict(`whatsOnSubMain.details.inside.6.editor06.p3`)}</p>
-          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p4`)}</p><br />
-          <p className="font-bold">💡 {dict(`whatsOnSubMain.details.inside.6.editor06.p5`)}</p>
-          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p6`)}</p><br />
+          <h3 className="text-left">
+            {dict(`whatsOnSubMain.details.inside.6.editor06.h3_2`)}
+          </h3>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p2`)}</p>
+          <br />
+          <p className="font-bold">
+            🎁 {dict(`whatsOnSubMain.details.inside.6.editor06.p3`)}
+          </p>
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p4`)}</p>
+          <br />
+          <p className="font-bold">
+            💡 {dict(`whatsOnSubMain.details.inside.6.editor06.p5`)}
+          </p>
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p6`)}</p>
+          <br />
           <p>{dict(`whatsOnSubMain.details.inside.6.editor06.p7`)}</p>
         </>
       ),
       editor07: (
         <>
-          <h3 className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor07.h3`)}</h3><br />
-          <p>{dict(`whatsOnSubMain.details.inside.6.editor07.p`)}</p><br />
+          <h3 className="text-left">
+            {dict(`whatsOnSubMain.details.inside.6.editor07.h3`)}
+          </h3>
+          <br />
+          <p>{dict(`whatsOnSubMain.details.inside.6.editor07.p`)}</p>
+          <br />
           <ul>
-            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li1`)}</li>
-            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li2`)}</li>
-            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li3`)}</li>
-            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li4`)}</li>
-            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li5`)}</li>
-            <li className="text-left">🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li6`)}</li>
-            <li className="text-left">{dict(`whatsOnSubMain.details.inside.6.editor07.li7`)}</li>
-          </ul><br />
+            <li className="text-left">
+              🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li1`)}
+            </li>
+            <li className="text-left">
+              🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li2`)}
+            </li>
+            <li className="text-left">
+              🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li3`)}
+            </li>
+            <li className="text-left">
+              🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li4`)}
+            </li>
+            <li className="text-left">
+              🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li5`)}
+            </li>
+            <li className="text-left">
+              🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li6`)}
+            </li>
+            <li className="text-left">
+              {dict(`whatsOnSubMain.details.inside.6.editor07.li7`)}
+            </li>
+          </ul>
+          <br />
           <p>{dict(`whatsOnSubMain.details.inside.6.editor07.p1`)}</p>
         </>
       ),
@@ -836,13 +918,13 @@ export default function StoriesDetail() {
     return null;
   }
 
-  if( Number(id) > 6 || !Number(id)) {
-    return (<div />)
+  if (Number(id) > 6 || !Number(id)) {
+    return <div />;
   }
 
   return (
     <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
-      <div className="whatson-inside-detail whatson-detail detail-wrap box-border">
+      <div className="inside-detail whatson-detail detail-wrap box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">

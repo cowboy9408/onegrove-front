@@ -11,6 +11,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { getCookie } from "cookies-next";
 
 export function LoginModal({ open, onClose, onSuccess }) {
   const dict = useTranslations();
@@ -35,9 +36,10 @@ export function LoginModal({ open, onClose, onSuccess }) {
     data.append("username", username);
     data.append("password", password);
 
+    const locale = getCookie('NEXT_LOCALE');
     try {
       const res = await _axios.post("/api/v1/auth/login", data, {
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Locale": locale},
       });
 
       if (res.status === 200) {

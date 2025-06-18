@@ -74,11 +74,14 @@ export default function Header() {
   }, [headerScrollUpDown]);
 
   // visual 없이 header가 바로 보여야할 pathList
-  const DetailPathList = ["grand-open", "map", "lifestyle/", "lifestyle_/", "whatson/pressmedia/", "whatson/details/"];
+  const DetailPathList = ["grand-open", "map", "lifestyle/", "lifestyle_/", "whatson/pressmedia/", "whatson/details/", "whatson_/stories/"];
 
   useEffect(() => {
     // console.log(pathname);
-    if (DetailPathList.some((item) => pathname?.includes(item)) || ((pathname?.includes("whatson/") || pathname?.includes("whatson_/")) && !pathname?.includes("whatson/pressmedia"))) {
+    if (
+      DetailPathList.some((item) => pathname?.includes(item)) ||
+      (
+        (pathname?.includes("whatson/") || pathname?.includes("whatson_/")) && !pathname?.includes("whatson/pressmedia") && !pathname?.includes("whatson_/stories"))) {
       setIsCurrentDetail(true);
     } else {
       setIsCurrentDetail(false);
@@ -108,7 +111,7 @@ export default function Header() {
         ${isActive && isMobile ? "before:opacity-100 before:bg-themeBlack lg:before:bg-white" : ""}
       `}
     >
-      <nav className="relative flex justify-between mx-[20px] h-[84px] lg:mx-[40px] lg:h-[100px] pt-[22px] lg:pt-[23px] z-1 delay-0 duration-0">
+      <nav className={`relative flex justify-between mx-[20px] h-[84px] lg:mx-[40px] lg:h-[100px] pt-[22px] lg:pt-[23px] z-1 delay-0 duration-0 ${isScrollUp && "hidden"}`}>
         <div className="flex items-center gap-[50px]">
           <div className="relative flex h-[50px] lg:h-[77px] items-center shrink-0 duration-0 delay-0">
             <Link href="/" onClick={() => setIsActive(false)}>
@@ -340,13 +343,20 @@ export default function Header() {
         </div>
 
         <ul className="flex leading-[50px] lg:leading-[60px] gap-[18px] lg:gap-[40px] items-center lg:my-[30px] duration-0 delay-0">
+          {user && (
+            <li
+              className={`font-medium hidden lg:block text-f16 underline cursor-pointer ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+            >
+              {dict("header.menu.logout")}
+            </li>
+          )}
           <li
             className={`font-medium text-f16 lg:text-f18 ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
           >
             <LanguageSwitcher />
           </li>
-          {/* <li className="flex gap-[24px] items-center">
-            <Link
+          <li className="flex gap-[24px] items-center">
+            {/* <Link
               href="/leasing"
               className="
               relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
@@ -355,19 +365,19 @@ export default function Header() {
             "
             >
               {dict("header.menu.leasing")}
-            </Link>
+            </Link> */}
             <Link
-              href="/guestservice"
-              className="
-              relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
-              before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
-              hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
-            "
+              href="/work/guestservices"
+              className={`
+                relative border rounded-[4px] py-[9px] px-[25px] ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
+                before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
+                hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
+              `}
             >
               {dict("header.menu.guestservice")}
             </Link>
           </li>
-          <li>
+          {/* <li>
             {user ? (
               <>
                 <Link href="/dashboard">관리</Link>

@@ -11,12 +11,12 @@ export default function ListCol2({ data, path }) {
           <Link
             key={index}
             data-id={item?.id}
-            className="relative flex flex-col items-center justify-center w-full min-h-[215px] h-full lg:w-[590px] lg:h-[396px]  py-4 px-2 gap-4 lg:p-10 lg:gap-5 group overflow-hidden box-border "
+            className="relative flex flex-col items-center justify-center w-full  min-h-[215px] h-full lg:max-w-[590px] lg:min-h-[396px]  py-4 px-2 gap-4 lg:p-10 lg:gap-5 group overflow-hidden box-border "
             href={`${path}/${item.id}`}
           >
             <div
               className={`absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex-1 w-full lg:w-[590px] lg:h-[396px] z-[1] 
-              after:content-[''] after:block after:absolute after:top-1/2 after:-translate-y-1/2 lg:after:-translate-x-1/2 after:left-1/2 after:w-full after:h-full after:bg-black after:opacity-30 
+              after:content-[''] after:block after:absolute after:top-1/2 after:-translate-y-1/2 after:-translate-x-1/2 after:left-1/2 after:w-full after:h-full after:bg-black after:opacity-30 
                 object-contain opacity-100 scale-100 group-hover:scale-[105%] lg:group-hover:opacity-0 transition-all duration-700 ease-in-out`}
             >
               <Image

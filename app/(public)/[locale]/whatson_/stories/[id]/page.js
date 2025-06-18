@@ -29,7 +29,6 @@ export default function StoriesDetail() {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const [isMobile, setIsMobile] = useState(false);
-  const [storiesStoriesDetail, setStoriesDetail] = useState([]);
   const [path, setPath] = useState("");
 
   console.log(id);
@@ -60,19 +59,6 @@ export default function StoriesDetail() {
   useEffect(() => {
     setPath(pathname.replace(/\/[^/]+$/, ""));
   }, [pathname]);
-
-  useEffect(() => {
-    if (storiesStoriesDetail) {
-      setStoriesDetail(storiesStoriesDetail);
-    } else {
-      if (error) {
-        console.log("Error:", error);
-      }
-      if (isLoading) {
-        return <>LOADING</>;
-      }
-    }
-  }, [storiesStoriesDetail]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1280px)");

@@ -25,7 +25,9 @@ export function AuthProvider({ children }) {
 
   const handLoginSuccess = ({ warningLogin, isInit }) => {
     setShowPwChange(isInit);
-    setShowPw30Change(!isInit && warningLogin && Cookies.get("change7days"));
+    setShowPw30Change(
+      !isInit && warningLogin && Cookies.get("change7days") !== "true",
+    );
   };
 
   const handlePwChangeSuccess = () => {
@@ -37,7 +39,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider>
+    <AuthContext.Provider value={{}}>
       <LoginModal
         open={showLogin}
         onClose={() => setShowLogin(false)}
@@ -51,6 +53,7 @@ export function AuthProvider({ children }) {
       <Pw30DaysChangeModal
         open={showPw30Change}
         onClose={() => setShowPw30Change(false)}
+        onSuccess={handlePwChangeSuccess}
       />
       {children}
     </AuthContext.Provider>

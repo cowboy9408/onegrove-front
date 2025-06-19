@@ -1,14 +1,34 @@
-import { useTranslations } from "next-intl";
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import KeyVisual from "@/app/components/main/KeyVisual/page";
 import Whatson from "@/app/components/main/Whatson/page";
 import InOnegrove from "@/app/components/main/InOnegrove/page";
 import Works from "@/app/components/main/Works/page";
 import BigBanner from "@/app/components/common/BigBanner/page";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import _axios from "@/app/lib/axios";
+import useSWR from "swr";
+
+const fetcher = (url) => _axios.get(url).then((res) => res?.data || []);
 
 export default function MainPage({ params }) {
   const dict = useTranslations();
-  const { locale } = params;
+  const currentLocale = useLocale();
+  const [mainAllData, setMainAllData] = useState([]);
+
+  const { data: mainDataList } = useSWR(
+    `/api/v1/main?lang=${currentLocale}`,
+    fetcher,
+  );
+
+  useEffect(() => {
+    if (mainDataList) {
+      console.log(mainDataList);
+      setMainAllData(mainDataList);
+    }
+  }, [mainDataList]);
 
   const mainData = {
     keyvisual: {
@@ -142,7 +162,10 @@ export default function MainPage({ params }) {
         <Whatson data={mainData} />
         <InOnegrove data={mainData} />
         <Works data={mainData} />
-        <BigBanner data={mainData.banner} />
+        {mainAllData?.linkedContentRes && (
+          <BigBanner data={mainAllData?.linkedContentRes} />
+        )}
+        
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner data={mainData.lineBanner} />
         </div>

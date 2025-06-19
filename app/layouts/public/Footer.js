@@ -198,17 +198,17 @@ export default function Footer() {
           <li className="flex flex-col gap-[12px] xl:gap-[28px]">
             <ul className="flex xm:gap-[20px] xl:gap-[32px] gap-[10px]">
               <li>
-                <span
+                <Link
                   className={`font-medium text-[#3D3935] text-f14 xl:text-f16  ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
-                  href="/"
+                  href="/utils/sitemap"
                 >
                   {dict("footer.etcmenu.sitemap")}
-                </span>
+                </Link>
               </li>
               <li>
                 <span
                   className={`font-medium text-[#3D3935] text-f14 xl:text-f16  ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
-                  href="/about"
+                  href="/utils/sitemap"
                 >
                   {dict("footer.etcmenu.floor")}
                 </span>
@@ -233,14 +233,20 @@ export default function Footer() {
 
             <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
               <li>
-                <span className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50">
+                <Link
+                  className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50"
+                  href="/utils/terms"
+                >
                   {dict("footer.utilmenu.terms")}
-                </span>
+                </Link>
               </li>
               <li className="relative pl-[18px] xl:pl-0">
-                <span className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50">
+                <Link
+                  className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50"
+                  href="/utils/privacy"
+                >
                   {dict("footer.utilmenu.privacy")}
-                </span>
+                </Link>
               </li>
               {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935]">
                 <Link

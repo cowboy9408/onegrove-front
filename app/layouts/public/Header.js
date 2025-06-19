@@ -108,7 +108,7 @@ export default function Header() {
       DetailPathList.some((item) => pathname?.includes(item)) ||
       ((pathname?.includes("whatson/") || pathname?.includes("whatson_/")) &&
         !pathname?.includes("whatson/pressmedia") &&
-        !pathname?.includes("whatson_/stories"))
+        !pathname?.includes("whatson/stories"))
     ) {
       setIsCurrentDetail(true);
     } else {
@@ -193,7 +193,7 @@ export default function Header() {
                 <li className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/whatson_/stories"
+                    href="/whatson/stories"
                     onClick={() => setIsActive(false)}
                   >
                     {dict("header.menu.stories")}

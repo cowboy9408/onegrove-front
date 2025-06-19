@@ -1,0 +1,40 @@
+.policy-wrap {
+  margin: 100px auto 0;
+  background: var(--white);
+  width: 1240px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  @media (max-width: 960px) {
+    margin-top: 144px;
+  }
+  h1 {
+    @apply text-f28 lg:text-f44 font-bold text-black;
+  }
+  h2 {
+    @apply mt-5 text-f20 lg:text-f28 font-bold text-black;
+  }
+  h3 {
+    @apply mt-10 text-f16 lg:text-f20 font-bold text-black;
+  }
+  h4 {
+    @apply mt-10 text-f12 lg:text-f16 font-bold text-black;
+  }
+  p {
+    @apply mt-3 text-f12 lg:text-f16 text-themeGray66;
+  }
+  section {
+    margin-top: 40px;
+    h4 {
+      margin-top: 0;
+    }
+    p {
+      &:only-child {
+        margin-top: 0;
+      }
+    }
+  }
+
+  //modal case
+  &.modal {
+  }
+}

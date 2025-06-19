@@ -85,7 +85,7 @@ export default async function aboutPage({ params }) {
   return (
     <div className="mx-auto">
       <KeyVisual data={aboutData} />
-      <div className="content-wrap">
+      <div className="wrap">
         <Tab tabData={tabData}></Tab>
         {/*  <BottomList data={aboutData.banner}
             title={dict(`bottomList.listData.title`)}

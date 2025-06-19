@@ -71,8 +71,8 @@ export default function StoriesDetail() {
   }, []);
 
   return (
-    <div className="min-h-[100vh] overflow-hidden mt-[80px]">
-      <div className="detail-wrap inside-detail">
+    <div className="detail-wrap min-h-[100vh] overflow-hidden">
+      <div className=" inside-detail">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
             <h3 className="text-themeGray66 text-f16 font-semibold lg:text-f20">

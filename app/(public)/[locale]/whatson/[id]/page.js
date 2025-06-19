@@ -86,14 +86,14 @@ export default function Detail() {
   if (error) return notFound();
   if (isLoading) return <>loading</>;
   return (
-    <div className="mt-[144px] xl:mt-[240px] ">
+    <div className="detail-wrap">
       <div className="whatson-detail detail-wrap box-border">
-        <div className="h-full relative xl:w-full xl:max-h-[540px]">
+        <div className="h-full relative lg:w-full lg:max-h-[540px]">
           <div className=" w-full box-border text-center">
-            <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep xl:text-f44">
+            <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep lg:text-f44">
               {currentData?.title}
             </h1>
-            <p className="mt-[6px] text-f14 text-themeGray66 font-normal xl:mt-2.5 xl:text-f16 opacity-80">
+            <p className="mt-[6px] text-f14 text-themeGray66 font-normal lg:mt-2.5 lg:text-f16 opacity-80">
               {currentData?.startDate}
               {currentData?.endDate
                 ? `~ ${currentData?.endDate}`
@@ -101,7 +101,7 @@ export default function Detail() {
             </p>
           </div>
         </div>
-        <div className="w-full mt-[40px] mx-auto px-5 box-border xl:mt-[100px] xl:w-[1280px] xl:px-[100px]">
+        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:w-[1280px] lg:px-[100px]">
           <Image
             src={currentData?.imgBodyPc}
             alt={"img"}
@@ -112,14 +112,14 @@ export default function Detail() {
           />
         </div>
 
-        <div className="w-full mx-auto px-5 xl:max-w-[1280px] box-border xl:mt-[100px] mt-[60px]">
-          <div className="w-full xl:max-w-[980px] xl:px-10 mx-auto">
+        <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:mt-[100px] mt-[60px]">
+          <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto">
             <Editor data={currentData?.content} />
           </div>
         </div>
 
         {/*{dict.has(`whatsOnSubMain.details.event.${id}.poster.src`) && (*/}
-        {/*  <div className="lg:mt-20 mt-[60px] xl:w-fit xl:h-fit mx-auto w-full px-5">*/}
+        {/*  <div className="lg:mt-20 mt-[60px] lg:w-fit lg:h-fit mx-auto w-full px-5">*/}
         {/*    <Image*/}
         {/*      src={dict(`whatsOnSubMain.details.event.${id}.poster.src`)}*/}
         {/*      alt={"img"}*/}

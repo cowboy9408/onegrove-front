@@ -158,6 +158,7 @@ export default function MainPage({ params }) {
   return (
     <div className="relative mx-auto xl:min-w-[1280px] lg:px-0 ">
       <KeyVisual data={mainData} />
+<<<<<<< HEAD
       <div className="content-wrap">
         {(mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0) && (
           <Whatson data={mainAllData?.whatRes} listdata={mainAllData?.whatContentList} />
@@ -173,6 +174,13 @@ export default function MainPage({ params }) {
           <BigBanner data={mainAllData?.linkedContentRes} />
         )}
         
+=======
+      <div className="wrap">
+        <Whatson data={mainData} />
+        <InOnegrove data={mainData} />
+        <Works data={mainData} />
+        <BigBanner data={mainData.banner} />
+>>>>>>> dev
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner data={mainData.lineBanner} />
         </div>

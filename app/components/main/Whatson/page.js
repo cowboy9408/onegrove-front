@@ -86,28 +86,28 @@ export default function WhatsOn({ data, listdata }) {
         ease: "power1.inOut",
       });
       // timeline
-        // .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
-        // .from(whatsOnDescription.current, { opacity: 1, y: 0 }, "<")
-        // .to(boxes, {
-        //   scale: 1.3,
-        //   autoAlpha: 0,
-        //   duration: 0.7,
-        //   stagger: {
-        //     each: 0.07,
-        //     from: "random",
-        //   },
-        //   delay: 0,
-        // })
-        // .to(
-        //   whatsOnDescription.current,
-        //   { duration: 0.6, y: "-100%", delay: 0.6 },
-        //   "<",
-        // )
-        // .to(whatsOnDescription.current, {
-        //   scale: 1,
-        //   autoAlpha: 0,
-        //   duration: 0.5,
-        // });
+      // .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
+      // .from(whatsOnDescription.current, { opacity: 1, y: 0 }, "<")
+      // .to(boxes, {
+      //   scale: 1.3,
+      //   autoAlpha: 0,
+      //   duration: 0.7,
+      //   stagger: {
+      //     each: 0.07,
+      //     from: "random",
+      //   },
+      //   delay: 0,
+      // })
+      // .to(
+      //   whatsOnDescription.current,
+      //   { duration: 0.6, y: "-100%", delay: 0.6 },
+      //   "<",
+      // )
+      // .to(whatsOnDescription.current, {
+      //   scale: 1,
+      //   autoAlpha: 0,
+      //   duration: 0.5,
+      // });
     });
     return () => ctx.revert();
   }, []);
@@ -232,7 +232,7 @@ export default function WhatsOn({ data, listdata }) {
                             className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                           />
                         </div>
-                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                        <div className="inline-block mt-[20px] xl:mt-[20px] bg-themeWhite text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
                           {slide.tag}
                         </div>
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">

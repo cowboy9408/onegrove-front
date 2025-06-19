@@ -1,7 +1,8 @@
 .editor {
   width: 100%;
   min-height: fit-content;
-  margin: 150px auto 0;
+  margin: 0 auto;
+  //margin: 150px auto 0;
   //padding: 0 20px;
   box-sizing: border-box;
   font-size: 20px;
@@ -142,7 +143,7 @@
   }
 
   @media (max-width: 960px) {
-    margin-top: 40px;
+
     text-align: left;
     font-size: 16px;
     .bn-file-block-content-wrapper {

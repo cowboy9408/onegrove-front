@@ -165,7 +165,7 @@ export default function Header() {
               {/* 서브메뉴 */}
               <ul
                 className="transform opacity-0 w-[195px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
-                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-[##E6E2E1]"
+                absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-themeWhite"
               >
                 <li
                   className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}

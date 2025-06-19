@@ -28,17 +28,11 @@ export default function Works({ data }) {
   return (
     <div ref={container}>
       <div className="works relative py-[60px] xl:pt-[90px] xl:pb-[140px] text-center overflow-hidden">
-        <h2
-          className="text-f24 xl:text-f44 !font-normal text-center xl:max-w-[1200px] xl:mx-auto leading-[150%] xl:leading-[120%]"
-          ref={textbox}
-        >
-          {data?.works?.title}
+        <h2 className="text-f24 xl:text-f44 !font-normal text-center xl:max-w-[1200px] xl:mx-auto leading-[150%] xl:leading-[120%]">
+          {data?.subTitle1}
         </h2>
-        <h3
-          className="text-f14 xl:text-f20 text-themeWhite font-medium text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]"
-          ref={textbox2}
-        >
-          {data?.works?.subtitle}
+        <h3 className="text-f14 xl:text-f20 text-themeWhite font-medium text-center px-[20px] xl:max-w-[1200px] xl:mx-auto leading-[150%]">
+          {data?.subTitle2}
         </h3>
 
         {/* <button
@@ -76,18 +70,34 @@ export default function Works({ data }) {
               },
             }}
           >
-            {data?.works?.slideData.map((slide) => (
+            {data?.workImgList?.map((slide) => (
               <SwiperSlide
                 key={slide.id}
                 className="min-w-[210px] max-w-[80%] xl:max-w-[600px]"
               >
                 <div className="overflow-hidden">
                   <Image
-                    src={slide?.img}
+                    src={slide?.file?.path}
                     width={600}
                     height={400}
                     className="min-w-[210px] xl:max-w-[600px] w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
-                    alt={""}
+                    alt={slide?.file?.originalName}
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
+            {data?.workImgList?.map((slide) => (
+              <SwiperSlide
+                key={slide.id}
+                className="min-w-[210px] max-w-[80%] xl:max-w-[600px]"
+              >
+                <div className="overflow-hidden">
+                  <Image
+                    src={slide?.file?.path}
+                    width={600}
+                    height={400}
+                    className="min-w-[210px] xl:max-w-[600px] w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                    alt={slide?.file?.originalName}
                   />
                 </div>
               </SwiperSlide>

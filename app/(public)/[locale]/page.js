@@ -161,7 +161,9 @@ export default function MainPage({ params }) {
       <div className="content-wrap">
         <Whatson data={mainData} />
         <InOnegrove data={mainData} />
-        <Works data={mainData} />
+        {mainAllData?.workRes && (
+          <Works data={mainAllData?.workRes} />
+        )}
         {mainAllData?.linkedContentRes && (
           <BigBanner data={mainAllData?.linkedContentRes} />
         )}

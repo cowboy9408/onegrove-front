@@ -59,6 +59,10 @@ export default function WhatsonPage({ params }) {
     currentLocale ? `/api/v1/event-promotion/category` : null,
     fetcher,
   );
+  //whatson swiper todo 어드민 작업되면 바로 붙이기 ...
+  const { data: storiesList } = useSWR(
+    currentLocale ? `/api/v1/event-promotion/sub?lang=ko` : null,
+  );
 
   const observerRef = useRef();
 

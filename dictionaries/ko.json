@@ -1066,6 +1066,12 @@
     "siteMap": {
       "title": "Site Map",
       "desc": "원그로브 홈페이지를 둘러보세요."
+    },
+    "privacy" : {
+      "title": "개인정보처리방침"
+    },
+    "terms" : {
+      "title": "이용약관"
     }
   }
 }

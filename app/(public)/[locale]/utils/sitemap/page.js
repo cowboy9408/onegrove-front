@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import "../style.scss";
+import "../policy.scss";
 import React from "react";
 import LineBanner from "@/app/components/common/LineBanner/page";
 export default function Sitemap() {

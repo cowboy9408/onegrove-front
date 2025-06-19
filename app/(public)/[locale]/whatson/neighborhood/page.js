@@ -251,7 +251,7 @@ export default function Neighborhood() {
   return (
     <div className="mx-auto">
       <KeyVisual data={neighborhoodData} />
-      <div className="content-wrap">
+      <div className="wrap">
         <div className="w-full pt-[60px] lg:pt-[150px] mx-auto max-w-[1240px] px-5 box-border overflow-hidden">
           <h3 className="text-f24 lg:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-5 tracking-chap64">
             {dict("whatsOnSubMain.neighborhood.title")}

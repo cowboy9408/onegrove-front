@@ -159,8 +159,13 @@ export default function MainPage({ params }) {
     <div className="relative mx-auto xl:min-w-[1280px] lg:px-0 ">
       <KeyVisual data={mainData} />
       <div className="content-wrap">
-        <Whatson data={mainData} />
-        <InOnegrove data={mainData} />
+        {(mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0) && (
+          <Whatson data={mainAllData?.whatRes} listdata={mainAllData?.whatContentList} />
+        )}
+        {mainAllData?.lifeRes &&
+          <InOnegrove data={mainAllData?.lifeRes} />
+        }
+        
         {mainAllData?.workRes && (
           <Works data={mainAllData?.workRes} />
         )}

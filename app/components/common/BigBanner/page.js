@@ -34,7 +34,7 @@ export default function BigBanner({ data }) {
           hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
         >
           <Link
-            href={`${data?.contentCategoryCode === "ma0101" && '/whatson/'}${data?.contentId}`}
+            href={`/whatson/${data?.contentCategoryCode === "ma0101" && ""}${data?.contentCategoryCode === "ma0102" && "stories/"}${data?.contentCategoryCode === "ma0103" && "pressmedia/"}${data.contentId}`}
             className="txt !text-themeWhite group-hover:!text-themeBlack relative z-1 mt-[3px] lg:mt-[4px] !font-semibold"
           >
             {data?.btnName || 'Button'}

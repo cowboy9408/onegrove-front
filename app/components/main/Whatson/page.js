@@ -25,7 +25,7 @@ import "./style.scss";
 
 // gsap.registerPlugin(ScrollTrigger);
 
-export default function WhatsOn({ data }) {
+export default function WhatsOn({ data, listdata }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
@@ -112,49 +112,46 @@ export default function WhatsOn({ data }) {
     return () => ctx.revert();
   }, []);
 
-  if (!data) return <div></div>;
+  if (!data || !listdata) return <div></div>;
   return (
     <div ref={container}>
       <div className="whatson relative pt-[60px] px-[20px] xl:pt-[120px] xl:px-[30px] mx-auto max-w-[1260px]">
         <div className="xl:hidden block mb-[24px]">
           <Link
             href={"/whatson"}
-            className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] xl:max-h-none"
+            className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] "
           >
             <Image
-              src={data?.whatson?.src}
-              alt={data?.whatson?.alt || ""}
+              src={data?.file?.path}
+              alt={data?.subTitle || ""}
               width={978}
               height={978}
-              className="group w-full h-auto scale-100 group-hover:scale-110 transition duration-500 ease-out max-h-[320px] sm:max-h-[640px] xl:max-h-none object-cover"
+              className="group w-full h-auto scale-100 group-hover:scale-110 transition duration-500 ease-out max-h-[320px] sm:max-h-[640px]  object-cover"
             />
           </Link>
         </div>
 
-        <h2
-          className="text-[1.75rem] xl:text-[2.75rem] font-chap font-normal"
-          ref={whatsOnTitle}
-        >
-          {data?.whatson?.title}
+        <h2 className="text-[1.75rem] xl:text-[2.75rem] font-chap font-normal">
+          {'What’s On'}
         </h2>
         <h3
           className="text-f14 xl:text-f20 leading-[150%] font-medium mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
         >
-          {data?.whatson?.subtitle}
+          {data?.subTitle}
         </h3>
 
         <div className="flex justify-between flex-col xl:flex-row mt-[60px] xl:mt-[40px] gap-[24px] xl:gap-[30px]">
           <div className="xl:w-[56.8%] xl:pt-0 xl:block hidden">
             <Link
               href={"/whatson"}
-              className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] xl:max-h-none"
+              className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] "
             >
               <Image
-                src={data?.whatson?.src}
-                alt={data?.whatson?.alt || ""}
+                src={data?.file?.path}
+                alt={data?.subTitle || ""}
                 width={978}
                 height={978}
-                className="group w-full h-auto scale-100 group-hover:scale-110 transition duration-500 ease-out max-h-[320px] sm:max-h-[640px] xl:max-h-none object-cover"
+                className="group w-full h-auto scale-100 group-hover:scale-110 transition duration-500 ease-out max-h-[320px] sm:max-h-[640px]  object-cover"
               />
             </Link>
           </div>
@@ -193,31 +190,36 @@ export default function WhatsOn({ data }) {
                   },
                 }}
               >
-                {data?.whatson?.slideData.map((slide, index) => (
+                {listdata.map((slide, index) => (
                   <SwiperSlide
                     key={slide.id}
                     className={`bg-white ${activeIndex === parseInt(index / 2) ? "" : ""}`}
                   >
-                    {slide.link !== "" ? (
-                      <Link href={slide.link}>
-                        <div className="imagebox overflow-hidden max-h-[125px] sm:max-h-[250px] xl:max-h-none">
+                    {(slide.contentId && slide.contentCategoryCode) ? (
+                      <Link href={`/whatson/${slide?.contentCategoryCode === "ma0101" && ""}${slide?.contentCategoryCode === "ma0102" && "stories/"}${slide?.contentCategoryCode === "ma0103" && "pressmedia/"}${slide.contentId}`}>
+                        <div className="imagebox overflow-hidden max-h-[125px] sm:max-h-[250px]">
                           <Image
-                            src={slide?.img}
+                            src={slide?.file?.path}
                             width={701}
                             height={274}
-                            alt={""}
-                            className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] xl:max-h-none object-cover"
+                            alt={slide?.contentTitle}
+                            className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] object-cover"
                           />
                         </div>
                         <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
-                          {slide.tag}
+                          {slide?.contentCategoryCode === "ma0101" && "Event & Promotion"}
+                          {slide?.contentCategoryCode === "ma0102" && "Stories of One Grove"}
+                          {slide?.contentCategoryCode === "ma0103" && "Press & Media"}
                         </div>
-                        <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%]">
-                          {slide.title}
+                        <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
+                          {slide.contentTitle || ""}
                         </div>
-                        <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
-                          {slide.text}
-                        </div>
+                        {slide.contentSubTitle && (
+                          <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                            {slide.contentSubTitle}
+                          </div>
+                        )}
+                        
                       </Link>
                     ) : (
                       <div>

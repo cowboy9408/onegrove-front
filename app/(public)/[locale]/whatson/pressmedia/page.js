@@ -87,7 +87,7 @@ export default function PressMedia() {
     <div className="mx-auto whatson-inside">
       <KeyVisual data={pressMediaData} />
 
-      <div className="content-wrap">
+      <div className="wrap">
         <div className="mt-[60px] lg:mt-[120px]">
           <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">
             {dict(`whatsOnSubMain.pressMedia.list.listTitle`)}

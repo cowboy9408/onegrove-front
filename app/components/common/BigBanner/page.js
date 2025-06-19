@@ -4,6 +4,8 @@ import "./style.scss";
 
 export default function BigBanner({ data }) {
   // 추후 변경 예정
+  if (!data) return <div></div>;
+
   return (
     <div className="flex justify-between flex-col lg:flex-row lg:items-center items-center mx-auto px-5 box-border lg:max-w-[1080px] pt-[60px] pb-0 lg:pt-[120px] lg:pb-0 gap-[24px] lg:gap-[120px]">
       <h2 className="block lg:hidden font-chap text-f24 lg:text-f36 leading-[150%] lg:leading-[120%] text-themeBlack">

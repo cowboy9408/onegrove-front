@@ -18,9 +18,11 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
-import "../../../whatson_/style.scss";
+import "../../style.scss";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function StoriesDetail() {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
@@ -31,18 +33,19 @@ export default function StoriesDetail() {
   const [isMobile, setIsMobile] = useState(false);
   const [path, setPath] = useState("");
 
-  console.log(id);
-
+  // 하단 스토리지 리스트
   const { data: storiesRandomList } = useSWR(
     `/api/v1/stories/random?lang=${currentLocale}&id=${id}&rand=3`,
     fetcher,
   );
 
-  // const { data: storiesStoriesDetail } = useSWR(
-  //   id ? `/api/v1/stories/detail/${id}?lang=${currentLocale}` : null,
-  //   fetcher,
-  // );
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
 
+  //detail
   const {
     data: storiesStoriesDetail,
     error,
@@ -191,7 +194,7 @@ export default function StoriesDetail() {
         </div>
       </div>
 
-      {/*공통 : 하단 리스트 영역*/}
+      {/*공통 하단 이벤트 리스트 */}
       <BottomList
         path={path}
         data={storiesRandomList}
@@ -199,7 +202,9 @@ export default function StoriesDetail() {
         subtitle={dict(`whatsOnSubMain.stories.detail.bottomList.subTitle`)}
       />
 
-      {/* todo 서브 메인 컨텐츠 */}
+      <div className="mt-[60px] xl:mt-[120px]">
+        <LineBanner data={banner} />
+      </div>
     </div>
   );
 }

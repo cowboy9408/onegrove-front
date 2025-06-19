@@ -98,7 +98,7 @@ export default function PressMediaDetail() {
   if (!currentData) return <></>;
 
   return (
-    <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
+    <div className="detail-wrap">
       <div className="px-5 box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">
@@ -124,8 +124,8 @@ export default function PressMediaDetail() {
         </div>
 
         {/* 공통 : 텍스트 영역 */}
-        <div className="w-full mx-auto mt-[100px] box-border lg:max-w-[940px] lg:px-5 lg:mt-[80px]">
-          <div className="w-full mx-auto lg:max-w-[900px]">
+        <div className="w-full mx-auto lg:mt-[100px] mt-10 box-border lg:max-w-[940px] lg:px-5">
+          <div className="w-full mx-auto">
             <Editor data={currentData?.content} />
           </div>
         </div>

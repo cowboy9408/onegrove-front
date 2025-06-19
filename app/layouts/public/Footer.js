@@ -103,7 +103,7 @@ export default function Footer() {
   };
   return (
     <footer
-      className="relative lg:mt-0 px-[20px] lg:px-[40px] py-[40px] lg:pt-[60px] lg:pb-[60px] bg-[#E6E2E1]"
+      className="relative lg:mt-0 px-[20px] lg:px-[40px] py-[40px] lg:pt-[60px] lg:pb-[60px] bg-themeWhite"
       id={"footer"}
     >
       <div

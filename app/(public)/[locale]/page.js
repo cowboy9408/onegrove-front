@@ -138,7 +138,7 @@ export default function MainPage({ params }) {
   return (
     <div className="relative mx-auto xl:min-w-[1280px] lg:px-0 ">
       <KeyVisual data={mainData} />
-      <div className="content-wrap">
+      <div className="wrap">
         <Whatson data={mainData} />
         <InOnegrove data={mainData} />
         <Works data={mainData} />

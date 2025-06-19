@@ -299,13 +299,21 @@ h3 {
   }
 }
 
-.content-wrap {
+.wrap {
   background: var(--white);
   margin: 0 auto;
   overflow: hidden;
 }
 
-// 상세 컨텐츠 header 사이즈만큼 상단 간격 추가
+.content-wrap {
+  //내부 컨텐츠 ma1240px px-5
+  width: 100%;
+  max-width: 1240px;
+  margin: 240px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
 .detail-wrap {
   margin-top: 240px;
   overflow: hidden;

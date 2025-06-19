@@ -22,7 +22,7 @@ export default function WorkPage({ params }) {
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
   );
-  
+
   const workData = {
     mainImg: {
       src: "/images/work/bg_work.png",
@@ -143,7 +143,7 @@ export default function WorkPage({ params }) {
   return (
     <div className="">
       <KeyVisual data={workData} />
-      <div className="content-wrap">
+      <div className="wrap">
         <div className="w-full mx-auto xl:max-w-[1760px] box-border">
           <InOnegrove data={workData} />
         </div>

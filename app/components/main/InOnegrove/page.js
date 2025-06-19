@@ -27,17 +27,11 @@ export default function InOnegrove({ data }) {
   return (
     <div ref={container}>
       <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[120px] xl:pb-[120px] mx-auto max-w-[1260px]">
-        <h2
-          className="text-f24 xl:text-f32 leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]"
-          ref={textbox}
-        >
-          {data?.inOnegrove?.title}
+        <h2 className="text-f24 xl:text-f32 leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]">
+          {data?.subTitle1}
         </h2>
-        <h3
-          className="text-f14 xl:text-f20 text-themeBlack font-medium mt-0 text-center px-[20px] leading-[150%]"
-          ref={textbox2}
-        >
-          {data?.inOnegrove?.subtitle}
+        <h3 className="text-f14 xl:text-f20 text-themeBlack font-medium mt-0 text-center px-[20px] leading-[150%]">
+          {data?.subTitle2}
         </h3>
         <div className="mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
           <Swiper
@@ -61,15 +55,15 @@ export default function InOnegrove({ data }) {
               },
             }}
           >
-            {data?.inOnegrove?.slideData.map((slide) => (
+            {data?.brandList.map((slide) => (
               <SwiperSlide
                 key={slide.id}
                 className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]"
               >
-                <Link href={slide.link}>
+                <Link href={`/lifestyle/${slide.brandId}`}>
                   <div className="overflow-hidden">
                     <Image
-                      src={slide?.img}
+                      src={slide?.thumbPath}
                       width={384}
                       height={440}
                       className="min-w-[210px] max-w-full xl:w-[384px] h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
@@ -77,11 +71,11 @@ export default function InOnegrove({ data }) {
                     />
                   </div>
                   <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-semibold text-f18 xl:text-f22">
-                    {slide.title}
+                    {slide.name}
                   </div>
-                  <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
-                    {slide.text}
-                  </div>
+                  {/* <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
+                    {slide.name}
+                  </div> */}
                 </Link>
               </SwiperSlide>
             ))}

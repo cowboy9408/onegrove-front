@@ -55,13 +55,13 @@ export default function Detail() {
     },
   ];
 
-  const bannerData = {
-    title: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.title`),
-    desc: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.desc`),
-    url: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.url`),
-    img: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.img`),
-    moImg: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.moImg`),
-  };
+  // const bannerData = {
+  //   title: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.title`),
+  //   desc: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.desc`),
+  //   url: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.url`),
+  //   img: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.img`),
+  //   moImg: dict(`whatsOnSubMain.details.event.${id}.brandBanner.banner.moImg`),
+  // };
 
   useEffect(() => {
     const exists = dict.raw(`whatsOnSubMain.details.event.${id}`);

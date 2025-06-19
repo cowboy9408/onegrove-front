@@ -68,15 +68,9 @@ export default function LifeStylePage() {
     fetcher,
   );
 
-  useEffect(() => {
-    console.log(eventRandomList);
-  }, [eventRandomList]);
-
   const observerRef = useRef();
   const allData = lifeStyleApiList?.flatMap((page) => page?.data || []) || [];
   const totalElements = lifeStyleApiList?.[0]?.pageable?.totalElements || 0;
-
-  // console.log("allData", lifeStyleApiList, allData, totalElements);
 
   const lastElementRef = useCallback(
     (node) => {
@@ -108,10 +102,21 @@ export default function LifeStylePage() {
         value: item?.value,
         active: false,
       }));
-      // console.log(newCate);
-      setCategoryList([{ code: "", value: "All", active: true }, ...newCate]);
+
+      const updateCate = [
+        { code: "", value: "All", active: !category },
+        ...newCate,
+      ];
+      if (category) {
+        const foundIndex = newCate.findIndex((item) => item.code === category);
+        if (foundIndex !== -1) {
+          updateCate[foundIndex + 1].active = true; // "All" 다음 인덱스부터 시작
+        }
+      }
+
+      setCategoryList(updateCate);
     }
-  }, [lifeStyleCategoriesList]);
+  }, [lifeStyleCategoriesList, category]);
 
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>

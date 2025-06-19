@@ -18,7 +18,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/grid";
 import "swiper/css/pagination";
-import "../../style.scss";
+import "../../../whatson_/style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
@@ -71,7 +71,7 @@ export default function StoriesDetail() {
   }, []);
 
   return (
-    <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
+    <div className="min-h-[100vh] overflow-hidden mt-[80px]">
       <div className="detail-wrap inside-detail">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">

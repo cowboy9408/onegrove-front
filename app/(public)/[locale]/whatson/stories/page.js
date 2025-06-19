@@ -14,7 +14,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import Nodata from "@/app/components/common/NoData/nodata";
-import Pagination from "@/app/components/common/Pagenation/index";
+import Pagination from "@/app/components/common/Pagenation";
 import ListCol2 from "@/app/components/whatson/stories/ListCol2";
 
 // fetcher 함수

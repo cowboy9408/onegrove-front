@@ -158,24 +158,27 @@ export default function MainPage({ params }) {
   return (
     <div className="relative mx-auto xl:min-w-[1280px] lg:px-0 ">
       <KeyVisual data={mainData} />
-      <div className="content-wrap">
-        {(mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0) && (
-          <Whatson data={mainAllData?.whatRes} listdata={mainAllData?.whatContentList} />
-        )}
-        {mainAllData?.lifeRes &&
-          <InOnegrove data={mainAllData?.lifeRes} />
-        }
+      <div className="bg-white">
+        <div className="max-w-[1240px] px-[20px] lg:px-0 mx-auto">
+          {(mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0) && (
+            <Whatson data={mainAllData?.whatRes} listdata={mainAllData?.whatContentList} />
+          )}
+          {mainAllData?.lifeRes &&
+            <InOnegrove data={mainAllData?.lifeRes} />
+          }
         
-        {mainAllData?.workRes && (
-          <Works data={mainAllData?.workRes} />
-        )}
-        {mainAllData?.linkedContentRes && (
-          <BigBanner data={mainAllData?.linkedContentRes} />
-        )}
-        
-        <div className="mt-[60px] lg:mt-[120px]">
-          <LineBanner data={mainData.lineBanner} />
         </div>
+          
+          {mainAllData?.workRes && (
+            <Works data={mainAllData?.workRes} />
+          )}
+          {mainAllData?.linkedContentRes && (
+            <BigBanner data={mainAllData?.linkedContentRes} />
+          )}
+          
+          <div className="mt-[60px] lg:mt-[120px]">
+            <LineBanner data={mainData.lineBanner} />
+          </div>
       </div>
     </div>
   );

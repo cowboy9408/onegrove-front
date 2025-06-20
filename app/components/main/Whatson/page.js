@@ -77,23 +77,23 @@ export default function WhatsOn({ data, listdata }) {
           <div className="relative xl:w-[40%] xl:overflow-hidden">
             <div className="relative swiper-container h-full">
               <Swiper
-                // loop={true} // 슬라이드 루프
+                loop={true} // 슬라이드 루프
                 effect={"creative"}
-                spaceBetween={0} // 슬라이스 사이 간격
+                spaceBetween={48} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
                   rows: 2,
                   // fill: "row"
                 }}
-                navigation={true} // prev, next button
+                navigation={false} // prev, next button
                 // navigation={{
                 //   prevEl: "button1",
                 //   nextEl: "button2",
                 // }}
-                autoplay={{
-                  delay: 3500,
-                  disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
-                }}
+                // autoplay={{
+                //   delay: 3500,
+                //   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
+                // }}
                 onSlideChange={(e) => setActiveIndex(e.activeIndex)}
                 modules={[Grid, EffectCreative]}
                 creativeEffect={{

@@ -390,7 +390,7 @@ export default function LifeStylePage() {
         </div>
 
         <BottomList
-          data={eventRandomList || []}
+          data={Array.isArray(eventRandomList) ? eventRandomList : []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

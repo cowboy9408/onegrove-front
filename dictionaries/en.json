@@ -379,10 +379,10 @@
     },
     "pressMedia" : {
       "title" : "Press & Media",
-      "subTitle": "보도자료와 미디어 콘텐츠를 한눈에.\n브랜드의 공식 소식과 언론 보도를 한곳에 담았습니다.",
+      "subTitle": "Press releases and media content at a glance.\nWe put the brand's official news and media coverage in one place.",
       "list" : {
         "listTitle" : "One Grove Newsroom",
-        "listDesc" : "지금 가장 주목받는 이야기들을 소개합니다."
+        "listDesc" : "Here are some of the stories that are getting the most attention right now.\n"
       }
     },
     "neighborhood" : {
@@ -490,6 +490,20 @@
           ]
         }
       ]
+    },
+    "stories" : {
+      "title" : "STORIES OF ONE GROVE",
+      "subTitle": "The forest where your potential grows, One Grove\nExperience a little bit of fun every day in this forest hidden in the middle of the city.",
+      "list" : {
+        "listTitle" : "Where everyday moments become stories",
+        "listDesc" : "Introducing all over One Grove filled with unique and new stories.\n"
+      },
+      "detail": {
+        "bottomList" : {
+          "title" : "Stories of One Grove",
+          "subTitle" : "원그로브, 일상의 순간이 이야기가 되는 곳"
+        }
+      }
     }
   },
   "lifeStyle" : {

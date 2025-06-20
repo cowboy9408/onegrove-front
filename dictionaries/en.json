@@ -490,6 +490,20 @@
           ]
         }
       ]
+    },
+    "stories" : {
+      "title" : "STORIES OF ONE GROVE",
+      "subTitle": "The forest where your potential grows, One Grove\nExperience a little bit of fun every day in this forest hidden in the middle of the city.",
+      "list" : {
+        "listTitle" : "Where everyday moments become stories",
+        "listDesc" : "Introducing all over One Grove filled with unique and new stories.\n"
+      },
+      "detail": {
+        "bottomList" : {
+          "title" : "Stories of One Grove",
+          "subTitle" : "원그로브, 일상의 순간이 이야기가 되는 곳"
+        }
+      }
     }
   },
   "lifeStyle" : {

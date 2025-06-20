@@ -12,17 +12,24 @@
 
   .swiper {
     // padding-top: 114px;
-    overflow: visible;
+    overflow: hidden;
     .swiper-wrapper {
-      overflow: hidden;
+      // overflow: hidden;
     }
   }
   .swiper-button-prev {
-    margin-top: -44px;
+    margin-top: -48px;
     top:50%;
-    left: -64px;
+    left: 4px;
     width:48px;
     height: 48px;
+    border-radius: 4px;
+    transition: background 0.3s ease-in-out;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transition: background 0.3s ease-in-out;
+    }
     &::after {
       font-size: 0;
       background-image: url("/images/main/icon_whatson_next.svg");
@@ -34,11 +41,17 @@
   }
 
   .swiper-button-next {
-    margin-top: -44px;
+    margin-top: -48px;
     top:50%;
-    right: -64px;
+    right: 4px;
     width:48px;
     height: 48px;
+    border-radius: 4px;
+    transition: background 0.3s ease-in-out;
+    &:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transition: background 0.3s ease-in-out;
+    }
     &::after {
       font-size: 0;
       background-image: url("/images/main/icon_whatson_next.svg");

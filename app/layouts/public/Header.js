@@ -178,7 +178,7 @@ export default function Header() {
 
               {/* 서브메뉴 */}
               <ul
-                className="transform opacity-0 w-[195px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
+                className="lg:hidden group-hover:lg:block transform opacity-0 w-[195px] group-hover:opacity-100 group-hover:bg-opacity-100 transition-all ease-out duration-300
                 absolute top-full left-[-12px] overflow-hidden bg-white rounded-[4px] p-[12px] border border-themeWhite"
               >
                 <li
@@ -450,14 +450,14 @@ export default function Header() {
         </div>
 
         <ul className="flex leading-[50px] lg:leading-[60px] gap-[18px] lg:gap-[32px] items-center lg:my-[30px] duration-0 delay-0">
-          {user && (
+          {/* {user && (
             <li
               className={`font-medium hidden lg:block text-f16 underline cursor-pointer ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
               onClick={() => headerLogout()}
             >
               {dict("header.menu.logout")}
             </li>
-          )}
+          )} */}
           <li
             className={`font-medium text-f16 lg:text-f18 ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
           >

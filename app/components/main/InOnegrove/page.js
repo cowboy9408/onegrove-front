@@ -35,7 +35,7 @@ export default function InOnegrove({ data }) {
         </h3>
         <div className="mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
           <Swiper
-            // loop={true} // 슬라이드 루프
+            loop={true} // 슬라이드 루프
             spaceBetween={16} // 슬라이스 사이 간격
             slidesPerView={"auto"}
             navigation={true} // prev, next button
@@ -73,9 +73,9 @@ export default function InOnegrove({ data }) {
                   <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-semibold text-f18 xl:text-f22">
                     {slide.name}
                   </div>
-                  {/* <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
-                    {slide.name}
-                  </div> */}
+                  <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
+                    {slide.thumbText}
+                  </div>
                 </Link>
               </SwiperSlide>
             ))}

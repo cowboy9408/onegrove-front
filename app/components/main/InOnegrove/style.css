@@ -11,19 +11,22 @@
 }
 
 .inonegrove .swiper {
-  overflow: visible;
-}
-
-.inonegrove .swiper .swiper-wrapper {
   overflow: hidden;
 }
 
 .inonegrove .swiper-button-prev {
-  margin-top: -44px;
+  margin-top: -48px;
   top: 50%;
-  left: -64px;
+  left: 4px;
   width: 48px;
   height: 48px;
+  border-radius: 4px;
+  transition: background 0.3s ease-in-out;
+}
+
+.inonegrove .swiper-button-prev:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.3s ease-in-out;
 }
 
 .inonegrove .swiper-button-prev::after {
@@ -36,11 +39,18 @@
 }
 
 .inonegrove .swiper-button-next {
-  margin-top: -44px;
+  margin-top: -48px;
   top: 50%;
-  right: -64px;
+  right: 4px;
   width: 48px;
   height: 48px;
+  border-radius: 4px;
+  transition: background 0.3s ease-in-out;
+}
+
+.inonegrove .swiper-button-next:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.3s ease-in-out;
 }
 
 .inonegrove .swiper-button-next::after {

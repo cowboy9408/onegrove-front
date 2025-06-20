@@ -43,7 +43,7 @@ const nextConfig = {
         destination: isDev
           ? "https://frontapi-dev.onegrove.kr/api/:path*"
           : "https://front-api.onegrove.kr/api/:path*",
-        basePath: false
+        // basePath: false
       },
       // {
       //   source: 'https://data.maps.dabeeo.com/api/v1/map/latest-version',

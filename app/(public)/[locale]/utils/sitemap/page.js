@@ -67,41 +67,41 @@ export default function Sitemap() {
         },
       ],
     },
-    {
-      title: "Work",
-      list: [
-        {
-          name: "Guest Services",
-          link: `/work`,
-          subList: [
-            {
-              name: "방문 등록",
-              link: "/work",
-            },
-            {
-              name: "회의실 예약",
-              link: "/work",
-            },
-            {
-              name: "수면실 예약",
-              link: "/work",
-            },
-            {
-              name: "VIP룸 예약",
-              link: "/work",
-            },
-            {
-              name: "FAQ",
-              link: "/work",
-            },
-          ],
-        },
-        {
-          name: "Leasing",
-          link: `/work/leasing`,
-        },
-      ],
-    },
+    // {
+    //   title: "Work",
+    //   list: [
+    //     {
+    //       name: "Guest Services",
+    //       link: `/work`,
+    //       subList: [
+    //         {
+    //           name: "방문 등록",
+    //           link: "/work",
+    //         },
+    //         {
+    //           name: "회의실 예약",
+    //           link: "/work",
+    //         },
+    //         {
+    //           name: "수면실 예약",
+    //           link: "/work",
+    //         },
+    //         {
+    //           name: "VIP룸 예약",
+    //           link: "/work",
+    //         },
+    //         {
+    //           name: "FAQ",
+    //           link: "/work",
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Leasing",
+    //       link: `/work/leasing`,
+    //     },
+    //   ],
+    // },
     {
       title: "About",
       list: [
@@ -109,14 +109,14 @@ export default function Sitemap() {
           name: "Getting Here",
           link: `/about`,
         },
-        {
-          name: "Contact Us",
-          link: `/about/Contact Us`,
-        },
-        {
-          name: "FAQ",
-          link: `/about/faq`,
-        },
+        // {
+        //   name: "Contact Us",
+        //   link: `/about/Contact Us`,
+        // },
+        // {
+        //   name: "FAQ",
+        //   link: `/about/faq`,
+        // },
       ],
     },
   ];
@@ -133,7 +133,7 @@ export default function Sitemap() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-[32px_12px] lg:grid-cols-4 lg:mt-[52px] mt-10 py-5 lg:py-6 lg:px-5 lg:gap-10 border-t border-b border-themeWhite ">
+        <div className="grid grid-cols-2 gap-[32px_12px] lg:grid-cols-3 lg:mt-[52px] mt-10 py-5 lg:py-6 lg:px-5 lg:gap-10 border-t border-b border-themeWhite ">
           {pathList.map((item, index) => (
             <div className="min-h-[209px] h-full overflow-hidden" key={index}>
               <h3 className="text-f18 lg:text-f20 font-semibold text-themeBlack break-words">

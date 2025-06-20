@@ -45,6 +45,9 @@
   width: 100%;
   max-width: 100% !important;
 }
+.editor [data-file-block] .bn-visual-media {
+  border-radius: 0;
+}
 .editor img {
   width: auto;
   max-width: 100%;
@@ -149,4 +152,4 @@
   }
 }
 
-/*# sourceMappingURL=policy.css.map */
+/*# sourceMappingURL=style.css.map */

@@ -48,7 +48,9 @@
     width: 100%;
     max-width: 100% !important;
   }
-
+  [data-file-block] .bn-visual-media {
+    border-radius: 0;
+  }
   img {
     width: auto;
     max-width: 100%;
@@ -143,7 +145,6 @@
   }
 
   @media (max-width: 960px) {
-
     text-align: left;
     font-size: 16px;
     .bn-file-block-content-wrapper {

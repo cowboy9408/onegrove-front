@@ -37,7 +37,7 @@
         height: 34px;
       }
     }
-    @media only screen and (max-width: 1280px) {
+    @media only screen and (max-width: 960px) {
       //.swiper-wrapper {
       //  padding-top: 0;
       //  // aspect-ratio: 1.9;
@@ -137,7 +137,7 @@
           margin-top: 20px;
         }
       }
-      @media (max-width: 1280px) {
+      @media (max-width: 960px) {
         h3 {
           font-size: 22px;
         }
@@ -169,6 +169,7 @@
         left: 30px;
         width: 48px;
         height: 48px;
+        opacity: 1;
         &::after {
           font-size: 0;
           background-image: url("/images/main/icon_works_next2.svg");
@@ -182,6 +183,7 @@
         right: 30px;
         width: 48px;
         height: 48px;
+        opacity: 1;
         &::after {
           font-size: 0;
           background-image: url("/images/main/icon_works_next2.svg");
@@ -190,10 +192,10 @@
           height: 100%;
         }
       }
-      @media only screen and (max-width: 1280px) {
+      @media only screen and (max-width: 960px) {
         .swiper-button-prev {
           margin-top: -12px;
-          left: 0px;
+          left: 0;
           width: 24px;
           height: 24px;
         }

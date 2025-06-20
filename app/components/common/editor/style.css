@@ -46,6 +46,7 @@
 }
 .editor [data-file-block] .bn-visual-media {
   border-radius: 0;
+  box-sizing: border-box;
 }
 .editor img {
   width: auto;
@@ -129,6 +130,12 @@
 }
 .editor .bn-block-column-list .bn-block-column .bn-block-content {
   margin-top: 0;
+}
+@media (max-width: 1200px) {
+  .editor .bn-block-group:has([data-file-block] .bn-visual-media) {
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
 }
 @media (max-width: 960px) {
   .editor {

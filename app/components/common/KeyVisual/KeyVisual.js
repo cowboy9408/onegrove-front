@@ -84,7 +84,7 @@ export default function KeyVisual({ data }) {
         <div className="text-area">
           <h1 className="text-[30px] lg:text-f44 textboxes" ref={textbox}>
             <span className="text-[30px] lg:text-f44 font-chap">
-              {data?.mainImg?.title}
+              {data[0]?.keyVisualTitle}
             </span>
           </h1>
           <h2 className="text-f14 lg:text-f18 lg:mt-[10px] mx-0" ref={textbox2}>
@@ -92,21 +92,32 @@ export default function KeyVisual({ data }) {
               className="opacity-80 lg:opacity-90 text-center"
               ref={textbox2in}
             >
-              {data?.mainImg?.subtitle}
+              {data[0]?.keyVisualSubTitle}
             </div>
           </h2>
           {/*<h2 className="text-f14 lg:text-f22 lg:mt-2.5 visible lg:hidden">*/}
-          {/*  {data?.mainImg.MoSubtitle}*/}
+          {/*  {data[0]?.mainImg.MoSubtitle}*/}
           {/*</h2>*/}
         </div>
         <Image
-          src={data?.mainImg?.src}
-          alt={data?.mainImg?.alt || ""}
+          src={data[0]?.keyVisualPc || ""}
+          alt={data[0]?.keyVisualTitle || ""}
           width={1920}
           height={958}
           ref={imageBox}
           placeholder="blur"
           blurDataURL={base64 + blurImg}
+          className="lg:block hidden"
+        />
+        <Image
+          src={data[0]?.keyVisualMo}
+          alt={data[0]?.keyVisualTitle || ""}
+          width={1920}
+          height={958}
+          ref={imageBox}
+          placeholder="blur"
+          blurDataURL={base64 + blurImg}
+          className="block lg:hidden"
         />
       </div>
     </div>

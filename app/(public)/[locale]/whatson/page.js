@@ -78,6 +78,10 @@ export default function WhatsonPage({ params }) {
     fetcher,
   );
 
+  if (subMain) {
+    console.log("subMain", subMain);
+  }
+
   const observerRef = useRef();
 
   const allData = eventApiList?.flatMap((page) => page || []);
@@ -166,7 +170,7 @@ export default function WhatsonPage({ params }) {
 
   return (
     <div className="mx-auto whatson-inside">
-      <KeyVisual data={whatsonData} />
+      <KeyVisual data={subMain?.keyVisuals} />
       <div className="wrap">
         {/*추후 스와이퍼 영역*/}
         <div className="w-full pt-[60px] mx-auto px-5 box-border lg:max-w-[1200px] lg:px-10 lg:pt-[160px] verflow-hidden ">

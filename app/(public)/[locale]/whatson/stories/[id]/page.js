@@ -119,7 +119,7 @@ export default function StoriesDetail() {
         </div>
 
         {/* 공통 : 스와이프 이전 영역 하단 스와이퍼 없는 경우 컨텐츠는 1개 */}
-        <div className="w-full mx-auto mt-[60px] box-border max-w-[1240px] px-5 lg:mt-[80px]">
+        <div className="w-full mx-auto mt-[60px] box-border max-w-[1200px] lg:mt-[80px]">
           <Editor data={storiesStoriesDetail?.content} />
         </div>
 
@@ -161,7 +161,7 @@ export default function StoriesDetail() {
 
         {/* 스와이프 이후 컨텐츠 */}
         {storiesStoriesDetail?.addContent && (
-          <div className="w-full mx-auto mt-[60px] box-border max-w-[1280px] lg:px-10 lg:mt-[80px]">
+          <div className="w-full mx-auto mt-[60px] box-border max-w-[1200px] lg:mt-[80px]">
             <Editor data={storiesStoriesDetail?.addContent} />
           </div>
         )}

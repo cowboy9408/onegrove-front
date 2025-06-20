@@ -39,12 +39,12 @@ export default function WorkPage({ params }) {
 
   useEffect(() => {
     if (workSubmain?.keyVisualList?.length > 0) {
-      console.log(workSubmain, banner);
+      // console.log(workSubmain, banner);
       setSubmainData(
         workSubmain?.keyVisualList.map((visual) => {
           return {
             keyVisualTitle: visual.title,
-            keyVisualSubTitle: visual.keyVisualSubTitle,
+            keyVisualSubTitle: visual.subTitle,
             keyVisualPc: visual.pcImg?.path,
             keyVisualMo: visual.moImg?.path,
           }

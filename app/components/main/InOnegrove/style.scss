@@ -12,13 +12,15 @@
 
   .swiper {
     // padding-top: 114px;
-    
+    overflow: visible;
+    .swiper-wrapper {
+      overflow: hidden;
+    }
   }
   .swiper-button-prev {
-    margin-top:0;
-    top:0;
-    left: auto;
-    right: 64px;
+    margin-top: -44px;
+    top:50%;
+    left: -64px;
     width:48px;
     height: 48px;
     &::after {
@@ -32,8 +34,9 @@
   }
 
   .swiper-button-next {
-    margin-top:0;
-    top:0;
+    margin-top: -44px;
+    top:50%;
+    right: -64px;
     width:48px;
     height: 48px;
     &::after {

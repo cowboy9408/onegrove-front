@@ -85,6 +85,24 @@
 .detail-wrap .whatson-detail .editor p .text-32 {
   font-size: var(--font-size-32);
 }
+.detail-wrap .whatson-detail .editor table {
+  max-width: 100%;
+  width: 900px;
+  text-align: center;
+  margin: 0 auto;
+  border: 0;
+}
+.detail-wrap .whatson-detail .editor table td {
+  border-top: 1px solid #d2cdc7;
+  border-bottom: 1px solid #d2cdc7;
+  border-left: 0;
+  border-right: 0;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+.detail-wrap .whatson-detail .editor table td p {
+  text-align: center;
+}
 .detail-wrap .whatson-detail .editor .font-bold + .font-bold {
   margin-top: 20px;
 }
@@ -101,19 +119,23 @@
   .detail-wrap .whatson-detail .editor p {
     font-size: 16px;
   }
+  .detail-wrap .whatson-detail .editor table td {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
 }
 .detail-wrap .inside-detail {
   min-height: 1500px;
 }
-.detail-wrap .inside-detail.detail-wrap .swiper {
+.detail-wrap .inside-detail .swiper {
   overflow: visible;
 }
-.detail-wrap .inside-detail.detail-wrap .swiper .swiper-button-prev {
+.detail-wrap .inside-detail .swiper .swiper-button-prev {
   left: 30px;
   width: 48px;
   height: 48px;
 }
-.detail-wrap .inside-detail.detail-wrap .swiper .swiper-button-prev::after {
+.detail-wrap .inside-detail .swiper .swiper-button-prev::after {
   font-size: 0;
   background-image: url("/images/main/icon_works_next2.svg");
   background-size: 100% 100%;
@@ -121,12 +143,12 @@
   height: 100%;
   transform: rotate(180deg);
 }
-.detail-wrap .inside-detail.detail-wrap .swiper .swiper-button-next {
+.detail-wrap .inside-detail .swiper .swiper-button-next {
   right: 30px;
   width: 48px;
   height: 48px;
 }
-.detail-wrap .inside-detail.detail-wrap .swiper .swiper-button-next::after {
+.detail-wrap .inside-detail .swiper .swiper-button-next::after {
   font-size: 0;
   background-image: url("/images/main/icon_works_next2.svg");
   background-size: 100% 100%;
@@ -134,34 +156,34 @@
   height: 100%;
 }
 @media only screen and (max-width: 1280px) {
-  .detail-wrap .inside-detail.detail-wrap .swiper .swiper-button-prev {
+  .detail-wrap .inside-detail .swiper .swiper-button-prev {
     margin-top: -12px;
     left: 0px;
     width: 24px;
     height: 24px;
   }
-  .detail-wrap .inside-detail.detail-wrap .swiper .swiper-button-next {
+  .detail-wrap .inside-detail .swiper .swiper-button-next {
     margin-top: -12px;
     right: 0;
     width: 24px;
     height: 24px;
   }
 }
-.detail-wrap .inside-detail.detail-wrap .editor {
+.detail-wrap .inside-detail .editor {
   margin-top: 120px;
 }
-.detail-wrap .inside-detail.detail-wrap .editor .bn-block-column-list {
+.detail-wrap .inside-detail .editor .bn-block-column-list {
   margin: 80px auto 0;
 }
-.detail-wrap .inside-detail.detail-wrap .editor .bn-block-column-list .bn-block-column .bn-file-block-content-wrapper {
+.detail-wrap .inside-detail .editor .bn-block-column-list .bn-block-column .bn-file-block-content-wrapper {
   width: 100% !important;
 }
-.detail-wrap .inside-detail.detail-wrap .editor [data-content-type]:not([data-content-type=image]) {
+.detail-wrap .inside-detail .editor [data-content-type]:not([data-content-type=image]) {
   max-width: 900px;
   margin: 0 auto;
 }
 @media (max-width: 960px) {
-  .detail-wrap .inside-detail.detail-wrap {
+  .detail-wrap .inside-detail {
     width: fit-content;
     max-width: 100%;
     margin: 80px auto 0;

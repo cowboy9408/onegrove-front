@@ -119,8 +119,8 @@
         margin: 0 auto;
         border: 0;
         td {
-          border-top: 1px solid #D2CDC7;
-          border-bottom: 1px solid #D2CDC7;
+          border-top: 1px solid #d2cdc7;
+          border-bottom: 1px solid #d2cdc7;
           border-left: 0;
           border-right: 0;
 
@@ -162,75 +162,73 @@
   //스토리지 오브 원그로브
   .inside-detail {
     min-height: 1500px;
-    &.detail-wrap {
-      // 내부 스와이퍼 커스텀
-      .swiper {
-        overflow: visible;
+    // 내부 스와이퍼 커스텀
+    .swiper {
+      overflow: visible;
+      .swiper-button-prev {
+        left: 30px;
+        width: 48px;
+        height: 48px;
+        &::after {
+          font-size: 0;
+          background-image: url("/images/main/icon_works_next2.svg");
+          background-size: 100% 100%;
+          width: 100%;
+          height: 100%;
+          transform: rotate(180deg);
+        }
+      }
+      .swiper-button-next {
+        right: 30px;
+        width: 48px;
+        height: 48px;
+        &::after {
+          font-size: 0;
+          background-image: url("/images/main/icon_works_next2.svg");
+          background-size: 100% 100%;
+          width: 100%;
+          height: 100%;
+        }
+      }
+      @media only screen and (max-width: 1280px) {
         .swiper-button-prev {
-          left: 30px;
-          width: 48px;
-          height: 48px;
-          &::after {
-            font-size: 0;
-            background-image: url("/images/main/icon_works_next2.svg");
-            background-size: 100% 100%;
-            width: 100%;
-            height: 100%;
-            transform: rotate(180deg);
-          }
+          margin-top: -12px;
+          left: 0px;
+          width: 24px;
+          height: 24px;
         }
-        .swiper-button-next {
-          right: 30px;
-          width: 48px;
-          height: 48px;
-          &::after {
-            font-size: 0;
-            background-image: url("/images/main/icon_works_next2.svg");
-            background-size: 100% 100%;
-            width: 100%;
-            height: 100%;
-          }
-        }
-        @media only screen and (max-width: 1280px) {
-          .swiper-button-prev {
-            margin-top: -12px;
-            left: 0px;
-            width: 24px;
-            height: 24px;
-          }
 
-          .swiper-button-next {
-            margin-top: -12px;
-            right: 0;
-            width: 24px;
-            height: 24px;
-          }
+        .swiper-button-next {
+          margin-top: -12px;
+          right: 0;
+          width: 24px;
+          height: 24px;
         }
       }
-      // 에디터 커스텀
-      .editor {
-        margin-top: 120px;
-        // 2열 컨텐츠
-        .bn-block-column-list {
-          margin: 80px auto 0;
-          .bn-block-column {
-            .bn-file-block-content-wrapper {
-              width: 100% !important;
-            }
-          }
-        }
-        [data-content-type]:not([data-content-type="image"]) {
-          max-width: 900px;
-          margin: 0 auto;
-        }
-      }
-      @media (max-width: 960px) {
-        width: fit-content;
-        max-width: 100%;
+    }
+    .editor {
+      margin-top: 120px;
+      // 2열 컨텐츠
+      .bn-block-column-list {
         margin: 80px auto 0;
-        padding: 0 20px;
-        box-sizing: border-box;
+        .bn-block-column {
+          .bn-file-block-content-wrapper {
+            width: 100% !important;
+          }
+        }
       }
+      [data-content-type]:not([data-content-type="image"]) {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 960px) {
+      width: fit-content;
+      max-width: 100%;
+      margin: 80px auto 0;
+      padding: 0 20px;
+      box-sizing: border-box;
     }
   }
 }

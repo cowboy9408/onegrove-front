@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import React from "react";
 import useSWR from "swr";

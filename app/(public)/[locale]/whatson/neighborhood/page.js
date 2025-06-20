@@ -39,6 +39,7 @@ import _axios from "@/app/lib/axios";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function Neighborhood() {
   SwiperCore.use([Pagination]);
@@ -57,9 +58,16 @@ export default function Neighborhood() {
 
   const [currentData, setCurrentData] = useState(null);
 
+  // 공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
+  );
+
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   useEffect(() => {
@@ -113,14 +121,6 @@ export default function Neighborhood() {
       alt: "lifestyle",
       title: dict("whatsOnSubMain.neighborhood.title"),
       subtitle: dict("whatsOnSubMain.neighborhood.subTitle"),
-    },
-
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: "lifestyle",
-      title: dict("lifeStyle.lineBanner.title"),
-      desc: dict("lifeStyle.lineBanner.desc"),
-      url: "/about",
     },
   };
 
@@ -235,7 +235,6 @@ export default function Neighborhood() {
 
   //modal //todo 추후 작업 예정
   const showModal = (val) => {
-    console.log(val);
     setMapValue(val);
     setIsModalOpen(true);
   };
@@ -556,7 +555,7 @@ export default function Neighborhood() {
         />
 
         <div className="mt-[60px] lg:mt-[120px]">
-          <LineBanner data={neighborhoodData?.lineBanner} />
+          <LineBanner data={banner} />
         </div>
         <Modal
           rootClassName="custom-modal"

@@ -18,25 +18,19 @@ const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 export default function Detail() {
   const dict = useTranslations("");
   const { id } = useParams();
-  const currentLocale = useLocale(); /**/
-  const pathname = usePathname(); // usePathname 직접 사용
+  const currentLocale = useLocale();
+  const pathname = usePathname();
   const [basePath, setBasePath] = useState("");
-  const [eventBottomList, setEventBottomList] = useState([]); // 하단 이벤트 리스트
+  const [eventBottomList, setEventBottomList] = useState([]);
 
   useEffect(() => {
     if (pathname) {
       const segments = pathname.split("/").filter(Boolean);
-      console.log(segments[0]);
       setBasePath(segments[0]);
     }
   }, [pathname]);
 
-  // if (!isValid) {
-  //   // fallback을 사용하여 notFound를 렌더링
-  //   notFound(); // Next.js가 404 페이지로 redirect
-  //   return null;
-  // }
-
+  //detail
   const {
     data: currentData,
     error,
@@ -46,7 +40,7 @@ export default function Detail() {
     fetcher,
   );
 
-  //하단 이벤트 리스트 api
+  //공통 하단 이벤트 리스트 api
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
@@ -60,7 +54,7 @@ export default function Detail() {
     moImg: currentData?.bannerImgMo,
   };
 
-  //하단 이벤트 리스트
+  //공통 하단 이벤트 리스트
   useEffect(() => {
     if (eventRandomList) {
       console.log(eventRandomList?.data, eventRandomList);

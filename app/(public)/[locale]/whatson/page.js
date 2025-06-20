@@ -25,9 +25,9 @@ import "swiper/css/grid";
 import "swiper/css/pagination";
 import "./style.scss";
 import Nodata from "@/app/components/common/NoData/nodata";
-import ListCol4 from "@/app/components/common/ListCol4Api/page";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function WhatsonPage({ params }) {
   const dict = useTranslations();
@@ -54,10 +54,22 @@ export default function WhatsonPage({ params }) {
         : null,
     fetcher,
   );
+
   //category
   const { data: eventCategoryList } = useSWR(
     currentLocale ? `/api/v1/event-promotion/category` : null,
     fetcher,
+  );
+
+  //whatson swiper todo 어드민 작업되면 바로 붙이기 ...
+  const { data: storiesList } = useSWR(
+    currentLocale ? `/api/v1/event-promotion/sub?lang=${currentLocale}` : null,
+  );
+
+  //공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   const observerRef = useRef();
@@ -122,6 +134,8 @@ export default function WhatsonPage({ params }) {
     setCategory(cateVal);
   }, [searchParams]);
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
+
+  // todo 추후 삭제
   const whatsonData = {
     mainImg: {
       src: "/images/whatson/kv.png",
@@ -180,13 +194,6 @@ export default function WhatsonPage({ params }) {
         url: "/grand-open",
       },
     ],
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("whatsOnSubMain.lineBanner.title"),
-      title: dict("whatsOnSubMain.lineBanner.title"),
-      desc: dict("whatsOnSubMain.lineBanner.desc"),
-      url: "/about",
-    },
   };
 
   if (error) return notFound();
@@ -294,10 +301,7 @@ export default function WhatsonPage({ params }) {
         </div>
 
         <div className="mt-[60px] lg:mt-[120px]">
-          <LineBanner
-            data={whatsonData?.lineBanner}
-            large={whatsonData?.lineBanner?.large}
-          />
+          <LineBanner data={banner} />
         </div>
       </div>
     </div>

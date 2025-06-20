@@ -76,7 +76,7 @@ export default function BottomList({ data, title, subtitle, path }) {
               {/*todo inside 케이스 업데이트 필요함*/}
               {/*{path === "details" &&} */}
               <span
-                className={`block w-fit px-2 py-1 leading-[1] lg:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  lg:p-[3px_7px]  lg:h-6 font-medium `}
+                className={`block w-fit px-2 py-1 leading-1 lg:leading-[1.5] h-5 bg-themeWhite text-themeGrey box-border text-f12  lg:p-[3px_7px]  lg:h-fit font-medium `}
               >
                 {item.category ? item.category : "Event&Promotion"}
               </span>

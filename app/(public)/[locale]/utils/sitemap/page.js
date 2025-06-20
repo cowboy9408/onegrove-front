@@ -32,10 +32,10 @@ export default function Sitemap() {
           name: "Stories of One Grove",
           link: "/whatson/stories",
         },
-        {
-          name: "Neighborhood",
-          link: "/whatson/neighborhood",
-        },
+        // {
+        //   name: "Neighborhood",
+        //   link: "/whatson/neighborhood",
+        // },
         {
           name: "pressmedia",
           link: "/whatson/pressmedia",

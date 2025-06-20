@@ -284,7 +284,7 @@ export default function WhatsonPage({ params }) {
           </div>
           <div className="mt-[40px] mx-auto lg:mt-[56px] overflow-hidden max-w-[1280px] lg:px-10 box-border">
             {isLoading && !allData?.length ? (
-              <p className="text-center">로딩 중...</p>
+              <p className="text-center"></p>
             ) : !allData?.length ? (
               <Nodata
                 description={dict("lifeStyle.nodata")}

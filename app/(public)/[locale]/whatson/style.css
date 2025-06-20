@@ -58,16 +58,6 @@
 .detail-wrap .whatson-detail .editor {
   white-space: pre-line;
 }
-.detail-wrap .whatson-detail .editor h3 {
-  font-size: 28px;
-  font-weight: bold;
-  color: var(--themeBlack);
-}
-.detail-wrap .whatson-detail .editor h4 {
-  font-size: 22px;
-  font-weight: bold;
-  color: var(--themeBlack);
-}
 .detail-wrap .whatson-detail .editor strong {
   display: block;
   font-size: 20px;
@@ -84,6 +74,28 @@
 }
 .detail-wrap .whatson-detail .editor p .text-32 {
   font-size: var(--font-size-32);
+}
+.detail-wrap .whatson-detail .editor h3 {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--themeBlack);
+}
+.detail-wrap .whatson-detail .editor h3 span {
+  font-size: 28px;
+}
+.detail-wrap .whatson-detail .editor h3 strong {
+  font-size: 28px;
+}
+.detail-wrap .whatson-detail .editor h4 {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--themeBlack);
+}
+.detail-wrap .whatson-detail .editor h4 span {
+  font-size: 22px;
+}
+.detail-wrap .whatson-detail .editor h4 strong {
+  font-size: 22px;
 }
 .detail-wrap .whatson-detail .editor table {
   max-width: 100%;

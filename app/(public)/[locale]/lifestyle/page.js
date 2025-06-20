@@ -59,7 +59,7 @@ export default function LifeStylePage() {
   );
 
   //카테고리 데이터
-  const { data: lifeStyleCategoriesList } = useSWR(
+  const { data: lifeStyleCategoriesList = [] } = useSWR(
     `/api/v1/brand/category?lang=${currentLocale}`,
     fetcher,
   );

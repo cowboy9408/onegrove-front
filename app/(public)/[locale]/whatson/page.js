@@ -78,9 +78,9 @@ export default function WhatsonPage({ params }) {
     fetcher,
   );
 
-  if (subMain) {
-    console.log("subMain", subMain);
-  }
+  // if (subMain) {
+  //   console.log("subMain", subMain);
+  // }
 
   const observerRef = useRef();
 

@@ -54,6 +54,12 @@ export default function PressMedia() {
     fetcher,
   );
 
+  //sub main
+  const { data: subMain } = useSWR(
+    `/api/v1/event-promotion/sub?lang=${currentLocale}`,
+    fetcher,
+  );
+
   //공통 하단 배너
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
@@ -84,7 +90,7 @@ export default function PressMedia() {
 
   return (
     <div className="mx-auto whatson-inside">
-      <KeyVisual data={pressMediaData} />
+      <KeyVisual data={subMain?.keyVisuals} />
 
       <div className="wrap">
         <div className="mt-[60px] lg:mt-[120px]">
@@ -101,7 +107,7 @@ export default function PressMedia() {
             <Nodata description={""} lang={currentLocale} />
           ) : (
             <>
-              <BoardList data={pressList?.data} path={basePath} />
+              <BoardList data={pressList?.data } path={basePath} />
               <Pagination
                 current={pressList?.pageable?.currentPageNo || 1}
                 totalPages={pressList?.pageable?.totalPages || 1}

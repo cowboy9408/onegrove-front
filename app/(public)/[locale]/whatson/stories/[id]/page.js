@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams, usePathname } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";
@@ -32,6 +32,7 @@ export default function StoriesDetail() {
   const currentLocale = useLocale();
   const [isMobile, setIsMobile] = useState(false);
   const [path, setPath] = useState("");
+  const router = useRouter();
 
   // 하단 스토리지 리스트
   const { data: storiesRandomList } = useSWR(
@@ -68,10 +69,6 @@ export default function StoriesDetail() {
   }, [pathname, currentLocale]);
 
   useEffect(() => {
-    console.log(path);
-  }, [path]);
-
-  useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1280px)");
     setIsMobile(mediaQuery.matches);
     const handleResize = () => {
@@ -80,6 +77,21 @@ export default function StoriesDetail() {
     mediaQuery.addEventListener("change", handleResize);
     return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
+
+  useEffect(() => {
+    if (storiesStoriesDetail) {
+      console.log("상세 불러오기:", storiesStoriesDetail);
+    }
+    if (storiesStoriesDetail === null || storiesStoriesDetail?.length === 0) {
+      alert(
+        currentLocale === "en"
+          ? "The page you are looking for does not exist."
+          : "페이지가 존재하지 않습니다.",
+      );
+
+      router.push(`${path}`);
+    }
+  }, [storiesStoriesDetail, pathname, currentLocale, path]);
 
   return (
     <div className="detail-wrap min-h-[100vh] overflow-hidden">

@@ -729,23 +729,23 @@ export default function GrandOpen() {
       editor04: (
         <>
           <h4 className="text-left">
-            <span className="bg-[#f4dfeb]">
+            <span>
               📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4`)}
             </span>
           </h4>
           <p>
-            <span className="bg-[#fbf3db]">
+            <span>
               {dict(`whatsOnSubMain.details.inside.6.editor04.p`)}
             </span>
           </p>
           <br />
           <h4 className="text-left">
-            <span className="bg-[#f4dfeb]">
+            <span>
               📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4_2`)}
             </span>
           </h4>
           <p>
-            <span className="bg-[#fbf3db]">
+            <span>
               {dict(`whatsOnSubMain.details.inside.6.editor04.p2`)}
             </span>
           </p>
@@ -862,7 +862,10 @@ export default function GrandOpen() {
               🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li6`)}
             </li>
             <li className="text-left">
-              {dict(`whatsOnSubMain.details.inside.6.editor07.li7`)}
+              🎁 {dict(`whatsOnSubMain.details.inside.6.editor07.li7`)}
+            </li>
+            <li className="text-left">
+              {dict(`whatsOnSubMain.details.inside.6.editor07.li8`)}
             </li>
           </ul>
           <br />
@@ -924,7 +927,7 @@ export default function GrandOpen() {
   }
 
   return (
-    <div className="min-h-[100vh] overflow-hidden mt-[84px] lg:mt-[250px]">
+    <div className="min-h-[100vh] overflow-hidden">
       <div className="whatson-inside-detail whatson-detail detail-wrap box-border">
         <div className="h-full relative lg:w-full lg:max-w-[900px] lg:mx-auto">
           <div className=" w-full box-border">

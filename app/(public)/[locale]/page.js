@@ -17,9 +17,15 @@ export default function MainPage({ params }) {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const [mainAllData, setMainAllData] = useState([]);
+  const [bannerData, setBannerData] = useState(null);
 
   const { data: mainDataList } = useSWR(
     `/api/v1/main?lang=${currentLocale}`,
+    fetcher,
+  );
+
+  const { data: bannerDataList } = useSWR(
+    `/api/v1/banner/detail/bn0101?lang=${currentLocale}`,
     fetcher,
   );
 
@@ -29,6 +35,13 @@ export default function MainPage({ params }) {
       setMainAllData(mainDataList);
     }
   }, [mainDataList]);
+
+  useEffect(() => {
+    if (bannerDataList) {
+      console.log(bannerDataList);
+      setBannerData(bannerDataList);
+    }
+  }, [bannerDataList]);
 
   const mainData = {
     keyvisual: {
@@ -158,7 +171,7 @@ export default function MainPage({ params }) {
   return (
     <div className="relative mx-auto xl:min-w-[1280px] lg:px-0 ">
       <KeyVisual data={mainData} />
-      <div className="bg-white">
+      <div className="bg-white min-h-[50vh]">
         <div className="max-w-[1240px] px-[20px] lg:px-0 mx-auto">
           {(mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0) && (
             <Whatson data={mainAllData?.whatRes} listdata={mainAllData?.whatContentList} />
@@ -176,9 +189,14 @@ export default function MainPage({ params }) {
             <BigBanner data={mainAllData?.linkedContentRes} />
           )}
           
+          
           <div className="mt-[60px] lg:mt-[120px]">
-            <LineBanner data={mainData.lineBanner} />
+            {(bannerData && bannerData?.type === "N") && (
+              <LineBanner data={bannerData} />
+            )}
           </div>
+          
+          
       </div>
     </div>
   );

@@ -79,6 +79,10 @@ export default function LifeStylePage() {
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0103?lang=${currentLocale}` : null,
     fetcherOnly,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 5000,
+    }
   );
 
   const observerRef = useRef();

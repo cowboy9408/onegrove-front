@@ -29,6 +29,10 @@ export default function WorkPage({ params }) {
   const { data: workSubmain } = useSWR(
     currentLocale ? `/api/v1/work?lang=${currentLocale}` : null,
     fetcherOnly,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 5000,
+    }
   );
 
   // 공통 하단 배너

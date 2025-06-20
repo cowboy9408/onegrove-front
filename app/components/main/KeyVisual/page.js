@@ -128,7 +128,7 @@ export default function KeyVisual({ data }) {
                 ref={(el) => (imageRefs.current[index] = el)}
               >
                 <h1 className="relative z-[1]">
-                  <div className="flex flex-row items-center textboxes" ref={textbox}>
+                  <div className="flex flex-row items-center textboxes font-chap font-bold" ref={textbox}>
                     {item?.title ? (
                       <>{item?.title}</>
                     ) : (

@@ -6,7 +6,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
-import { Select } from 'antd';
+import { Select } from "antd";
 const { Option } = Select;
 
 import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 캘린더 컴포넌트
@@ -14,7 +14,6 @@ import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 �
 // import Button from "@/components/common/Button";
 // import { ModalContext } from "@/context/ModalContext";
 // import ReservationForm from "@/components/modal/ReservationForm";
-
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
@@ -51,14 +50,12 @@ export default function WorkPage({ params }) {
     // closeModal?.();
   };
 
-
-
-  //하단 이벤트 리스트
+  //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
   );
-  
+
   const workData = {
     mainImg: {
       src: "/images/guestservices/bg_work.png",
@@ -66,7 +63,7 @@ export default function WorkPage({ params }) {
       title: dict("work.guestservices.title"),
       subtitle: <>{dict("work.guestservices.subtitle")}</>,
     },
-    
+
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: dict("work.lineBanner.title"),

@@ -47,7 +47,7 @@ export default function PressMedia() {
     fetcher,
   );
 
-  //하단 이벤트 리스트
+  //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
@@ -70,14 +70,13 @@ export default function PressMedia() {
       src: "/images/whatson/stories/kv.png",
       alt: dict("whatsOnSubMain.title"),
     },
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("whatsOnSubMain.lineBanner.title"),
-      title: dict("whatsOnSubMain.lineBanner.title"),
-      desc: dict("whatsOnSubMain.lineBanner.desc"),
-      url: "/about",
-    },
   };
+
+  //공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcher,
+  );
 
   if (error) {
     notFound();
@@ -124,10 +123,7 @@ export default function PressMedia() {
           />
 
           <div className="mt-[60px] xl:mt-[120px]">
-            <LineBanner
-              data={storiesData?.lineBanner}
-              large={storiesData?.lineBanner?.large}
-            />
+            <LineBanner data={banner} />
           </div>
         </div>
       </div>

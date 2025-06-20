@@ -1,5 +1,5 @@
 "use client";
-
+import React, { useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
@@ -8,7 +8,7 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
-import React from "react";
+
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
@@ -17,6 +17,7 @@ export default function WorkPage({ params }) {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const { locale } = params;
+  const [submainData, setSubmainData] = useState([]);
 
   //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
@@ -24,11 +25,32 @@ export default function WorkPage({ params }) {
     fetcher,
   );
 
+  // work submain
+  const { data: workSubmain } = useSWR(
+    currentLocale ? `/api/v1/work?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
+
   // 공통 하단 배너
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
     fetcherOnly,
   );
+
+  useEffect(() => {
+    if (workSubmain?.keyVisualList?.length > 0) {
+      console.log(workSubmain, banner);
+      setSubmainData(
+        workSubmain?.keyVisualList.map((visual) => {
+          return {
+            keyVisualTitle: visual.title,
+            keyVisualSubTitle: visual.keyVisualSubTitle,
+            keyVisualPc: visual.pcImg?.path,
+            keyVisualMo: visual.moImg?.path,
+          }
+      }))
+    }
+  }, [workSubmain]);
 
   const workData = {
     mainImg: {
@@ -142,11 +164,15 @@ export default function WorkPage({ params }) {
 
   return (
     <div className="">
-      <KeyVisual data={workData} />
+      <KeyVisual data={submainData} />
       <div className="wrap">
-        <div className="w-full mx-auto xl:max-w-[1760px] box-border">
-          <InOnegrove data={workData} />
-        </div>
+        {workSubmain?.contentList?.length > 0 ? (
+          <div className="w-full mx-auto xl:max-w-[1760px] box-border">
+            <InOnegrove data={workSubmain?.contentList} />
+          </div>
+          ) : (<></>)
+        }
+        
         <div>
           <FullImage data={workData.leasing} />
         </div>

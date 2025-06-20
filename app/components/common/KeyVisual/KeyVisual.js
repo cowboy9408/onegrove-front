@@ -16,6 +16,8 @@ export default function KeyVisual({ data }) {
   const imageBox = useRef();
 
   useLayoutEffect(() => {
+    if (!data || data.length === 0) return;
+
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -76,7 +78,9 @@ export default function KeyVisual({ data }) {
         );
     });
     return () => ctx.revert();
-  }, []);
+  }, [data]);
+
+  if (!data) return <></>;
 
   return (
     <div className="relative h-svh overflow-hidden z-[-1]">
@@ -99,26 +103,35 @@ export default function KeyVisual({ data }) {
           {/*  {data[0]?.mainImg.MoSubtitle}*/}
           {/*</h2>*/}
         </div>
-        <Image
-          src={data[0]?.keyVisualPc || ""}
-          alt={data[0]?.keyVisualTitle || ""}
-          width={1920}
-          height={958}
-          ref={imageBox}
-          placeholder="blur"
-          blurDataURL={base64 + blurImg}
-          className="lg:block hidden"
-        />
-        <Image
-          src={data[0]?.keyVisualMo}
-          alt={data[0]?.keyVisualTitle || ""}
-          width={1920}
-          height={958}
-          ref={imageBox}
-          placeholder="blur"
-          blurDataURL={base64 + blurImg}
-          className="block lg:hidden"
-        />
+        { data[0]?.keyVisualPc ? (
+          <Image
+            src={data[0]?.keyVisualPc || ""}
+            alt={data[0]?.keyVisualTitle || ""}
+            width={1920}
+            height={958}
+            ref={imageBox}
+            placeholder="blur"
+            blurDataURL={base64 + blurImg}
+            className="lg:block hidden"
+          />
+        ) : (
+          <></>
+        )}
+
+        {data[0]?.keyVisualMo ? (
+          <Image
+            src={data[0]?.keyVisualMo}
+            alt={data[0]?.keyVisualTitle || ""}
+            width={1920}
+            height={958}
+            ref={imageBox}
+            placeholder="blur"
+            blurDataURL={base64 + blurImg}
+            className="block lg:hidden"
+          />
+        ) : (<></>)}
+        
+        
       </div>
     </div>
   );

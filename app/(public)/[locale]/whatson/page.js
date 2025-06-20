@@ -62,9 +62,9 @@ export default function WhatsonPage({ params }) {
   );
 
   //whatson swiper todo 어드민 작업되면 바로 붙이기 ...
-  const { data: storiesList } = useSWR(
-    currentLocale ? `/api/v1/event-promotion/sub?lang=${currentLocale}` : null,
-  );
+  // const { data: storiesList } = useSWR(
+  //   currentLocale ? `/api/v1/event-promotion/sub?lang=${currentLocale}` : null,
+  // );
 
   //공통 하단 배너
   const { data: banner } = useSWR(

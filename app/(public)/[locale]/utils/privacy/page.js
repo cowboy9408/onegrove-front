@@ -1,21 +1,21 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import "../policy.scss";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import React from "react";
+import _axios from "@/app/lib/axios";
+import useSWR from "swr";
+
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function Policy() {
   const dict = useTranslations();
+  const currentLocale = useLocale();
 
-  // todo 추후삭제
-  const siteMapData = {
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("work.lineBanner.title"),
-      title: dict("work.lineBanner.title"),
-      desc: <>{dict("work.lineBanner.desc")}</>,
-      url: "/about",
-    },
-  };
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0101?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
 
   const content = {}; // todo 추후 데이터 삽입
 
@@ -43,7 +43,7 @@ export default function Policy() {
         </div>
       </div>
       <div className="mt-[80px] lg:mt-[150px]">
-        <LineBanner data={siteMapData.lineBanner} />
+        <LineBanner data={banner} />
       </div>
     </>
   );

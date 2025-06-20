@@ -3,9 +3,17 @@ import { Link } from "@/i18n/routing";
 import "../policy.scss";
 import React from "react";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import useSWR from "swr";
+
 export default function Sitemap() {
   const currentLocale = useLocale();
   const dict = useTranslations();
+
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0101?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
 
   const pathList = [
     {
@@ -174,7 +182,7 @@ export default function Sitemap() {
         </div>
       </div>
       <div className="mt-[80px] lg:mt-[150px]">
-        <LineBanner data={siteMapData.lineBanner} />
+        <LineBanner data={banner} />
       </div>
     </>
   );

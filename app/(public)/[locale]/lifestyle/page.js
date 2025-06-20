@@ -26,7 +26,8 @@ import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
-const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
+
 
 export default function LifeStylePage() {
   const dict = useTranslations();
@@ -64,19 +65,19 @@ export default function LifeStylePage() {
   );
 
   // work submain
-  const { data: lifestyleSubmain } = useSWR(
+  const { data: lifestyleSubmain = {} } = useSWR(
     currentLocale ? `/api/v1/lifestyle/sub?lang=${currentLocale}` : null,
     fetcher,
   );
 
   //공통 하단 이벤트 리스트
-  const { data: eventRandomList } = useSWR(
+  const { data: eventRandomList = [] } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
   );
 
   // 공통 하단 배너
-  const { data: banner } = useSWR(
+  const { data: banner = {} } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0103?lang=${currentLocale}` : null,
     fetcherOnly,
     {
@@ -104,17 +105,17 @@ export default function LifeStylePage() {
   );
 
   useEffect(() => {
-    // console.log(lifestyleSubmain);
-    if (lifestyleSubmain) {
-      const pushData = [];
-      pushData.push({
-        keyVisualTitle: lifestyleSubmain?.title,
-        keyVisualSubTitle: lifestyleSubmain?.subTitle,
-        keyVisualPc: lifestyleSubmain?.imgPc,
-        keyVisualMo: lifestyleSubmain?.imgMo,
-      });
-      // console.log("pushData :", pushData)
-      setSubmainData(pushData);
+    if (lifestyleSubmain && lifestyleSubmain?.title) {
+      setSubmainData([
+        {
+          keyVisualTitle: lifestyleSubmain?.title,
+          keyVisualSubTitle: lifestyleSubmain?.subTitle,
+          keyVisualPc: lifestyleSubmain?.imgPc,
+          keyVisualMo: lifestyleSubmain?.imgMo,
+        },
+      ]);
+    } else {
+      setSubmainData([]);
     }
   }, [lifestyleSubmain]);
 

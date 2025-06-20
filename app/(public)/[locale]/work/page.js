@@ -30,6 +30,7 @@ export default function WorkPage({ params }) {
     currentLocale ? `/api/v1/work?lang=${currentLocale}` : null,
     fetcherOnly,
     {
+      fallbackData: {},
       revalidateOnFocus: false,
       dedupingInterval: 5000,
     }
@@ -42,17 +43,17 @@ export default function WorkPage({ params }) {
   );
 
   useEffect(() => {
-    if (workSubmain?.keyVisualList?.length > 0) {
-      // console.log(workSubmain, banner);
+    if (Array.isArray(workSubmain?.keyVisualList)) {
       setSubmainData(
-        workSubmain?.keyVisualList.map((visual) => {
-          return {
-            keyVisualTitle: visual.title,
-            keyVisualSubTitle: visual.subTitle,
-            keyVisualPc: visual.pcImg?.path,
-            keyVisualMo: visual.moImg?.path,
-          }
-      }))
+        workSubmain.keyVisualList.map((visual) => ({
+          keyVisualTitle: visual.title,
+          keyVisualSubTitle: visual.subTitle,
+          keyVisualPc: visual.pcImg?.path,
+          keyVisualMo: visual.moImg?.path,
+        }))
+      );
+    } else {
+      setSubmainData([]);
     }
   }, [workSubmain]);
 
@@ -170,12 +171,11 @@ export default function WorkPage({ params }) {
     <div className="">
       <KeyVisual data={submainData} />
       <div className="wrap">
-        {workSubmain?.contentList?.length > 0 ? (
+        {Array.isArray(workSubmain?.contentList) && workSubmain.contentList.length > 0 && (
           <div className="w-full mx-auto xl:max-w-[1760px] box-border">
-            <InOnegrove data={workSubmain?.contentList} />
+            <InOnegrove data={workSubmain.contentList} />
           </div>
-          ) : (<></>)
-        }
+        )}
         
         <div>
           <FullImage data={workData.leasing} />
@@ -189,7 +189,7 @@ export default function WorkPage({ params }) {
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         /> */}
         <BottomList
-          data={eventRandomList || []}
+          data={Array.isArray(eventRandomList) ? eventRandomList : []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

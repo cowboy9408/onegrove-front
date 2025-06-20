@@ -115,7 +115,7 @@ export default function WhatsOn({ data, listdata }) {
                     className={`bg-white ${activeIndex === parseInt(index / 2) ? "" : ""}`}
                   >
                     {(slide.contentId && slide.contentCategoryCode) ? (
-                      <Link href={`/whatson/${slide?.contentCategoryCode === "ma0101" && ""}${slide?.contentCategoryCode === "ma0102" && "stories/"}${slide?.contentCategoryCode === "ma0103" && "pressmedia/"}${slide.contentId}`}>
+                      <Link href={`/whatson/${slide?.contentCategoryCode === "ma0102" ? "stories/" : ""}${slide?.contentCategoryCode === "ma0103" ? "pressmedia/" : ""}${slide.contentId}`}>
                         <div className="imagebox overflow-hidden max-h-[125px] sm:max-h-[250px]">
                           <Image
                             src={slide?.file?.path}

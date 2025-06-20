@@ -16,6 +16,7 @@ import { notFound } from "next/navigation";
 import { facebook } from "@images/icon/ic-40-sns-facebook.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function Detail() {
   const { id } = useParams();
@@ -46,6 +47,12 @@ export default function Detail() {
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
+  );
+
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0103?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   useEffect(() => {
@@ -126,7 +133,7 @@ export default function Detail() {
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
       <div className="mt-[80px] xl:mt-[150px]">
-        <LineBanner data={data.lineBanner} />
+        <LineBanner data={banner} />
       </div>
     </div>
   );

@@ -203,7 +203,7 @@ export default function Header() {
                     {dict("header.menu.stories")}
                   </Link>
                 </li>
-                <li
+                {/* <li
                   className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
@@ -213,7 +213,7 @@ export default function Header() {
                   >
                     {dict("header.menu.neighborhood")}
                   </Link>
-                </li>
+                </li> */}
                 <li
                   className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
@@ -242,7 +242,7 @@ export default function Header() {
                 {dict("header.menu.lifestyle")}
               </Link>
               {/* 서브메뉴 */}
-              <ul
+              {/* <ul
                 className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
               >
@@ -301,7 +301,7 @@ export default function Header() {
                     {dict("header.menu.lifeCulture")}
                   </Link>
                 </li>
-              </ul>
+              </ul> */}
             </li>
 
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
@@ -319,7 +319,7 @@ export default function Header() {
                 {dict("header.menu.work")}
               </Link>
               {/* 서브메뉴 */}
-              <ul
+              {/* <ul
                 className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
               >
@@ -389,7 +389,7 @@ export default function Header() {
                     - {dict("header.menu.amenity")}
                   </Link>
                 </li>
-              </ul>
+              </ul> */}
             </li>
 
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
@@ -408,7 +408,7 @@ export default function Header() {
               </Link>
 
               {/* 서브메뉴 */}
-              <ul
+              {/* <ul
                 className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
               >
@@ -434,9 +434,9 @@ export default function Header() {
                     {dict("header.menu.contectus")}
                   </Link>
                 </li>
-              </ul>
+              </ul> */}
             </li>
-            {user && (
+            {/* {user && (
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
                 <button
                   className={`font-medium text-f14 underline cursor-pointer text-white fill-white`}
@@ -445,7 +445,7 @@ export default function Header() {
                   {dict("header.menu.logout")}
                 </button>
               </li>
-            )}
+            )} */}
           </ul>
         </div>
 

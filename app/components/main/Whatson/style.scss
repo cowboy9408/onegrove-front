@@ -10,6 +10,8 @@
     line-height: 140%;
   }
 
+  .swiper { height: 95%; }
+
   .swiper-wrapper {
     // padding-top: 20px;
     min-height: 350px;
@@ -20,9 +22,9 @@
     overflow: hidden;
     transition: opacity 0s ease-out 0s;
 
-    &:nth-child(2n) {
-      margin-top: 48px !important;
-    }
+    // &:nth-child(2n) {
+    //   padding-top: 48px !important;
+    // }
 
     .imagebox {
       position: relative;

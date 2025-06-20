@@ -54,10 +54,6 @@ export default function PressMedia() {
   );
 
   useEffect(() => {
-    console.log(storiesList);
-  }, [storiesList]);
-
-  useEffect(() => {
     const currentPage = searchParams.get("page") || 1;
     setPage(currentPage);
   }, [searchParams]);

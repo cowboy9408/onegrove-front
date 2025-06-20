@@ -92,7 +92,7 @@ export default function StoriesDetail() {
 
         {/* 공통 : 로고 100% 이미지 상단*/}
         <div
-          className={`w-[calc(100% + 40px)] mt-[40px]  -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:mt-[60px] lg:bg-size-[100%_123px] xl:w-full xl:mx-auto`}
+          className={`w-[calc(100%+40px)] mt-[40px]  -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:mt-[60px] lg:bg-size-[100%_123px]`}
           style={{
             backgroundImage: isMobile
               ? ``
@@ -168,7 +168,7 @@ export default function StoriesDetail() {
 
         {/* 공통 : 로고 100% 이미지 하단*/}
         <div
-          className={`mt-[60px] w-[calc(100% + 40px)] -mx-5 lg:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:bg-size-[100%_123px] lg:mx-auto`}
+          className={`mt-[60px] w-[calc(100%+40px)] -mx-5 lg:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:bg-size-[100%_123px]`}
           style={{
             backgroundImage: isMobile
               ? ``
@@ -186,10 +186,8 @@ export default function StoriesDetail() {
               alt={"img"}
               width={isMobile ? 360 : 1920}
               height={isMobile ? 61 : 86}
-              className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-full lg:h-[86px] bg-red"
+              className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-full lg:h-[86px]"
             />
-            {storiesStoriesDetail?.patternBottomMo?.path}{" "}
-            {storiesStoriesDetail?.patternBottomPc?.path}
           </div>
         </div>
       </div>

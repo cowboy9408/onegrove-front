@@ -161,7 +161,9 @@
   }
   //스토리지 오브 원그로브
   .inside-detail {
+    padding: 0 20px;
     min-height: 1500px;
+    box-sizing: border-box;
     // 내부 스와이퍼 커스텀
     .swiper {
       overflow: visible;

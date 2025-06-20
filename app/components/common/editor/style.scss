@@ -146,12 +146,12 @@ $width-1200: 1200px;
     }
   }
 
-  @media (max-width: 1200px) {
-    .bn-block-group:has([data-file-block] .bn-visual-media) {
-      padding: 0 20px;
-      box-sizing: border-box;
-    }
-  }
+  //@media (max-width: 1200px) {
+  //  .bn-block-group:has([data-file-block] .bn-visual-media) {
+  //    padding: 0 20px;
+  //    box-sizing: border-box;
+  //  }
+  //}
 
   @media (max-width: 960px) {
     text-align: left;

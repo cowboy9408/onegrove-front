@@ -125,7 +125,9 @@
   }
 }
 .detail-wrap .inside-detail {
+  padding: 0 20px;
   min-height: 1500px;
+  box-sizing: border-box;
 }
 .detail-wrap .inside-detail .swiper {
   overflow: visible;

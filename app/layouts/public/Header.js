@@ -25,10 +25,9 @@ export default function Header() {
   const router = useRouter();
   const currentLocale = useLocale();
 
-
-
-  const headerScrollUpDown = useCallback((e) => {
-    const scrollTop = window?.scrollY;
+  const headerScrollUpDown = useCallback(
+    (e) => {
+      const scrollTop = window?.scrollY;
 
       if (scrollTop < 600) {
         setIsScrollUp(false);
@@ -64,7 +63,6 @@ export default function Header() {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
-
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -194,7 +192,9 @@ export default function Header() {
                     {dict("header.menu.event")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/whatson/stories"
@@ -214,7 +214,9 @@ export default function Header() {
                     {dict("header.menu.neighborhood")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/whatson/pressmedia"
@@ -240,9 +242,13 @@ export default function Header() {
                 {dict("header.menu.lifestyle")}
               </Link>
               {/* 서브메뉴 */}
-              <ul className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
-                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100">
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+              <ul
+                className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
+              >
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle"
@@ -273,7 +279,9 @@ export default function Header() {
                     {dict("header.menu.lifeEat")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle?category=br0103"
@@ -282,7 +290,9 @@ export default function Header() {
                     {dict("header.menu.lifeWellness")}
                   </Link>
                 </li>
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle?category=br0104"
@@ -309,9 +319,13 @@ export default function Header() {
                 {dict("header.menu.work")}
               </Link>
               {/* 서브메뉴 */}
-              <ul className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
-                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100">
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+              <ul
+                className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
+              >
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/work/guestservices"
@@ -331,7 +345,9 @@ export default function Header() {
                     - {dict("header.menu.resister")}
                   </Link>
                 </li>
-                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/work/guestservices"
@@ -340,7 +356,9 @@ export default function Header() {
                     - {dict("header.menu.cabinet")}
                   </Link>
                 </li>
-                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/work/guestservices"
@@ -349,7 +367,9 @@ export default function Header() {
                     - {dict("header.menu.sleepingroom")}
                   </Link>
                 </li>
-                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/work/guestservices"
@@ -358,7 +378,9 @@ export default function Header() {
                     - {dict("header.menu.vipresister")}
                   </Link>
                 </li>
-                <li className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+                <li
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/work/guestservices"
@@ -386,9 +408,13 @@ export default function Header() {
               </Link>
 
               {/* 서브메뉴 */}
-              <ul className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
-                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100">
-                <li className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}>
+              <ul
+                className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
+              >
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/about"
@@ -448,16 +474,16 @@ export default function Header() {
             >
               {dict("header.menu.leasing")}
             </Link> */}
-            <Link
-              href="/work/guestservices"
-              className={`
-                relative border rounded-[4px] py-[8px] px-[25px] ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
-                before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
-                hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
-              `}
-            >
-              {dict("header.menu.guestservice")}
-            </Link>
+            {/*<Link*/}
+            {/*  href="/work/guestservices"*/}
+            {/*  className={`*/}
+            {/*    relative border rounded-[4px] py-[8px] px-[25px] ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden*/}
+            {/*    before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]*/}
+            {/*    hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200*/}
+            {/*  `}*/}
+            {/*>*/}
+            {/*  {dict("header.menu.guestservice")}*/}
+            {/*</Link>*/}
           </li>
           <li className="flex gap-[16px] lg:gap-[24px] items-center">
             <Link href="/about" onClick={() => setIsActive(false)}>
@@ -510,8 +536,9 @@ export default function Header() {
           </li>
         </ul>
 
-
-        <div className={`gap-[24px] items-center lg:hidden bg-themeBlack p-[20px] flex gap-[20px] justfy-between fixed bottom-0 w-full z-50 ${(isActive && isMobile) ? "left-0" : "left-[-100%]"}`}>
+        <div
+          className={`gap-[24px] items-center lg:hidden bg-themeBlack p-[20px] flex gap-[20px] justfy-between fixed bottom-0 w-full z-50 ${isActive && isMobile ? "left-0" : "left-[-100%]"}`}
+        >
           {/* <Link
             href="/leasing"
             className="

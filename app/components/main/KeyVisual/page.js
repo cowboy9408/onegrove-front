@@ -20,31 +20,33 @@ export default function KeyVisual({ data }) {
     {
       src: "/images/main/img_main_visual_1.png",
       moSrc: "/images/main/img_main_visual_m1.png",
-      alt: data?.keyvisual?.title,
+      alt: "One Grove",
     },
     {
       src: "/images/main/img_main_visual_2.png",
       moSrc: "/images/main/img_main_visual_m2.png",
-      alt: data?.keyvisual?.title,
+      alt: "One Grove",
     },
     {
       src: "/images/main/img_main_visual_3.png",
       moSrc: "/images/main/img_main_visual_m3.png",
-      alt: data?.keyvisual?.title,
+      alt: "One Grove",
     },
     {
       src: "/images/main/img_main_visual_4.png",
       moSrc: "/images/main/img_main_visual_m4.png",
-      alt: data?.keyvisual?.title,
+      alt: "One Grove",
     },
     {
       src: "/images/main/img_main_visual_5.png",
       moSrc: "/images/main/img_main_visual_m5.png",
-      alt: data?.keyvisual?.title,
+      alt: "One Grove",
     },
   ];
 
   useLayoutEffect(() => {
+    if (!data || data.length === 0) return;
+    
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -54,19 +56,36 @@ export default function KeyVisual({ data }) {
         defaults: { ease: "power2.inOut" },
       });
 
-      keyvisuals.forEach((_, i) => {
-        tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
-          .to(
-            imageRefs.current[i == 4 ? 0 : i + 1],
-            { opacity: 1, scale: 1, duration: 8 },
-            "<",
-          )
-          .to(
-            imageRefs.current[i],
-            { scale: 1.25, duration: 3, delay: 6 },
-            "<",
-          );
-      });
+      if(data?.length > 0) {
+        data.forEach((_, i) => {
+          tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
+            .to(
+              imageRefs.current[i == (data?.length-1) ? 0 : i + 1],
+              { opacity: 1, scale: 1, duration: 8 },
+              "<",
+            )
+            .to(
+              imageRefs.current[i],
+              { scale: 1.25, duration: 3, delay: 6 },
+              "<",
+            );
+        });
+      } else {
+        keyvisuals.forEach((_, i) => {
+          tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
+            .to(
+              imageRefs.current[i == 4 ? 0 : i + 1],
+              { opacity: 1, scale: 1, duration: 8 },
+              "<",
+            )
+            .to(
+              imageRefs.current[i],
+              { scale: 1.25, duration: 3, delay: 6 },
+              "<",
+            );
+        });
+      }
+      
 
       // Optional: scroll-triggered text animation
       gsap
@@ -94,57 +113,115 @@ export default function KeyVisual({ data }) {
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [data]);
 
   return (
     <div className="relative h-svh overflow-hidden z-[-1]">
       <div className="main-visual h-svh" ref={container}>
-        <h1>
-          <div className="flex flex-row items-center textboxes" ref={textbox}>
-            <Image
-              src="/images/main/img_visual_logo.svg"
-              alt={data?.keyvisual?.title || ""}
-              width={366}
-              height={44}
-              className="w-[279px] lg:w-[366px] h-auto"
-            />
-          </div>
-        </h1>
-        <h2 className="mt-[12px] lg:mt-[16px] mx-[20px]" ref={textbox2}>
-          <div
-            className="text-[1rem] lg:text-[1.375rem] font-medium opacity-60 text-center"
-            ref={textbox2in}
-          >
-            {data?.keyvisual?.subtitle}
-          </div>
-        </h2>
 
-        {keyvisuals?.map((item, index) => (
-          <div
-            className={`absolute top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0 scale-125"}`}
-            key={index}
-            ref={(el) => (imageRefs.current[index] = el)}
-          >
-            <Image
-              src={item?.src}
-              alt={item?.alt}
-              width={1920}
-              height={958}
-              placeholder="blur"
-              blurDataURL={base64 + blurImg}
-              className={`absolute top-0 left-0 hidden lg:block w-full h-full object-cover`}
-            />
-            <Image
-              src={item?.moSrc}
-              alt={item?.moSrc}
-              width={360}
-              height={800}
-              placeholder="blur"
-              blurDataURL={base64 + blurImg}
-              className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
-            />
-          </div>
-        ))}
+        {data?.length > 0 ? (
+          <>
+            {data?.map((item, index) => (
+              <div
+                className={`absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0 scale-125"}`}
+                key={index}
+                ref={(el) => (imageRefs.current[index] = el)}
+              >
+                <h1 className="relative z-[1]">
+                  <div className="flex flex-row items-center textboxes font-chap font-bold" ref={textbox}>
+                    {item?.title ? (
+                      <>{item?.title}</>
+                    ) : (
+                      <Image
+                        src="/images/main/img_visual_logo.svg"
+                        alt={"One Grove"}
+                        width={366}
+                        height={44}
+                        className="w-[279px] lg:w-[366px] h-auto"
+                      />
+                    )}
+                  </div>
+                </h1>
+                <h2 className="mt-[12px] lg:mt-[16px] mx-[20px] relative z-[1]" ref={textbox2}>
+                  <div
+                    className="text-[1rem] lg:text-[1.375rem] font-medium opacity-60 text-center"
+                    ref={textbox2in}
+                  >
+                    {item?.subTitle}
+                  </div>
+                </h2>
+                <Image
+                  src={item?.pcImg?.path}
+                  alt={item?.pcImg?.originalName}
+                  width={1920}
+                  height={958}
+                  placeholder="blur"
+                  blurDataURL={base64 + blurImg}
+                  className={`absolute top-0 left-0 hidden lg:block w-full h-full object-cover`}
+                />
+                <Image
+                  src={item?.moImg?.path}
+                  alt={item?.moImg?.originalName}
+                  width={360}
+                  height={800}
+                  placeholder="blur"
+                  blurDataURL={base64 + blurImg}
+                  className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
+                />
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            <h1>
+              <div className="flex flex-row items-center textboxes" ref={textbox}>
+                <Image
+                  src="/images/main/img_visual_logo.svg"
+                  alt={"One Grove"}
+                  width={366}
+                  height={44}
+                  className="w-[279px] lg:w-[366px] h-auto"
+                />
+              </div>
+            </h1>
+            <h2 className="mt-[12px] lg:mt-[16px] mx-[20px]" ref={textbox2}>
+              <div
+                className="text-[1rem] lg:text-[1.375rem] font-medium opacity-60 text-center"
+                ref={textbox2in}
+              >
+                {"One Grove"}
+              </div>
+            </h2>
+            
+            {keyvisuals?.map((item, index) => (
+              <div
+                className={`absolute top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0 scale-125"}`}
+                key={index}
+                ref={(el) => (imageRefs.current[index] = el)}
+              >
+                <Image
+                  src={item?.src}
+                  alt={item?.alt}
+                  width={1920}
+                  height={958}
+                  placeholder="blur"
+                  blurDataURL={base64 + blurImg}
+                  className={`absolute top-0 left-0 hidden lg:block w-full h-full object-cover`}
+                />
+                <Image
+                  src={item?.moSrc}
+                  alt={item?.moSrc}
+                  width={360}
+                  height={800}
+                  placeholder="blur"
+                  blurDataURL={base64 + blurImg}
+                  className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
+                />
+              </div>
+            ))}
+          </>
+        )}
+        
       </div>
     </div>
   );

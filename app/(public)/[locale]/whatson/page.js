@@ -72,6 +72,16 @@ export default function WhatsonPage({ params }) {
     fetcherOnly,
   );
 
+  //sub main
+  const { data: subMain } = useSWR(
+    `/api/v1/event-promotion/sub?lang=${currentLocale}`,
+    fetcher,
+  );
+
+  if (subMain) {
+    console.log("subMain", subMain);
+  }
+
   const observerRef = useRef();
 
   const allData = eventApiList?.flatMap((page) => page || []);
@@ -133,6 +143,7 @@ export default function WhatsonPage({ params }) {
     const cateVal = searchParams.get("category") || "";
     setCategory(cateVal);
   }, [searchParams]);
+
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   // todo 추후 삭제
@@ -144,56 +155,14 @@ export default function WhatsonPage({ params }) {
       subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
     },
 
-    swiperData: [
-      {
-        id: "city",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.3.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.3.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.3.description")}</>,
-        img: "/images/whatson/swiper-img-city.png",
-        url: "/whatson/details/3",
-      },
-      {
-        id: "magoc",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.2.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.2.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.2.description")}</>,
-        img: "/images/whatson/swiper-img-magoc.png",
-        url: "/whatson/details/2",
-      },
-      {
-        id: "vips",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.4.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.4.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.4.description")}</>,
-        img: "/images/whatson/swiper-img-vips.png",
-        url: "/whatson/details/4",
-      },
-      {
-        id: "kyobo",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.1.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.1.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.1.description")}</>,
-        img: "/images/whatson/swiper-img-kyobo.png",
-        url: "/whatson/details/1",
-      },
-      {
-        id: "loungex",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.5.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.5.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.5.description")}</>,
-        img: "/images/whatson/swiper-img-loungex.png",
-        url: "/whatson/details/5",
-      },
-      {
-        id: "grandOpen",
-        subTitle: <>{dict("whatsOnSubMain.swiperData.6.subTitle")}</>,
-        title: <>{dict("whatsOnSubMain.swiperData.6.title")}</>,
-        description: <>{dict("whatsOnSubMain.swiperData.6.description")}</>,
-        img: "/images/whatson/detail/brand/brand1.png",
-        url: "/grand-open",
-      },
-    ],
+    swiperData: {
+      id: "grandOpen",
+      subTitle: <>{dict("whatsOnSubMain.swiperData.6.subTitle")}</>,
+      title: <>{dict("whatsOnSubMain.swiperData.6.title")}</>,
+      description: <>{dict("whatsOnSubMain.swiperData.6.description")}</>,
+      img: "/images/whatson/detail/brand/brand1.png",
+      url: "/grand-open",
+    },
   };
 
   if (error) return notFound();
@@ -201,7 +170,7 @@ export default function WhatsonPage({ params }) {
 
   return (
     <div className="mx-auto whatson-inside">
-      <KeyVisual data={whatsonData} />
+      <KeyVisual data={subMain?.keyVisuals} />
       <div className="wrap">
         {/*추후 스와이퍼 영역*/}
         <div className="w-full pt-[60px] mx-auto px-5 box-border lg:max-w-[1200px] lg:px-10 lg:pt-[160px] verflow-hidden ">
@@ -212,12 +181,12 @@ export default function WhatsonPage({ params }) {
             speed={600}
             autoHeight={true}
           >
-            {whatsonData?.swiperData?.map((slide) => (
-              <SwiperSlide key={slide.id}>
+            {subMain?.stories?.map((slide, i) => (
+              <SwiperSlide key={slide?.storiesMasterId + i}>
                 <div className="w-full flex justify-center flex-wrap gap-y-8 lg:items-center lg:gap-x-[50px] lg:gap-y-0">
                   <div className="flex-auto aspect-[727/502] overflow-hidden lg:flex-[0_1_65.125%]">
                     <Image
-                      src={slide?.img}
+                      src={slide?.storiesImg}
                       alt={"swiperImg"}
                       width={727}
                       height={502}
@@ -227,16 +196,18 @@ export default function WhatsonPage({ params }) {
                   </div>
                   <div className="flex-auto lg:pr-[40px] box-border lg:flex-1">
                     <p className="text-f12 text-themeGrey lg:text-f16 break-word font-medium">
-                      {slide?.subTitle}
+                      {currentLocale === "en"
+                        ? "Inside One Grove"
+                        : "원그로브 인사이드"}
                     </p>
                     <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f26 whitespace-pre-line">
-                      {slide?.title}
+                      {slide?.storiesTitle}
                     </h3>
                     <p className="mt-4 text-f14 leading-[150%] text-themeBlack font-normal lg:mt-6 lg:text-f16 break-keep break-words line-clamp-[5] lg:line-clamp-[7]">
-                      {slide?.description}
+                      {slide?.storiesDescription}
                     </p>
                     <Link
-                      href={slide?.url}
+                      href={`/whatson/stories/${slide?.storiesMasterId}`}
                       className="block mt-6 button-basic bg-themeWhite lg:mt-12"
                     >
                       <span className="txt text-themeBlack ">Read More</span>
@@ -245,6 +216,39 @@ export default function WhatsonPage({ params }) {
                 </div>
               </SwiperSlide>
             ))}
+            <SwiperSlide>
+              <div className="w-full flex justify-center flex-wrap gap-y-8 lg:items-center lg:gap-x-[50px] lg:gap-y-0">
+                <div className="flex-auto aspect-[727/502] overflow-hidden lg:flex-[0_1_65.125%]">
+                  <Image
+                    src={whatsonData.swiperData?.img}
+                    alt={"swiperImg"}
+                    width={727}
+                    height={502}
+                    unoptimized
+                    className="object-cover w-full h-full "
+                  />
+                </div>
+                <div className="flex-auto lg:pr-[40px] box-border lg:flex-1">
+                  <p className="text-f12 text-themeGrey lg:text-f16 break-word font-medium">
+                    {currentLocale === "en"
+                      ? "Inside One Grove"
+                      : "원그로브 인사이드"}
+                  </p>
+                  <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f26 whitespace-pre-line">
+                    {whatsonData.swiperData?.title}
+                  </h3>
+                  <p className="mt-4 text-f14 leading-[150%] text-themeBlack font-normal lg:mt-6 lg:text-f16 break-keep break-words line-clamp-[5] lg:line-clamp-[7]">
+                    {whatsonData.swiperData?.description}
+                  </p>
+                  <Link
+                    href={`/whatson/stories/${whatsonData.swiperData?.url}`}
+                    className="block mt-6 button-basic bg-themeWhite lg:mt-12"
+                  >
+                    <span className="txt text-themeBlack ">Read More</span>
+                  </Link>
+                </div>
+              </div>
+            </SwiperSlide>
           </Swiper>
         </div>
 

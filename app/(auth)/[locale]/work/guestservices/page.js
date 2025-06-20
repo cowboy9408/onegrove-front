@@ -16,6 +16,7 @@ import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 �
 // import ReservationForm from "@/components/modal/ReservationForm";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function WorkPage({ params }) {
   const dict = useTranslations();
@@ -56,20 +57,18 @@ export default function WorkPage({ params }) {
     fetcher,
   );
 
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
+
   const workData = {
     mainImg: {
       src: "/images/guestservices/bg_work.png",
       alt: dict("work.guestservices.title"),
       title: dict("work.guestservices.title"),
       subtitle: <>{dict("work.guestservices.subtitle")}</>,
-    },
-
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("work.lineBanner.title"),
-      title: dict("work.lineBanner.title"),
-      desc: <>{dict("work.lineBanner.desc")}</>,
-      url: "/about",
     },
   };
 
@@ -131,7 +130,7 @@ export default function WorkPage({ params }) {
           </div>
         </div>
         <div className="mt-[80px] lg:mt-[150px]">
-          <LineBanner data={workData.lineBanner} />
+          <LineBanner data={banner} />
         </div>
       </div>
     </div>

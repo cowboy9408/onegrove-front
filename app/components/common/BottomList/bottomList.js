@@ -38,7 +38,7 @@ export default function BottomList({ data, title, subtitle, path }) {
               : "lg:grid-cols-3"
         } mx-auto gap-[50px] mt-[40px] box-border lg:mt-[56px]  lg:gap-[20px]   `}
       >
-        {data.map((item, index) => (
+        {data?.map((item, index) => (
           <Link
             key={index}
             data-id={item?.id}

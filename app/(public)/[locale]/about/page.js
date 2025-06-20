@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+import React, { useState, useEffect } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import InOnegrove from "@/app/components/work/InOnegrove/page";
 import FullImage from "@/app/components/work/FullImage/page";
@@ -6,21 +8,22 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import Tab from "@/app/components/common/Tab/Tab";
 
-export default async function aboutPage({ params }) {
-  const dict = await getTranslations();
+export default function AboutPage({ params }) {
+  const dict = useTranslations();
   const { locale } = params;
   const aboutData = {
-    mainImg: {
-      src: "/images/about/bg_gettinghere.png",
+    mainImg: [{
+      keyVisualPc: "/images/about/bg_gettinghere.png",
+      keyVisualMo: "/images/about/bg_gettinghere.png",
       alt: dict("about.title"),
-      title: dict("about.title"),
-      subtitle: <>{dict("about.subtitle")}</>,
-    },
+      keyVisualTitle: dict("about.title"),
+      keyVisualSubTitle: <>{dict("about.subtitle")}</>,
+    }],
     lineBanner: {
       src: "/images/main/linebanner.png",
       alt: dict("about.lineBanner.title"),
       title: dict("about.lineBanner.title"),
-      desc: dict("about.lineBanner.desc"),
+      subTitle: dict("about.lineBanner.desc"),
       url: "/about",
     },
   };
@@ -84,7 +87,7 @@ export default async function aboutPage({ params }) {
 
   return (
     <div className="mx-auto">
-      <KeyVisual data={aboutData} />
+      <KeyVisual data={aboutData?.mainImg} />
       <div className="wrap">
         <Tab tabData={tabData}></Tab>
         {/*  <BottomList data={aboutData.banner}

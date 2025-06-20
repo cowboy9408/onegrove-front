@@ -3,7 +3,7 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: { missingSuspenseWithCSRBailout: false },
+  // experimental: { missingSuspenseWithCSRBailout: false },
   images: {
     minimumCacheTTL: 60,
     domains: ["assets.onegrove.kr"],

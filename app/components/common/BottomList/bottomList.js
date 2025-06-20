@@ -50,7 +50,7 @@ export default function BottomList({ data, title, subtitle, path }) {
                   ? `${item?.id}`
                   : path?.includes("stories")
                     ? `${path}/${item?.id}`
-                    : `${item?.id}`
+                    : `/whatson/${item?.id}`
             }
           >
             <div

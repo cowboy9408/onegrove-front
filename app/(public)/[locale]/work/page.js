@@ -11,6 +11,7 @@ import useSWR from "swr";
 import React from "react";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function WorkPage({ params }) {
   const dict = useTranslations();
@@ -21,6 +22,12 @@ export default function WorkPage({ params }) {
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
+  );
+
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   const workData = {
@@ -130,13 +137,6 @@ export default function WorkPage({ params }) {
           url: "/whatson/17",
         },
       ],
-    },
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("work.lineBanner.title"),
-      title: dict("work.lineBanner.title"),
-      desc: <>{dict("work.lineBanner.desc")}</>,
-      url: "/about",
     },
   };
 

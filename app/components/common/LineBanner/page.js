@@ -5,7 +5,7 @@ export default function lineBanner({ data }) {
   if (!data) {
     return <></>;
   }
-  console.log(data, " data");
+  // console.log(data, " data");
   return (
     <div
       className={`relative z-[1] line-banner ${data?.type === "B" ? "large" : ""}`}

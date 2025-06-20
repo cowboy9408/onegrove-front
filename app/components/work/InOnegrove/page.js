@@ -36,7 +36,7 @@ export default function InOnegrove({ data }) {
     <div ref={container}>
       <div className="worklist relative pt-[60px] pb-[80px] px-[20px] xl:py-[150px] xl:px-0">
         <div className="flex justify-between flex-col xl:flex-row gap-[24px] xl:gap-0 xl:px-[30px] xl:max-w-[1260px] xl:mx-auto">
-          <div className="relative overflow-hidden swiper-container h-full">
+          <div className="relative overflow-hidden swiper-container h-full w-full">
             <Swiper
               // loop={true} // 슬라이드 루프
               effect={"creative"}
@@ -68,9 +68,9 @@ export default function InOnegrove({ data }) {
                 },
               }}
             >
-              {data?.list?.slideData.map((slide, index) => (
+              {data?.map((slide, index) => (
                 <SwiperSlide
-                  key={slide.id}
+                  key={slide.sort}
                   className={`bg-white ${activeIndex === parseInt(index / 2) ? "" : ""}`}
                 >
                   <div className="flex justify-between flex-col-reverse xl:flex-row gap-[32px] xl:gap-0">
@@ -79,16 +79,16 @@ export default function InOnegrove({ data }) {
                         {slide.title}
                       </div>
                       <div className="mt-0 xl:mt-[4px] text-themeBlack font-medium text-f16 xl:text-f20 leading-[150%] text-center">
-                        {slide.text}
+                        {slide.subTitle}
                       </div>
                     </div>
-                    <div className="imagebox overflow-hidden xl:w-[50%]">
+                    <div className="imagebox overflow-hidden xl:w-[50%] h-[360px] sm:h-[720px] ">
                       <Image
-                        src={slide?.img}
+                        src={slide?.pcImg?.path}
                         width={701}
                         height={253}
                         alt={""}
-                        className="w-full h-[360px] sm:h-[720px] xl:h-auto object-cover scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                        className="w-full h-full object-cover scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
                       />
                     </div>
                   </div>

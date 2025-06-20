@@ -170,7 +170,7 @@ export default function MainPage({ params }) {
 
   return (
     <div className="relative mx-auto xl:min-w-[1280px] lg:px-0 ">
-      <KeyVisual data={mainData} />
+      <KeyVisual data={mainAllData?.keyVisualList} />
       <div className="bg-white min-h-[50vh]">
         <div className="max-w-[1240px] px-[20px] lg:px-0 mx-auto">
           {(mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0) && (
@@ -191,7 +191,7 @@ export default function MainPage({ params }) {
           
           
           <div className="mt-[60px] lg:mt-[120px]">
-            {(bannerData && bannerData?.type === "N") && (
+            {bannerData && (
               <LineBanner data={bannerData} />
             )}
           </div>

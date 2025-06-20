@@ -18,8 +18,8 @@ import Nodata from "@/app/components/common/NoData/nodata";
 import Pagination from "@/app/components/common/Pagenation/index";
 
 // fetcher 함수
-const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
-const fetcher2 = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function PressMedia() {
   const pathname = usePathname();
@@ -45,13 +45,19 @@ export default function PressMedia() {
     currentLocale
       ? `/api/v1/press?lang=${currentLocale}&currentPageNo=${page}`
       : null,
+    fetcherOnly,
+  );
+
+  //공통 하단 이벤트 리스트
+  const { data: eventRandomList } = useSWR(
+    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
   );
 
-  //하단 이벤트 리스트
-  const { data: eventRandomList } = useSWR(
-    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
-    fetcher2,
+  //공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   useEffect(() => {
@@ -69,13 +75,6 @@ export default function PressMedia() {
       subtitle: <>{dict("whatsOnSubMain.pressMedia.subTitle")}</>,
       src: "/images/pressmedia/kv.png",
       alt: dict("whatsOnSubMain.title"),
-    },
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("whatsOnSubMain.lineBanner.title"),
-      title: dict("whatsOnSubMain.lineBanner.title"),
-      desc: dict("whatsOnSubMain.lineBanner.desc"),
-      url: "/about",
     },
   };
 
@@ -127,10 +126,7 @@ export default function PressMedia() {
           )}
 
           <div className="mt-[60px] xl:mt-[120px]">
-            <LineBanner
-              data={pressMediaData?.lineBanner}
-              large={pressMediaData?.lineBanner?.large}
-            />
+            <LineBanner data={banner} />
           </div>
         </div>
       </div>

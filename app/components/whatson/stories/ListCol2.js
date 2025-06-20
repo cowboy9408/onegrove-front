@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import "./style.scss";
 export default function ListCol2({ data, path }) {
-  console.log(path);
+  console.log(data, path);
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-10 px-5 lg:mt-[52px] w-full max-w-[1240px] mx-auto h-fit overflow-hidden ">
       {data?.map((item, index) => {
@@ -32,7 +32,7 @@ export default function ListCol2({ data, path }) {
               <div className="w-fit p-[1px_8px] lg:p-[3px_7px] bg-themeWhite box-border text-f12 text-themeGrey font-medium mx-auto">
                 {item?.category}
               </div>
-              <p className="mt-2 lg:mt-3 text-f20 lg:text-f26 text-ellipsis break-all font-bold text-themeWhite line-clamp-2 box-border-box ">
+              <p className="mt-2 lg:mt-3 text-f20 lg:text-f26 text-ellipsis break-all font-bold text-themeWhite line-clamp-2 box-border-box text-center">
                 {item?.title}
               </p>
             </div>

@@ -14,31 +14,13 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import linkIcon from "@images/whatson/pressMedia/link.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
-
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 export default function PressMediaDetail() {
   const { id } = useParams();
   const [isMobile, setIsMobile] = useState(false);
   const currentLocale = useLocale();
   const dict = useTranslations();
   const router = useRouter();
-
-  //todo 추후 베너 데이터
-  // const bannerData = {
-  //   title: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.title`),
-  //   desc: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.desc`),
-  //   url: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.url`),
-  //   img: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.img`),
-  //   moImg: dict(`whatsOnSubMain.details.event.1.brandBanner.banner.moImg`),
-  // };
-
-  const lineBanner = {
-    src: "/images/main/linebanner.png",
-    alt: "lifestyle",
-    title: dict("lifeStyle.lineBanner.title"),
-    desc: dict("lifeStyle.lineBanner.desc"),
-    url: "/about",
-  };
-  //todo 공통 하단 리스트
 
   //상세 api
   const {
@@ -47,10 +29,16 @@ export default function PressMediaDetail() {
     isLoading,
   } = useSWR(id ? `/api/v1/press/${id}?lang=${currentLocale}` : null, fetcher);
 
-  //하단 이벤트 리스트
+  //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
+  );
+
+  //공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   //en과 ko의 데이터가 다른 경우
@@ -136,12 +124,9 @@ export default function PressMediaDetail() {
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
-      <div className="mt-[90px] lg:mt-[70px] mx-auto max-w-[1280px] lg:px-5 box-border"></div>
-      {/*브랜드 배너 영역 > lifestyle 브랜드 상세 이동*/}
-      {/* <BrandBanner lang={currentLocale} data={bannerData} />{" "} */}
 
       <div className="mt-[80px] xl:mt-[150px]">
-        <LineBanner data={lineBanner} />
+        <LineBanner data={banner} />
       </div>
     </div>
   );

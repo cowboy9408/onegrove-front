@@ -10,6 +10,7 @@ const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function TermsPage() {
   const dict = useTranslations();
+  const currentLocale = useLocale();
 
   // 공통 하단 배너
   const { data: banner } = useSWR(

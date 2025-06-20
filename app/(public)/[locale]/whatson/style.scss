@@ -85,16 +85,7 @@
     margin-top: 0;
     .editor {
       white-space: pre-line;
-      h3 {
-        font-size: 28px;
-        font-weight: bold;
-        color: var(--themeBlack);
-      }
-      h4 {
-        font-size: 22px;
-        font-weight: bold;
-        color: var(--themeBlack);
-      }
+
       strong {
         display: block;
         font-size: 20px;
@@ -112,6 +103,29 @@
           font-size: var(--font-size-32);
         }
       }
+      h3 {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--themeBlack);
+        span {
+          font-size: 28px;
+        }
+        strong {
+          font-size: 28px;
+        }
+      }
+      h4 {
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--themeBlack);
+        span {
+          font-size: 22px;
+        }
+        strong {
+          font-size: 22px;
+        }
+      }
+
       table {
         max-width: 100%;
         width: 900px;

@@ -547,7 +547,7 @@ export default function Header() {
           >
             {dict("header.menu.leasing")}
           </Link> */}
-          <Link
+          {/* <Link
             href="/work/guestservices"
             className={`
               relative border rounded-[4px] py-[8px] px-[12px] text-center border-white text-white font-semibold text-f12 overflow-hidden w-full transition delay-500 duration-300
@@ -556,7 +556,7 @@ export default function Header() {
             `}
           >
             {dict("header.menu.guestservice")}
-          </Link>
+          </Link> */}
         </div>
       </nav>
     </header>

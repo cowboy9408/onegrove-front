@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams, usePathname } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
 import React, { useEffect, useState } from "react";
@@ -11,7 +11,6 @@ import { notFound } from "next/navigation";
 import Editor from "@/app/components/common/editor/editor";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
-import { router } from "next/client";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 
@@ -22,10 +21,12 @@ export default function Detail() {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState("");
   const [eventBottomList, setEventBottomList] = useState([]);
+  const router = useRouter();
 
   useEffect(() => {
     if (pathname) {
       const segments = pathname.split("/").filter(Boolean);
+      console.log(segments, "e");
       setBasePath(segments[0]);
     }
   }, [pathname]);
@@ -67,13 +68,13 @@ export default function Detail() {
     if (currentData) {
       console.log("상세 불러오기:", currentData);
     }
-    if (currentData === null) {
+    if (currentData === null || currentData?.length === 0) {
       alert(
         currentLocale === "en"
           ? "The page you are looking for does not exist."
           : "페이지가 존재하지 않습니다.",
       );
-      router.push(`${pathname}?lang=${currentLocale}`);
+      router.push(`/${basePath}/whatson`);
     }
   }, [currentData]);
 

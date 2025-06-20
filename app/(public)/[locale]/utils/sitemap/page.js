@@ -1,9 +1,14 @@
+"use client";
+
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import "../policy.scss";
 import React from "react";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import useSWR from "swr";
+import _axios from "@/app/lib/axios";
+
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function Sitemap() {
   const currentLocale = useLocale();
@@ -115,17 +120,6 @@ export default function Sitemap() {
       ],
     },
   ];
-
-  // todo 추후삭제
-  const siteMapData = {
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("work.lineBanner.title"),
-      title: dict("work.lineBanner.title"),
-      desc: <>{dict("work.lineBanner.desc")}</>,
-      url: "/about",
-    },
-  };
 
   return (
     <>

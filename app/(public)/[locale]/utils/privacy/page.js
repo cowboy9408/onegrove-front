@@ -1,3 +1,5 @@
+"use client";
+
 import { useLocale, useTranslations } from "next-intl";
 import "../policy.scss";
 import LineBanner from "@/app/components/common/LineBanner/page";

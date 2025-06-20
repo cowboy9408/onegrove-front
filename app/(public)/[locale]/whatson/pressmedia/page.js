@@ -16,6 +16,7 @@ import BoardList from "@/app/components/whatson/pm/BoardList";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import Nodata from "@/app/components/common/NoData/nodata";
 import Pagination from "@/app/components/common/Pagenation/index";
+import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
 
 // fetcher 함수
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
@@ -90,8 +91,8 @@ export default function PressMedia() {
 
   return (
     <div className="mx-auto whatson-inside">
-      <KeyVisual data={subMain?.keyVisuals} />
-
+      {/*<KeyVisual data={subMain?.keyVisuals} />*/}
+      <KeyVisualNoApi data={pressMediaData} />
       <div className="wrap">
         <div className="mt-[60px] lg:mt-[120px]">
           <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">
@@ -107,7 +108,7 @@ export default function PressMedia() {
             <Nodata description={""} lang={currentLocale} />
           ) : (
             <>
-              <BoardList data={pressList?.data } path={basePath} />
+              <BoardList data={pressList?.data} path={basePath} />
               <Pagination
                 current={pressList?.pageable?.currentPageNo || 1}
                 totalPages={pressList?.pageable?.totalPages || 1}

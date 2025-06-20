@@ -26,7 +26,7 @@ import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
-const fetcher2 = (url) => _axios.get(url).then((res) => res.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function LifeStylePage() {
   const dict = useTranslations();
@@ -53,7 +53,7 @@ export default function LifeStylePage() {
       `/api/v1/brand?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&order=${sort}&name=${encodeURIComponent(
         keyword.toString(),
       )}`,
-    fetcher2,
+    fetcherOnly,
   );
 
   //카테고리 데이터
@@ -66,6 +66,12 @@ export default function LifeStylePage() {
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
+  );
+
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0103?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   const observerRef = useRef();
@@ -195,14 +201,6 @@ export default function LifeStylePage() {
       alt: "lifestyle",
       title: "LIFESTYLE",
       subtitle: dict("lifeStyle.subtitle"),
-    },
-
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: "lifestyle",
-      title: dict("lifeStyle.lineBanner.title"),
-      desc: dict("lifeStyle.lineBanner.desc"),
-      url: "/about",
     },
   };
 
@@ -370,7 +368,7 @@ export default function LifeStylePage() {
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />
         <div className="mt-[80px] xl:mt-[150px]">
-          <LineBanner data={lifeStyleData.lineBanner} />
+          <LineBanner data={banner} />
         </div>
       </div>
     </div>

@@ -12,6 +12,7 @@ import useSWR from "swr";
 import _axios from "@/app/lib/axios";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function NeighborhoodDetail() {
   const { id } = useParams();
@@ -19,9 +20,16 @@ export default function NeighborhoodDetail() {
   const currentLocale = useLocale();
   const [currentData, setCurrentData] = useState(null);
 
+  //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
+  );
+
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcherOnly,
   );
 
   const data = {
@@ -115,7 +123,7 @@ export default function NeighborhoodDetail() {
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
       <div className="mt-[80px] xl:mt-[150px]">
-        <LineBanner data={data.lineBanner} />
+        <LineBanner data={banner} />
       </div>
     </div>
   );

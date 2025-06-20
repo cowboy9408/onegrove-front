@@ -16,6 +16,7 @@ import BottomList from "@/app/components/common/BottomList/bottomList";
 import Nodata from "@/app/components/common/NoData/nodata";
 import Pagination from "@/app/components/common/Pagenation";
 import ListCol2 from "@/app/components/whatson/stories/ListCol2";
+import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
 
 // fetcher 함수
 const fetcher = (url) => _axios.get(url).then((res) => res.data || []);
@@ -57,8 +58,7 @@ export default function PressMedia() {
     if (subMain) {
       console.log("subMain", subMain);
     }
-  }, [subMain])
-   
+  }, [subMain]);
 
   //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
@@ -93,8 +93,8 @@ export default function PressMedia() {
 
   return (
     <div className="mx-auto whatson-inside">
-      <KeyVisual data={subMain?.data?.keyVisuals} />
-
+      {/*<KeyVisual data={subMain?.data?.keyVisuals} />*/}
+      <KeyVisualNoApi data={storiesData} />
       <div className="wrap">
         <div className="mt-[60px] lg:mt-[120px]">
           <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">

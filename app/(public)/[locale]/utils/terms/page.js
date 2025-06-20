@@ -1,10 +1,13 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import LineBanner from "@/app/components/common/LineBanner/page";
+
 import React from "react";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
+
+import LineBanner from "@/app/components/common/LineBanner/page";
+import "../policy.scss";
 
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
@@ -17,7 +20,6 @@ export default function TermsPage() {
     currentLocale ? `/api/v1/banner/detail/bn0101?lang=${currentLocale}` : null,
     fetcherOnly,
   );
-
   const content = {}; // todo 추후 데이터 삽입
 
   return (

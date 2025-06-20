@@ -233,20 +233,20 @@ export default function Footer() {
 
             <ul className="flex gap-[8px] xl:gap-[40px] flex-row">
               <li>
-                <Link
-                  className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50"
-                  href="/utils/terms"
-                >
-                  {dict("footer.utilmenu.terms")}
-                </Link>
+                {/*<Link*/}
+                {/*  className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50"*/}
+                {/*  href="/utils/terms"*/}
+                {/*>*/}
+                {/*  {dict("footer.utilmenu.terms")}*/}
+                {/*</Link>*/}
               </li>
               <li className="relative pl-[18px] xl:pl-0">
-                <Link
-                  className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50"
-                  href="/utils/privacy"
-                >
-                  {dict("footer.utilmenu.privacy")}
-                </Link>
+                {/*<Link*/}
+                {/*  className="text-[#3D3935] font-medium text-f12 xl:text-f14 opacity-50"*/}
+                {/*  href="/utils/privacy"*/}
+                {/*>*/}
+                {/*  {dict("footer.utilmenu.privacy")}*/}
+                {/*</Link>*/}
               </li>
               {/* <li className="relative xl:pl-[41px] xl:before:content-[''] xl:before:block xl:before:absolute xl:before:left-0 xl:before:top-[7px] xl:before:w-[1px] xl:before:h-[10px] xl:before:bg-[#3D3935]">
                 <Link

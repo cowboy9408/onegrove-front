@@ -214,7 +214,7 @@ export default function WhatsonPage({ params }) {
                 </div>
               </SwiperSlide>
             ))}
-            <SwiperSlide>
+            {/* <SwiperSlide>
               <div className="w-full flex justify-center flex-wrap gap-y-8 lg:items-center lg:gap-x-[50px] lg:gap-y-0">
                 <div className="flex-auto aspect-[727/502] overflow-hidden lg:flex-[0_1_65.125%]">
                   <Image
@@ -246,7 +246,7 @@ export default function WhatsonPage({ params }) {
                   </Link>
                 </div>
               </div>
-            </SwiperSlide>
+            </SwiperSlide> */}
           </Swiper>
         </div>
 

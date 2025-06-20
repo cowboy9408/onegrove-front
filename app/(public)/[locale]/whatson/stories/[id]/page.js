@@ -60,8 +60,16 @@ export default function StoriesDetail() {
   );
 
   useEffect(() => {
-    setPath(pathname.replace(/\/[^/]+$/, ""));
-  }, [pathname]);
+    if (currentLocale === "en") {
+      setPath(pathname.replace(/\/en(\/|$)/g, "/").replace(/\/[^/]+$/, ""));
+    } else {
+      setPath(pathname.replace(/\/[^/]+$/, ""));
+    }
+  }, [pathname, currentLocale]);
+
+  useEffect(() => {
+    console.log(path);
+  }, [path]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1280px)");

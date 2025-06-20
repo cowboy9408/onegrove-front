@@ -14,8 +14,24 @@
 .editor h1 {
   font-weight: 700;
 }
+.editor h1.bn-inline-content strong {
+  font-size: var(--font-size-44);
+  font-weight: var(--font-weight-bold);
+}
+.editor h1.bn-inline-content span {
+  font-size: var(--font-size-44);
+  font-weight: var(--font-weight-bold);
+}
 .editor h2 {
   font-weight: 700;
+}
+.editor h2.bn-inline-content strong {
+  font-size: var(--font-size-40);
+  font-weight: var(--font-weight-bold);
+}
+.editor h2.bn-inline-content span {
+  font-size: var(--font-size-40);
+  font-weight: var(--font-weight-bold);
 }
 .editor h3 {
   font-size: var(--font-size-32);
@@ -23,8 +39,13 @@
   word-break: keep-all;
   color: var(--themeBlack);
 }
-.editor h3 strong {
+.editor h3.bn-inline-content strong {
   font-size: var(--font-size-32);
+  font-weight: var(--font-weight-bold);
+}
+.editor h3.bn-inline-content span {
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-bold);
 }
 .editor p {
   font-size: var(--font-size-20);
@@ -36,7 +57,6 @@
 }
 .editor strong {
   font-weight: 700;
-  font-size: var(--font-size-20);
   word-break: keep-all;
   color: var(--themeBlack);
 }

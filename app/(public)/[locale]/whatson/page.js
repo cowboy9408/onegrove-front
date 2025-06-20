@@ -196,9 +196,7 @@ export default function WhatsonPage({ params }) {
                   </div>
                   <div className="flex-auto lg:pr-[40px] box-border lg:flex-1">
                     <p className="text-f12 text-themeGrey lg:text-f16 break-word font-medium">
-                      {currentLocale === "en"
-                        ? "Inside One Grove"
-                        : "원그로브 인사이드"}
+                      {slide?.category}
                     </p>
                     <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f26 whitespace-pre-line">
                       {slide?.storiesTitle}

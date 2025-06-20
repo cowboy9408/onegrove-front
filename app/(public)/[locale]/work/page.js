@@ -191,7 +191,7 @@ export default function WorkPage({ params }) {
         />
         <div className="mt-[80px] lg:mt-[150px] px-0 lg:px-[30px] xl:max-w-[1260px] lg:mx-auto"></div>
         <div className="mt-[80px] lg:mt-[150px]">
-          <LineBanner data={workData.lineBanner} />
+          <LineBanner data={banner} />
         </div>
       </div>
     </div>

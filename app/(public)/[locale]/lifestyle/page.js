@@ -41,6 +41,7 @@ export default function LifeStylePage() {
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
   const [sortButton, setSortButton] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [submainData, setSubmainData] = useState([]);
 
   const {
     data: lifeStyleApiList,
@@ -59,6 +60,12 @@ export default function LifeStylePage() {
   //카테고리 데이터
   const { data: lifeStyleCategoriesList } = useSWR(
     `/api/v1/brand/category?lang=${currentLocale}`,
+    fetcher,
+  );
+
+  // work submain
+  const { data: lifestyleSubmain } = useSWR(
+    currentLocale ? `/api/v1/lifestyle/sub?lang=${currentLocale}` : null,
     fetcher,
   );
 
@@ -91,6 +98,24 @@ export default function LifeStylePage() {
     },
     [isValidating, allData?.length, totalElements, setSize],
   );
+
+  useEffect(() => {
+      // console.log(lifestyleSubmain);
+    if (lifestyleSubmain) {
+      const pushData = [];
+      pushData.push(
+        {
+          keyVisualTitle: lifestyleSubmain?.title,
+          keyVisualSubTitle: lifestyleSubmain?.subTitle,
+          keyVisualPc: lifestyleSubmain?.imgPc,
+          keyVisualMo: lifestyleSubmain?.imgMo,
+        }
+      );
+      // console.log("pushData :", pushData)
+      setSubmainData(pushData);
+    }
+  }, [lifestyleSubmain]);
+
 
   //pathname
   useEffect(() => {
@@ -206,7 +231,7 @@ export default function LifeStylePage() {
 
   return (
     <div className="mx-auto">
-      <KeyVisual data={lifeStyleData} />
+      <KeyVisual data={submainData} />
       <div className="wrap">
         <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
           <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">

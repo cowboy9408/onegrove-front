@@ -30,91 +30,10 @@ export default function WhatsOn({ data, listdata }) {
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
 
-  const container = useRef();
-  const whatsOnTitle = useRef();
-  const whatsOnDescription = useRef();
-  const imageBox = useRef();
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        ease: "none",
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: () => `+=${container.current.scrollHeight / 2}`,
-          // pin: true,
-          scrub: 0.1,
-          // markers: true,
-          // pinType: "fixed",
-          // stagger: {
-          //   each: 0.02,
-          //   from: 'random'
-          // },
-          // pinSpacing: true,
-          // snap: {
-          //   duration: 0.3,
-          //   ease: "power1.out",
-          // },
-          // anticipatePin: 1,
-        },
-      });
-
-      // const boxes = gsap.utils.toArray(".whatsOnTitlees li img");
-
-      // gsap.to(imageBox.current, {
-      //   opacity: 1,
-      //   scale: 1,
-      //   duration: 11.5,
-      //   ease: "power3.out",
-      // });
-      gsap.to(whatsOnTitle.current, {
-        opacity: 1,
-        scale: 1,
-        duration: 1.3,
-        delay: 0.3,
-        ease: "power1.inOut",
-      });
-      gsap.to(whatsOnTitle.current, {
-        opacity: 1,
-        scale: 1,
-        filter: "blur(0px)",
-        duration: 1.0,
-        delay: 0.7,
-        ease: "power1.inOut",
-      });
-      // timeline
-      // .from(boxes, { opacity: 1, y: 0, duration: 0.3, ease: "power3.inOut" })
-      // .from(whatsOnDescription.current, { opacity: 1, y: 0 }, "<")
-      // .to(boxes, {
-      //   scale: 1.3,
-      //   autoAlpha: 0,
-      //   duration: 0.7,
-      //   stagger: {
-      //     each: 0.07,
-      //     from: "random",
-      //   },
-      //   delay: 0,
-      // })
-      // .to(
-      //   whatsOnDescription.current,
-      //   { duration: 0.6, y: "-100%", delay: 0.6 },
-      //   "<",
-      // )
-      // .to(whatsOnDescription.current, {
-      //   scale: 1,
-      //   autoAlpha: 0,
-      //   duration: 0.5,
-      // });
-    });
-    return () => ctx.revert();
-  }, []);
 
   if (!data || !listdata) return <div></div>;
   return (
-    <div ref={container}>
+    <div>
       <div className="whatson relative pt-[60px] px-[20px] xl:pt-[120px] xl:px-[30px] mx-auto max-w-[1260px]">
         <div className="xl:hidden block mb-[24px]">
           <Link

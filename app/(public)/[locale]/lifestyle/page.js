@@ -100,22 +100,19 @@ export default function LifeStylePage() {
   );
 
   useEffect(() => {
-      // console.log(lifestyleSubmain);
+    // console.log(lifestyleSubmain);
     if (lifestyleSubmain) {
       const pushData = [];
-      pushData.push(
-        {
-          keyVisualTitle: lifestyleSubmain?.title,
-          keyVisualSubTitle: lifestyleSubmain?.subTitle,
-          keyVisualPc: lifestyleSubmain?.imgPc,
-          keyVisualMo: lifestyleSubmain?.imgMo,
-        }
-      );
+      pushData.push({
+        keyVisualTitle: lifestyleSubmain?.title,
+        keyVisualSubTitle: lifestyleSubmain?.subTitle,
+        keyVisualPc: lifestyleSubmain?.imgPc,
+        keyVisualMo: lifestyleSubmain?.imgMo,
+      });
       // console.log("pushData :", pushData)
       setSubmainData(pushData);
     }
   }, [lifestyleSubmain]);
-
 
   //pathname
   useEffect(() => {
@@ -369,7 +366,7 @@ export default function LifeStylePage() {
 
           <div className="mt-[20px] mx-[20px] xl:mx-auto">
             {isLoading && !allData?.length ? (
-              <p className="text-center">로딩 중...</p>
+              <p className="text-center"></p>
             ) : !allData?.length ? (
               <Nodata
                 description={dict("lifeStyle.nodata")}

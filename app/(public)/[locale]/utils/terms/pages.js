@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import React from "react";
 import useSWR from "swr";
@@ -10,6 +10,7 @@ const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function TermsPage() {
   const dict = useTranslations();
+  const currentLocale = useLocale();
 
   // 공통 하단 배너
   const { data: banner } = useSWR(

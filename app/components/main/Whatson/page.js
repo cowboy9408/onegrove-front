@@ -75,7 +75,7 @@ export default function WhatsOn({ data, listdata }) {
             </Link>
           </div>
           <div className="relative xl:w-[40%] xl:overflow-hidden">
-            <div className="relative swiper-container h-full">
+            <div className="relative swiper-container max-h-[700px] h-[90%]">
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
@@ -90,10 +90,10 @@ export default function WhatsOn({ data, listdata }) {
                 //   prevEl: "button1",
                 //   nextEl: "button2",
                 // }}
-                // autoplay={{
-                //   delay: 3500,
-                //   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
-                // }}
+                autoplay={{
+                  delay: 3500,
+                  disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
+                }}
                 onSlideChange={(e) => setActiveIndex(e.activeIndex)}
                 modules={[Grid, EffectCreative]}
                 creativeEffect={{
@@ -122,7 +122,7 @@ export default function WhatsOn({ data, listdata }) {
                             width={701}
                             height={274}
                             alt={slide?.contentTitle}
-                            className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] object-cover"
+                            className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] object-cover lg:h-[184px]"
                           />
                         </div>
                         <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">

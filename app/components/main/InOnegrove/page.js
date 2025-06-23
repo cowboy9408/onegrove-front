@@ -33,7 +33,7 @@ export default function InOnegrove({ data }) {
         <h3 className="text-f14 xl:text-f20 text-themeBlack font-medium mt-0 text-center px-[20px] leading-[150%]">
           {data?.subTitle2}
         </h3>
-        <div className="mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
+        <div className="relative mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
           <Swiper
             loop={true} // 슬라이드 루프
             spaceBetween={16} // 슬라이스 사이 간격

@@ -72,18 +72,19 @@ export default function WhatsOn({ data, listdata }) {
             </Link>
           </div>
           <div className="relative xl:w-[40%] xl:overflow-hidden">
-            <div className="relative swiper-container lg:max-h-[680px] h-full">
+            <div className="relative swiper-container lg:max-h-[660px] h-full">
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
-                spaceBetween={48} // 슬라이스 사이 간격
+                spaceBetween={32} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
-                  rows: 10,
+                  rows: 6,
                   // fill: "row"
                 }}
                 breakpoints = {{
                   // when window width is >= 1024px
+                  spaceBetween: 36,
                   960: {
                     grid: {
                       rows: 2
@@ -141,7 +142,7 @@ export default function WhatsOn({ data, listdata }) {
                           {slide?.contentCategoryCode === "ma0103" &&
                             "Press & Media"}
                         </div>
-                        <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
+                        <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] truncate break-keep">
                           {slide.contentTitle || ""}
                         </div>
                         {(slide.contentCategoryCode === "ma0101" && slide.startDt) && (

@@ -120,15 +120,15 @@
     .swiper-slide {
       min-height: auto;
 
-      &:nth-child(2n) {
-        margin-top: 24px !important;
-      }
+      // &:nth-child(2n) {
+      //   margin-top: 24px !important;
+      // }
     }
 
-    .swiper {
-      // padding-top: 24px;
-      padding-bottom: 48px;
-    }
+    // .swiper {
+    //   // padding-top: 24px;
+    //   padding-bottom: 48px;
+    // }
 
     .swiper-button-prev {
       top: auto;

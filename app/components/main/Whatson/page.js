@@ -36,7 +36,7 @@ export default function WhatsOn({ data, listdata }) {
       <div className="whatson relative pt-[60px] px-[20px] xl:pt-[120px] xl:px-[30px] mx-auto max-w-[1260px]">
         <div className="xl:hidden block mb-[24px]">
           <Link
-            href={"/whatson"}
+            href={data?.url || "/whatson"}
             className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] "
           >
             <Image
@@ -59,7 +59,7 @@ export default function WhatsOn({ data, listdata }) {
         <div className="flex justify-between flex-col xl:flex-row mt-[60px] xl:mt-[40px] gap-[24px] xl:gap-[30px]">
           <div className="xl:w-[56.8%] xl:pt-0 xl:block hidden">
             <Link
-              href={"/whatson"}
+              href={data?.url || "/whatson"}
               className="block overflow-hidden w-full aspect-square group max-h-[320px] sm:max-h-[640px] "
             >
               <Image
@@ -72,7 +72,7 @@ export default function WhatsOn({ data, listdata }) {
             </Link>
           </div>
           <div className="relative xl:w-[40%] xl:overflow-hidden">
-            <div className="relative swiper-container max-h-[700px] h-full">
+            <div className="relative swiper-container max-h-[680px] h-full">
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
@@ -87,10 +87,10 @@ export default function WhatsOn({ data, listdata }) {
                 //   prevEl: "button1",
                 //   nextEl: "button2",
                 // }}
-                autoplay={{
-                  delay: 3500,
-                  disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
-                }}
+                // autoplay={{
+                //   delay: 3500,
+                //   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
+                // }}
                 onSlideChange={(e) => setActiveIndex(e.activeIndex)}
                 modules={[Grid, EffectCreative]}
                 creativeEffect={{
@@ -136,9 +136,22 @@ export default function WhatsOn({ data, listdata }) {
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
                           {slide.contentTitle || ""}
                         </div>
-                        {slide.description && (
+                        {(slide.contentCategoryCode === "ma0101" && slide.startDt) && (
+                          <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                            {slide?.startDt?.slice(0, 10)}
+                            {slide?.endDt
+                              ? `~ ${slide?.endDt?.slice(0, 10)}`
+                              : `~`}
+                          </div>
+                        )}
+                        {(slide.contentCategoryCode === "ma0102" && slide.description) && (
                           <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
                             {slide.description}
+                          </div>
+                        )}
+                        {(slide.contentCategoryCode === "ma0103" && slide.publishDt) && (
+                          <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                            {slide.publishDt}
                           </div>
                         )}
                       </Link>

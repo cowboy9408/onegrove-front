@@ -1,5 +1,6 @@
 .headerSwitcher {
   margin-right: 6px;
+
   &.ant-select-single {
     font-size: inherit;
     color: inherit;
@@ -42,7 +43,7 @@
       .ant-select-selection-item {
         font-weight: 500;
         padding-inline-end: 7px;
-        margin-left: 2px;
+        margin-left: 4px;
       }
     }
 
@@ -60,4 +61,24 @@
 .ant-select-item-option-content {
   font-family: Pretendard, ChapRegular, sans-serif;
   font-weight: 500;
+}
+
+
+.ant-select-dropdown {
+  border: 1px solid #E6E2E1 !important;
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.ant-select-dropdown .ant-select-item {
+  font-size: 18px;
+  text-align: center;
+  background-color: #fff;
+}
+.ant-select-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: rgba(230, 226, 225, 0.5);
+}
+
+.ant-select-dropdown .ant-select-item-option-content {
+  text-overflow: clip;
 }

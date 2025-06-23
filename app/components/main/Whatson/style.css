@@ -114,12 +114,6 @@
   .whatson .swiper-slide {
     min-height: auto;
   }
-  .whatson .swiper-slide:nth-child(2n) {
-    margin-top: 24px !important;
-  }
-  .whatson .swiper {
-    padding-bottom: 48px;
-  }
   .whatson .swiper-button-prev {
     top: auto;
     bottom: 0;

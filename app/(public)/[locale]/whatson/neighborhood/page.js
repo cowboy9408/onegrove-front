@@ -21,14 +21,14 @@ import subway from "@images/whatson/neighborhood/icon/ic_subway.svg";
 import question from "@images/whatson/neighborhood/icon/question.svg";
 import icoClose from "@images/icon/ic_close.svg";
 
-import map from "@images/whatson/neighborhood/map-bg.jpg";
+import map from "@images/whatson/neighborhood/map-bg.png";
 import moMap from "@images/whatson/neighborhood/mo-map-bg.png";
 import pin from "@images/whatson/neighborhood/icon/pin.svg";
-import seoulPlant from "@images/whatson/neighborhood/seoulPlant.jpg";
-import coexMagoc from "@images/whatson/neighborhood/coexMagoc.jpg";
-import lgPark from "@images/whatson/neighborhood/lgPark.jpg";
-import spaceK from "@images/whatson/neighborhood/spaceK.jpg";
-import airport from "@images/whatson/neighborhood/airport.jpg";
+import seoulPlant from "@images/whatson/neighborhood/seoulPlant.png";
+import coexMagoc from "@images/whatson/neighborhood/coexMagoc.png";
+import lgPark from "@images/whatson/neighborhood/lgPark.png";
+import spaceK from "@images/whatson/neighborhood/spaceK.png";
+import airport from "@images/whatson/neighborhood/airport.png";
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -37,6 +37,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
 import BottomList from "@/app/components/common/BottomList/bottomList";
+import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
@@ -117,8 +118,8 @@ export default function Neighborhood() {
   //  todo 추후 삭제 데이터
   const neighborhoodData = {
     mainImg: {
-      src: "/images/lifestyle/kv.png",
-      alt: "lifestyle",
+      src: "/images/whatson/neighborhood/kv.png",
+      alt: "neighborhood",
       title: dict("whatsOnSubMain.neighborhood.title"),
       subtitle: dict("whatsOnSubMain.neighborhood.subTitle"),
     },
@@ -177,15 +178,13 @@ export default function Neighborhood() {
   //pin click event
   const pinClickHandler = (value) => {
     console.log("pinclick", value);
-    if (mapValue === value && detailView) {
-      setDetailView(false); // 동일 핀 클릭 시 닫기
+    if (mapValue === value) {
       setHoverVal("");
       setMapValue("");
       return;
     }
     setHoverVal(value);
     setMapValue(value);
-    setDetailView(true);
   };
 
   //img click event
@@ -249,7 +248,7 @@ export default function Neighborhood() {
 
   return (
     <div className="mx-auto">
-      <KeyVisual data={neighborhoodData} />
+      <KeyVisualNoApi data={neighborhoodData} />
       <div className="wrap">
         <div className="w-full pt-[60px] lg:pt-[150px] mx-auto max-w-[1240px] px-5 box-border overflow-hidden">
           <h3 className="text-f24 lg:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-5 tracking-chap64">
@@ -272,6 +271,7 @@ export default function Neighborhood() {
                   height={480}
                   className={`w-full lg:max-w-[800px] absolute top-0 left-0 z-10`}
                 />
+                {/*list*/}
                 {mapList.map((item) => (
                   <Image
                     src={mapBgImg.find((it) => it.key === item?.id)?.image}
@@ -294,7 +294,6 @@ export default function Neighborhood() {
                     className={`pin-${index + 1} z-30`}
                     onClick={(e) => {
                       e.preventDefault();
-                      console.log(detailView, item?.id);
                       mapHoverEvent(item?.id);
                       pinClickHandler(item.id);
                     }}
@@ -456,103 +455,6 @@ export default function Neighborhood() {
             </div>
           </div>
         </div>
-        {/*list detail*/}
-        <div
-          className={`w-full max-w-[1240px] px-5 box-border lg:mt-[52px] mx-auto hidden lg:block `}
-        >
-          <AnimatePresence mode="wait">
-            {!detailView && mapValue === "" && (
-              <motion.div
-                key="default-view"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <Image
-                  src={"/images/whatson/neighborhood/oneglove/listImg.png"}
-                  alt="listimg"
-                  width={1200}
-                  height={500}
-                />
-                <div className="flex items-center mt-5">
-                  <p className="text-f22 font-semibold">One Glove</p>
-                </div>
-                <p className="mt-1 text-f18 text-themeGrey">default</p>
-              </motion.div>
-            )}
-
-            {/* 변경*/}
-            {detailView && (
-              <motion.div
-                key={mapValue}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="map-detail open"
-              >
-                <Link
-                  href={`${pathname}/seoulPlant`}
-                  className={`map-detail ${detailView ? "open" : ""}`}
-                >
-                  <Image
-                    src={"/images/whatson/neighborhood/seoulPlant/listImg.png"}
-                    alt={"listimg"}
-                    width={1200}
-                    height={500}
-                  />
-                  <div className={`flex items-center mt-5 `}>
-                    <p className="text-f22 font-semibold">
-                      {
-                        mapList.find(
-                          (item) =>
-                            item.id === mapValue ?? item.id === "seoulPlant",
-                        )?.title
-                      }
-                    </p>
-                    <ul className="flex gap-[16px] ml-5">
-                      {mapList
-                        .find(
-                          (item) =>
-                            item.id === mapValue || item.id === "seoulPlant",
-                        )
-                        .vehicle.map((j, i) => (
-                          <li key={i} className="flex items-center gap-1">
-                            <Image
-                              src={j?.icon}
-                              width={20}
-                              height={20}
-                              key={i}
-                              alt={"icon"}
-                            />
-                            <span className="text-f16 text-themeblack font-medium">
-                              {j.time}
-                            </span>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                  {/*todo 픽스나면 데이터 변경할 것 */}
-                  <p className="mt-1 text-f18 text-themeGrey">
-                    서울식물원은 식물원과 공원이 유기적으로 결합된 공원 속
-                    식물원으로 지속가능한 녹색도시 서울의 미래상을 제시하고,
-                    국내·외 기관과의 교환 및 증식을 통해 식물 8천종 이상 보유를
-                    목표로 성장해 나아가고 있습니다. 서울식물원은 크게
-                    4개(열린숲, 호수원, 습지원, 주제원)의 구역으로 나누어져
-                    있으며 각각의 구역마다 고유의 특성을 갖춰 식 ...
-                  </p>
-                </Link>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <BottomList
-          data={eventRandomList || []}
-          title={dict(`bottomList.listData.listTitle`)}
-          subtitle={dict(`bottomList.listData.listSubTitle`)}
-        />
 
         <div className="mt-[60px] lg:mt-[120px]">
           <LineBanner data={banner} />

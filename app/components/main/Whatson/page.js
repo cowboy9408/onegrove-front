@@ -76,7 +76,7 @@ export default function WhatsOn({ data, listdata }) {
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
-                spaceBetween={48} // 슬라이스 사이 간격
+                spaceBetween={36} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
                   rows: 2,
@@ -105,7 +105,7 @@ export default function WhatsOn({ data, listdata }) {
                     opacity: 0,
                   },
                 }}
-                className="max-h-max"
+                className="max-h-fit"
               >
                 {listdata.map((slide, index) => (
                   <SwiperSlide

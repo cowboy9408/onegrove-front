@@ -38,7 +38,7 @@ export default function InOnegrove({ data }) {
             loop={true} // 슬라이드 루프
             spaceBetween={16} // 슬라이스 사이 간격
             slidesPerView={"auto"}
-            navigation={false} // prev, next button
+            navigation={true} // prev, next button
             // navigation={{
             //   prevEl: "button1",
             //   nextEl: "button2",

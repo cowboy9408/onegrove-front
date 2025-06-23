@@ -72,25 +72,33 @@ export default function WhatsOn({ data, listdata }) {
             </Link>
           </div>
           <div className="relative xl:w-[40%] xl:overflow-hidden">
-            <div className="relative swiper-container max-h-[680px] h-full">
+            <div className="relative swiper-container lg:max-h-[680px] h-full">
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
                 spaceBetween={48} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
-                  rows: 2,
+                  rows: 10,
                   // fill: "row"
+                }}
+                breakpoints = {{
+                  // when window width is >= 1024px
+                  960: {
+                    grid: {
+                      rows: 2
+                    },
+                  }
                 }}
                 navigation={false} // prev, next button
                 // navigation={{
                 //   prevEl: "button1",
                 //   nextEl: "button2",
                 // }}
-                // autoplay={{
-                //   delay: 3500,
-                //   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
-                // }}
+                autoplay={{
+                  delay: 3500,
+                  disableOnInteraction: false, // 사용자 상호작용시 슬라이더 일시 정지 비활성
+                }}
                 onSlideChange={(e) => setActiveIndex(e.activeIndex)}
                 modules={[Grid, EffectCreative]}
                 creativeEffect={{
@@ -105,7 +113,7 @@ export default function WhatsOn({ data, listdata }) {
                     opacity: 0,
                   },
                 }}
-                className="max-h-max"
+                // className="max-h-[480px] lg:max-h-max"
               >
                 {listdata.map((slide, index) => (
                   <SwiperSlide
@@ -140,8 +148,8 @@ export default function WhatsOn({ data, listdata }) {
                           <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
                             {slide?.startDt?.slice(0, 10)}
                             {slide?.endDt
-                              ? `~ ${slide?.endDt?.slice(0, 10)}`
-                              : `~`}
+                              ? ` ~ ${slide?.endDt?.slice(0, 10)}`
+                              : ` ~`}
                           </div>
                         )}
                         {(slide.contentCategoryCode === "ma0102" && slide.description) && (

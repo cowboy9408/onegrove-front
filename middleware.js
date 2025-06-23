@@ -30,6 +30,6 @@ export function middleware(request) {
 export const config = {
   // matcher: ['/', '/(ko|en)/:path*', '/dashboard/:path*', '/profile/:path*', '/settings/:path*'],
   matcher: [
-    '/((?!_next|api|favicon.ico|.*\\..*).*)',
+    '/((?!_next|api|favicon.ico|.*\\.[\\w]+$).*)',
   ],
 };

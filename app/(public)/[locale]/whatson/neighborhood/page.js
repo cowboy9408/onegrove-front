@@ -182,9 +182,6 @@ export default function Neighborhood() {
       // 클릭된 상태면 hoverVal을 mapValue로 유지
       setHoverVal("");
     } else {
-      console.log("?");
-      isLeaving = true;
-      // 호버 시 val 설정, 호버 해제 시 mapValue가 있으면 유지
       setHoverVal(val || mapValue);
     }
   };
@@ -279,10 +276,10 @@ export default function Neighborhood() {
                       showModal(item.id);
                     }}
                     onMouseEnter={() => mapHoverEvent(item.id)}
-                    onMouseLeave={() => mapHoverEvent("", false)}
+                    onMouseLeave={() => mapHoverEvent("", true)}
                   >
-                    <Image src={pin} alt={"pin"} width={40} height={40} />
-                    <span className="font-bold text-f12 text-themeblack">
+                    <Image src={pin} alt={"pin"} width={45} height={45} />
+                    <span className="font-bold text-[13.5px] text-themeblack">
                       {item?.title}
                     </span>
                   </button>
@@ -364,7 +361,7 @@ export default function Neighborhood() {
                         showModal(item.id);
                       }}
                       onMouseEnter={() => mapHoverEvent(item.id)}
-                      onMouseLeave={() => mapHoverEvent("")}
+                      onMouseLeave={() => mapHoverEvent("", true)}
                     >
                       <p>{item.title}</p>
                       <span className="flex gap-2 ">

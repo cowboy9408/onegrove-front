@@ -52,7 +52,20 @@ function MapPage() {
         const mapData = await getMapData();
         if (!mapData) return;
 
-        const mapOption = {}; // 필요한 옵션 설정 가능
+        const mapOption = {
+          controlOptions: { // 예시: actual 문서에서 확인 필요
+            enableZoom: true,
+            enableFloorControl: true
+          },
+          zoomLevel: {
+            minLevel: 2,
+            maxLevel: 5,
+          },
+          extentRestriction: {
+            enabled: true,
+            // optionally boundaries 설정
+          },
+        }; // 필요한 옵션 설정 가능
 
         const newMap = await dabeeoMaps.showMap(
           mapContainer,

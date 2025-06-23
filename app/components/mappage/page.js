@@ -52,20 +52,26 @@ function MapPage() {
         const mapData = await getMapData();
         if (!mapData) return;
 
-        const mapOption = {
-          controlOptions: { // 예시: actual 문서에서 확인 필요
-            enableZoom: true,
-            enableFloorControl: true
-          },
-          zoomLevel: {
-            minLevel: 2,
-            maxLevel: 5,
-          },
-          extentRestriction: {
-            enabled: true,
-            // optionally boundaries 설정
-          },
-        }; // 필요한 옵션 설정 가능
+        const mapOption = {}; // 필요한 옵션 설정 가능
+
+        // const mapOption = Object.assign({
+        //     // camera: "2d", //change camera option  when rendering a map (default : "3d")
+        //     // floor: "FL-vf3q07spbmsw8132", //change floor when rendering a map
+        //     // language: "ko", // change language when rendering a map
+        //     // showPoi: false,
+        //     // spriteEnable: false,
+        //     // spriteKeepRotation: true,
+        //     controlOption: {
+        //       zoom: 12,
+        //       // tilt: 0,
+        //       // pan: { x: 2000, y: 100 },
+        //       // rotate: 0
+        //     },
+        //     // zoomLevel: {
+        //     //   minLevel: 2,
+        //     //   maxLevel: 15,
+        //     // },
+        // });
 
         const newMap = await dabeeoMaps.showMap(
           mapContainer,

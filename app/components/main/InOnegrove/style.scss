@@ -73,11 +73,13 @@
     .swiper-button-prev {
       top: auto;
       bottom: 0;
-      left: auto;
-      right: 50%;
-      margin-right: 4px;
+      left: 50%;
+      right: auto;
+      margin-left: -28px;
       width: 24px;
       height: 24px;
+      position: relative;
+      margin-top: 20px;
     }
   
     .swiper-button-next {

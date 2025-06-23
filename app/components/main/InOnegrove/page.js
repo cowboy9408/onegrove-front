@@ -26,19 +26,19 @@ export default function InOnegrove({ data }) {
 
   return (
     <div ref={container}>
-      <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[120px] xl:pb-[120px] mx-auto max-w-[1260px]">
+      <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[120px] xl:pb-[150px] mx-auto max-w-[1260px]">
         <h2 className="text-f24 xl:text-f32 leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]">
           {data?.subTitle1}
         </h2>
         <h3 className="text-f14 xl:text-f20 text-themeBlack font-medium mt-0 text-center px-[20px] leading-[150%]">
           {data?.subTitle2}
         </h3>
-        <div className="mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
+        <div className="relative mt-[32px] ml-[20px] xl:mt-[40px] xl:ml-0">
           <Swiper
             loop={true} // 슬라이드 루프
             spaceBetween={16} // 슬라이스 사이 간격
             slidesPerView={"auto"}
-            navigation={true} // prev, next button
+            navigation={false} // prev, next button
             // navigation={{
             //   prevEl: "button1",
             //   nextEl: "button2",

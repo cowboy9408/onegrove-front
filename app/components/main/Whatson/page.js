@@ -30,7 +30,6 @@ export default function WhatsOn({ data, listdata }) {
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
 
-
   if (!data || !listdata) return <div></div>;
   return (
     <div>
@@ -51,11 +50,9 @@ export default function WhatsOn({ data, listdata }) {
         </div>
 
         <h2 className="text-[1.75rem] xl:text-[2.75rem] font-chap font-normal">
-          {'What’s On'}
+          {"What’s On"}
         </h2>
-        <h3
-          className="text-f14 xl:text-f20 leading-[150%] font-medium mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line"
-        >
+        <h3 className="text-f14 xl:text-f20 leading-[150%] font-medium mt-[4px] xl:mt-[8px] text-themeBlack whitespace-pre-line">
           {data?.subTitle}
         </h3>
 
@@ -75,7 +72,7 @@ export default function WhatsOn({ data, listdata }) {
             </Link>
           </div>
           <div className="relative xl:w-[40%] xl:overflow-hidden">
-            <div className="relative swiper-container max-h-[700px] h-[90%]">
+            <div className="relative swiper-container max-h-[700px] h-full">
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
@@ -108,14 +105,17 @@ export default function WhatsOn({ data, listdata }) {
                     opacity: 0,
                   },
                 }}
+                className="max-h-max"
               >
                 {listdata.map((slide, index) => (
                   <SwiperSlide
                     key={slide.id}
                     className={`bg-white ${activeIndex === parseInt(index / 2) ? "" : ""}`}
                   >
-                    {(slide.contentId && slide.contentCategoryCode) ? (
-                      <Link href={`/whatson/${slide?.contentCategoryCode === "ma0102" ? "stories/" : ""}${slide?.contentCategoryCode === "ma0103" ? "pressmedia/" : ""}${slide.contentId}`}>
+                    {slide.contentId && slide.contentCategoryCode ? (
+                      <Link
+                        href={`/whatson/${slide?.contentCategoryCode === "ma0102" ? "stories/" : ""}${slide?.contentCategoryCode === "ma0103" ? "pressmedia/" : ""}${slide.contentId}`}
+                      >
                         <div className="imagebox overflow-hidden max-h-[125px] sm:max-h-[250px]">
                           <Image
                             src={slide?.file?.path}
@@ -126,19 +126,21 @@ export default function WhatsOn({ data, listdata }) {
                           />
                         </div>
                         <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
-                          {slide?.contentCategoryCode === "ma0101" && "Event & Promotion"}
-                          {slide?.contentCategoryCode === "ma0102" && "Stories of One Grove"}
-                          {slide?.contentCategoryCode === "ma0103" && "Press & Media"}
+                          {slide?.contentCategoryCode === "ma0101" &&
+                            "Event & Promotion"}
+                          {slide?.contentCategoryCode === "ma0102" &&
+                            "Stories of One Grove"}
+                          {slide?.contentCategoryCode === "ma0103" &&
+                            "Press & Media"}
                         </div>
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
                           {slide.contentTitle || ""}
                         </div>
-                        {slide.contentSubTitle && (
+                        {slide.description && (
                           <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
-                            {slide.contentSubTitle}
+                            {slide.description}
                           </div>
                         )}
-                        
                       </Link>
                     ) : (
                       <div>

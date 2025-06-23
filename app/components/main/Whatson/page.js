@@ -76,7 +76,7 @@ export default function WhatsOn({ data, listdata }) {
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
-                spaceBetween={24} // 슬라이스 사이 간격
+                spaceBetween={48} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
                   rows: 2,

@@ -24,6 +24,7 @@ export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const currentLocale = useLocale();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(0);
 
   const headerScrollUpDown = useCallback(
     (e) => {
@@ -175,12 +176,19 @@ export default function Header() {
               >
                 {dict("header.menu.whatson")}
               </Link>
+              <button className={`absolute lg:hidden right-0 top-[19px] ${mobileMenuOpen === 1 ? '' : 'rotate-180'} transition-transform duration-300 ease-in-out`}
+                onClick={() => setMobileMenuOpen(mobileMenuOpen === 1 ? 0 : 1)}
+              >
+                <Image src={'images/icon/btn_nav_arrow.svg'} width={20} height={20} alt={''} />
+              </button>
 
               {/* 서브메뉴 */}
-              <ul className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
-                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100">
+              <ul className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-40
+                ${mobileMenuOpen === 1 ? 'max-h-40 py-[6px] border-t' : 'max-h-0 py-0'}
+              `}>
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -202,7 +210,7 @@ export default function Header() {
                   </Link>
                 </li>
                 {/* <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -245,7 +253,7 @@ export default function Header() {
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
               >
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -256,7 +264,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -267,7 +275,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -322,7 +330,7 @@ export default function Header() {
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
               >
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -333,7 +341,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -344,7 +352,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -355,7 +363,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -366,7 +374,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -377,7 +385,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -411,7 +419,7 @@ export default function Header() {
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
               >
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
@@ -422,7 +430,7 @@ export default function Header() {
                   </Link>
                 </li>
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}

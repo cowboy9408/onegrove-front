@@ -133,9 +133,9 @@ export default function WhatsOn({ data, listdata }) {
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
                           {slide.contentTitle || ""}
                         </div>
-                        {slide.contentSubTitle && (
+                        {slide.description && (
                           <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
-                            {slide.contentSubTitle}
+                            {slide.description}
                           </div>
                         )}
                         

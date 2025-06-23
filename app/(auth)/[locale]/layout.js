@@ -47,7 +47,7 @@ export async function generateMetadata({ params: { locale } }) {
     },
     images: [
       {
-        url: "https://www.onegrove.kr/images/share.png",
+        url: "https://onegrove.kr/images/share.png",
         alt: metadata.title,
       },
     ],
@@ -57,7 +57,7 @@ export async function generateMetadata({ params: { locale } }) {
       keywords: metadata.keywords,
       images: [
         {
-          url: "https://www.onegrove.kr/images/share.png",
+          url: "https://onegrove.kr/images/share.png",
           alt: metadata.title,
         },
       ],

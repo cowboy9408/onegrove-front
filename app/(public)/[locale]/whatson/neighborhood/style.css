@@ -30,7 +30,6 @@
 }
 
 [class^=pin] {
-  z-index: 30;
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -71,7 +70,7 @@
   opacity: 0 !important;
 }
 .map-wrap img.fade-in {
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out 0.1s;
   opacity: 1 !important;
 }
 
@@ -123,4 +122,4 @@
   height: 40px;
 }
 
-/*# sourceMappingURL=policy.css.map */
+/*# sourceMappingURL=style.css.map */

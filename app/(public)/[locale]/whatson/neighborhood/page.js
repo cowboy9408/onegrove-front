@@ -175,39 +175,19 @@ export default function Neighborhood() {
   // 지도 기본 이미지
   const defaultMap = map;
 
-  //pin click event
-  const pinClickHandler = (value) => {
-    console.log("pinclick", value);
-    if (mapValue === value) {
-      setHoverVal("");
-      setMapValue("");
-      return;
-    }
-    setHoverVal(value);
-    setMapValue(value);
-  };
-
-  //img click event
-  const handleImageClick = (val) => {
-    setMapValue((prev) => prev === val && "");
-  };
-
   // 호버 이벤트: 클릭된 상태 고려
   const mapHoverEvent = (val, isLeaving = false) => {
-    console.log("hover", val);
+    //    console.log("hover", val);
     if (isLeaving && mapValue) {
       // 클릭된 상태면 hoverVal을 mapValue로 유지
-      setHoverVal(mapValue);
+      setHoverVal("");
     } else {
+      console.log("?");
+      isLeaving = true;
       // 호버 시 val 설정, 호버 해제 시 mapValue가 있으면 유지
       setHoverVal(val || mapValue);
     }
   };
-
-  useEffect(() => {
-    if (mapValue !== hoverVal) {
-    }
-  }, [mapValue, hoverVal]);
 
   //mapValue 변경 감지
   useEffect(() => {
@@ -234,6 +214,7 @@ export default function Neighborhood() {
 
   //modal //todo 추후 작업 예정
   const showModal = (val) => {
+    console.log(val, "showModal click");
     setMapValue(val);
     setIsModalOpen(true);
   };
@@ -260,29 +241,30 @@ export default function Neighborhood() {
 
           <div className="flex flex-wrap flex-col mt-10 lg:mt-[58px] lg:flex-row">
             {/*/pc버전 지도*/}
-            <div className="hidden lg:flex w-full h-full flex-1 max-w-[calc(800/1200*100%)]">
+            <div className="hidden lg:flex w-full h-full flex-1 max-w-[calc(900/1200*100%)]">
               <div
-                className={`relative map-wrap w-full h-full lg:max-w-[800px] lg:max-h-[480px] aspect-[800/480]`}
+                className={`relative map-wrap w-full h-full lg:max-w-[900px] lg:max-h-[540px] aspect-[900/540]`}
               >
                 <Image
                   src={defaultMap}
                   alt={"map"}
-                  width={800}
-                  height={480}
-                  className={`w-full lg:max-w-[800px] absolute top-0 left-0 z-10`}
+                  width={900}
+                  height={540}
+                  className={`w-full lg:max-w-[900px] absolute top-0 left-0`}
                 />
                 {/*list*/}
                 {mapList.map((item) => (
                   <Image
                     src={mapBgImg.find((it) => it.key === item?.id)?.image}
                     alt={item?.title}
-                    width={800}
-                    height={480}
+                    width={900}
+                    height={540}
                     key={item.id}
                     data-map={item?.id}
-                    className={`absolute top-0 left-0 z-20 opacity-0 ${hoverVal === item?.id ? "fade-in" : "fade-out"}`}
+                    className={`absolute top-0 left-0 opacity-0 ${hoverVal === item?.id ? "fade-in" : "fade-out"}`}
                     onClick={() => {
-                      handleImageClick(item?.id);
+                      //handleImageClick(item?.id);
+                      //showModal(item.id);
                     }}
                   />
                 ))}
@@ -291,16 +273,13 @@ export default function Neighborhood() {
                   <button
                     type="button"
                     key={item.id}
-                    className={`pin-${index + 1} z-30`}
+                    className={`pin-${index + 1} z-10 ${hoverVal === "" ? "opacity-100" : hoverVal === item?.id ? "opacity-100" : "opacity-50"} transition-all `}
                     onClick={(e) => {
                       e.preventDefault();
-                      mapHoverEvent(item?.id);
-                      pinClickHandler(item.id);
+                      showModal(item.id);
                     }}
                     onMouseEnter={() => mapHoverEvent(item.id)}
-                    onMouseLeave={() =>
-                      mapHoverEvent(detailView ? item?.id : "")
-                    }
+                    onMouseLeave={() => mapHoverEvent("", false)}
                   >
                     <Image src={pin} alt={"pin"} width={40} height={40} />
                     <span className="font-bold text-f12 text-themeblack">
@@ -320,7 +299,8 @@ export default function Neighborhood() {
                 className={`w-full block h-full`}
               />
             </div>
-            <div className="relative flex-1 w-full max-w-full lg:max-w-[calc(400/1200*100%)] mt-6 lg:mt-0 lg:pt-[41px] lg:pl-3 pt-[30px] ">
+            {/*list / popover */}
+            <div className="relative flex-1 w-full max-w-full lg:max-w-[calc(300/1200*100%)] mt-6 lg:mt-0 lg:pt-[41px] lg:pl-3 pt-[30px] ">
               <Popover
                 rootClassName="custom-popover"
                 content={
@@ -367,7 +347,7 @@ export default function Neighborhood() {
                   </div>
                 </Button>
               </Popover>
-              {/*pc list todo 추후 window scroll 확인하기*/}
+              {/*pc map list */}
               <ul
                 className="box-border border-b border-themeWhite max-h-[440px]
                w-full overflow-y-auto hidden lg:block "

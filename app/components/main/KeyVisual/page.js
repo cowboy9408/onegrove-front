@@ -13,7 +13,6 @@ export default function KeyVisual({ data }) {
   const textbox = useRef();
   const textbox2 = useRef();
   const textbox2in = useRef();
-
   const imageRefs = useRef([]); // array of image refs
 
   const keyvisuals = [
@@ -56,7 +55,7 @@ export default function KeyVisual({ data }) {
         defaults: { ease: "power2.inOut" },
       });
 
-      if(data?.length > 0) {
+      if(data?.length > 1) {
         data.forEach((_, i) => {
           tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
             .to(

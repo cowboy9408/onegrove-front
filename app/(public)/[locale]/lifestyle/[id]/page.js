@@ -23,15 +23,7 @@ export default function Detail() {
   const [currentData, setCurrentData] = useState({});
   const dict = useTranslations();
   const currentLocale = useLocale();
-  const data = {
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: "lifestyle",
-      title: dict("lifeStyle.lineBanner.title"),
-      desc: dict("lifeStyle.lineBanner.desc"),
-      url: "/about",
-    },
-  };
+  const data = {};
 
   //상세 api
   const {

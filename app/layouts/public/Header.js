@@ -442,7 +442,7 @@ export default function Header() {
                 </li>
               </ul> */}
             </li>
-            {/* {user && (
+            {user && (
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
                 <button
                   className={`font-medium text-f14 underline cursor-pointer text-white fill-white`}
@@ -451,19 +451,19 @@ export default function Header() {
                   {dict("header.menu.logout")}
                 </button>
               </li>
-            )} */}
+            )}
           </ul>
         </div>
 
         <ul className="flex leading-[50px] lg:leading-[60px] gap-[6px] lg:gap-[20px] items-center lg:my-[30px] duration-0 delay-0">
-          {/* {user && (
+          {user && (
             <li
               className={`font-medium hidden lg:block text-f16 underline cursor-pointer ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
               onClick={() => headerLogout()}
             >
               {dict("header.menu.logout")}
             </li>
-          )} */}
+          )}
           <li
             className={`font-medium text-f16 lg:text-f18 ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
             id="switcherselect"

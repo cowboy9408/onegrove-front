@@ -27,7 +27,7 @@ export default function KeyVisual({ data }) {
         defaults: { ease: "power2.inOut" },
       });
 
-      if(data?.length > 1) {
+      if(data?.length > 0) {
         data.forEach((_, i) => {
           tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
             .to(
@@ -41,7 +41,7 @@ export default function KeyVisual({ data }) {
               "<",
             );
         });
-      }
+      } 
 
       // Optional: scroll-triggered text animation
       gsap

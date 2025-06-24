@@ -104,15 +104,16 @@ export default function LifeStylePage() {
   );
 
   useEffect(() => {
-    if (lifestyleSubmain && lifestyleSubmain?.title) {
-      setSubmainData([
-        {
-          keyVisualTitle: lifestyleSubmain?.title,
-          keyVisualSubTitle: lifestyleSubmain?.subTitle,
-          keyVisualPc: lifestyleSubmain?.imgPc,
-          keyVisualMo: lifestyleSubmain?.imgMo,
-        },
-      ]);
+    console.log(lifestyleSubmain);
+    if (Array.isArray(lifestyleSubmain)) {
+      setSubmainData(
+        lifestyleSubmain.map((visual) => ({
+          keyVisualTitle: visual.title,
+          keyVisualSubTitle: visual.subTitle,
+          keyVisualPc: visual.imgPc,
+          keyVisualMo: visual.imgMo,
+        }))
+      );
     } else {
       setSubmainData([]);
     }

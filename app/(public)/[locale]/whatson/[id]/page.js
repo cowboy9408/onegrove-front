@@ -131,7 +131,9 @@ export default function Detail() {
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
-      <BrandBanner lang={currentLocale} data={bannerData} />
+      {bannerData?.brandMasterId !== "" && (
+        <BrandBanner lang={currentLocale} data={bannerData} />
+      )}
     </div>
   );
 }

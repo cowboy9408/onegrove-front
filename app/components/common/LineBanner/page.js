@@ -2,7 +2,7 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 export default function lineBanner({ data }) {
-  if (!data) {
+  if (data.length <= 0) {
     return <></>;
   }
   // console.log(data, " data");
@@ -25,7 +25,7 @@ export default function lineBanner({ data }) {
         <div className="img-area">
           {/*pc*/}
           <Image
-            src={data?.pcImg?.path || "/images/main/linebanner.png"}
+            src={data?.pcImg?.path}
             alt={data?.pcImg?.originalName || "Banner"}
             width={1920}
             height={`${data?.type === "B" ? 240 : 190}`}
@@ -33,7 +33,7 @@ export default function lineBanner({ data }) {
           />
           {/*mo*/}
           <Image
-            src={data?.moImg?.path || "/images/main/linebanner.png"}
+            src={data?.moImg?.path}
             alt={data?.moImg?.originalName || "Banner"}
             width={360}
             height={`${data?.type === "B" ? 172 : 132}`}

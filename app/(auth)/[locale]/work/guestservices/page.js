@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
+import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
+import { parseJwt } from "@/app/lib/jwtUtils";
 import { Select } from "antd";
 const { Option } = Select;
 
@@ -22,6 +24,12 @@ export default function WorkPage({ params }) {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const { locale } = params;
+  const hasHydrated = useAuthStore((state) => state._hasHydrated);
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
+
+
+  const [user, setUser] = useState(null);
 
   const scheduleListByRoom = {};
   // onConfirm,
@@ -52,10 +60,24 @@ export default function WorkPage({ params }) {
   };
 
   //공통 하단 이벤트 리스트
-  const { data: eventRandomList } = useSWR(
-    `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
+  const { data: meetingRoom } = useSWR(
+    `/api/v1/meeting?roomId=1&isVip=N`,
     fetcher,
   );
+
+  useEffect(() => {
+    console.log(meetingRoom);
+  }, [meetingRoom]);
+
+  useEffect(() => {
+    if (!hasHydrated) return;
+
+    if (accessToken) {
+      const claims = parseJwt(accessToken);
+      setUser(claims);
+    }
+    console.log(user);
+  }, [hasHydrated, accessToken]);
 
   // 공통 하단 배너
   const { data: banner } = useSWR(

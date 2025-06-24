@@ -146,25 +146,6 @@ export default function WhatsonPage({ params }) {
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
-  // todo 추후 삭제
-  const whatsonData = {
-    mainImg: {
-      src: "/images/whatson/kv.png",
-      alt: dict("whatsOnSubMain.title"),
-      title: dict("whatsOnSubMain.title"),
-      subtitle: <>{dict("whatsOnSubMain.subtitle")}</>,
-    },
-
-    swiperData: {
-      id: "grandOpen",
-      subTitle: <>{dict("whatsOnSubMain.swiperData.6.subTitle")}</>,
-      title: <>{dict("whatsOnSubMain.swiperData.6.title")}</>,
-      description: <>{dict("whatsOnSubMain.swiperData.6.description")}</>,
-      img: "/images/whatson/detail/brand/brand1.png",
-      url: "/grand-open",
-    },
-  };
-
   if (error) return notFound();
   if (isLoading) return <></>;
 
@@ -214,39 +195,6 @@ export default function WhatsonPage({ params }) {
                 </div>
               </SwiperSlide>
             ))}
-            {/* <SwiperSlide>
-              <div className="w-full flex justify-center flex-wrap gap-y-8 lg:items-center lg:gap-x-[50px] lg:gap-y-0">
-                <div className="flex-auto aspect-[727/502] overflow-hidden lg:flex-[0_1_65.125%]">
-                  <Image
-                    src={whatsonData.swiperData?.img}
-                    alt={"swiperImg"}
-                    width={727}
-                    height={502}
-                    unoptimized
-                    className="object-cover w-full h-full "
-                  />
-                </div>
-                <div className="flex-auto lg:pr-[40px] box-border lg:flex-1">
-                  <p className="text-f12 text-themeGrey lg:text-f16 break-word font-medium">
-                    {currentLocale === "en"
-                      ? "Inside One Grove"
-                      : "원그로브 인사이드"}
-                  </p>
-                  <h3 className="mt-[2px] text-f22 text-themeBlack break-word break-keep font-bold lg:mt-1 lg:text-f26 whitespace-pre-line">
-                    {whatsonData.swiperData?.title}
-                  </h3>
-                  <p className="mt-4 text-f14 leading-[150%] text-themeBlack font-normal lg:mt-6 lg:text-f16 break-keep break-words line-clamp-[5] lg:line-clamp-[7]">
-                    {whatsonData.swiperData?.description}
-                  </p>
-                  <Link
-                    href={`/whatson/stories/${whatsonData.swiperData?.url}`}
-                    className="block mt-6 button-basic bg-themeWhite lg:mt-12"
-                  >
-                    <span className="txt text-themeBlack ">Read More</span>
-                  </Link>
-                </div>
-              </div>
-            </SwiperSlide> */}
           </Swiper>
         </div>
 
@@ -287,7 +235,7 @@ export default function WhatsonPage({ params }) {
               <p className="text-center"></p>
             ) : !allData?.length ? (
               <Nodata
-                description={dict("lifeStyle.nodata")}
+                description={dict("whatsOnSubMain.event.nodata")}
                 lang={currentLocale}
               />
             ) : (

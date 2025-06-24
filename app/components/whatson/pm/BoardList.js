@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import "./style.scss";
 export default function BoardList({ data, path }) {
-  console.log(path);
+  console.log(data);
   return (
     <div className="mt-10 px-5 lg:mt-[52px] w-full max-w-[1320px] mx-auto h-fit overflow-hidden border-b border-themeWhite">
       {data?.map((item, index) => {
@@ -29,12 +29,21 @@ export default function BoardList({ data, path }) {
             <div
               className={`relative flex-1 w-full min-w-[100px] h-[67px] lg:min-w-[208px] lg:h-[140px] bg-themeWhite `}
             >
+              {/*pc*/}
               <Image
-                src={`${item?.img ? item.img.src : imgUrl}`}
-                alt={`${item?.img ? "img" : "local img"}`}
+                src={`${item?.thumbImgPcPath}`}
+                alt={"img"}
                 width={208}
                 height={140}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover hidden lg:block"
+              />
+              {/*모바일*/}
+              <Image
+                src={`${item?.thumbImgMoPath}`}
+                alt={"img"}
+                width={100}
+                height={67}
+                className="w-full h-full object-cover lg:hidden block"
               />
             </div>
           </Link>

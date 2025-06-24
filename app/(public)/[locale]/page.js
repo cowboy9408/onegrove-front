@@ -159,13 +159,6 @@ export default function MainPage({ params }) {
       description: <>{dict("mainPage.banner.description")}</>,
       url: "/whatson/details/1",
     },
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("mainPage.lineBanner.title"),
-      title: dict("mainPage.lineBanner.title"),
-      desc: dict("mainPage.lineBanner.desc"),
-      url: "/about",
-    },
   };
 
   return (

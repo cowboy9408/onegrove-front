@@ -2,10 +2,9 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 export default function lineBanner({ data }) {
-  if (!data) {
-    return <></>;
+  if (data && Object.keys(data).length === 0) {
+    return <div className="mt-"></div>;
   }
-  // console.log(data, " data");
   return (
     <div
       className={`relative z-[1] line-banner ${data?.type === "B" ? "large" : ""}`}
@@ -25,7 +24,7 @@ export default function lineBanner({ data }) {
         <div className="img-area">
           {/*pc*/}
           <Image
-            src={data?.pcImg?.path || "/images/main/linebanner.png"}
+            src={data?.pcImg?.path}
             alt={data?.pcImg?.originalName || "Banner"}
             width={1920}
             height={`${data?.type === "B" ? 240 : 190}`}
@@ -33,7 +32,8 @@ export default function lineBanner({ data }) {
           />
           {/*mo*/}
           <Image
-            src={data?.moImg?.path || "/images/main/linebanner.png"}
+            ㅈ
+            src={data?.moImg?.path}
             alt={data?.moImg?.originalName || "Banner"}
             width={360}
             height={`${data?.type === "B" ? 172 : 132}`}

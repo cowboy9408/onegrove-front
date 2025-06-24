@@ -18,7 +18,7 @@ import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 �
 // import ReservationForm from "@/components/modal/ReservationForm";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
-const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
 
 export default function WorkPage({ params }) {
   const dict = useTranslations();

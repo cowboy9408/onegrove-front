@@ -37,7 +37,7 @@ export default function Sitemap() {
         //   link: "/whatson/neighborhood",
         // },
         {
-          name: "pressmedia",
+          name: "Press & Media",
           link: "/whatson/pressmedia",
         },
       ],

@@ -27,7 +27,7 @@ import "./style.scss";
 import Nodata from "@/app/components/common/NoData/nodata";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
-const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
 
 export default function WhatsonPage({ params }) {
   const dict = useTranslations();
@@ -67,7 +67,7 @@ export default function WhatsonPage({ params }) {
   // );
 
   //공통 하단 배너
-  const { data: banner } = useSWR(
+  const { data: banner = {} } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
     fetcherOnly,
   );

@@ -7,10 +7,15 @@ import FullImage from "@/app/components/work/FullImage/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import Tab from "@/app/components/common/Tab/Tab";
+import _axios from "@/app/lib/axios";
+import useSWR from "swr";
+
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
 export default function AboutPage({ params }) {
   const dict = useTranslations();
   const { locale } = params;
+  const currentLocale = useLocale();
   const aboutData = {
     mainImg: [
       {
@@ -80,6 +85,12 @@ export default function AboutPage({ params }) {
     },
   ];
 
+  //공통 하단 배너
+  const { data: banner = {} } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0105?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
+
   return (
     <div className="mx-auto">
       <KeyVisual data={aboutData?.mainImg} />
@@ -90,7 +101,7 @@ export default function AboutPage({ params }) {
             subtitle={dict(`bottomList.listData.listSubTitle`)}
           /> */}
         <div className="mt-[80px] lg:mt-[150px]">
-          <LineBanner data={aboutData.lineBanner} />
+          <LineBanner data={banner} />
         </div>
       </div>
     </div>

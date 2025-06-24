@@ -41,22 +41,7 @@ export default function KeyVisual({ data }) {
               "<",
             );
         });
-      } else {
-        keyvisuals.forEach((_, i) => {
-          tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
-            .to(
-              imageRefs.current[i == 4 ? 0 : i + 1],
-              { opacity: 1, scale: 1, duration: 8 },
-              "<",
-            )
-            .to(
-              imageRefs.current[i],
-              { scale: 1.25, duration: 3, delay: 6 },
-              "<",
-            );
-        });
       }
-      
 
       // Optional: scroll-triggered text animation
       gsap

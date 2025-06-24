@@ -28,7 +28,6 @@ import "./style.scss";
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
 
-
 export default function LifeStylePage() {
   const dict = useTranslations();
   const currentLocale = useLocale();
@@ -64,7 +63,7 @@ export default function LifeStylePage() {
     fetcher,
   );
 
-  // work submain
+  // lifestyle submain
   const { data: lifestyleSubmain = {} } = useSWR(
     currentLocale ? `/api/v1/lifestyle/sub?lang=${currentLocale}` : null,
     fetcher,
@@ -77,13 +76,13 @@ export default function LifeStylePage() {
   );
 
   // 공통 하단 배너
-  const { data: banner = {} } = useSWR(
+  const { data: banner = [] } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0103?lang=${currentLocale}` : null,
     fetcherOnly,
     {
       revalidateOnFocus: false,
       dedupingInterval: 5000,
-    }
+    },
   );
 
   const observerRef = useRef();
@@ -332,7 +331,6 @@ export default function LifeStylePage() {
                 }
               />
 
-
               {searchParams.get("map") === "true" && (
                 <button
                   className={`lg:w-[24px] lg:h-[24px]`}
@@ -351,7 +349,7 @@ export default function LifeStylePage() {
                   />
                 </button>
               )}
-              
+
               <Modal
                 closable={{ "aria-label": "Custom Close Button" }}
                 open={isModalOpen}

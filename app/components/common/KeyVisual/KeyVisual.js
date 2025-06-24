@@ -13,70 +13,76 @@ export default function KeyVisual({ data }) {
   const textbox = useRef();
   const textbox2 = useRef();
   const textbox2in = useRef();
-  const imageBox = useRef();
+  const imageRefs = useRef([]); // array of image refs
 
   useLayoutEffect(() => {
     if (!data || data.length === 0) return;
-
+    
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        ease: "none",
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: () => `+=${container.current.scrollHeight / 2}`,
-          pin: true,
-          scrub: 0.3,
-          // markers: true,
-          pinType: "fixed",
-          // stagger: {
-          //   each: 0.02,
-          //   from: 'random'
-          // },
-          // pinSpacing: true,
-          // snap: {
-          //   duration: 0.3,
-          //   ease: "power1.out",
-          // },
-          // anticipatePin: 1,
-        },
+      // fade in/out sequence
+      const tl = gsap.timeline({
+        repeat: -1,
+        defaults: { ease: "power2.inOut" },
       });
 
-      const boxes = gsap.utils.toArray(".textboxes span");
+      if(data?.length > 1) {
+        data.forEach((_, i) => {
+          tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
+            .to(
+              imageRefs.current[i == (data?.length-1) ? 0 : i + 1],
+              { opacity: 1, scale: 1, duration: 8 },
+              "<",
+            )
+            .to(
+              imageRefs.current[i],
+              { scale: 1.25, duration: 3, delay: 6 },
+              "<",
+            );
+        });
+      } else {
+        keyvisuals.forEach((_, i) => {
+          tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
+            .to(
+              imageRefs.current[i == 4 ? 0 : i + 1],
+              { opacity: 1, scale: 1, duration: 8 },
+              "<",
+            )
+            .to(
+              imageRefs.current[i],
+              { scale: 1.25, duration: 3, delay: 6 },
+              "<",
+            );
+        });
+      }
+      
 
-      gsap.to(imageBox.current, {
-        opacity: 1,
-        scale: 1,
-        duration: 13.5,
-        ease: "power3.out",
-      });
-
-      timeline
-        .from(textbox.current, { opacity: 1, y: 0, ease: "power3.inOut" })
-        .from(textbox2.current, { opacity: 1, y: 0 })
-        // .to(mainbox.current, { marginTop: (window.innerHeight / 4) , duration: 5.0, ease: 'power1.in'})
+      // Optional: scroll-triggered text animation
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top top",
+            end: () => `+=${container.current.scrollHeight / 2}`,
+            pin: true,
+            scrub: 0.3,
+          },
+        })
+        .from(textbox.current, { opacity: 1, y: 0 })
+        .from(textbox2.current, { opacity: 1, y: 0 }, "<")
         .to(
           textbox.current,
-          {
-            y: "-250px",
-            autoAlpha: 0,
-            duration: 3.8,
-            // stagger: {
-            //   each: 0.7,
-            //   from: 'random'
-            // },
-            delay: 0,
-          },
+          { y: "-120%", autoAlpha: 0, duration: 4.8, delay: 2.4 },
           "<",
         )
         .to(
           textbox2.current,
-          { y: "-280px", duration: 3.9, autoAlpha: 0, delay: 0.1 },
+          { y: "-280%", autoAlpha: 0, duration: 4.9, delay: 0.8 },
           "<",
         );
     });
+
     return () => ctx.revert();
   }, [data]);
 
@@ -85,52 +91,61 @@ export default function KeyVisual({ data }) {
   return (
     <div className="relative h-svh overflow-hidden z-[-1]">
       <div className="key-visual h-svh" ref={container}>
-        <div className="text-area">
-          <h1 className="text-[30px] lg:text-f44 textboxes" ref={textbox}>
-            <span className="text-[30px] lg:text-f44 font-chap">
-              {data[0]?.keyVisualTitle}
-            </span>
-          </h1>
-          <h2 className="text-f14 lg:text-f18 lg:mt-[10px] mx-0" ref={textbox2}>
-            <div
-              className="opacity-80 lg:opacity-90 text-center"
-              ref={textbox2in}
-            >
-              {data[0]?.keyVisualSubTitle}
-            </div>
-          </h2>
-          {/*<h2 className="text-f14 lg:text-f22 lg:mt-2.5 visible lg:hidden">*/}
-          {/*  {data[0]?.mainImg.MoSubtitle}*/}
-          {/*</h2>*/}
-        </div>
-        { data[0]?.keyVisualPc ? (
-          <Image
-            src={data[0]?.keyVisualPc || ""}
-            alt={data[0]?.keyVisualTitle || ""}
-            width={1920}
-            height={958}
-            ref={imageBox}
-            placeholder="blur"
-            blurDataURL={base64 + blurImg}
-            className="lg:block hidden"
-          />
-        ) : (
-          <></>
-        )}
+        {data?.length > 0 ? (
+          <>
+            {data?.map((item, index) => (
+              <div
+                className={`absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0 scale-125"}`}
+                key={index}
+                ref={(el) => (imageRefs.current[index] = el)}
+              >
+                <div className="text-area">
+                  <h1 className="text-[30px] lg:text-f44 textboxes" ref={textbox}>
+                    <span className="text-[30px] lg:text-f44 font-chap">
+                      {item?.keyVisualTitle}
+                    </span>
+                  </h1>
+                  <h2 className="text-f14 lg:text-f18 lg:mt-[10px] mx-0" ref={textbox2}>
+                    <div
+                      className="opacity-80 lg:opacity-90 text-center"
+                      ref={textbox2in}
+                    >
+                      {item?.keyVisualSubTitle}
+                    </div>
+                  </h2>
+                  {/*<h2 className="text-f14 lg:text-f22 lg:mt-2.5 visible lg:hidden">*/}
+                  {/*  {item?.mainImg.MoSubtitle}*/}
+                  {/*</h2>*/}
+                </div>
+                { item?.keyVisualPc ? (
+                  <Image
+                    src={item?.keyVisualPc || ""}
+                    alt={item?.keyVisualTitle || ""}
+                    width={1920}
+                    height={958}
+                    placeholder="blur"
+                    blurDataURL={base64 + blurImg}
+                    className={`absolute top-0 left-0 hidden lg:block w-full h-full object-cover`}
+                  />
+                ) : (
+                  <></>
+                )}
 
-        {data[0]?.keyVisualMo ? (
-          <Image
-            src={data[0]?.keyVisualMo}
-            alt={data[0]?.keyVisualTitle || ""}
-            width={1920}
-            height={958}
-            ref={imageBox}
-            placeholder="blur"
-            blurDataURL={base64 + blurImg}
-            className="block lg:hidden"
-          />
+                {item?.keyVisualMo ? (
+                  <Image
+                    src={item?.keyVisualMo}
+                    alt={item?.keyVisualTitle || ""}
+                    width={1920}
+                    height={958}
+                    placeholder="blur"
+                    blurDataURL={base64 + blurImg}
+                    className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
+                  />
+                ) : (<></>)}
+              </div>
+            ))}
+          </>
         ) : (<></>)}
-        
         
       </div>
     </div>

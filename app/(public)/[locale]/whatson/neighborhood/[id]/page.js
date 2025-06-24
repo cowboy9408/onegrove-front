@@ -32,15 +32,7 @@ export default function NeighborhoodDetail() {
     fetcherOnly,
   );
 
-  const data = {
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("about.lineBanner.title"),
-      title: dict("about.lineBanner.title"),
-      desc: dict("about.lineBanner.desc"),
-      url: "/about",
-    },
-  };
+  const data = {};
 
   useEffect(() => {
     if (id) {

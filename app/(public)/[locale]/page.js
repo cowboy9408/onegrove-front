@@ -159,13 +159,6 @@ export default function MainPage({ params }) {
       description: <>{dict("mainPage.banner.description")}</>,
       url: "/whatson/details/1",
     },
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("mainPage.lineBanner.title"),
-      title: dict("mainPage.lineBanner.title"),
-      desc: dict("mainPage.lineBanner.desc"),
-      url: "/about",
-    },
   };
 
   return (
@@ -173,30 +166,23 @@ export default function MainPage({ params }) {
       <KeyVisual data={mainAllData?.keyVisualList} />
       <div className="bg-white min-h-[50vh]">
         <div className="max-w-[1240px] px-[20px] lg:px-0 mx-auto min-h-[50vh]">
-          {(mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0) && (
-            <Whatson data={mainAllData?.whatRes} listdata={mainAllData?.whatContentList} />
+          {mainAllData?.whatRes && mainAllData?.whatContentList?.length > 0 && (
+            <Whatson
+              data={mainAllData?.whatRes}
+              listdata={mainAllData?.whatContentList}
+            />
           )}
-          {mainAllData?.lifeRes &&
-            <InOnegrove data={mainAllData?.lifeRes} />
-          }
-        
+          {mainAllData?.lifeRes && <InOnegrove data={mainAllData?.lifeRes} />}
         </div>
-          
-          {mainAllData?.workRes && (
-            <Works data={mainAllData?.workRes} />
-          )}
-          {mainAllData?.linkedContentRes && (
-            <BigBanner data={mainAllData?.linkedContentRes} />
-          )}
-          
-          
-          <div className="mt-[60px] lg:mt-[120px]">
-            {bannerData && (
-              <LineBanner data={bannerData} />
-            )}
-          </div>
-          
-          
+
+        {mainAllData?.workRes && <Works data={mainAllData?.workRes} />}
+        {mainAllData?.linkedContentRes && (
+          <BigBanner data={mainAllData?.linkedContentRes} />
+        )}
+
+        <div className="mt-[60px] lg:mt-[120px]">
+          {bannerData && <LineBanner data={bannerData} />}
+        </div>
       </div>
     </div>
   );

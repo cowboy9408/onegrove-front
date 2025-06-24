@@ -12,20 +12,15 @@ export default function AboutPage({ params }) {
   const dict = useTranslations();
   const { locale } = params;
   const aboutData = {
-    mainImg: [{
-      keyVisualPc: "/images/about/bg_gettinghere.png",
-      keyVisualMo: "/images/about/bg_gettinghere.png",
-      alt: dict("about.title"),
-      keyVisualTitle: dict("about.title"),
-      keyVisualSubTitle: <>{dict("about.subtitle")}</>,
-    }],
-    lineBanner: {
-      src: "/images/main/linebanner.png",
-      alt: dict("about.lineBanner.title"),
-      title: dict("about.lineBanner.title"),
-      subTitle: dict("about.lineBanner.desc"),
-      url: "/about",
-    },
+    mainImg: [
+      {
+        keyVisualPc: "/images/about/bg_gettinghere.png",
+        keyVisualMo: "/images/about/bg_gettinghere.png",
+        alt: dict("about.title"),
+        keyVisualTitle: dict("about.title"),
+        keyVisualSubTitle: <>{dict("about.subtitle")}</>,
+      },
+    ],
   };
 
   const tabData = [

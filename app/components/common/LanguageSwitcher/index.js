@@ -19,7 +19,8 @@ export default function LanguageSwitcher() {
     <Select
       value={currentLocale}
       onChange={handleChange}
-      className="headerSwitcher"
+      className="headerSwitcher min-w-[74px] text-center"
+      getPopupContainer={() => document.getElementById('switcherselect')}
     >
       <Option value="ko">KR</Option>
       <Option value="en">EN</Option>

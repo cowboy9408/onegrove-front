@@ -14,7 +14,7 @@
 
   .swiper-wrapper {
     // padding-top: 20px;
-    min-height: 350px;
+    min-height: 380px;
     // aspect-ratio: 1.2;
   }
   .swiper-slide {
@@ -120,15 +120,15 @@
     .swiper-slide {
       min-height: auto;
 
-      &:nth-child(2n) {
-        margin-top: 24px !important;
-      }
+      // &:nth-child(2n) {
+      //   margin-top: 24px !important;
+      // }
     }
 
-    .swiper {
-      // padding-top: 24px;
-      padding-bottom: 48px;
-    }
+    // .swiper {
+    //   // padding-top: 24px;
+    //   padding-bottom: 48px;
+    // }
 
     .swiper-button-prev {
       top: auto;

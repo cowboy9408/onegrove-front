@@ -26,7 +26,8 @@ import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
-const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
+
 
 export default function LifeStylePage() {
   const dict = useTranslations();
@@ -58,27 +59,31 @@ export default function LifeStylePage() {
   );
 
   //카테고리 데이터
-  const { data: lifeStyleCategoriesList } = useSWR(
+  const { data: lifeStyleCategoriesList = [] } = useSWR(
     `/api/v1/brand/category?lang=${currentLocale}`,
     fetcher,
   );
 
   // work submain
-  const { data: lifestyleSubmain } = useSWR(
+  const { data: lifestyleSubmain = {} } = useSWR(
     currentLocale ? `/api/v1/lifestyle/sub?lang=${currentLocale}` : null,
     fetcher,
   );
 
   //공통 하단 이벤트 리스트
-  const { data: eventRandomList } = useSWR(
+  const { data: eventRandomList = [] } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,
     fetcher,
   );
 
   // 공통 하단 배너
-  const { data: banner } = useSWR(
+  const { data: banner = {} } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0103?lang=${currentLocale}` : null,
     fetcherOnly,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 5000,
+    }
   );
 
   const observerRef = useRef();
@@ -100,17 +105,17 @@ export default function LifeStylePage() {
   );
 
   useEffect(() => {
-    // console.log(lifestyleSubmain);
-    if (lifestyleSubmain) {
-      const pushData = [];
-      pushData.push({
-        keyVisualTitle: lifestyleSubmain?.title,
-        keyVisualSubTitle: lifestyleSubmain?.subTitle,
-        keyVisualPc: lifestyleSubmain?.imgPc,
-        keyVisualMo: lifestyleSubmain?.imgMo,
-      });
-      // console.log("pushData :", pushData)
-      setSubmainData(pushData);
+    if (lifestyleSubmain && lifestyleSubmain?.title) {
+      setSubmainData([
+        {
+          keyVisualTitle: lifestyleSubmain?.title,
+          keyVisualSubTitle: lifestyleSubmain?.subTitle,
+          keyVisualPc: lifestyleSubmain?.imgPc,
+          keyVisualMo: lifestyleSubmain?.imgMo,
+        },
+      ]);
+    } else {
+      setSubmainData([]);
     }
   }, [lifestyleSubmain]);
 
@@ -327,22 +332,26 @@ export default function LifeStylePage() {
                 }
               />
 
-              {/* <button
-                className="lg:w-[24px] lg:h-[24px]"
-                type={"button"}
-                onClick={(e) => {
-                  e.preventDefault();
-                  showModal();
-                }}
-              >
-                <Image
-                  src={map}
-                  width={24}
-                  height={24}
-                  alt={"map"}
-                  className="w-full h-full"
-                />
-              </button> */}
+
+              {searchParams.get("map") === "true" && (
+                <button
+                  className={`lg:w-[24px] lg:h-[24px]`}
+                  type={"button"}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    showModal();
+                  }}
+                >
+                  <Image
+                    src={map}
+                    width={24}
+                    height={24}
+                    alt={"map"}
+                    className="w-full h-full"
+                  />
+                </button>
+              )}
+              
               <Modal
                 closable={{ "aria-label": "Custom Close Button" }}
                 open={isModalOpen}
@@ -385,7 +394,7 @@ export default function LifeStylePage() {
         </div>
 
         <BottomList
-          data={eventRandomList || []}
+          data={Array.isArray(eventRandomList) ? eventRandomList : []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />

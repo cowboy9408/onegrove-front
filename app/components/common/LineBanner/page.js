@@ -2,8 +2,8 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 export default function lineBanner({ data }) {
-  if (data && Object.keys(data).length === 0) {
-    return <div className="mt-"></div>;
+  if (!data || Object.keys(data).length === 0) {
+    return <></>;
   }
   return (
     <div
@@ -32,7 +32,6 @@ export default function lineBanner({ data }) {
           />
           {/*mo*/}
           <Image
-            ㅈ
             src={data?.moImg?.path}
             alt={data?.moImg?.originalName || "Banner"}
             width={360}

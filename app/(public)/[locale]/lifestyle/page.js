@@ -76,7 +76,7 @@ export default function LifeStylePage() {
   );
 
   // 공통 하단 배너
-  const { data: banner = [] } = useSWR(
+  const { data: banner = {} } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0103?lang=${currentLocale}` : null,
     fetcherOnly,
     {

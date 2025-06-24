@@ -2,7 +2,6 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 export default function lineBanner({ data }) {
-  console.log(data);
   if (data && Object.keys(data).length === 0) {
     return <div className="mt-"></div>;
   }

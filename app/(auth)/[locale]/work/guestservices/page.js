@@ -63,7 +63,7 @@ export default function WorkPage({ params }) {
     fetcher,
   );
 
-  const { data: roomList } = useSWR(`/api/v1/meeting?roomId=${selectedRoom || 1}&isVip=N`,
+  const { data: roomList } = useSWR(`/api/v1/meeting?roomId=${selectedRoom || 1}&isVip=N&lang=${currentLocale}`,
     fetcher,
   );
 
@@ -98,7 +98,6 @@ export default function WorkPage({ params }) {
     fetcherOnly,
   );
 
-  // handleLogin = async () => {
   const saveSchedule = async () => {
     try {
       const res = await _axios.post("/api/v1/meeting/insert", scheduleForm, {
@@ -114,10 +113,12 @@ export default function WorkPage({ params }) {
       if (error?.response?.status === 400) {
         if(error.response.data.message === "예약할 수 없습니다.") {
           alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        } else {
+        } else if(error.response.data.message === "이미 등록된 예약이 있습니다.") {
+          alert("회의실의 해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
+        }
+      } else if (error?.response?.status === 403 || error?.response?.status === 401) {
           alert(error.response.data.message);
           logout();
-        }
       } else {
         if (error?.response?.status !== 200) {
           alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
@@ -160,7 +161,7 @@ export default function WorkPage({ params }) {
 
     const mapped = roomList.map((item) => {
       return {
-        title: `${item.reserver} (${item.companyName})`,
+        title: `${item.paymentType}예약 ${item.resveStartTime} ~ ${item.resveEndTime}  ${item.reserver}(${item.companyName})`,
         start: new Date(`${item.resveDate}T${item.resveStartTime}`),
         end: new Date(`${item.resveDate}T${item.resveEndTime}`),
         resource: item, // 원본 데이터 포함 (선택사항)
@@ -234,7 +235,7 @@ export default function WorkPage({ params }) {
                   <li>입주사명 : {detailModalContent?.resource?.companyName}</li>
                   <li>예약형태 : {detailModalContent?.resource?.paymentType}</li>
                   <li>Meeting Room : {detailModalContent?.resource?.roomId}</li>
-                  <li>예약자 : {detailModalContent?.resource?.userId}</li>
+                  <li>예약자 : {detailModalContent?.resource?.reserver}</li>
                   <li>예약일시 : {detailModalContent?.resource?.resveDate} + {detailModalContent?.resource?.resveStartTime} ~ {detailModalContent?.resource?.resveEndTime}</li>
                   <li>참석인원 : {detailModalContent?.resource?.id}</li>
                   <li>예약상태 : 가예약</li>
@@ -242,18 +243,6 @@ export default function WorkPage({ params }) {
 
               </div>)}
             </Modal>
-
-
-
-
-
-
-
-
-
-
-
-
 
             <Select
               label={dict("work.guestservices.meetingroom.select")}

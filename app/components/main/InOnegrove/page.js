@@ -25,7 +25,10 @@ export default function InOnegrove({ data }) {
   const textbox2 = useRef();
 
   return (
-    <div ref={container}>
+    <div
+      ref={container}
+      className={`${data?.brandList.length <= 0 ? "hidden" : ""}`}
+    >
       <div className="inonegrove relative pt-[60px] pb-[60px] xl:px-[30px] xl:pt-[120px] xl:pb-[150px] mx-auto max-w-[1260px]">
         <h2 className="text-f24 xl:text-f32 leading-[120%] text-themeBlack font-normal font-chap text-center px-[20px]">
           {data?.subTitle1}
@@ -58,9 +61,7 @@ export default function InOnegrove({ data }) {
             {data?.brandList.map((slide, index) => (
               <div key={"slidelist" + index}>
                 {slide?.thumbPath && (
-                  <SwiperSlide
-                    className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]"
-                  >
+                  <SwiperSlide className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]">
                     <Link href={`/lifestyle/${slide.brandId}`}>
                       <div className="overflow-hidden">
                         <Image

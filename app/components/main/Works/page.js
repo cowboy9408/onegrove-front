@@ -66,7 +66,6 @@ export default function Works({ data }) {
                 slidesPerView: "auto", //브라우저가 1024보다 클 때
                 spaceBetween: 16,
                 centeredSlides: true,
-                loopAdditionalSlides: 5,
               },
             }}
           >

@@ -9,15 +9,17 @@ import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 import { parseJwt } from "@/app/lib/jwtUtils";
-import { Input, message, Modal, Select } from "antd";
+import { Input, InputNumber, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
+import dayjs from "dayjs";
 const { Option } = Select;
 
 import icoClose from "@images/icon/ic_close.svg";
 import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 캘린더 컴포넌트
-// import Select from "@/components/common/Select";
-// import Button from "@/components/common/Button";
-// import { ModalContext } from "@/context/ModalContext";
-// import ReservationForm from "@/components/modal/ReservationForm";
+
+const TIME_OPTIONS = Array.from({ length: 12 }, (_, i) => {
+const hour = 9 + i; // 09 ~ 20
+  return dayjs().hour(hour).minute(30).second(0);
+});
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
@@ -31,60 +33,117 @@ export default function WorkPage({ params }) {
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [detailModalOpen, setDetailModalOpen] = useState(false);
+  const [detailModalContent, setDetailModalContent] = useState({});
 
 
   const [user, setUser] = useState(null);
 
-  const scheduleListByRoom = {};
-  // onConfirm,
-  // closeModal
-  const defaultRooms = ["1 (WEST)", "2 (WEST)", "3 (WEST)"];
-  const roomOptions = Object.keys(scheduleListByRoom).length
-    ? Object.keys(scheduleListByRoom)
-    : defaultRooms;
 
-  const [selectedRoom, setSelectedRoom] = useState('회의실 선택');
-  const scheduleList = scheduleListByRoom[selectedRoom] || [];
+
+  const [selectedRoom, setSelectedRoom] = useState(1);
+  const [scheduleList, setScheduleList] = useState([]);
   // const { showModal } = useContext(ModalContext);
-
   const [scheduleForm, setScheduleForm] = useState({
-    type: 1,
-    title: "",
-    time: null,
-    room: null,
-    member: null,
-    info: null,
-    message: null
+    roomId: 1,
+    companyId: 3,
+    paymentType: "free",
+    content: null,
+    resveDate: null,
+    resveStartTime: null,
+    resveEndTime: null,
+    email: "email@test.test",
+    reserver: "테스트",
+    tel: "010-1234-5678",
+    status: "gs0101"
   });
-
-  const handleDateClick = ({ start }) => {
-    console.log(start);
-    // onConfirm?.({
-    //   type: "date",
-    //   date: start,
-    //   room: selectedRoom,
-    // });
-    // closeModal?.();
-  };
-
-  const handleEventClick = (event) => {
-    console.log(event);
-    // onConfirm?.({ ...event, room: selectedRoom });
-    // closeModal?.();
-  };
 
   //공통 하단 이벤트 리스트
   const { data: meetingRoom } = useSWR(`/api/v1/meeting/room-list?isVip=N`,
     fetcher,
   );
 
-  const { data: roomList } = useSWR(`/api/v1/meeting?roomId=1&isVip=N`,
+  const { data: roomList } = useSWR(`/api/v1/meeting?roomId=${selectedRoom || 1}&isVip=N`,
     fetcher,
   );
 
-  useEffect(() => {
-    console.log(meetingRoom);
-  }, [meetingRoom]);
+  const handleStartTimeChange = (value) => {
+    if (value) {
+      const start = value.format("HH:mm:ss");
+      const end = value.add(1, "hour").format("HH:mm:ss");
+
+      setScheduleForm({
+        ...scheduleForm,
+        resveStartTime: start,
+        resveEndTime: end,
+      });
+    }
+  };
+
+  const handleDateClick = ({ start }) => {
+    console.log(start);
+  };
+
+  const handleEventClick = (event) => {
+    console.log(event);
+    setDetailModalContent(event);
+    setDetailModalOpen(true);
+  };
+
+  
+
+  // 공통 하단 배너
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
+
+  // handleLogin = async () => {
+  const saveSchedule = async () => {
+    try {
+      const res = await _axios.post("/api/v1/meeting/insert", scheduleForm, {
+
+      });
+      console.log(res, res.status);
+
+      if (res.status === 200) {
+        alert(res.data.message);
+        setIsModalOpen(false);
+      }
+    } catch (error) {
+      if (error?.response?.status === 400) {
+        if(error.response.data.message === "예약할 수 없습니다.") {
+          alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
+        } else {
+          alert(error.response.data.message);
+          logout();
+        }
+      } else {
+        if (error?.response?.status !== 200) {
+          alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+        }
+        // logout();
+      }
+    }
+  };
+
+  const logout = () => {
+    try {
+      removeAccessToken();
+      setUser(null);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const workData = {
+    mainImg: {
+      src: "/images/guestservices/bg_work.png",
+      alt: dict("work.guestservices.title"),
+      title: dict("work.guestservices.title"),
+      subtitle: <>{dict("work.guestservices.subtitle")}</>,
+    },
+  };
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -96,20 +155,30 @@ export default function WorkPage({ params }) {
     console.log(user);
   }, [hasHydrated, accessToken]);
 
-  // 공통 하단 배너
-  const { data: banner } = useSWR(
-    currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
-    fetcherOnly,
-  );
+  useEffect(() => {
+    if (!roomList || roomList.length === 0) return;
 
-  const workData = {
-    mainImg: {
-      src: "/images/guestservices/bg_work.png",
-      alt: dict("work.guestservices.title"),
-      title: dict("work.guestservices.title"),
-      subtitle: <>{dict("work.guestservices.subtitle")}</>,
-    },
-  };
+    const mapped = roomList.map((item) => {
+      return {
+        title: `${item.reserver} (${item.companyName})`,
+        start: new Date(`${item.resveDate}T${item.resveStartTime}`),
+        end: new Date(`${item.resveDate}T${item.resveEndTime}`),
+        resource: item, // 원본 데이터 포함 (선택사항)
+      };
+    });
+
+    setScheduleList(mapped);
+  }, [roomList]);
+
+  useEffect(() => {
+    if (scheduleForm) {
+      console.log(scheduleForm);
+    }
+  }, [scheduleForm]);
+
+  
+
+  
 
   return (
     <div className="">
@@ -125,8 +194,70 @@ export default function WorkPage({ params }) {
         </div>
         <div className="max-w-[1200px] mx-[20px] lg:mx-auto">
           <div className="flex items-end justify-between gap-4 mb-4">
+
+
+            <Modal
+              closable={{ "aria-label": "Custom Close Button" }}
+              open={detailModalOpen}
+              centered
+              title={
+                <div className="flex flex-col gap-2.5 justify-start items-start lg:mt-10">
+                  <h1 className="text-f20 font-semibold text-themeBlack">예약 정보</h1>
+                </div>
+              }
+              footer={null}
+              closeIcon={
+                <Image
+                  src={icoClose}
+                  width={40}
+                  height={40}
+                  alt="close"
+                  className="lg:w-10 lg:h-10"
+                  onClick={() => {
+                    setDetailModalOpen(false);
+                  }}
+                />
+              }
+              width={{
+                xs: "90%",
+                sm: "80%",
+                md: "70%",
+                lg: "800px",
+                xl: "50%",
+                xxl: "40%",
+              }}
+            >
+              {detailModalContent && (<div>
+                <p>Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.</p>
+                <ul>
+                  <li>회의 내용 : {detailModalContent?.title}</li>
+                  <li>입주사명 : {detailModalContent?.resource?.companyName}</li>
+                  <li>예약형태 : {detailModalContent?.resource?.paymentType}</li>
+                  <li>Meeting Room : {detailModalContent?.resource?.roomId}</li>
+                  <li>예약자 : {detailModalContent?.resource?.userId}</li>
+                  <li>예약일시 : {detailModalContent?.resource?.resveDate} + {detailModalContent?.resource?.resveStartTime} ~ {detailModalContent?.resource?.resveEndTime}</li>
+                  <li>참석인원 : {detailModalContent?.resource?.id}</li>
+                  <li>예약상태 : 가예약</li>
+                </ul>
+
+              </div>)}
+            </Modal>
+
+
+
+
+
+
+
+
+
+
+
+
+
             <Select
               label={dict("work.guestservices.meetingroom.select")}
+              placeholder={'회의실선택'}
               value={selectedRoom}
               onChange={(e) => setSelectedRoom(e)}
               className="w-[120px]"
@@ -138,28 +269,27 @@ export default function WorkPage({ params }) {
                 </Option>
               ))}
             </Select>
+
             <button
+              className="button-basic group bg-themeWhite hover:bg-themeBlack !min-w-0"
               onClick={() => {
+                setScheduleForm({
+                  roomId: 1,
+                  companyId: 3,
+                  paymentType: "free",
+                  content: null,
+                  resveDate: null,
+                  resveStartTime: null,
+                  resveEndTime: null,
+                  email: "email@test.test",
+                  reserver: "테스트",
+                  tel: "010-1234-5678",
+                  status: "gs0101"
+                })
                 setIsModalOpen(true);
-                // showModal({
-                //   title: "회의실 에약하기",
-                //   size: "lg",
-                //   confirmButton: "저장",
-                //   customButton: true,
-                //   showCancel: true,
-                //   children: ({ closeModal }) => (
-                //     <ReservationForm
-                //       room={selectedRoom}
-                //       onSubmit={(newEvent) => {
-                //         onConfirm?.(newEvent); // 외부 처리기 전달
-                //         closeModal();
-                //       }}
-                //     />
-                //   ),
-                // });
               }}
             >
-              예약하기
+              <span className="txt text-themeBlack group-hover:text-themeWhite !font-semibold">예약하기</span>
             </button>
           </div>
           <div className="overflow-hidden bg-white rounded-xl space-y-4">
@@ -202,19 +332,24 @@ export default function WorkPage({ params }) {
             }}
           >
             <div>
-              <ul>
+              <ul className="flex flex-col gap-[20px] items-start">
                 <li>
                   <dl>
                     <dt>{dict("work.guestservices.meetingroom.type")}</dt>
                     <dd>
-                      <Input
-                        placeholder={dict("work.guestservices.meetingroom.type")}
-                        value={scheduleForm?.title}
-                        onChange={(e) => setScheduleForm({
-                          ...scheduleForm,
-                          title: e.target.value
-                        })}
-                        className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
+                      <Radio.Group
+                        name="radiogroup"
+                        defaultValue={1}
+                        onChange={(e) => {
+                          setScheduleForm({
+                            ...scheduleForm,
+                            paymentType: e.target.value === 2 ? "paid" : "free"
+                          });
+                        }}
+                        options={[
+                          { value: 1, label: dict("work.guestservices.meetingroom.type1") + '( ' + dict("work.guestservices.meetingroom.type1_time1") + " : " + 10 + dict("work.guestservices.meetingroom.type1_time2") + " )" },
+                          { value: 2, label: dict("work.guestservices.meetingroom.type2") }
+                        ]}
                       />
                     </dd>
                   </dl>
@@ -226,9 +361,10 @@ export default function WorkPage({ params }) {
                       <Input
                         placeholder={dict("work.guestservices.meetingroom.titlePlaceholder")}
                         value={scheduleForm?.title}
+                        style={{ width: 280 }}
                         onChange={(e) => setScheduleForm({
                           ...scheduleForm,
-                          title: e.target.value
+                          content: e.target.value
                         })}
                         className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
                       />
@@ -238,31 +374,65 @@ export default function WorkPage({ params }) {
                 <li>
                   <dl>
                     <dt>{dict("work.guestservices.meetingroom.date")}</dt>
-                    <dd>
-                      <Input
+                    <dd className="flex gap-[20px] items-center">
+                      <DatePicker
+                        size={'large'}
+                        onChange={(date, dateString) => {
+                          // console.log("선택된 날짜:", date);
+                          // console.log("선택된 날짜 문자열:", dateString);
+                          setScheduleForm({
+                            ...scheduleForm,
+                            resveDate: dateString
+                          })
+                        }}
                         placeholder={dict("work.guestservices.meetingroom.datePlaceholder")}
-                        value={scheduleForm?.title}
-                        onChange={(e) => setScheduleForm({
-                          ...scheduleForm,
-                          title: e.target.value
-                        })}
-                        className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
                       />
-                    </dd>
-                  </dl>
-                </li>
-                <li>
-                  <dl>
-                    <dt>{dict("work.guestservices.meetingroom.date")}</dt>
-                    <dd>
-                      <Input
-                        placeholder={dict("work.guestservices.meetingroom.datePlaceholder")}
-                        value={scheduleForm?.title}
-                        onChange={(e) => setScheduleForm({
-                          ...scheduleForm,
-                          title: e.target.value
-                        })}
-                        className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
+                      
+                      
+                      {/* 시작 시간 선택 */}
+                      <DatePicker
+                        picker="time"
+                        size="large"
+                        format="HH:mm"
+                        placeholder="시작 시간 선택"
+                        value={scheduleForm.resveStartTime ? dayjs(scheduleForm.resveStartTime, "HH:mm:ss") : null}
+                        onChange={handleStartTimeChange}
+                        showTime={{
+                          format: "HH:mm",
+                          showNow: false,
+                          showSecond: false,
+                          defaultValue: dayjs("09:30", "HH:mm"),
+                          disabledHours: () => {
+                            const disabled = [];
+                            for (let h = 0; h < 24; h++) {
+                              if (h < 9 || h > 20) disabled.push(h);
+                            }
+                            return disabled;
+                          },
+                          disabledMinutes: (selectedHour) => {
+                            if (selectedHour >= 9 && selectedHour <= 20) {
+                              // 30분만 허용하고 나머지는 모두 disable
+                              return Array.from({ length: 60 }, (_, i) => i).filter((i) => i !== 30);
+                            }
+                            // 9~20시 외의 시간대는 전체 분 비활성화 (모두 선택 불가)
+                            return Array.from({ length: 60 }, (_, i) => i);
+                          },
+                        }}
+                        allowClear
+                      />
+
+                      {/* 종료 시간 자동 표시 (readonly) */}
+                      <DatePicker
+                        picker="time"
+                        size="large"
+                        format="HH:mm"
+                        placeholder="종료 시간 자동 설정"
+                        value={scheduleForm.resveEndTime ? dayjs(scheduleForm.resveEndTime, "HH:mm:ss") : null}
+                        open={false} // 드롭다운 비활성화
+                        readOnly
+                        inputReadOnly
+                        allowClear={false}
+                        disabled
                       />
                     </dd>
                   </dl>
@@ -271,15 +441,23 @@ export default function WorkPage({ params }) {
                   <dl>
                     <dt>{dict("work.guestservices.meetingroom.meeting")}</dt>
                     <dd>
-                      <Input
+                      <Select
                         placeholder={dict("work.guestservices.meetingroom.meetingPlaceholder")}
-                        value={scheduleForm?.title}
-                        onChange={(e) => setScheduleForm({
-                          ...scheduleForm,
-                          title: e.target.value
-                        })}
-                        className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
-                      />
+                        onChange={(e) => {
+                          setScheduleForm({
+                            ...scheduleForm,
+                            roomId: e
+                          })
+                        }}
+                        className="w-[220px]"
+                        style={{ width: 280 }}
+                      >
+                        {meetingRoom?.map((room) => (
+                          <Option key={room.id} value={room.id}>
+                            {room.location} {room.roomName}
+                          </Option>
+                        ))}
+                      </Select>
                     </dd>
                   </dl>
                 </li>
@@ -289,10 +467,16 @@ export default function WorkPage({ params }) {
                     <dd>
                       <Input
                         placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
-                        value={scheduleForm?.title}
+                        pattern="\d*" 
+                        value={scheduleForm?.member}
+                        onKeyDown={(e) => {
+                          if (!/^[0-9]$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
+                            e.preventDefault();
+                          }}
+                        }
                         onChange={(e) => setScheduleForm({
                           ...scheduleForm,
-                          title: e.target.value
+                          numberVisitors: e.target.value
                         })}
                         className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
                       />
@@ -302,8 +486,11 @@ export default function WorkPage({ params }) {
               </ul>
 
               <button
+                className="mt-[8px] mx-auto flex items-center justify-center bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                  text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                 onClick={() => {
-                  setIsModalOpen(false);
+                  saveSchedule();
+                  // setIsModalOpen(false);
                 }}
               >
                 {dict("work.guestservices.meetingroom.confirm")}

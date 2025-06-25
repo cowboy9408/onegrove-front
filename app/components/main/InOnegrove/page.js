@@ -55,29 +55,32 @@ export default function InOnegrove({ data }) {
               },
             }}
           >
-            {data?.brandList.map((slide) => (
-              <SwiperSlide
-                key={slide.id}
-                className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]"
-              >
-                <Link href={`/lifestyle/${slide.brandId}`}>
-                  <div className="overflow-hidden">
-                    <Image
-                      src={slide?.thumbPath}
-                      width={384}
-                      height={440}
-                      className="min-w-[210px] max-w-full xl:w-[384px] h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
-                      alt={""}
-                    />
-                  </div>
-                  <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-semibold text-f18 xl:text-f22">
-                    {slide.name}
-                  </div>
-                  <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
-                    {slide.thumbText}
-                  </div>
-                </Link>
-              </SwiperSlide>
+            {data?.brandList.map((slide, index) => (
+              <div key={"slidelist" + index}>
+                {slide?.thumbPath && (
+                  <SwiperSlide
+                    className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]"
+                  >
+                    <Link href={`/lifestyle/${slide.brandId}`}>
+                      <div className="overflow-hidden">
+                        <Image
+                          src={slide?.thumbPath}
+                          width={384}
+                          height={440}
+                          className="min-w-[210px] max-w-full xl:w-[384px] h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                          alt={""}
+                        />
+                      </div>
+                      <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-semibold text-f18 xl:text-f22">
+                        {slide.name}
+                      </div>
+                      <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
+                        {slide.thumbText}
+                      </div>
+                    </Link>
+                  </SwiperSlide>
+                )}
+              </div>
             ))}
           </Swiper>
         </div>

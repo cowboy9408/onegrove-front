@@ -4,6 +4,8 @@ import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { Modal } from "antd";
 
+import "./style.scss";
+
 // Moment 로컬라이저 설정
 const localizer = momentLocalizer(moment);
 
@@ -19,7 +21,7 @@ export default function CommonCalendar({
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const minDate = moment().subtract(1, "month").startOf("month").toDate();
-  const maxDate = moment().add(2, "month").endOf("month").toDate();
+  const maxDate = moment().add(1, "month").endOf("month").toDate();
 
   const handleSelectSlot = ({ start }) => {
     const clickedDate = moment(start).format("YYYY-MM-DD");
@@ -31,7 +33,7 @@ export default function CommonCalendar({
 
     setSelectedDate(clickedDate);
     setSelectedEvents(filteredEvents);
-    setIsModalOpen(true);
+    // setIsModalOpen(true);
   };
 
   const CustomToolbar = ({ date, onNavigate }) => {
@@ -76,48 +78,31 @@ export default function CommonCalendar({
         endAccessor="end"
         selectable
         style={{ minHeight: 600 }}
-        onSelectEvent={onSelectEvent}
-        // onSelectSlot={handleSelectSlot}
-        popup
         views={["month"]}
         defaultView="month"
         date={currentDate}
+        popup // more 보기 허용
+        dayLayoutAlgorithm="no-overlap" // 겹치지 않게
+        eventPropGetter={(event) => ({
+          style: {
+            whiteSpace: "normal",
+            overflow: "visible",
+            textOverflow: "clip",
+            fontSize: "12px",
+            padding: "2px 4px",
+          },
+        })}
         messages={{
           next: "다음",
           previous: "이전",
           today: "오늘",
           month: "월",
         }}
-        timeslots={2}
-        step={30}
         components={{
           toolbar: CustomToolbar,
         }}
+        onSelectEvent={onSelectEvent}
       />
-
-      {/* 모달 */}
-      <Modal
-        title={"예약 현황"}
-        open={isModalOpen}
-        onCancel={() => setIsModalOpen(false)}
-        footer={null}
-      >
-        {selectedEvents.length === 0 ? (
-          <p>예약된 일정이 없습니다.</p>
-        ) : (
-          <ul className="space-y-2">
-            {selectedEvents.map((e, idx) => (
-              <li key={idx} className="text-sm">
-                <span className="font-semibold">{e.title}</span>
-                <br />
-                <span>
-                  {moment(e.start).format("HH:mm")} ~ {moment(e.end).format("HH:mm")}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Modal>
     </div>
   );
 }

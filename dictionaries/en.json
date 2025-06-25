@@ -234,7 +234,30 @@
       "title": "GUEST SERVICES",
       "subtitle": "Experience One Grove’s largest office in Korea,\npremium amenities, and new office lifestyle now.",
       "listTitle": "Conference Room Booking",
-      "listSubTitle": "Book a One Grove Office Meeting Room"
+      "listSubTitle": "Book a One Grove Office Meeting Room",
+      "meetingroom": {
+        "listTitle": "Meeting Room Booking",
+        "listSubTitle": "원그로브 오피스 Meeting Room 예약",
+        "reservation": "Reservation",
+        "select": "Select Meeting Room",
+        "type": "예약 종류",
+        "type1": "무료 예약 (잔여시간 : 10 시간)",
+        "type1_time1": "잔여시간",
+        "type1_time2": "시간",
+        "type2": "유료 예약",
+        "title": "Meeting Title",
+        "titlePlaceholder": "회의 내용을 입력해주세요",
+        "date": "예약일시",
+        "datePlaceholder": "날짜를 선택해 주세요",
+        "startTime": "Start Time",
+        "endTime": "End Time",
+        "meeting": "Meeting Room",
+        "meetingPlaceholder": "Select Meeting Room",
+        "member": "Member",
+        "memberPlaceholder": "Input Number of Member",
+        "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
+        "confirm": "Reservation"
+      }
     },
     "leasing": {
       "title": "LEASING",

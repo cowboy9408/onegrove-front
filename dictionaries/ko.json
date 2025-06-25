@@ -456,7 +456,30 @@
       "title": "GUEST SERVICES",
       "subtitle": "원그로브만의 국내 최대 규모의 오피스, 프리미엄 어메니티와 새로운 오피스 라이프 스타일\n지금 경험해보세요.",
       "listTitle": "Conference Room Booking",
-      "listSubTitle": "원그로브 오피스 회의실 예약"
+      "listSubTitle": "원그로브 오피스 회의실 예약",
+      "meetingroom": {
+        "listTitle": "Meeting Room Booking",
+        "listSubTitle": "원그로브 오피스 Meeting Room 예약",
+        "reservation": "예약하기",
+        "select": "회의실 선택",
+        "type": "예약 종류",
+        "type1": "무료 예약 (잔여시간 : 10 시간)",
+        "type1_time1": "잔여시간",
+        "type1_time2": "시간",
+        "type2": "유료 예약",
+        "title": "회의 내용",
+        "titlePlaceholder": "회의 내용을 입력해주세요",
+        "date": "예약일시",
+        "datePlaceholder": "날짜를 선택해 주세요",
+        "startTime": "시작시간",
+        "endTime": "종료시간",
+        "meeting": "Meeting Room",
+        "meetingPlaceholder": "Meeting Room을 선택해주세요",
+        "member": "참석 인원",
+        "memberPlaceholder": "참석 인원을 입력해주세요",
+        "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
+        "confirm": "예약하기"
+      }
     },
     "leasing": {
       "title": "LEASING",

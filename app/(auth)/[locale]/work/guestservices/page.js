@@ -44,6 +44,7 @@ export default function WorkPage({ params }) {
   const [selectedRoom, setSelectedRoom] = useState(1);
   const [scheduleList, setScheduleList] = useState([]);
   const [detailId, setDetailId] = useState(null);
+  const [roomDetail, setRoomDetail] = useState(null);
 
 
   
@@ -62,22 +63,42 @@ export default function WorkPage({ params }) {
     status: "gs0101"
   });
 
-  //공통 하단 이벤트 리스트
-  const { data: meetingRoom } = useSWR(`/api/v1/meeting/room-list?isVip=N`,
-    fetcher,
-  );
+  
 
   const shouldFetch = hasHydrated && accessToken && selectedRoom;
+
+  const { data: meetingRoom, mutate: mutateMeetingRoom } = useSWR(
+    shouldFetch ? `/api/v1/meeting/room-list?isVip=N` : null,
+    fetcher,
+  );
 
   const { data: roomList, mutate: mutateRoomList } = useSWR(
     shouldFetch ? `/api/v1/meeting?roomId=${selectedRoom}&isVip=N&lang=${currentLocale}` : null,
     fetcher
   );
 
-  // const { data: roomDetail, mutate: mutateRoomDetail } = useSWR(
-  //   detailId ? `/api/v1/meeting/detail/${detailId}` : null,
-  //   fetcher
-  // );
+
+  const mutateRoomDetail = async () => {
+    try {
+      const res = await _axios.post("/api/v1/meeting/detail", {
+        id: detailId?.resource?.id,
+        resveDate: detailId?.resource?.resveDate,
+        companyId: detailId?.resource?.companyId,
+        roomId: detailId?.resource?.roomId,
+      });
+      if (res.data.success) {
+        console.log(res.data.data);
+        setDetailModalContent(res.data.data);
+      }
+    } catch (error) {
+      if (error?.response?.status === 400) {
+        setErrorMessage(error.response.data.message);
+      } else {
+        alert("Password change failed");
+      }
+    }
+  };
+
 
   const handleStartTimeChange = (value) => {
     if (value) {
@@ -98,12 +119,23 @@ export default function WorkPage({ params }) {
 
   const handleEventClick = (event) => {
     console.log(event);
-    setDetailId(event?.resource?.id);
-    setDetailModalContent(event);
+    setDetailId(event);
     setDetailModalOpen(true);
   };
 
-  
+  useEffect(() => {
+    if (detailId?.resource?.id) {
+      // console.log("test입니다", detailId);
+      mutateRoomDetail();
+    }
+  }, [detailId]);
+
+  useEffect(() => {
+    if (detailModalContent) {
+      console.log(detailModalContent);
+      // setDetailModalContent(roomDetail);
+    }
+  }, [detailModalContent]);
 
   // 공통 하단 배너
   const { data: banner } = useSWR(
@@ -165,13 +197,15 @@ export default function WorkPage({ params }) {
     if (accessToken) {
       const claims = parseJwt(accessToken);
       setUser(claims);
+      console.log(claims);
     }
-    console.log(user);
+    
   }, [hasHydrated, accessToken]);
 
   useEffect(() => {
     if (hasHydrated && accessToken && selectedRoom) {
       mutateRoomList(); // accessToken 이 활성화된 후 데이터 강제 fetch
+      mutateMeetingRoom();
     }
   }, [hasHydrated, accessToken, selectedRoom]);
 
@@ -196,33 +230,131 @@ export default function WorkPage({ params }) {
     }
   }, [scheduleForm]);
 
-  
-
-  
-
   return (
     <div className="">
       <KeyVisualNoApi data={workData} />
-      <div className="wrap">
-        <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
-          <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
-            {dict("work.guestservices.meetingroom.listTitle")}
-          </h3>
-          <p className="text-themeBlack font-medium text-center text-f14 xl:text-f18">
-            {dict("work.guestservices.meetingroom.listSubTitle")}
-          </p>
-        </div>
-        <div className="max-w-[1200px] mx-[20px] lg:mx-auto">
-          <div className="flex items-end justify-between gap-4 mb-4">
 
+      {meetingRoom ? (
+        <div className="wrap">
+          <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
+            <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
+              {dict("work.guestservices.meetingroom.listTitle")}
+            </h3>
+            <p className="text-themeBlack font-medium text-center text-f14 xl:text-f18">
+              {dict("work.guestservices.meetingroom.listSubTitle")}
+            </p>
+          </div>
+          <div className="max-w-[1200px] mx-[20px] lg:mx-auto">
+            <div className="flex items-end justify-between gap-4 mb-4">
+
+
+              <Modal
+                closable={{ "aria-label": "Custom Close Button" }}
+                open={detailModalOpen}
+                centered
+                title={
+                  <div className="flex flex-col gap-2.5 justify-start items-start lg:mt-10">
+                    <h1 className="text-f20 font-semibold text-themeBlack">예약 정보</h1>
+                  </div>
+                }
+                footer={null}
+                closeIcon={
+                  <Image
+                    src={icoClose}
+                    width={40}
+                    height={40}
+                    alt="close"
+                    className="lg:w-10 lg:h-10"
+                    onClick={() => {
+                      setDetailModalOpen(false);
+                    }}
+                  />
+                }
+                width={{
+                  xs: "90%",
+                  sm: "80%",
+                  md: "70%",
+                  lg: "800px",
+                  xl: "50%",
+                  xxl: "40%",
+                }}
+              >
+                {detailModalContent && (<div>
+                  <p>Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.</p><br />
+                  <table className="w-full border-collapse border border-gray-400">
+                    {/* <li>회의 내용 : {detailModalContent?.title}</li> */}
+                    <tr>
+                      <td className="border border-gray-300 w-[50%]">입주사명 : {detailModalContent?.companyName}</td>
+                      <td className="border border-gray-300 w-[50%]">예약형태 : {detailModalContent?.paymentType}</td>
+                    </tr>
+                    <tr>
+                      <td className="border border-gray-300 w-[50%]">Meeting Room : {detailModalContent?.roomName}</td>
+                      <td className="border border-gray-300 w-[50%]">예약자 : {detailModalContent?.reserver}</td>
+                    </tr>
+                    <tr>
+                      <td className="border border-gray-300 w-[50%]">예약일시 : {detailModalContent?.resveDate} {detailModalContent?.resveStartTime} ~ {detailModalContent?.resveEndTime}</td>
+                      <td className="border border-gray-300 w-[50%]">참석인원 : {detailModalContent?.numberVisitors}</td>
+                    </tr>
+                    <tr>
+                      <td className="border border-gray-300 w-[50%]">예약상태 : {detailModalContent?.status}</td>
+                      <td className="border border-gray-300 w-[50%]"></td>
+                    </tr>
+                  </table>
+                </div>)}
+              </Modal>
+
+              <Select
+                label={dict("work.guestservices.meetingroom.select")}
+                placeholder={'회의실선택'}
+                value={selectedRoom}
+                onChange={(e) => setSelectedRoom(e)}
+                className="w-[120px]"
+                style={{ width: 220 }}
+              >
+                {meetingRoom?.map((room) => (
+                  <Option key={room.id} value={room.id}>
+                    {room.location} {room.roomName}
+                  </Option>
+                ))}
+              </Select>
+
+              <button
+                className="button-basic group bg-themeWhite hover:bg-themeBlack !min-w-0"
+                onClick={() => {
+                  setScheduleForm({
+                    roomId: 1,
+                    companyId: 3,
+                    paymentType: "free",
+                    content: null,
+                    resveDate: null,
+                    resveStartTime: null,
+                    resveEndTime: null,
+                    email: "email@test.test",
+                    reserver: "테스트",
+                    tel: "010-1234-5678",
+                    status: "gs0101"
+                  })
+                  setIsModalOpen(true);
+                }}
+              >
+                <span className="txt text-themeBlack group-hover:text-themeWhite !font-semibold">예약하기</span>
+              </button>
+            </div>
+            <div className="overflow-hidden bg-white rounded-xl space-y-4">
+              <CommonCalendar
+                events={scheduleList}
+                onSelectSlot={handleDateClick}
+                onSelectEvent={handleEventClick}
+              />
+            </div>
 
             <Modal
               closable={{ "aria-label": "Custom Close Button" }}
-              open={detailModalOpen}
+              open={isModalOpen}
               centered
               title={
                 <div className="flex flex-col gap-2.5 justify-start items-start lg:mt-10">
-                  <h1 className="text-f20 font-semibold text-themeBlack">예약 정보</h1>
+                  <h1 className="text-f20 font-semibold text-themeBlack">{dict("work.guestservices.meetingroom.reservation")}</h1>
                 </div>
               }
               footer={null}
@@ -234,7 +366,7 @@ export default function WorkPage({ params }) {
                   alt="close"
                   className="lg:w-10 lg:h-10"
                   onClick={() => {
-                    setDetailModalOpen(false);
+                    setIsModalOpen(false);
                   }}
                 />
               }
@@ -247,269 +379,179 @@ export default function WorkPage({ params }) {
                 xxl: "40%",
               }}
             >
-              {detailModalContent && (<div>
-                <p>Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.</p>
-                <ul>
-                  <li>회의 내용 : {detailModalContent?.title}</li>
-                  <li>입주사명 : {detailModalContent?.resource?.companyName}</li>
-                  <li>예약형태 : {detailModalContent?.resource?.paymentType}</li>
-                  <li>Meeting Room : {detailModalContent?.resource?.roomId}</li>
-                  <li>예약자 : {detailModalContent?.resource?.reserver}</li>
-                  <li>예약일시 : {detailModalContent?.resource?.resveDate} {detailModalContent?.resource?.resveStartTime} ~ {detailModalContent?.resource?.resveEndTime}</li>
-                  <li>참석인원 : {detailModalContent?.resource?.id}</li>
-                  {/* <li>예약상태 : 가예약</li> */}
+              <div>
+                <ul className="flex flex-col gap-[20px] items-start">
+                  <li>
+                    <dl>
+                      <dt>{dict("work.guestservices.meetingroom.type")}</dt>
+                      <dd>
+                        <Radio.Group
+                          name="radiogroup"
+                          defaultValue={1}
+                          onChange={(e) => {
+                            setScheduleForm({
+                              ...scheduleForm,
+                              paymentType: e.target.value === 2 ? "paid" : "free"
+                            });
+                          }}
+                          options={[
+                            { value: 1, label: dict("work.guestservices.meetingroom.type1") + '( ' + dict("work.guestservices.meetingroom.type1_time1") + " : " + 10 + dict("work.guestservices.meetingroom.type1_time2") + " )" },
+                            { value: 2, label: dict("work.guestservices.meetingroom.type2") }
+                          ]}
+                        />
+                      </dd>
+                    </dl>
+                  </li>
+                  <li>
+                    <dl>
+                      <dt>{dict("work.guestservices.meetingroom.title")}</dt>
+                      <dd>
+                        <Input
+                          placeholder={dict("work.guestservices.meetingroom.titlePlaceholder")}
+                          value={scheduleForm?.title}
+                          style={{ width: 280 }}
+                          onChange={(e) => setScheduleForm({
+                            ...scheduleForm,
+                            content: e.target.value
+                          })}
+                          className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
+                        />
+                      </dd>
+                    </dl>
+                  </li>
+                  <li>
+                    <dl>
+                      <dt>{dict("work.guestservices.meetingroom.date")}</dt>
+                      <dd className="flex gap-[20px] items-center">
+                        <DatePicker
+                          size={'large'}
+                          onChange={(date, dateString) => {
+                            // console.log("선택된 날짜:", date);
+                            // console.log("선택된 날짜 문자열:", dateString);
+                            setScheduleForm({
+                              ...scheduleForm,
+                              resveDate: dateString
+                            })
+                          }}
+                          placeholder={dict("work.guestservices.meetingroom.datePlaceholder")}
+                        />
+                        
+                        
+                        {/* 시작 시간 선택 */}
+                        <DatePicker
+                          picker="time"
+                          size="large"
+                          format="HH:mm"
+                          placeholder="시작 시간 선택"
+                          value={scheduleForm.resveStartTime ? dayjs(scheduleForm.resveStartTime, "HH:mm:ss") : null}
+                          onChange={handleStartTimeChange}
+                          showTime={{
+                            format: "HH:mm",
+                            showNow: false,
+                            showSecond: false,
+                            defaultValue: dayjs("09:30", "HH:mm"),
+                            disabledHours: () => {
+                              const disabled = [];
+                              for (let h = 0; h < 24; h++) {
+                                if (h < 9 || h > 20) disabled.push(h);
+                              }
+                              return disabled;
+                            },
+                            disabledMinutes: (selectedHour) => {
+                              if (selectedHour >= 9 && selectedHour <= 18) {
+                                // 30분만 허용하고 나머지는 모두 disable
+                                return Array.from({ length: 60 }, (_, i) => i).filter((i) => ((i !== 30) && (i !== 0)));
+                              }
+                              // 9~20시 외의 시간대는 전체 분 비활성화 (모두 선택 불가)
+                              return Array.from({ length: 60 }, (_, i) => i);
+                            },
+                          }}
+                          allowClear
+                        />
+
+                        {/* 종료 시간 자동 표시 (readonly) */}
+                        <DatePicker
+                          picker="time"
+                          size="large"
+                          format="HH:mm"
+                          placeholder="종료 시간 자동 설정"
+                          value={scheduleForm.resveEndTime ? dayjs(scheduleForm.resveEndTime, "HH:mm:ss") : null}
+                          open={false} // 드롭다운 비활성화
+                          readOnly
+                          inputReadOnly
+                          allowClear={false}
+                          disabled
+                        />
+                      </dd>
+                    </dl>
+                  </li>
+                  <li>
+                    <dl>
+                      <dt>{dict("work.guestservices.meetingroom.meeting")}</dt>
+                      <dd>
+                        <Select
+                          placeholder={dict("work.guestservices.meetingroom.meetingPlaceholder")}
+                          onChange={(e) => {
+                            setScheduleForm({
+                              ...scheduleForm,
+                              roomId: e
+                            })
+                          }}
+                          className="w-[220px]"
+                          style={{ width: 280 }}
+                        >
+                          {meetingRoom?.map((room) => (
+                            <Option key={room.id} value={room.id}>
+                              {room.location} {room.roomName}
+                            </Option>
+                          ))}
+                        </Select>
+                      </dd>
+                    </dl>
+                  </li>
+                  <li>
+                    <dl>
+                      <dt>{dict("work.guestservices.meetingroom.member")}</dt>
+                      <dd>
+                        <Input
+                          placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
+                          pattern="\d*" 
+                          value={scheduleForm?.member}
+                          onKeyDown={(e) => {
+                            if (!/^[0-9]$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
+                              e.preventDefault();
+                            }}
+                          }
+                          onChange={(e) => setScheduleForm({
+                            ...scheduleForm,
+                            numberVisitors: e.target.value
+                          })}
+                          className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
+                        />
+                      </dd>
+                    </dl>
+                  </li>
                 </ul>
 
-              </div>)}
-            </Modal>
-
-            <Select
-              label={dict("work.guestservices.meetingroom.select")}
-              placeholder={'회의실선택'}
-              value={selectedRoom}
-              onChange={(e) => setSelectedRoom(e)}
-              className="w-[120px]"
-              style={{ width: 220 }}
-            >
-              {meetingRoom?.map((room) => (
-                <Option key={room.id} value={room.id}>
-                  {room.location} {room.roomName}
-                </Option>
-              ))}
-            </Select>
-
-            <button
-              className="button-basic group bg-themeWhite hover:bg-themeBlack !min-w-0"
-              onClick={() => {
-                setScheduleForm({
-                  roomId: 1,
-                  companyId: 3,
-                  paymentType: "free",
-                  content: null,
-                  resveDate: null,
-                  resveStartTime: null,
-                  resveEndTime: null,
-                  email: "email@test.test",
-                  reserver: "테스트",
-                  tel: "010-1234-5678",
-                  status: "gs0101"
-                })
-                setIsModalOpen(true);
-              }}
-            >
-              <span className="txt text-themeBlack group-hover:text-themeWhite !font-semibold">예약하기</span>
-            </button>
-          </div>
-          <div className="overflow-hidden bg-white rounded-xl space-y-4">
-            <CommonCalendar
-              events={scheduleList}
-              onSelectSlot={handleDateClick}
-              onSelectEvent={handleEventClick}
-            />
-          </div>
-
-          <Modal
-            closable={{ "aria-label": "Custom Close Button" }}
-            open={isModalOpen}
-            centered
-            title={
-              <div className="flex flex-col gap-2.5 justify-start items-start lg:mt-10">
-                <h1 className="text-f20 font-semibold text-themeBlack">{dict("work.guestservices.meetingroom.reservation")}</h1>
+                <button
+                  className="mt-[8px] mx-auto flex items-center justify-center bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                    text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                  onClick={() => {
+                    saveSchedule();
+                    // setIsModalOpen(false);
+                  }}
+                >
+                  {dict("work.guestservices.meetingroom.confirm")}
+                </button>
               </div>
-            }
-            footer={null}
-            closeIcon={
-              <Image
-                src={icoClose}
-                width={40}
-                height={40}
-                alt="close"
-                className="lg:w-10 lg:h-10"
-                onClick={() => {
-                  setIsModalOpen(false);
-                }}
-              />
-            }
-            width={{
-              xs: "90%",
-              sm: "80%",
-              md: "70%",
-              lg: "800px",
-              xl: "50%",
-              xxl: "40%",
-            }}
-          >
-            <div>
-              <ul className="flex flex-col gap-[20px] items-start">
-                <li>
-                  <dl>
-                    <dt>{dict("work.guestservices.meetingroom.type")}</dt>
-                    <dd>
-                      <Radio.Group
-                        name="radiogroup"
-                        defaultValue={1}
-                        onChange={(e) => {
-                          setScheduleForm({
-                            ...scheduleForm,
-                            paymentType: e.target.value === 2 ? "paid" : "free"
-                          });
-                        }}
-                        options={[
-                          { value: 1, label: dict("work.guestservices.meetingroom.type1") + '( ' + dict("work.guestservices.meetingroom.type1_time1") + " : " + 10 + dict("work.guestservices.meetingroom.type1_time2") + " )" },
-                          { value: 2, label: dict("work.guestservices.meetingroom.type2") }
-                        ]}
-                      />
-                    </dd>
-                  </dl>
-                </li>
-                <li>
-                  <dl>
-                    <dt>{dict("work.guestservices.meetingroom.title")}</dt>
-                    <dd>
-                      <Input
-                        placeholder={dict("work.guestservices.meetingroom.titlePlaceholder")}
-                        value={scheduleForm?.title}
-                        style={{ width: 280 }}
-                        onChange={(e) => setScheduleForm({
-                          ...scheduleForm,
-                          content: e.target.value
-                        })}
-                        className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
-                      />
-                    </dd>
-                  </dl>
-                </li>
-                <li>
-                  <dl>
-                    <dt>{dict("work.guestservices.meetingroom.date")}</dt>
-                    <dd className="flex gap-[20px] items-center">
-                      <DatePicker
-                        size={'large'}
-                        onChange={(date, dateString) => {
-                          // console.log("선택된 날짜:", date);
-                          // console.log("선택된 날짜 문자열:", dateString);
-                          setScheduleForm({
-                            ...scheduleForm,
-                            resveDate: dateString
-                          })
-                        }}
-                        placeholder={dict("work.guestservices.meetingroom.datePlaceholder")}
-                      />
-                      
-                      
-                      {/* 시작 시간 선택 */}
-                      <DatePicker
-                        picker="time"
-                        size="large"
-                        format="HH:mm"
-                        placeholder="시작 시간 선택"
-                        value={scheduleForm.resveStartTime ? dayjs(scheduleForm.resveStartTime, "HH:mm:ss") : null}
-                        onChange={handleStartTimeChange}
-                        showTime={{
-                          format: "HH:mm",
-                          showNow: false,
-                          showSecond: false,
-                          defaultValue: dayjs("09:30", "HH:mm"),
-                          disabledHours: () => {
-                            const disabled = [];
-                            for (let h = 0; h < 24; h++) {
-                              if (h < 9 || h > 20) disabled.push(h);
-                            }
-                            return disabled;
-                          },
-                          disabledMinutes: (selectedHour) => {
-                            if (selectedHour >= 9 && selectedHour <= 18) {
-                              // 30분만 허용하고 나머지는 모두 disable
-                              return Array.from({ length: 60 }, (_, i) => i).filter((i) => ((i !== 30) && (i !== 0)));
-                            }
-                            // 9~20시 외의 시간대는 전체 분 비활성화 (모두 선택 불가)
-                            return Array.from({ length: 60 }, (_, i) => i);
-                          },
-                        }}
-                        allowClear
-                      />
-
-                      {/* 종료 시간 자동 표시 (readonly) */}
-                      <DatePicker
-                        picker="time"
-                        size="large"
-                        format="HH:mm"
-                        placeholder="종료 시간 자동 설정"
-                        value={scheduleForm.resveEndTime ? dayjs(scheduleForm.resveEndTime, "HH:mm:ss") : null}
-                        open={false} // 드롭다운 비활성화
-                        readOnly
-                        inputReadOnly
-                        allowClear={false}
-                        disabled
-                      />
-                    </dd>
-                  </dl>
-                </li>
-                <li>
-                  <dl>
-                    <dt>{dict("work.guestservices.meetingroom.meeting")}</dt>
-                    <dd>
-                      <Select
-                        placeholder={dict("work.guestservices.meetingroom.meetingPlaceholder")}
-                        onChange={(e) => {
-                          setScheduleForm({
-                            ...scheduleForm,
-                            roomId: e
-                          })
-                        }}
-                        className="w-[220px]"
-                        style={{ width: 280 }}
-                      >
-                        {meetingRoom?.map((room) => (
-                          <Option key={room.id} value={room.id}>
-                            {room.location} {room.roomName}
-                          </Option>
-                        ))}
-                      </Select>
-                    </dd>
-                  </dl>
-                </li>
-                <li>
-                  <dl>
-                    <dt>{dict("work.guestservices.meetingroom.member")}</dt>
-                    <dd>
-                      <Input
-                        placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
-                        pattern="\d*" 
-                        value={scheduleForm?.member}
-                        onKeyDown={(e) => {
-                          if (!/^[0-9]$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
-                            e.preventDefault();
-                          }}
-                        }
-                        onChange={(e) => setScheduleForm({
-                          ...scheduleForm,
-                          numberVisitors: e.target.value
-                        })}
-                        className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
-                      />
-                    </dd>
-                  </dl>
-                </li>
-              </ul>
-
-              <button
-                className="mt-[8px] mx-auto flex items-center justify-center bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                  text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-                onClick={() => {
-                  saveSchedule();
-                  // setIsModalOpen(false);
-                }}
-              >
-                {dict("work.guestservices.meetingroom.confirm")}
-              </button>
-            </div>
-          </Modal>
+            </Modal>
+          </div>
+          <div className="mt-[80px] lg:mt-[150px]">
+            <LineBanner data={banner} />
+          </div>
         </div>
-        <div className="mt-[80px] lg:mt-[150px]">
-          <LineBanner data={banner} />
-        </div>
-      </div>
+      ) : (<div className="wrap min-h-[50vh]"></div>)}
+      
     </div>
   );
 }

@@ -247,7 +247,7 @@ export default function WorkPage({ params }) {
                   <li>예약자 : {detailModalContent?.resource?.reserver}</li>
                   <li>예약일시 : {detailModalContent?.resource?.resveDate} {detailModalContent?.resource?.resveStartTime} ~ {detailModalContent?.resource?.resveEndTime}</li>
                   <li>참석인원 : {detailModalContent?.resource?.id}</li>
-                  <li>예약상태 : 가예약</li>
+                  {/* <li>예약상태 : 가예약</li> */}
                 </ul>
 
               </div>)}

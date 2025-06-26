@@ -28,7 +28,7 @@ import "./style.scss";
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
 
-export default function LifeStylePage() {
+export default function LifeStylePage(callback, deps) {
   const dict = useTranslations();
   const currentLocale = useLocale();
   const pathname = usePathname();
@@ -104,7 +104,6 @@ export default function LifeStylePage() {
   );
 
   useEffect(() => {
-    console.log(lifestyleSubmain);
     if (Array.isArray(lifestyleSubmain)) {
       setSubmainData(
         lifestyleSubmain.map((visual) => ({
@@ -112,7 +111,7 @@ export default function LifeStylePage() {
           keyVisualSubTitle: visual.subTitle,
           keyVisualPc: visual.imgPc,
           keyVisualMo: visual.imgMo,
-        }))
+        })),
       );
     } else {
       setSubmainData([]);
@@ -151,6 +150,15 @@ export default function LifeStylePage() {
     }
   }, [lifeStyleCategoriesList, category]);
 
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    const sortVal = searchParams.get("order") || "";
+    const keywordVal = searchParams.get("name") || "";
+    setSort(sortVal);
+    setCategory(cateVal);
+    setKeyword(keywordVal);
+  }, [searchParams]);
+
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -160,6 +168,8 @@ export default function LifeStylePage() {
         };
       }),
     );
+
+    console.log("c", category, "o", sort, "k", keyword, "sortclick");
     router.push(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}&order=${sort}&name=${keyword}`,
       { scroll: false },
@@ -167,22 +177,21 @@ export default function LifeStylePage() {
   };
 
   const sortClickHandler = (val) => {
-    setSortButton(val);
+    console.log("c", category, "o", sort, "k", keyword, "sortclick");
     router.push(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${val}&name=${keyword}`,
       { scroll: false },
     );
   };
   //검색어
-  const handleSearch = useMemo(
-    () =>
-      debounce((val) => {
-        router.push(
-          `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
-          { scroll: false },
-        );
-      }, 1000),
-    [router, sort, category],
+  const handleSearch = useCallback(
+    (val) => {
+      router.push(
+        `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
+        { scroll: false },
+      );
+    },
+    [category, currentLocale, router, sort],
   );
 
   //검색 keyup
@@ -200,15 +209,6 @@ export default function LifeStylePage() {
     }
   }, [handleSearch, keyword]);
 
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    const sortVal = searchParams.get("order") || "";
-    const keywordVal = searchParams.get("name") || "";
-    setSort(sortVal);
-    setCategory(cateVal);
-    setKeyword(keywordVal);
-  }, [searchParams]);
-
   //modal
   const showModal = () => {
     setIsModalOpen(true);
@@ -221,16 +221,6 @@ export default function LifeStylePage() {
   const handleCancel = () => {
     setIsModalOpen(false);
   };
-
-  const lifeStyleData = {
-    mainImg: {
-      src: "/images/lifestyle/kv.png",
-      alt: "lifestyle",
-      title: "LIFESTYLE",
-      subtitle: dict("lifeStyle.subtitle"),
-    },
-  };
-
   return (
     <div className="mx-auto">
       <KeyVisual data={submainData} />

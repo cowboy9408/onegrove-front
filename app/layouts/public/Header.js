@@ -184,7 +184,7 @@ export default function Header() {
 
               {/* 서브메뉴 */}
               <ul className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
-                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-40
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[500px]
                 ${mobileMenuOpen === 1 ? 'max-h-40 py-[6px] border-t' : 'max-h-0 py-0'}
               `}>
                 <li
@@ -325,10 +325,10 @@ export default function Header() {
                 {dict("header.menu.work")}
               </Link>
               {/* 서브메뉴 */}
-              {/* <ul
-                className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
-                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
-              >
+              <ul className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[400px]
+                ${mobileMenuOpen === 1 ? 'max-h-40 py-[6px] border-t' : 'max-h-0 py-0'}
+              `}>
                 <li
                   className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
@@ -395,7 +395,7 @@ export default function Header() {
                     - {dict("header.menu.amenity")}
                   </Link>
                 </li>
-              </ul> */}
+              </ul>
             </li>
 
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
@@ -470,8 +470,8 @@ export default function Header() {
           >
             <LanguageSwitcher />
           </li>
-          {/* <li className="gap-[24px] items-center hidden lg:flex">
-            <Link
+          <li className="gap-[24px] items-center hidden lg:flex">
+            {/* <Link
               href="/leasing"
               className="
               relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
@@ -480,7 +480,7 @@ export default function Header() {
             "
             >
               {dict("header.menu.leasing")}
-            </Link>
+            </Link> */}
             <Link
               href="/work/guestservices"
               className={`
@@ -491,7 +491,7 @@ export default function Header() {
             >
               {dict("header.menu.guestservice")}
             </Link>
-          </li> */}
+          </li>
           <li className="flex gap-[16px] lg:gap-[24px] items-center">
             <Link href="/about" onClick={() => setIsActive(false)}>
               <Image
@@ -543,10 +543,10 @@ export default function Header() {
           </li>
         </ul>
 
-        {/* <div
+        <div
           className={`items-center lg:hidden bg-themeBlack p-[20px] flex gap-[20px] justfy-between fixed bottom-0 w-full z-50 ${isActive && isMobile ? "left-0" : "left-[-100%]"}`}
         >
-          <Link
+          {/* <Link
             href="/leasing"
             className="
             relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
@@ -555,7 +555,7 @@ export default function Header() {
           "
           >
             {dict("header.menu.leasing")}
-          </Link>
+          </Link> */}
           <Link
             href="/work/guestservices"
             className={`
@@ -566,7 +566,7 @@ export default function Header() {
           >
             {dict("header.menu.guestservice")}
           </Link>
-        </div> */}
+        </div>
       </nav>
     </header>
   );

@@ -58,58 +58,6 @@ export default function WorkPage({ params }) {
   }, [workSubmain]);
 
   const workData = {
-    mainImg: {
-      src: "/images/work/bg_work.png",
-      alt: dict("work.title"),
-      title: dict("work.title"),
-      subtitle: <>{dict("work.subtitle")}</>,
-    },
-    list: {
-      slideData: [
-        {
-          id: 1,
-          tag: dict("work.list.1.tag"),
-          title: dict("work.list.1.title"),
-          text: <>{dict("work.list.1.text")}</>,
-          img: "/images/work/img_listimg1.png",
-        },
-        {
-          id: 2,
-          tag: dict("work.list.2.tag"),
-          title: dict("work.list.2.title"),
-          text: <>{dict("work.list.2.text")}</>,
-          img: "/images/work/img_listimg1.png",
-        },
-        {
-          id: 3,
-          tag: dict("work.list.1.tag"),
-          title: dict("work.list.1.title"),
-          text: <>{dict("work.list.1.text")}</>,
-          img: "/images/work/img_listimg1.png",
-        },
-        {
-          id: 4,
-          tag: dict("work.list.2.tag"),
-          title: dict("work.list.2.title"),
-          text: <>{dict("work.list.2.text")}</>,
-          img: "/images/work/img_listimg1.png",
-        },
-        {
-          id: 5,
-          tag: dict("work.list.1.tag"),
-          title: dict("work.list.1.title"),
-          text: <>{dict("work.list.1.text")}</>,
-          img: "/images/work/img_listimg1.png",
-        },
-        {
-          id: 6,
-          tag: dict("work.list.2.tag"),
-          title: dict("work.list.2.title"),
-          text: <>{dict("work.list.2.text")}</>,
-          img: "/images/work/img_listimg1.png",
-        },
-      ],
-    },
     leasing: {
       img: {
         src: "/images/work/img_leasing_bg.png",
@@ -137,34 +85,7 @@ export default function WorkPage({ params }) {
         button: dict("work.outdoor.button"),
         url: "/",
       },
-    },
-    bottomList: {
-      listTitle: <>{dict(`bottomList.listData.listTitle`)}</>,
-      listSubTitle: <>{dict(`bottomList.listData.listSubTitle`)}</>,
-      list: [
-        {
-          //디-라이프스타일
-          id: 2,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list2.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.2.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.2.desc`)}</>,
-          url: "/whatson/14",
-        },
-
-        {
-          // 라운지엑스
-          id: 5,
-          flag: <>{dict(`bottomList.listData.list.1.flag`)}</>,
-          src: "/images/whatson/list5.png",
-          alt: "lifestyle",
-          title: <>{dict(`bottomList.listData.list.5.title`)}</>,
-          desc: <>{dict(`bottomList.listData.list.5.desc`)}</>,
-          url: "/whatson/17",
-        },
-      ],
-    },
+    }
   };
 
   return (

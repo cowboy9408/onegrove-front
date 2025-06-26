@@ -8,7 +8,7 @@ import {
 } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import useSWR from "swr";
+import useSWR, { mutate } from "swr";
 import _axios from "@/app/lib/axios";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Scrollbar, Autoplay } from "swiper/modules";
@@ -123,6 +123,11 @@ export default function WhatsonPage({ params }) {
     }
   }, [eventCategoryList]);
 
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    setCategory(cateVal);
+  }, [searchParams]);
+
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -133,21 +138,26 @@ export default function WhatsonPage({ params }) {
       }),
     );
 
-    router.push(
-      `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}`,
-      { scroll: false },
+    // mutate(
+    //   (pageIndex) =>
+    //     currentLocale
+    //       ? `/api/v1/event-promotion?lang=${currentLocale}?PageNo=${pageIndex + 1}&category=${item?.code}`
+    //       : null,
+    //   undefined,
+    //   { revalidate: false },
+    // );
+
+    router.replace(
+      `?lang=${currentLocale}¤tPageNo=${1}&category=${item?.code}`, {
+        scroll: false, // 명시적 설정 (일부 무시됨)
+        shallow: true, // App Router에서는 큰 효과 없음, but keep it
+      }
     );
   };
-
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    setCategory(cateVal);
-  }, [searchParams]);
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   if (error) return notFound();
-  if (isLoading) return <></>;
 
   return (
     <div className="mx-auto whatson-inside">

@@ -674,7 +674,7 @@
     },
     "utilmenu": {
       "terms": "이용약관",
-      "privacy": "개인정보처리방침",
+      "privacy": "원그로브 웹사이트 개인정보 처리방침 ",
       "videoterms": "영상정보처리기기 운영관리 방침",
       "copyright": "COPYRIGHT © ONE GROVE. ALL RIGHTS RESERVED."
     }
@@ -729,11 +729,15 @@
       "desc": "원그로브 홈페이지를 둘러보세요."
     },
     "privacy" : {
-      "title": "개인정보처리방침"
+      "title": "개인정보처리방침",
+      "subTitle" : "원그로브 웹사이트 개인정보 처리방침"
     },
     "terms" : {
       "title": "이용약관",
       "subtitle": "원그로브 웹사이트 이용약관"
     }
+  },
+  "search"  : {
+    "nodata": "검색 결과가 없습니다.\n철자나 띄어쓰기를 확인해보세요."
   }
 }

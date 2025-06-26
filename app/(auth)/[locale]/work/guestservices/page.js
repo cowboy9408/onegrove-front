@@ -63,8 +63,11 @@ export default function WorkPage({ params }) {
     fetcher,
   );
 
-  const { data: roomList } = useSWR(`/api/v1/meeting?roomId=${selectedRoom || 1}&isVip=N&lang=${currentLocale}`,
-    fetcher,
+  const shouldFetch = hasHydrated && accessToken && selectedRoom;
+
+  const { data: roomList, mutate: mutateRoomList } = useSWR(
+    shouldFetch ? `/api/v1/meeting?roomId=${selectedRoom}&isVip=N&lang=${currentLocale}` : null,
+    fetcher
   );
 
   const handleStartTimeChange = (value) => {
@@ -155,6 +158,12 @@ export default function WorkPage({ params }) {
     }
     console.log(user);
   }, [hasHydrated, accessToken]);
+
+  useEffect(() => {
+    if (hasHydrated && accessToken && selectedRoom) {
+      mutateRoomList(); // accessToken 이 활성화된 후 데이터 강제 fetch
+    }
+  }, [hasHydrated, accessToken, selectedRoom]);
 
   useEffect(() => {
     if (!roomList || roomList.length === 0) return;
@@ -401,7 +410,7 @@ export default function WorkPage({ params }) {
                           disabledMinutes: (selectedHour) => {
                             if (selectedHour >= 9 && selectedHour <= 20) {
                               // 30분만 허용하고 나머지는 모두 disable
-                              return Array.from({ length: 60 }, (_, i) => i).filter((i) => i !== 30);
+                              return Array.from({ length: 60 }, (_, i) => i).filter((i) => ((i !== 30) && (i !== 0)));
                             }
                             // 9~20시 외의 시간대는 전체 분 비활성화 (모두 선택 불가)
                             return Array.from({ length: 60 }, (_, i) => i);

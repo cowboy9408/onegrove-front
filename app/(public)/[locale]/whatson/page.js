@@ -8,7 +8,7 @@ import {
 } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import useSWR from "swr";
+import useSWR, { mutate } from "swr";
 import _axios from "@/app/lib/axios";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Scrollbar, Autoplay } from "swiper/modules";
@@ -123,6 +123,11 @@ export default function WhatsonPage({ params }) {
     }
   }, [eventCategoryList]);
 
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    setCategory(cateVal);
+  }, [searchParams]);
+
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -133,16 +138,21 @@ export default function WhatsonPage({ params }) {
       }),
     );
 
+    mutate(
+      (pageIndex) =>
+        currentLocale
+          ? `/api/v1/event-promotion?lang=${currentLocale}?PageNo=${pageIndex + 1}&category=${item?.code}`
+          : null,
+      undefined,
+      { revalidate: false },
+    );
+
     router.push(
-      `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}`,
+      `?lang=${currentLocale}¤tPageNo=${1}&category=${item?.code}`,
+      undefined,
       { scroll: false },
     );
   };
-
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    setCategory(cateVal);
-  }, [searchParams]);
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 

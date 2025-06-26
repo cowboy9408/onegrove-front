@@ -547,5 +547,8 @@
     "terms" : {
       "title": "ONEGROVE Website Terms of Use "
     }
+  },
+  "search"  : {
+    "nodata": "검색 결과가 없습니다.\n철자나 띄어쓰기를 확인해보세요."
   }
 }

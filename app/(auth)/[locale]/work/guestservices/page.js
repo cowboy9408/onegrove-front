@@ -74,10 +74,10 @@ export default function WorkPage({ params }) {
     fetcher
   );
 
-  const { data: roomDetail, mutate: mutateRoomDetail } = useSWR(
-    shouldFetch ? `/api/v1/meeting/${detailId}&isVip=N&lang=${currentLocale}` : null,
-    fetcher
-  );
+  // const { data: roomDetail, mutate: mutateRoomDetail } = useSWR(
+  //   detailId ? `/api/v1/meeting/detail/${detailId}` : null,
+  //   fetcher
+  // );
 
   const handleStartTimeChange = (value) => {
     if (value) {
@@ -418,7 +418,7 @@ export default function WorkPage({ params }) {
                             return disabled;
                           },
                           disabledMinutes: (selectedHour) => {
-                            if (selectedHour >= 9 && selectedHour <= 20) {
+                            if (selectedHour >= 9 && selectedHour <= 18) {
                               // 30분만 허용하고 나머지는 모두 disable
                               return Array.from({ length: 60 }, (_, i) => i).filter((i) => ((i !== 30) && (i !== 0)));
                             }

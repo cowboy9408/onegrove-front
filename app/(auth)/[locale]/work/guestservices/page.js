@@ -196,7 +196,14 @@ export default function WorkPage({ params }) {
 
     if (accessToken) {
       const claims = parseJwt(accessToken);
-      setUser(claims);
+
+      if(claims?.isReservation === "Y") {
+        setUser(claims);
+      } else {
+        alert("회의실 예약이 불가능한 계정입니다.")
+        router.push(`/work`);
+      }
+      
       console.log(claims);
     }
     
@@ -283,12 +290,13 @@ export default function WorkPage({ params }) {
                   <p>Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.</p><br />
                   <table className="w-full border-collapse border border-gray-400">
                     {/* <li>회의 내용 : {detailModalContent?.title}</li> */}
+                    <tbody>
                     <tr>
                       <td className="border border-gray-300 w-[50%]">입주사명 : {detailModalContent?.companyName}</td>
                       <td className="border border-gray-300 w-[50%]">예약형태 : {detailModalContent?.paymentType}</td>
                     </tr>
                     <tr>
-                      <td className="border border-gray-300 w-[50%]">Meeting Room : {detailModalContent?.roomName}</td>
+                      <td className="border border-gray-300 w-[50%]">Meeting Room : {detailModalContent?.roomName} {detailModalContent?.location}</td>
                       <td className="border border-gray-300 w-[50%]">예약자 : {detailModalContent?.reserver}</td>
                     </tr>
                     <tr>
@@ -299,6 +307,7 @@ export default function WorkPage({ params }) {
                       <td className="border border-gray-300 w-[50%]">예약상태 : {detailModalContent?.status}</td>
                       <td className="border border-gray-300 w-[50%]"></td>
                     </tr>
+                    </tbody>
                   </table>
                 </div>)}
               </Modal>
@@ -330,7 +339,7 @@ export default function WorkPage({ params }) {
                     resveStartTime: null,
                     resveEndTime: null,
                     email: "email@test.test",
-                    reserver: "테스트",
+                    reserver: user.sub ? user.sub : "테스트",
                     tel: "010-1234-5678",
                     status: "gs0101"
                   })

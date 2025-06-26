@@ -289,23 +289,23 @@ export default function WorkPage({ params }) {
                 {detailModalContent && (<div>
                   <p>Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.</p><br />
                   <table className="w-full border-collapse border border-gray-400">
-                    {/* <li>회의 내용 : {detailModalContent?.title}</li> */}
+                    {/*  */}
                     <tbody>
                     <tr>
+                      <td className="border border-gray-300 w-[50%]">회의 내용 : {detailModalContent?.content}</td>
                       <td className="border border-gray-300 w-[50%]">입주사명 : {detailModalContent?.companyName}</td>
+                    </tr>
+                    <tr>
                       <td className="border border-gray-300 w-[50%]">예약형태 : {detailModalContent?.paymentType}</td>
-                    </tr>
-                    <tr>
                       <td className="border border-gray-300 w-[50%]">Meeting Room : {detailModalContent?.roomName} {detailModalContent?.location}</td>
+                    </tr>
+                    <tr>
                       <td className="border border-gray-300 w-[50%]">예약자 : {detailModalContent?.reserver}</td>
-                    </tr>
-                    <tr>
                       <td className="border border-gray-300 w-[50%]">예약일시 : {detailModalContent?.resveDate} {detailModalContent?.resveStartTime} ~ {detailModalContent?.resveEndTime}</td>
-                      <td className="border border-gray-300 w-[50%]">참석인원 : {detailModalContent?.numberVisitors}</td>
                     </tr>
                     <tr>
+                      <td className="border border-gray-300 w-[50%]">참석인원 : {detailModalContent?.numberVisitors}</td>
                       <td className="border border-gray-300 w-[50%]">예약상태 : {detailModalContent?.status}</td>
-                      <td className="border border-gray-300 w-[50%]"></td>
                     </tr>
                     </tbody>
                   </table>

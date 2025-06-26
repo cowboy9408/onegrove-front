@@ -72,21 +72,17 @@ export default function WhatsOn({ data, listdata }) {
             </Link>
           </div>
           <div className="relative xl:w-[40%] xl:overflow-hidden">
-            <div className="relative swiper-container max-h-[700px] h-full">
+            <div className="relative swiper-container xl:max-h-[700px] h-full">
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
                 spaceBetween={36} // 슬라이스 사이 간격
                 slidesPerView={1}
                 grid={{
-                  rows: 2,
+                  rows: 5,
                   // fill: "row"
                 }}
                 navigation={false} // prev, next button
-                // navigation={{
-                //   prevEl: "button1",
-                //   nextEl: "button2",
-                // }}
                 autoplay={{
                   delay: 3500,
                   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
@@ -103,6 +99,14 @@ export default function WhatsOn({ data, listdata }) {
                     origin: "left center",
                     translate: [0, 0, 0],
                     opacity: 0,
+                  },
+                }}
+                breakpoints={{
+                  1280: {
+                    slidesPerView: 1, //브라우저가 1024보다 클 때
+                    grid: {
+                      rows: 2
+                    }
                   },
                 }}
                 className="max-h-fit"
@@ -136,9 +140,22 @@ export default function WhatsOn({ data, listdata }) {
                         <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
                           {slide.contentTitle || ""}
                         </div>
-                        {slide.contentSubTitle && (
+                        {slide?.contentCategoryCode === "ma0101" && (
                           <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
-                            {slide.contentSubTitle}
+                            {slide.startDt.slice(0, 10)} ~
+                            {slide.endDt ? (<>
+                              {slide.endDt.slice(0, 10)}
+                            </>) : (<></>)}
+                          </div>
+                        )}
+                        {slide?.contentCategoryCode === "ma0102" && (
+                          <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                            {slide.description}
+                          </div>
+                        )}
+                        {slide?.contentCategoryCode === "ma0103" && (
+                          <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                            {slide.publishDt}
                           </div>
                         )}
                       </Link>

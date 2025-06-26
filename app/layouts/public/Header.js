@@ -75,9 +75,13 @@ export default function Header() {
   }, [hasHydrated, accessToken]);
 
   const headerLogout = () => {
+    console.log(pathname);
     try {
       removeAccessToken();
       setUser(null);
+      if( pathname === "/work/guestservices") {
+        router.push(`/work`);
+      }
     } catch (error) {
       console.error(error);
     }
@@ -95,17 +99,17 @@ export default function Header() {
     "grand-open",
     "map",
     "lifestyle/",
-    "lifestyle_/",
     "whatson/pressmedia/",
     "whatson/details/",
     "whatson/stories/",
+    "utils"
   ];
 
   useEffect(() => {
     // console.log(pathname);
     if (
       DetailPathList.some((item) => pathname?.includes(item)) ||
-      ((pathname?.includes("whatson/") || pathname?.includes("whatson_/")) &&
+      ((pathname?.includes("whatson/" || pathname?.includes("whatson_/")) &&
         !pathname?.includes("whatson/pressmedia") &&
         !pathname?.includes("whatson/stories"))
     ) {

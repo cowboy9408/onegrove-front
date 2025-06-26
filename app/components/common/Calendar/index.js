@@ -90,6 +90,7 @@ export default function CommonCalendar({
             textOverflow: "clip",
             fontSize: "12px",
             padding: "2px 4px",
+            // backgroundColor: event.resource?.status === "예약 확정" ? "##00AAFF" : "#4CAF50",
           },
         })}
         messages={{

@@ -25,9 +25,9 @@ export function AuthProvider({ children }) {
 
   const handLoginSuccess = ({ warningLogin, isInit }) => {
     setShowPwChange(isInit);
-    setShowPw30Change(
-      !isInit && warningLogin && Cookies.get("change7days") !== "true",
-    );
+    // setShowPw30Change(
+    //   !isInit && warningLogin && Cookies.get("change7days") !== "true",
+    // );
   };
 
   const handlePwChangeSuccess = () => {

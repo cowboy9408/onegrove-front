@@ -138,26 +138,26 @@ export default function WhatsonPage({ params }) {
       }),
     );
 
-    mutate(
-      (pageIndex) =>
-        currentLocale
-          ? `/api/v1/event-promotion?lang=${currentLocale}?PageNo=${pageIndex + 1}&category=${item?.code}`
-          : null,
-      undefined,
-      { revalidate: false },
-    );
+    // mutate(
+    //   (pageIndex) =>
+    //     currentLocale
+    //       ? `/api/v1/event-promotion?lang=${currentLocale}?PageNo=${pageIndex + 1}&category=${item?.code}`
+    //       : null,
+    //   undefined,
+    //   { revalidate: false },
+    // );
 
-    router.push(
-      `?lang=${currentLocale}¤tPageNo=${1}&category=${item?.code}`,
-      undefined,
-      { scroll: false },
+    router.replace(
+      `?lang=${currentLocale}¤tPageNo=${1}&category=${item?.code}`, {
+        scroll: false, // 명시적 설정 (일부 무시됨)
+        shallow: true, // App Router에서는 큰 효과 없음, but keep it
+      }
     );
   };
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
   if (error) return notFound();
-  if (isLoading) return <></>;
 
   return (
     <div className="mx-auto whatson-inside">

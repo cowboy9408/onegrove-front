@@ -43,6 +43,10 @@ export default function WorkPage({ params }) {
 
   const [selectedRoom, setSelectedRoom] = useState(1);
   const [scheduleList, setScheduleList] = useState([]);
+  const [detailId, setDetailId] = useState(null);
+
+
+  
   // const { showModal } = useContext(ModalContext);
   const [scheduleForm, setScheduleForm] = useState({
     roomId: 1,
@@ -70,6 +74,11 @@ export default function WorkPage({ params }) {
     fetcher
   );
 
+  // const { data: roomDetail, mutate: mutateRoomDetail } = useSWR(
+  //   detailId ? `/api/v1/meeting/detail/${detailId}` : null,
+  //   fetcher
+  // );
+
   const handleStartTimeChange = (value) => {
     if (value) {
       const start = value.format("HH:mm:ss");
@@ -89,6 +98,7 @@ export default function WorkPage({ params }) {
 
   const handleEventClick = (event) => {
     console.log(event);
+    setDetailId(event?.resource?.id);
     setDetailModalContent(event);
     setDetailModalOpen(true);
   };
@@ -408,7 +418,7 @@ export default function WorkPage({ params }) {
                             return disabled;
                           },
                           disabledMinutes: (selectedHour) => {
-                            if (selectedHour >= 9 && selectedHour <= 20) {
+                            if (selectedHour >= 9 && selectedHour <= 18) {
                               // 30분만 허용하고 나머지는 모두 disable
                               return Array.from({ length: 60 }, (_, i) => i).filter((i) => ((i !== 30) && (i !== 0)));
                             }

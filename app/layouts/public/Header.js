@@ -102,7 +102,7 @@ export default function Header() {
     "whatson/pressmedia/",
     "whatson/details/",
     "whatson/stories/",
-    "utils"
+    "utils/"
   ];
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export default function Header() {
       DetailPathList.some((item) => pathname?.includes(item)) ||
       ((pathname?.includes("whatson/" || pathname?.includes("whatson_/")) &&
         !pathname?.includes("whatson/pressmedia") &&
-        !pathname?.includes("whatson/stories"))
+        !pathname?.includes("whatson/stories")))
     ) {
       setIsCurrentDetail(true);
     } else {

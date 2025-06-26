@@ -24,7 +24,7 @@ export function AuthProvider({ children }) {
   }, [hasHydrated, accessToken]);
 
   const handLoginSuccess = ({ warningLogin, isInit }) => {
-    setShowPwChange(isInit);
+    // setShowPwChange(isInit);
     // setShowPw30Change(
     //   !isInit && warningLogin && Cookies.get("change7days") !== "true",
     // );

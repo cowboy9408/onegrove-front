@@ -43,6 +43,10 @@ export default function WorkPage({ params }) {
 
   const [selectedRoom, setSelectedRoom] = useState(1);
   const [scheduleList, setScheduleList] = useState([]);
+  const [detailId, setDetailId] = useState(null);
+
+
+  
   // const { showModal } = useContext(ModalContext);
   const [scheduleForm, setScheduleForm] = useState({
     roomId: 1,
@@ -70,6 +74,11 @@ export default function WorkPage({ params }) {
     fetcher
   );
 
+  const { data: roomDetail, mutate: mutateRoomDetail } = useSWR(
+    shouldFetch ? `/api/v1/meeting/${detailId}&isVip=N&lang=${currentLocale}` : null,
+    fetcher
+  );
+
   const handleStartTimeChange = (value) => {
     if (value) {
       const start = value.format("HH:mm:ss");
@@ -89,6 +98,7 @@ export default function WorkPage({ params }) {
 
   const handleEventClick = (event) => {
     console.log(event);
+    setDetailId(event?.resource?.id);
     setDetailModalContent(event);
     setDetailModalOpen(true);
   };

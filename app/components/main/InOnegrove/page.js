@@ -42,46 +42,43 @@ export default function InOnegrove({ data }) {
             spaceBetween={16} // 슬라이스 사이 간격
             slidesPerView={"auto"}
             navigation={true} // prev, next button
-            // navigation={{
-            //   prevEl: "button1",
-            //   nextEl: "button2",
-            // }}
             speed={600}
             // autoplay={{
             //   delay: 2500,
             //   disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
             // }}
             breakpoints={{
-              1280: {
+              960: {
                 slidesPerView: 3, //브라우저가 1024보다 클 때
                 spaceBetween: 24,
               },
             }}
           >
             {data?.brandList.map((slide, index) => (
-              <div key={"slidelist" + index}>
-                {slide?.thumbPath && (
-                  <SwiperSlide className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]">
-                    <Link href={`/lifestyle/${slide.brandId}`}>
-                      <div className="overflow-hidden">
-                        <Image
-                          src={slide?.thumbPath}
-                          width={384}
-                          height={440}
-                          className="min-w-[210px] max-w-full xl:w-[384px] h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
-                          alt={""}
-                        />
-                      </div>
-                      <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-semibold text-f18 xl:text-f22">
-                        {slide.name}
-                      </div>
-                      <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
-                        {slide.thumbText}
-                      </div>
-                    </Link>
-                  </SwiperSlide>
-                )}
-              </div>
+              slide?.thumbPath && (
+                <SwiperSlide
+                  key={`slide-${slide.brandId || index}`} // 가능하면 brandId 사용
+                  className="overflow-hidden min-w-[210px] max-w-[60%] xl:w-[384px]"
+                >
+                  <Link href={`/lifestyle/${slide.brandId}`}>
+                    <div className="overflow-hidden">
+                      <Image
+                        src={slide?.thumbPath}
+                        width={384}
+                        height={440}
+                        className="min-w-[210px] max-w-full xl:w-[384px] h-auto cursor-pointer scale-100 hover:scale-[115%] transition-all duration-500 ease-out"
+                        alt=""
+                      />
+                    </div>
+                    <div className="mt-[16px] xl:mt-[20px] w-[210px] xl:w-full text-themeBlack font-semibold text-f18 xl:text-f22">
+                      {slide.name}
+                    </div>
+                    <div className="mt-[4px] xl:mt-[2px] min-w-[210px] xl:w-full text-themeGray82 text-f12 xl:text-f18 leading-[150%] break-keep">
+                      {slide.thumbText}
+                    </div>
+                  </Link>
+                </SwiperSlide>
+              )
             ))}
           </Swiper>
         </div>

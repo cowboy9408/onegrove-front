@@ -18,6 +18,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const setAccessToken = useAuthStore((state) => state.setAccessToken);
+  const setUserInfo = useAuthStore((state) => state.setUserInfo);
   const [errorMessage, setErrorMessage] = useState("");
   const [disabled, setDisabled] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
@@ -44,6 +45,13 @@ export function LoginModal({ open, onClose, onSuccess }) {
 
       if (res.status === 200) {
         setAccessToken(res.data.accessToken);
+        
+        // 필요한 필드만 저장 (accessToken 제외)
+        const {
+          accessToken, warningLogin, isInit, ...restUserInfo
+        } = res.data;
+        setUserInfo(restUserInfo);
+        
         setUsername("");
         setPassword("");
         setErrorMessage("");
@@ -52,6 +60,9 @@ export function LoginModal({ open, onClose, onSuccess }) {
           warningLogin: res.data.warningLogin,
           isInit: res.data.isInit,
         });
+
+        onSuccess?.({ warningLogin, isInit });
+
       }
     } catch (error) {
       if (error?.response?.status === 400) {

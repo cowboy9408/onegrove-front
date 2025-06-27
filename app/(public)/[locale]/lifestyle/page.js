@@ -39,7 +39,6 @@ export default function LifeStylePage(callback, deps) {
   const [sort, setSort] = useState(""); // 가나다 "" / 최신등록순 createDt
   const [category, setCategory] = useState(""); // 카테고리 탭
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
-  const [sortButton, setSortButton] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submainData, setSubmainData] = useState([]);
 
@@ -185,12 +184,12 @@ export default function LifeStylePage(callback, deps) {
   };
   //검색어
   const handleSearch = useCallback(
-    (val) => {
+    debounce((val) => {
       router.push(
         `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
         { scroll: false },
       );
-    },
+    }, 500),
     [category, currentLocale, router, sort],
   );
 

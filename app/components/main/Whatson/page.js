@@ -72,7 +72,7 @@ export default function WhatsOn({ data, listdata }) {
             </Link>
           </div>
           <div className="relative xl:w-[40%] xl:overflow-hidden">
-            <div className="relative swiper-container xl:max-h-[700px] h-full">
+            <div className="relative swiper-container lg:max-h-fit h-full">
               <Swiper
                 loop={true} // 슬라이드 루프
                 effect={"creative"}
@@ -105,8 +105,8 @@ export default function WhatsOn({ data, listdata }) {
                   1280: {
                     slidesPerView: 1, //브라우저가 1024보다 클 때
                     grid: {
-                      rows: 2
-                    }
+                      rows: 2,
+                    },
                   },
                 }}
                 className="max-h-fit"
@@ -143,9 +143,11 @@ export default function WhatsOn({ data, listdata }) {
                         {slide?.contentCategoryCode === "ma0101" && (
                           <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
                             {slide.startDt.slice(0, 10)} ~
-                            {slide.endDt ? (<>
-                              {slide.endDt.slice(0, 10)}
-                            </>) : (<></>)}
+                            {slide.endDt ? (
+                              <>{slide.endDt.slice(0, 10)}</>
+                            ) : (
+                              <></>
+                            )}
                           </div>
                         )}
                         {slide?.contentCategoryCode === "ma0102" && (

@@ -67,18 +67,14 @@ export default function Detail() {
         },
       });
     } else {
-      // setCurrentData(null);
+      setCurrentData(null);
     }
   }, [detailData, id]);
-
-  useEffect(() => {
-    console.log(currentLocale.brandInfo);
-  }, [currentData]);
 
   if (isLoading)
     return <div className="mt-[100px] text-center">Loading...</div>;
   // if (error) return notFound();
-  if (!detailData) return <></>;
+  if (!detailData) return notFound();
 
   return (
     <div>

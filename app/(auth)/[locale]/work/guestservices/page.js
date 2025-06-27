@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useContext, useEffect } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
@@ -32,7 +33,7 @@ export default function WorkPage({ params }) {
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const userInfo = useAuthStore((state) => state.userInfo);
-
+  const router = useRouter();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
@@ -515,6 +516,9 @@ export default function WorkPage({ params }) {
                               return Array.from({ length: 60 }, (_, i) => i);
                             },
                           }}
+                          needConfirm={false}
+                          showNow={false}
+                          showOK={false}
                           allowClear
                         />
 
@@ -530,6 +534,9 @@ export default function WorkPage({ params }) {
                           inputReadOnly
                           allowClear={false}
                           disabled
+                          needConfirm={false}
+                          showNow={false}
+                          showOK={false}
                         />
                       </dd>
                     </dl>

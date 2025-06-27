@@ -19,7 +19,7 @@
   }
   .swiper-button-prev {
     top: 0;
-    right: 44px;
+    right: 64px;
     left: auto;
     margin-top: 0;
     width: 32px;
@@ -43,7 +43,7 @@
 
   .swiper-button-next {
     top: 0;
-    right: 0;
+    right: 20px;
     margin-top: 0;
     width: 32px;
     height: 32px;
@@ -62,7 +62,7 @@
     }
   }
 
-  @media only screen and (max-width: 960px) {
+  @media only screen and (max-width: 1280px) {
     .swiper-slide {
       width: auto;
     }

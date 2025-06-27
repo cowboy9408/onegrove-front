@@ -79,7 +79,7 @@ export default function Detail() {
   }, [currentData]);
 
   if (error) return notFound();
-  if (isLoading) return <>loading</>;
+  if (isLoading) return <></>;
   return (
     <div className="detail-wrap">
       <div className="whatson-detail detail-wrap box-border">
@@ -99,11 +99,19 @@ export default function Detail() {
         <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:w-[1280px] lg:px-[100px]">
           <Image
             src={currentData?.imgBodyPc}
-            alt={"img"}
+            alt={"img pc"}
             width={1080}
             height={715}
             unoptimized
-            className="w-full"
+            className="w-full hidden lg:block"
+          />{" "}
+          <Image
+            src={currentData?.imgBodyMo}
+            alt={"img mo"}
+            width={320}
+            height={160}
+            unoptimized
+            className="w-full block lg:hidden"
           />
         </div>
 

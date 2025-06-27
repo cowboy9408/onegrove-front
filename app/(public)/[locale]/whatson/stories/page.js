@@ -97,12 +97,15 @@ export default function PressMedia() {
       <KeyVisualNoApi data={storiesData} />
       <div className="wrap">
         <div className="mt-[60px] lg:mt-[120px]">
-          <h3 className="text-f20 lg:text-f32 font-chap font-normal text-center text-themeBlack">
-            {dict(`whatsOnSubMain.stories.list.listTitle`)}
-          </h3>
-          <p className="mt-1 text-center text-themeBlack lg:text-f18 font-medium">
-            {dict(`whatsOnSubMain.stories.list.listDesc`)}
-          </p>
+          <div className=" w-full px-5 box-border">
+            <h3 className="text-f24 lg:text-f32 font-chap font-normal text-center text-themeBlack">
+              {dict(`whatsOnSubMain.stories.list.listTitle`)}
+            </h3>
+
+            <p className="mt-1 text-center text-themeBlack text-f14 lg:text-f18 font-medium">
+              {dict(`whatsOnSubMain.stories.list.listDesc`)}
+            </p>
+          </div>
 
           {isLoading ? (
             <p className="text-center"></p>

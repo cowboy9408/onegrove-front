@@ -227,7 +227,7 @@ export default function WorkPage({ params }) {
     if (!roomList || roomList.length === 0) return;
 
     const mapped = roomList.map((item) => {
-      console.log("check owner", item.companyId , userInfo?.companyId ,item.userId,user?.id)
+      // console.log("check owner", item.companyId , userInfo?.companyId ,item.userId,user?.id)
       const isOwner = item.companyId === userInfo?.companyId && item.userId === user?.id;
 
       return {

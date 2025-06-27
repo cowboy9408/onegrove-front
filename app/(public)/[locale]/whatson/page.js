@@ -61,11 +61,6 @@ export default function WhatsonPage({ params }) {
     fetcher,
   );
 
-  //whatson swiper todo 어드민 작업되면 바로 붙이기 ...
-  // const { data: storiesList } = useSWR(
-  //   currentLocale ? `/api/v1/event-promotion/sub?lang=${currentLocale}` : null,
-  // );
-
   //공통 하단 배너
   const { data: banner = {} } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
@@ -148,10 +143,11 @@ export default function WhatsonPage({ params }) {
     // );
 
     router.replace(
-      `?lang=${currentLocale}¤tPageNo=${1}&category=${item?.code}`, {
+      `?lang=${currentLocale}?tPageNo=${1}&category=${item?.code}`,
+      {
         scroll: false, // 명시적 설정 (일부 무시됨)
         shallow: true, // App Router에서는 큰 효과 없음, but keep it
-      }
+      },
     );
   };
 

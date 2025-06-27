@@ -16,7 +16,9 @@ export default function Nodata({ description, lang, border }) {
         className={`w-full max-w-[1200px] mx-auto ${border ? "border-t border-b border-themeWhite" : ""}  lg:py-[60px] flex flex-col justify-between items-center`}
       >
         <Image src={icoNodata} alt={"icon"} width={60} height={60} />
-        <p className="text-f14 mt-[20px] text-themeGray66 ">{description}</p>
+        <p className="text-f14 mt-[20px] text-themeGray66 text-center">
+          {description}
+        </p>
       </div>
     </div>
   );

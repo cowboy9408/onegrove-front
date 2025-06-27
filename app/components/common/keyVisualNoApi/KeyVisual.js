@@ -82,12 +82,18 @@ export default function KeyVisualNoApi({ data }) {
     <div className="relative h-svh overflow-hidden z-[-1]">
       <div className="key-visual h-svh" ref={container}>
         <div className="text-area">
-          <h1 className="text-[30px] lg:text-f44 textboxes" ref={textbox}>
-            <span className="text-[30px] lg:text-f44 font-chap">
+          <h1
+            className="text-[30px] lg:text-f44 textboxes  !leading-[1.2]"
+            ref={textbox}
+          >
+            <span className="text-[30px] lg:text-f44 font-chap !leading-[1.2]">
               {data?.mainImg?.title}
             </span>
           </h1>
-          <h2 className="text-f14 lg:text-f18 lg:mt-[10px] mx-0" ref={textbox2}>
+          <h2
+            className="text-f14 lg:text-f18 lg:mt-[10px] mt-2 mx-0"
+            ref={textbox2}
+          >
             <div
               className="opacity-80 lg:opacity-90 text-center"
               ref={textbox2in}

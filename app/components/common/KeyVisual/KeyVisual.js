@@ -17,7 +17,7 @@ export default function KeyVisual({ data }) {
 
   useLayoutEffect(() => {
     if (!data || data.length === 0) return;
-    
+
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -27,11 +27,11 @@ export default function KeyVisual({ data }) {
         defaults: { ease: "power2.inOut" },
       });
 
-      if(data?.length > 0) {
+      if (data?.length > 0) {
         data.forEach((_, i) => {
           tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
             .to(
-              imageRefs.current[i == (data?.length-1) ? 0 : i + 1],
+              imageRefs.current[i == data?.length - 1 ? 0 : i + 1],
               { opacity: 1, scale: 1, duration: 8 },
               "<",
             )
@@ -41,7 +41,7 @@ export default function KeyVisual({ data }) {
               "<",
             );
         });
-      } 
+      }
 
       // Optional: scroll-triggered text animation
       gsap
@@ -85,12 +85,18 @@ export default function KeyVisual({ data }) {
                 ref={(el) => (imageRefs.current[index] = el)}
               >
                 <div className="text-area">
-                  <h1 className="text-[30px] lg:text-f44 textboxes" ref={textbox}>
-                    <span className="text-[30px] lg:text-f44 font-chap">
+                  <h1
+                    className="text-[30px] lg:text-f44 textboxes !leading-[1.2]"
+                    ref={textbox}
+                  >
+                    <span className="text-[30px] lg:text-f44 font-chap !leading-[1.2]">
                       {item?.keyVisualTitle}
                     </span>
                   </h1>
-                  <h2 className="text-f14 lg:text-f18 lg:mt-[10px] mx-0" ref={textbox2}>
+                  <h2
+                    className="text-f14 lg:text-f18 mt-2 lg:mt-[10px] mx-0"
+                    ref={textbox2}
+                  >
                     <div
                       className="opacity-80 lg:opacity-90 text-center"
                       ref={textbox2in}
@@ -102,7 +108,7 @@ export default function KeyVisual({ data }) {
                   {/*  {item?.mainImg.MoSubtitle}*/}
                   {/*</h2>*/}
                 </div>
-                { item?.keyVisualPc ? (
+                {item?.keyVisualPc ? (
                   <Image
                     src={item?.keyVisualPc || ""}
                     alt={item?.keyVisualTitle || ""}
@@ -126,12 +132,15 @@ export default function KeyVisual({ data }) {
                     blurDataURL={base64 + blurImg}
                     className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
                   />
-                ) : (<></>)}
+                ) : (
+                  <></>
+                )}
               </div>
             ))}
           </>
-        ) : (<></>)}
-        
+        ) : (
+          <></>
+        )}
       </div>
     </div>
   );

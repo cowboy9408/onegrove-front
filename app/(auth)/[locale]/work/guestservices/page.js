@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useContext, useEffect } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
@@ -32,7 +33,7 @@ export default function WorkPage({ params }) {
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const userInfo = useAuthStore((state) => state.userInfo);
-
+  const router = useRouter();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
@@ -123,7 +124,8 @@ export default function WorkPage({ params }) {
 
   const handleEventClick = (event) => {
     if (event.isOwner) {
-      setDetailModalContent(event);
+      // setDetailModalContent(event);
+      setDetailId(event);
       setDetailModalOpen(true);
     } else {
       alert("해당 예약은 상세정보를 확인할 수 없습니다.");
@@ -132,7 +134,7 @@ export default function WorkPage({ params }) {
 
   useEffect(() => {
     if (detailId?.resource?.id) {
-      // console.log("test입니다", detailId);
+      console.log("test입니다", detailId);
       mutateRoomDetail();
     }
   }, [detailId]);
@@ -152,9 +154,7 @@ export default function WorkPage({ params }) {
 
   const saveSchedule = async () => {
     try {
-      const res = await _axios.post("/api/v1/meeting/insert", scheduleForm, {
-
-      });
+      const res = await _axios.post("/api/v1/meeting/insert", scheduleForm, {});
       console.log(res, res.status);
 
       if (res.status === 200) {
@@ -274,7 +274,8 @@ export default function WorkPage({ params }) {
                 centered
                 title={
                   <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-                    <h1 className="text-f24 font-bold text-themeBlack">예약 정보</h1>
+                    <h2 className="text-f24 font-bold text-themeBlack">예약 정보</h2>
+                    <h4 className="text-themeGray82 mt-[4px]">Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.</h4>
                   </div>
                 }
                 footer={null}
@@ -293,35 +294,62 @@ export default function WorkPage({ params }) {
                 width={{
                   xs: "90%",
                   sm: "80%",
-                  md: "70%",
+                  md: "800px",
                   lg: "800px",
-                  xl: "50%",
-                  xxl: "40%",
+                  xl: "800px",
+                  xxl: "800px",
                 }}
               >
                 {detailModalContent && (<div>
-                  <p>Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.</p><br />
-                  <table className="w-full border-collapse border border-gray-400">
-                    {/*  */}
+                  <table className="w-full border-collapse">
                     <tbody>
                     <tr>
-                      <td className="border border-gray-300 w-[50%]">회의 내용 : {detailModalContent?.content}</td>
-                      <td className="border border-gray-300 w-[50%]">입주사명 : {detailModalContent?.companyName}</td>
+                      <th className="border border-themeGrayCC w-[20%] text-f16 font-bold bg-[#e6e2e180] text-left py-[12px] px-[16px]">회의 내용</th>
+                      <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.content}</td>
+                      <th className="border border-themeGrayCC w-[20%] text-f16 font-bold bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약형태</th>
+                      <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.paymentType}</td>
                     </tr>
                     <tr>
-                      <td className="border border-gray-300 w-[50%]">예약형태 : {detailModalContent?.paymentType}</td>
-                      <td className="border border-gray-300 w-[50%]">Meeting Room : {detailModalContent?.roomName} {detailModalContent?.location}</td>
+                      <th className="border border-themeGrayCC w-[20%] text-f16 font-bold bg-[#e6e2e180] text-left py-[12px] px-[16px]">Meeting Room</th>
+                      <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.roomName} {detailModalContent?.location}</td>
+                      <th className="border border-themeGrayCC w-[20%] text-f16 font-bold bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약자</th>
+                      <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.reserver} ({detailModalContent?.companyName})</td>
                     </tr>
                     <tr>
-                      <td className="border border-gray-300 w-[50%]">예약자 : {detailModalContent?.reserver}</td>
-                      <td className="border border-gray-300 w-[50%]">예약일시 : {detailModalContent?.resveDate} {detailModalContent?.resveStartTime} ~ {detailModalContent?.resveEndTime}</td>
+                      <th className="border border-themeGrayCC w-[20%] text-f16 font-bold bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약일시</th>
+                      <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.resveDate} {detailModalContent?.resveStartTime} ~ {detailModalContent?.resveEndTime}</td>
+                      <th className="border border-themeGrayCC w-[20%] text-f16 font-bold bg-[#e6e2e180] text-left py-[12px] px-[16px]">참석인원</th>
+                      <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.numberVisitors}</td>
                     </tr>
                     <tr>
-                      <td className="border border-gray-300 w-[50%]">참석인원 : {detailModalContent?.numberVisitors}</td>
-                      <td className="border border-gray-300 w-[50%]">예약상태 : {detailModalContent?.status}</td>
+                      <th className="border border-themeGrayCC w-[20%] text-f16 font-bold bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약상태</th>
+                      <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.status}</td>
                     </tr>
                     </tbody>
                   </table>
+
+                  <div className="mt-[20px] bg-[#e6e2e180] p-[20px]">
+                    <p className="font-semibold">· Meeting Room 정보 - {detailModalContent?.roomName} {detailModalContent?.location}</p>
+                    <p>내용</p>
+                  </div>
+
+
+                  <div className="mt-[40px] flex gap-[20px] justify-center">
+                    <button
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                    >
+                      수정하기
+                    </button>
+                    <button
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                    >
+                      삭제하기
+                    </button>
+                  </div>
+
+                  
                 </div>)}
               </Modal>
 
@@ -488,6 +516,9 @@ export default function WorkPage({ params }) {
                               return Array.from({ length: 60 }, (_, i) => i);
                             },
                           }}
+                          needConfirm={false}
+                          showNow={false}
+                          showOK={false}
                           allowClear
                         />
 
@@ -503,6 +534,9 @@ export default function WorkPage({ params }) {
                           inputReadOnly
                           allowClear={false}
                           disabled
+                          needConfirm={false}
+                          showNow={false}
+                          showOK={false}
                         />
                       </dd>
                     </dl>

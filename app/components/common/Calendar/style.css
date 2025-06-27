@@ -1,3 +1,7 @@
+.rbc-header {
+  text-transform: uppercase;
+}
+
 .rbc-month-view .rbc-event {
   white-space: normal !important;
   height: auto !important;

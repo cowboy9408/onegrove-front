@@ -83,16 +83,21 @@ export default function CommonCalendar({
         date={currentDate}
         popup // more 보기 허용
         dayLayoutAlgorithm="no-overlap" // 겹치지 않게
-        eventPropGetter={(event) => ({
-          style: {
-            whiteSpace: "normal",
-            overflow: "visible",
-            textOverflow: "clip",
-            fontSize: "12px",
-            padding: "2px 4px",
-            // backgroundColor: event.resource?.status === "예약 확정" ? "##00AAFF" : "#4CAF50",
-          },
-        })}
+        eventPropGetter={(event) => {
+          const isOwner = event.isOwner;
+          return {
+            style: {
+              backgroundColor: "transparent",
+              color: isOwner ? "#3C3A34" : "#3c3a344d",
+              whiteSpace: "normal",
+              overflow: "visible",
+              textOverflow: "clip",
+              fontSize: "12px",
+              padding: "2px 4px",
+              borderRadius: "4px",
+            },
+          };
+        }}
         messages={{
           next: "다음",
           previous: "이전",

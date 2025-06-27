@@ -4,6 +4,7 @@ import React, { useState, useContext, useEffect } from "react";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
+import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 캘린더 컴포넌트
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
@@ -14,7 +15,6 @@ import dayjs from "dayjs";
 const { Option } = Select;
 
 import icoClose from "@images/icon/ic_close.svg";
-import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 캘린더 컴포넌트
 
 const TIME_OPTIONS = Array.from({ length: 12 }, (_, i) => {
 const hour = 9 + i; // 09 ~ 20
@@ -31,6 +31,8 @@ export default function WorkPage({ params }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
+  const userInfo = useAuthStore((state) => state.userInfo);
+
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
@@ -46,26 +48,28 @@ export default function WorkPage({ params }) {
   const [detailId, setDetailId] = useState(null);
   const [roomDetail, setRoomDetail] = useState(null);
 
+  
+
+  const shouldFetch = hasHydrated && accessToken && selectedRoom;
+
+  console.log(userInfo, user);
 
   
   // const { showModal } = useContext(ModalContext);
   const [scheduleForm, setScheduleForm] = useState({
     roomId: 1,
-    companyId: 3,
+    companyId: userInfo?.companyId || null,
     paymentType: "free",
     content: null,
     resveDate: null,
     resveStartTime: null,
     resveEndTime: null,
-    email: "email@test.test",
-    reserver: "테스트",
-    tel: "010-1234-5678",
+    email: userInfo?.email || null,
+    reserver: userInfo?.name || null,
+    tel: userInfo?.tel || null,
     status: "gs0101"
   });
 
-  
-
-  const shouldFetch = hasHydrated && accessToken && selectedRoom;
 
   const { data: meetingRoom, mutate: mutateMeetingRoom } = useSWR(
     shouldFetch ? `/api/v1/meeting/room-list?isVip=N` : null,
@@ -118,9 +122,12 @@ export default function WorkPage({ params }) {
   };
 
   const handleEventClick = (event) => {
-    console.log(event);
-    setDetailId(event);
-    setDetailModalOpen(true);
+    if (event.isOwner) {
+      setDetailModalContent(event);
+      setDetailModalOpen(true);
+    } else {
+      alert("해당 예약은 상세정보를 확인할 수 없습니다.");
+    }
   };
 
   useEffect(() => {
@@ -220,16 +227,22 @@ export default function WorkPage({ params }) {
     if (!roomList || roomList.length === 0) return;
 
     const mapped = roomList.map((item) => {
+      // console.log("check owner", item.companyId , userInfo?.companyId ,item.userId,user?.id)
+      const isOwner = item.companyId === userInfo?.companyId && item.userId === user?.id;
+
       return {
-        title: `${item.paymentType}예약 ${item.resveStartTime} ~ ${item.resveEndTime}  ${item.reserver}(${item.companyName})`,
+        title: isOwner
+          ? `${item.paymentType}예약 ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
+          : `${item.resveStartTime} ~ ${item.resveEndTime} 예약됨`,
         start: new Date(`${item.resveDate}T${item.resveStartTime}`),
         end: new Date(`${item.resveDate}T${item.resveEndTime}`),
-        resource: item, // 원본 데이터 포함 (선택사항)
+        resource: item,
+        isOwner, // 사용자 일치 여부 추가
       };
     });
 
     setScheduleList(mapped);
-  }, [roomList]);
+  }, [roomList, user, userInfo]);
 
   useEffect(() => {
     if (scheduleForm) {
@@ -260,8 +273,8 @@ export default function WorkPage({ params }) {
                 open={detailModalOpen}
                 centered
                 title={
-                  <div className="flex flex-col gap-2.5 justify-start items-start lg:mt-10">
-                    <h1 className="text-f20 font-semibold text-themeBlack">예약 정보</h1>
+                  <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
+                    <h1 className="text-f24 font-bold text-themeBlack">예약 정보</h1>
                   </div>
                 }
                 footer={null}
@@ -332,15 +345,15 @@ export default function WorkPage({ params }) {
                 onClick={() => {
                   setScheduleForm({
                     roomId: 1,
-                    companyId: 3,
+                    companyId: userInfo?.companyId || null,
                     paymentType: "free",
                     content: null,
                     resveDate: null,
                     resveStartTime: null,
                     resveEndTime: null,
-                    email: "email@test.test",
-                    reserver: user.sub ? user.sub : "테스트",
-                    tel: "010-1234-5678",
+                    email: userInfo?.email || null,
+                    reserver: userInfo?.name || null,
+                    tel: userInfo?.tel || null,
                     status: "gs0101"
                   })
                   setIsModalOpen(true);
@@ -362,8 +375,8 @@ export default function WorkPage({ params }) {
               open={isModalOpen}
               centered
               title={
-                <div className="flex flex-col gap-2.5 justify-start items-start lg:mt-10">
-                  <h1 className="text-f20 font-semibold text-themeBlack">{dict("work.guestservices.meetingroom.reservation")}</h1>
+                <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
+                  <h1 className="text-f24 font-bold text-themeBlack">{dict("work.guestservices.meetingroom.reservation")}</h1>
                 </div>
               }
               footer={null}
@@ -391,9 +404,9 @@ export default function WorkPage({ params }) {
               <div>
                 <ul className="flex flex-col gap-[20px] items-start">
                   <li>
-                    <dl>
-                      <dt>{dict("work.guestservices.meetingroom.type")}</dt>
-                      <dd>
+                    <dl className="flex flex-col gap-[18px]">
+                      <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
+                      <dd className="text-f14">
                         <Radio.Group
                           name="radiogroup"
                           defaultValue={1}
@@ -412,9 +425,9 @@ export default function WorkPage({ params }) {
                     </dl>
                   </li>
                   <li>
-                    <dl>
-                      <dt>{dict("work.guestservices.meetingroom.title")}</dt>
-                      <dd>
+                    <dl className="flex flex-col gap-[18px]">
+                      <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.title")}</dt>
+                      <dd className="text-f14">
                         <Input
                           placeholder={dict("work.guestservices.meetingroom.titlePlaceholder")}
                           value={scheduleForm?.title}
@@ -429,8 +442,8 @@ export default function WorkPage({ params }) {
                     </dl>
                   </li>
                   <li>
-                    <dl>
-                      <dt>{dict("work.guestservices.meetingroom.date")}</dt>
+                    <dl className="flex flex-col gap-[18px]">
+                      <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.date")}</dt>
                       <dd className="flex gap-[20px] items-center">
                         <DatePicker
                           size={'large'}
@@ -495,9 +508,9 @@ export default function WorkPage({ params }) {
                     </dl>
                   </li>
                   <li>
-                    <dl>
-                      <dt>{dict("work.guestservices.meetingroom.meeting")}</dt>
-                      <dd>
+                    <dl className="flex flex-col gap-[18px]">
+                      <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.meeting")}</dt>
+                      <dd className="text-f14">
                         <Select
                           placeholder={dict("work.guestservices.meetingroom.meetingPlaceholder")}
                           onChange={(e) => {
@@ -519,9 +532,9 @@ export default function WorkPage({ params }) {
                     </dl>
                   </li>
                   <li>
-                    <dl>
-                      <dt>{dict("work.guestservices.meetingroom.member")}</dt>
-                      <dd>
+                    <dl className="flex flex-col gap-[18px]">
+                      <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.member")}</dt>
+                      <dd className="text-f14">
                         <Input
                           placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
                           pattern="\d*" 
@@ -541,6 +554,10 @@ export default function WorkPage({ params }) {
                     </dl>
                   </li>
                 </ul>
+
+                <p className="mt-[40px] text-center text-[#CC0000]">
+                  { scheduleForm.paymentType === "paid" ? "유료 예약 이용 3일 전부터 예약 수정 또는 취소가 불가능합니다." : "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다."}
+                </p>
 
                 <button
                   className="mt-[8px] mx-auto flex items-center justify-center bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border

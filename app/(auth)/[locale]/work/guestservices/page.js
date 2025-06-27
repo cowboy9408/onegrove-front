@@ -359,7 +359,7 @@ export default function GuestServicePage({ params }) {
               </div>
 
               <button
-                className="button-basic group bg-themeWhite hover:bg-themeBlack !min-w-0"
+                className="button-basic group hover:bg-themeWhite bg-themeBlack !min-w-0"
                 onClick={() => {
                   setScheduleForm({
                     roomId: 1,
@@ -378,7 +378,7 @@ export default function GuestServicePage({ params }) {
                   setIsModalOpen(true);
                 }}
               >
-                <span className="txt text-themeBlack group-hover:text-themeWhite !font-semibold">예약하기</span>
+                <span className="txt group-hover:text-themeBlack text-themeWhite !font-semibold">예약하기</span>
               </button>
             </div>
             <div className="relative overflow-hidden bg-white rounded-xl space-y-4">
@@ -388,11 +388,11 @@ export default function GuestServicePage({ params }) {
                   placeholder={'회의실선택'}
                   value={selectedRoom}
                   onChange={(e) => setSelectedRoom(e)}
-                  className="w-[120px] absolute left-0 top-[24px] border-0"
+                  className="w-[120px] absolute left-0 top-[24px] meetselect"
                   style={{ width: 220 }}
                 >
                   {meetingRoom?.map((room) => (
-                    <Option key={room.id} value={room.id}>
+                    <Option key={room.id} value={room.id} className="meetoption">
                       {room.location} {room.roomName}
                     </Option>
                   ))}

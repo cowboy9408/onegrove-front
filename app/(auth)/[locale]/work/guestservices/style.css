@@ -2,3 +2,19 @@
 .ant-picker-header-super-next-btn {
   display: none !important;
 }
+
+.meetselect .ant-select-selector {
+  border: none !important;
+  outline: none !important;
+}
+
+.meetselect .ant-select-selector:focus {
+  border: none !important;
+  outline: none !important;
+}
+
+.ant-select-dropdown .ant-select-item {
+  font-size: 14px;
+  text-align: left;
+  background-color: #fff;
+}

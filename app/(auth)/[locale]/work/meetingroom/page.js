@@ -86,6 +86,31 @@ export default function MeetingRoom({ params }) {
     }
   };
 
+  const deleteSchedule = async () => {
+    const payload = {
+        id: detailModalContent?.id, // 회의실 예약 id
+        userId: user?.id, // 예약자 id값
+        roomId: selectedRoom,
+        paymentType: detailModalContent?.paymentType === "유료 예약" ? "paid" : "free",
+        resveDate: detailModalContent?.resveDate
+    }
+
+    try {
+      const res = await _axios.post("/api/v1/meeting/cancel", payload, {});
+      console.log(res, res.status);
+
+      if (res.status === 200) {
+        alert(res.data.message);
+        setIsModalOpen(false);
+        setDetailModalOpen(false);
+      } else {
+        alert(error.response.data.message);
+      }
+    } catch (error) {
+      alert(error.response.data.message);
+    }
+  };
+
   useEffect(() => {
     if (detailId?.resource?.id) mutateRoomDetail();
   }, [detailId]);

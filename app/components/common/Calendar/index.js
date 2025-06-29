@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
+import Image from "next/image";
 import moment from "moment";
+import icoClose from "@images/guestServices/icon-next.svg";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { Modal } from "antd";
 
@@ -37,7 +39,7 @@ export default function CommonCalendar({
   };
 
   const CustomToolbar = ({ date, onNavigate }) => {
-    const currentMonth = moment(date).format("YYYY.MM");
+    const currentMonth = moment(date).format("YYYY년 MM월");
 
     const handleNavigate = (action) => {
       const newDate = moment(date);
@@ -54,16 +56,28 @@ export default function CommonCalendar({
       <div className="rbc-toolbar flex justify-between items-center px-4 py-2">
         <button
           onClick={() => handleNavigate("PREV")}
-          className="text-themeBlack font-semibold hover:text-themeGray82 !border-0"
+          className="!border-0 !bg-transparent hover:bg-transparent"
         >
-          &lt;
+          <Image
+            src={icoClose}
+            width={24}
+            height={24}
+            alt="next"
+            className="lg:w-[24px] lg:h-[24px] rotate-180"
+          />
         </button>
-        <span className="text-lg font-bold text-themeBlack">{currentMonth}</span>
+        <span className="text-[24px] font-bold text-themeBlack">{currentMonth}</span>
         <button
           onClick={() => handleNavigate("NEXT")}
-          className="text-themeBlack font-semibold hover:text-themeGray82 !border-0"
+          className="!border-0 !bg-transparent hover:bg-transparent"
         >
-          &gt;
+          <Image
+            src={icoClose}
+            width={24}
+            height={24}
+            alt="next"
+            className="lg:w-[24px] lg:h-[24px]"
+          />
         </button>
       </div>
     );

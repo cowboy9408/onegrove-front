@@ -457,6 +457,10 @@
       "subtitle": "원그로브만의 국내 최대 규모의 오피스, 프리미엄 어메니티와 새로운 오피스 라이프 스타일\n지금 경험해보세요.",
       "listTitle": "Conference Room Booking",
       "listSubTitle": "원그로브 오피스 회의실 예약",
+      "visitor": {
+        "listTitle": "Visitor Reservation",
+        "listSubTitle": "방문자 사전 등록 서비스"
+      },
       "meetingroom": {
         "listTitle": "Meeting Room Booking",
         "listSubTitle": "원그로브 오피스 Meeting Room 예약",

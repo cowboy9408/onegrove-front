@@ -79,7 +79,7 @@ export default function Header() {
     try {
       removeAccessToken();
       setUser(null);
-      if( pathname === "/work/guestservices") {
+      if( pathname === "/work/meetingroom") {
         router.push(`/work`);
       }
     } catch (error) {
@@ -338,7 +338,7 @@ export default function Header() {
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/work/guestservices"
+                    href="/work/meetingroom"
                     onClick={() => setIsActive(false)}
                   >
                     {dict("header.menu.guestservice")}
@@ -360,7 +360,7 @@ export default function Header() {
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/work/guestservices"
+                    href="/work/meetingroom"
                     onClick={() => setIsActive(false)}
                   >
                     - {dict("header.menu.cabinet")}
@@ -371,7 +371,7 @@ export default function Header() {
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/work/guestservices"
+                    href="/work/meetingroom"
                     onClick={() => setIsActive(false)}
                   >
                     - {dict("header.menu.sleepingroom")}
@@ -382,23 +382,23 @@ export default function Header() {
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/work/guestservices"
+                    href="/work/meetingroom"
                     onClick={() => setIsActive(false)}
                   >
                     - {dict("header.menu.vipresister")}
                   </Link>
                 </li>
-                <li
+                {/* <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/work/guestservices"
+                    href="/work/meetingroom"
                     onClick={() => setIsActive(false)}
                   >
                     - {dict("header.menu.amenity")}
                   </Link>
-                </li>
+                </li> */}
               </ul>
             </li>
 
@@ -486,7 +486,7 @@ export default function Header() {
               {dict("header.menu.leasing")}
             </Link> */}
             <Link
-              href="/work/guestservices"
+              href="/work/meetingroom"
               className={`
                 relative border rounded-[4px] py-[8px] px-[25px] ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
                 before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
@@ -561,7 +561,7 @@ export default function Header() {
             {dict("header.menu.leasing")}
           </Link> */}
           <Link
-            href="/work/guestservices"
+            href="/work/meetingroom"
             className={`
               relative border rounded-[4px] py-[8px] px-[12px] text-center border-white text-white font-semibold text-f12 overflow-hidden w-full transition delay-500 duration-300
               before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]

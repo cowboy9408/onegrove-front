@@ -235,6 +235,10 @@
       "subtitle": "Experience One Grove’s largest office in Korea,\npremium amenities, and new office lifestyle now.",
       "listTitle": "Conference Room Booking",
       "listSubTitle": "Book a One Grove Office Meeting Room",
+      "visitor": {
+        "listTitle": "Visitor Reservation",
+        "listSubTitle": "방문자 사전 등록 서비스"
+      },
       "meetingroom": {
         "listTitle": "Meeting Room Booking",
         "listSubTitle": "원그로브 오피스 Meeting Room 예약",

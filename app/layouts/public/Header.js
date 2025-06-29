@@ -493,7 +493,7 @@ export default function Header() {
                 hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
               `}
             >
-              {dict("header.menu.guestservice")}
+              {dict("header.menu.cabinet")}
             </Link>
           </li>
           <li className="flex gap-[16px] lg:gap-[24px] items-center">
@@ -568,7 +568,7 @@ export default function Header() {
               hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
             `}
           >
-            {dict("header.menu.guestservice")}
+            {dict("header.menu.cabinet")}
           </Link>
         </div>
       </nav>

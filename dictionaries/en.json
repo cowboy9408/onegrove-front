@@ -255,6 +255,8 @@
         "meetingPlaceholder": "Select Meeting Room",
         "member": "Member",
         "memberPlaceholder": "Input Number of Member",
+        "note": "Note",
+        "notePlaceholder": "Input Note",
         "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
         "confirm": "Reservation"
       }

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import Image from "next/image";
 import moment from "moment";
-import icoClose from "@images/guestServices/icon-next.svg";
+import icoNext from "@images/guestservices/icon-next.svg";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { Modal } from "antd";
 
@@ -59,7 +59,7 @@ export default function CommonCalendar({
           className="!border-0 !bg-transparent hover:bg-transparent"
         >
           <Image
-            src={icoClose}
+            src={icoNext}
             width={24}
             height={24}
             alt="next"
@@ -72,7 +72,7 @@ export default function CommonCalendar({
           className="!border-0 !bg-transparent hover:bg-transparent"
         >
           <Image
-            src={icoClose}
+            src={icoNext}
             width={24}
             height={24}
             alt="next"

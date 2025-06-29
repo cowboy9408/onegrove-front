@@ -334,15 +334,13 @@ export default function Header() {
                 ${mobileMenuOpen === 1 ? 'max-h-40 py-[6px] border-t' : 'max-h-0 py-0'}
               `}>
                 <li
-                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
+                  className={`text-left text-[16px] font-medium p-[10px] bg-opacity-50 transition-[display] delay-700`}
                 >
-                  <Link
+                  <div
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/work/meetingroom"
-                    onClick={() => setIsActive(false)}
                   >
                     {dict("header.menu.guestservice")}
-                  </Link>
+                  </div>
                 </li>
                 <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}

@@ -98,7 +98,6 @@ export default function ReservationForm({
   const isTimeDisabled = (start, end = null) => {
     return disabledTimes.some(({ start: ds, end: de }) => {
       const dePlus1Hour = dayjs(de, "HH:mm").add(1, "hour");
-
       if (end) {
         return (
           start.isBefore(dePlus1Hour) && end.isAfter(ds)
@@ -139,6 +138,7 @@ export default function ReservationForm({
         onClose(); // 수정 성공 시 모달 닫기
       }
     } catch (error) {
+      console.log(error);
       if (error?.response?.status === 400) {
         if (error?.response?.data.message === "예약할 수 없습니다.") {
           alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");

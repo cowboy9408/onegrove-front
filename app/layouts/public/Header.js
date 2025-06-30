@@ -6,7 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useEffect, useState, useCallback } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { setCookie } from "cookies-next";
+import { setCookie, deleteCookie } from "cookies-next";
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 import useSWR from "swr";
 

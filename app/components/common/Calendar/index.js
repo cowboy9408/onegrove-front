@@ -5,7 +5,6 @@ import Image from "next/image";
 import moment from "moment";
 import icoNext from "@images/guestservices/icon-next.svg";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { Modal } from "antd";
 
 import "./style.scss";
 
@@ -14,7 +13,7 @@ const localizer = momentLocalizer(moment);
 export default function CommonCalendar({
   events = [],
   onSelectEvent,
-  onCreateReservation, // 새 예약 생성을 위한 콜백 추가
+  onCreateReservation,
 }) {
   const [currentDate, setCurrentDate] = useState(new Date());
 
@@ -25,16 +24,8 @@ export default function CommonCalendar({
 
   const handleSelectSlot = ({ start }) => {
     const clicked = moment(start).startOf("day");
-
-    // 내일 이후 날짜만 처리
     if (clicked.isSameOrAfter(tomorrow)) {
       const clickedDateStr = clicked.format("YYYY-MM-DD");
-
-      const filteredEvents = events.filter(
-        (e) => moment(e.start).format("YYYY-MM-DD") === clickedDateStr
-      );
-
-      // 예약 생성 콜백 실행
       onCreateReservation?.(clickedDateStr);
     }
   };
@@ -96,6 +87,10 @@ export default function CommonCalendar({
     );
   };
 
+  const CustomDateHeader = ({ label, date }) => {
+    return <span>{moment(date).date()}</span>; // 1~31 (leading 0 제거됨)
+  };
+
   return (
     <div className="bg-white">
       <Calendar
@@ -134,6 +129,9 @@ export default function CommonCalendar({
         }}
         components={{
           toolbar: CustomToolbar,
+          month: {
+            dateHeader: CustomDateHeader,
+          },
         }}
         onSelectEvent={onSelectEvent}
       />

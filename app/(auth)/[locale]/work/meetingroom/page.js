@@ -14,6 +14,7 @@ import useSWR from "swr";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { Input, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
 import icoClose from "@images/icon/ic_close.svg";
+import icoNotice from "@images/icon/ic_notice.svg";
 import dayjs from "dayjs";
 import ReservationForm from "@/app/components/meetingroom/ReservationForm";
 const { Option } = Select;
@@ -32,11 +33,12 @@ export default function MeetingRoom({ params }) {
   const userInfo = useAuthStore((state) => state.userInfo);
   const router = useRouter();
   const [user, setUser] = useState(null);
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isModalModify, setIsModalModify] = useState(false);
-  const [scheduleForm, setScheduleForm] = useState(null);
+  const [noticeModalOpen, setNoticeModalOpen] = useState(false);
 
+
+  const [scheduleForm, setScheduleForm] = useState(null);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [detailModalContent, setDetailModalContent] = useState(null);
   const [detailRoom, setDetailRoom] = useState(null);
@@ -123,7 +125,7 @@ export default function MeetingRoom({ params }) {
       const isOwner = item.companyId === userInfo.companyId && item.userId === user.id;
       return {
         title: isOwner
-          ? `${item.paymentType}예약 ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
+          ? `${item.paymentType} ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
           : `${item.resveStartTime} ~ ${item.resveEndTime} 예약됨`,
         start: new Date(`${item.resveDate}T${item.resveStartTime}`),
         end: new Date(`${item.resveDate}T${item.resveEndTime}`),
@@ -213,7 +215,7 @@ export default function MeetingRoom({ params }) {
             </button>
           </div>
 
-          <div className="relative overflow-hidden bg-white rounded-xl space-y-4">
+          <div className="relative overflow-hidden bg-white space-y-4">
             <div>
               <Select
                 label={dict("work.guestservices.meetingroom.select")}
@@ -229,6 +231,22 @@ export default function MeetingRoom({ params }) {
                   </Option>
                 ))}
               </Select>
+
+
+              <div className="absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
+                onClick={() => {
+                  setNoticeModalOpen(true);
+                }}
+              >
+                회의실 예약 규정
+                <Image
+                  src={icoNotice}
+                  width={18}
+                  height={18}
+                  alt="notice"
+                  className="lg:w-18 lg:h-18"
+                />
+              </div>
             </div>
             <CommonCalendar
               events={scheduleList}
@@ -265,9 +283,7 @@ export default function MeetingRoom({ params }) {
         footer={null}
         centered
         title={
-          <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">{isModalModify ? '예약 변경' : dict("work.guestservices.meetingroom.reservation")}</h2>
-          </div>
+          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">{isModalModify ? '예약 변경' : dict("work.guestservices.meetingroom.reservation")}</h2>
         }
         closeIcon={
           <Image
@@ -303,9 +319,133 @@ export default function MeetingRoom({ params }) {
         />
       </Modal>
 
+      
+      <Modal
+        closable={{ "aria-label": "" }}
+        open={noticeModalOpen}
+        centered
+        title={
+          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">Meeting Room 운영 규정</h2>
+        }
+        footer={null}
+        closeIcon={
+          <Image
+            src={icoClose}
+            width={40}
+            height={40}
+            alt="close"
+            className="lg:w-10 lg:h-10"
+            onClick={() => {
+              setNoticeModalOpen(false);
+            }}
+          />
+        }
+        width={{
+          xs: "90%",
+          sm: "80%",
+          md: "800px",
+          lg: "800px",
+          xl: "800px",
+          xxl: "800px",
+        }}
+      >
+        <div className="px-[14px] pb-[20px]">
+          <ol>
+            <li>1. 위치 및 운영 시간
+              <ul className="p-2">
+                <li>① 위치 : 라운지(EAST/WEST)별 2개소가 위치하며, Meeting Room의 종류 및 운영 시간은 아래와 같다.<br />
+                  <Image
+                    src={'/images/guestservices/img_guide.png'}
+                    width={500}
+                    height={333}
+                    alt="운영기준"
+                    className="max-w-full h-auto my-3 mx-auto"
+                  />
+                </li>
+                <li>② Meeting Room 종류<br />
+                  <table className="p-2 w-full border m-2">
+                    <tbody>
+                      <tr>
+                        <th className="border">구분</th><th className="border">면적(py)</th><th className="border">수용 인원</th><th className="border">비 고</th>
+                      </tr>
+                      <tr>
+                        <td className="border">Meeting Room 1</td><td className="border">50py</td><td className="border">64명</td><td className="border">-</td>
+                      </tr>
+                      <tr>
+                        <td className="border">Meeting Room 2</td><td className="border">20py</td><td className="border">15명</td><td className="border">-</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </li>
+                <li>③ 운영 시간
+                  <table className="p-2 w-full border m-2">
+                    <tbody>
+                      <tr>
+                        <th className="border">구분</th><th className="border">평일</th><th className="border">토/일요일(공유일 포함)</th><th className="border">비 고</th>
+                      </tr>
+                      <tr>
+                        <td className="border">운영 시간</td><td className="border">09:00 ~ 18:00</td><td className="border">미운영</td><td className="border">-</td>
+                      </tr>
+                      <tr>
+                        <td className="border">Meeting Room 2</td><td className="border">20py</td><td className="border">15명</td><td className="border">-</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </li>
+              </ul>
+            </li>
+            <li>
+              2. 관리자는 라운지 관리 운영상 필요하다고 판단하는 경우, 임차인에게 서면 통지 후 라운지 운영 시간을 변경할 수 있다.
+            </li>
+            <li>
+              3. 임차인은 입주한 동에 관계없이 EAST, WEST, Lounge 모두 이용 가능하다.
+            </li>
+          </ol>
+
+          <h4 className="mt-4 mb-2 font-bold">제 16조 [Meeting Room 이용 요금]</h4>
+
+          <ul>
+            <li>1. 임차인은 임대차목적물의 면적에 따라 다음과 같이 Meeting Room 무료 이용 시간을 매월 제공받아 사용할 수 있다.</li>
+            <li>2. Meeting Room 무료 이용 시간은 다른 Amenity 시설 이용 시간으로 전용하거나 익월로 이월할 수 없으며, 잔여 무료 이용 시간은 익월 초일 0시에 자동으로 소멸된다.</li>
+            <li>3. Meeting Room 무료 이용 시간 제공 기준을 다음과 같이 한다.
+              <table className="p-2 w-full border m-2">
+                <tbody>
+                  <tr>
+                    <th colspan="2" className="border">구분</th><th className="border">내용</th>
+                  </tr>
+                  <tr>
+                    <td className="border">무료 이용 시간 제공 기준</td><td className="border">1개층 전체 임차</td><td className="border">1개층당 6시간/개월 제공</td>
+                  </tr>
+                </tbody>
+              </table>
+
+            </li>
+          </ul>
+
+{/* 1개층 분할 임차
+200py 미만 1시간/개월 제공
+200py 이상 400py 미만 2시간/개월 제공
+400py 이상 600py 미만 3시간/개월 제공
+600py 이상 800py 미만 4시간/개월 제공
+800py 이상 1,00py 미만 5시간/개월 제공
+1,000py 이상 6시간/개월 제공
+무료 이용 시간
+차감 기준
+Meeting Room 1
+1시간 이용 기준 무료 이용 시간 2시간 차감
+Meeting Room 2
+1시간 이용 기준 무료 이용 시간 1시간 차감
+예약 변경 및 취소
+이용 1일 전까지 취소 및 변경 가능
+이용 당일 취소 및 변경 불가
+&lt;임차인 Meeting Room 무료 이용 시간 제공 기준표&gt;
+임차인은 무료 이용 시간 외에도 유료로 Meeting Room을 이용할 수 있다. */}
+        </div>
+      </Modal>
+
       {/* 예약 상세 모달 */}
       <Modal
-        closable={{ "aria-label": "Custom Close Button" }}
+        closable={{ "aria-label": "" }}
         open={detailModalOpen}
         centered
         title={

@@ -3,6 +3,10 @@
   display: none !important;
 }
 
+.rbc-toolbar button:active, .rbc-toolbar button.rbc-active {
+  box-shadow: none !important;
+}
+
 .meetselect {
   .ant-select-selector {
     border: none !important;

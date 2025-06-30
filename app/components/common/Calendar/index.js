@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import Image from "next/image";
@@ -8,43 +9,49 @@ import { Modal } from "antd";
 
 import "./style.scss";
 
-// Moment 로컬라이저 설정
 const localizer = momentLocalizer(moment);
 
 export default function CommonCalendar({
   events = [],
   onSelectEvent,
+  onCreateReservation, // 새 예약 생성을 위한 콜백 추가
 }) {
   const [currentDate, setCurrentDate] = useState(new Date());
 
-  // 모달 상태 관리
-  const [selectedDate, setSelectedDate] = useState(null);
-  const [selectedEvents, setSelectedEvents] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
+  const today = moment().startOf("day");
+  const tomorrow = moment().add(1, "day").startOf("day");
   const minDate = moment().subtract(1, "month").startOf("month").toDate();
   const maxDate = moment().add(1, "month").endOf("month").toDate();
 
   const handleSelectSlot = ({ start }) => {
-    const clickedDate = moment(start).format("YYYY-MM-DD");
+    const clicked = moment(start).startOf("day");
 
-    // 해당 날짜의 이벤트 필터링
-    const filteredEvents = events.filter((e) =>
-      moment(e.start).format("YYYY-MM-DD") === clickedDate
-    );
+    // 내일 이후 날짜만 처리
+    if (clicked.isSameOrAfter(tomorrow)) {
+      const clickedDateStr = clicked.format("YYYY-MM-DD");
 
-    setSelectedDate(clickedDate);
-    setSelectedEvents(filteredEvents);
-    // setIsModalOpen(true);
+      const filteredEvents = events.filter(
+        (e) => moment(e.start).format("YYYY-MM-DD") === clickedDateStr
+      );
+
+      // 예약 생성 콜백 실행
+      onCreateReservation?.(clickedDateStr);
+    }
   };
 
   const CustomToolbar = ({ date, onNavigate }) => {
     const currentMonth = moment(date).format("YYYY년 MM월");
+    const prevMonthDate = moment(date).subtract(1, "month").startOf("month").toDate();
+    const nextMonthDate = moment(date).add(1, "month").startOf("month").toDate();
+
+    const canGoPrev = prevMonthDate >= minDate;
+    const canGoNext = nextMonthDate <= maxDate;
 
     const handleNavigate = (action) => {
       const newDate = moment(date);
       if (action === "PREV") newDate.subtract(1, "month");
       else if (action === "NEXT") newDate.add(1, "month");
+
       const newDateObj = newDate.toDate();
       if (newDateObj >= minDate && newDateObj <= maxDate) {
         setCurrentDate(newDateObj);
@@ -55,21 +62,27 @@ export default function CommonCalendar({
     return (
       <div className="rbc-toolbar flex justify-between items-center px-4 py-2">
         <button
-          onClick={() => handleNavigate("PREV")}
-          className="!border-0 !bg-transparent hover:bg-transparent"
+          onClick={() => canGoPrev && handleNavigate("PREV")}
+          disabled={!canGoPrev}
+          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity ${
+            canGoPrev ? "" : "opacity-30 cursor-not-allowed"
+          }`}
         >
           <Image
             src={icoClose}
             width={24}
             height={24}
-            alt="next"
+            alt="prev"
             className="lg:w-[24px] lg:h-[24px] rotate-180"
           />
         </button>
         <span className="text-[24px] font-bold text-themeBlack">{currentMonth}</span>
         <button
-          onClick={() => handleNavigate("NEXT")}
-          className="!border-0 !bg-transparent hover:bg-transparent"
+          onClick={() => canGoNext && handleNavigate("NEXT")}
+          disabled={!canGoNext}
+          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity ${
+            canGoNext ? "" : "opacity-30 cursor-not-allowed"
+          }`}
         >
           <Image
             src={icoClose}
@@ -91,12 +104,13 @@ export default function CommonCalendar({
         startAccessor="start"
         endAccessor="end"
         selectable
+        onSelectSlot={handleSelectSlot}
         style={{ minHeight: 600 }}
         views={["month"]}
         defaultView="month"
         date={currentDate}
-        popup // more 보기 허용
-        dayLayoutAlgorithm="no-overlap" // 겹치지 않게
+        popup
+        dayLayoutAlgorithm="no-overlap"
         eventPropGetter={(event) => {
           const isOwner = event.isOwner;
           return {

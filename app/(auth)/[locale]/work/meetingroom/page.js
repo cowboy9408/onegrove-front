@@ -86,6 +86,31 @@ export default function MeetingRoom({ params }) {
     }
   };
 
+  const deleteSchedule = async () => {
+    const payload = {
+        id: detailModalContent?.id, // 회의실 예약 id
+        userId: user?.id, // 예약자 id값
+        roomId: selectedRoom,
+        paymentType: detailModalContent?.paymentType === "유료 예약" ? "paid" : "free",
+        resveDate: detailModalContent?.resveDate
+    }
+
+    try {
+      const res = await _axios.post("/api/v1/meeting/cancel", payload, {});
+      console.log(res, res.status);
+
+      if (res.status === 200) {
+        alert(res.data.message);
+        setIsModalOpen(false);
+        setDetailModalOpen(false);
+      } else {
+        alert(error?.response?.data.message);
+      }
+    } catch (error) {
+      alert(error?.response?.data.message);
+    }
+  };
+
   useEffect(() => {
     if (detailId?.resource?.id) mutateRoomDetail();
   }, [detailId]);
@@ -205,8 +230,27 @@ export default function MeetingRoom({ params }) {
             </div>
             <CommonCalendar
               events={scheduleList}
-              onSelectSlot={handleDateClick}
               onSelectEvent={handleEventClick}
+              onCreateReservation={(dateStr) => {
+                // 내일 이후 날짜 클릭 시 예약 모달 오픈
+                setIsModalModify(false);
+                setScheduleForm({
+                  roomId: selectedRoom,
+                  companyId: userInfo.companyId,
+                  reserver: userInfo.name,
+                  email: userInfo.email,
+                  tel: userInfo.tel,
+                  paymentType: "free",
+                  status: "gs0101",
+                  resveDate: dateStr,
+                  resveStartTime: null,
+                  resveEndTime: null,
+                  content: null,
+                  numberVisitors: null,
+                  note: null,
+                });
+                setIsModalOpen(true);
+              }}
             />
           </div>
         </div>

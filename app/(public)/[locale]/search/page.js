@@ -10,6 +10,9 @@ import { Input } from "antd";
 import Nodata from "@/app/components/common/NoData/nodata";
 import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
+import ListCol4 from "@/app/components/common/ListCol4/page";
+import BoardList from "@/app/components/whatson/pm/BoardList";
+import ListCol3 from "@/app/components/common/ListCol3/page";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
@@ -67,18 +70,32 @@ export default function Search() {
         code: item?.code,
         value: item?.value,
         active: false,
+        count: 0,
       }));
 
-      const matchedCategories = newCate.filter((cateItem) =>
-        allContent?.some(
-          (allContentItem) => allContentItem.categoryCode === cateItem.code,
-        ),
-      );
+      const categoryCounts =
+        allContent?.reduce((acc, contentItem) => {
+          const code = contentItem?.categoryCode || "";
+          acc[code] = (acc[code] || 0) + 1;
+          return acc;
+        }, {}) || {};
+
+      const matchedCategories = newCate
+        .map((cateItem) => ({
+          ...cateItem,
+          count: categoryCounts[cateItem.code] || 0,
+        }))
+        .filter((cateItem) => cateItem.count > 0);
 
       // 검색된 item 카테고리가 있는 경우
       if (matchedCategories.length > 0) {
         const updateCate = [
-          { code: "", value: "All", active: !category },
+          {
+            code: "",
+            value: "All",
+            active: !category,
+            count: allContent.length,
+          },
           ...matchedCategories,
         ];
 
@@ -167,50 +184,40 @@ export default function Search() {
         <Nodata description={dict("search.nodata")} lang={currentLocale} />
       ) : (
         // 콘텐츠 있을 때
-        <div className="contents-wrap">
-          <div
-            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none"
-            style={{
-              scrollbarWidth: "none",
-              msOverflowStyle: "none",
-            }}
-          >
-            {/*카테고리 리스트*/}
-            {allCategories?.map((item, index) => (
-              <button
-                className={`w-fit flex items-center justify-center ${
-                  item?.active
-                    ? "bg-themeBlack font-bold text-white border-none"
-                    : ""
-                } h-[30px] p-[6px_12px] border rounded border-themeBlack box-border text-f12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
-                key={index}
-                onClick={(e) => {
-                  //console.log(item, index, e);
-                  tabClickHandler(item, index);
-                }}
-              >
-                <span
-                  className={`whitespace-nowrap ${
-                    item?.active ? "font-bold text-white" : "font-medium"
+        <div className="contents-wrap mt-6 lg:mt-[60px]">
+          {allContent && (
+            <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
+              {/*카테고리 리스트*/}
+              {allCategories?.map((item, index) => (
+                <button
+                  className={`w-fit flex items-center justify-center text-f16 ${
+                    item?.active
+                      ? "text-themeBlack font-bold"
+                      : "text-themeGrey"
                   }`}
+                  key={index}
+                  onClick={(e) => {
+                    //console.log(item, index, e);
+                    tabClickHandler(item, index);
+                  }}
                 >
-                  {item.value}
-                </span>
-              </button>
-            ))}
-          </div>
-
+                  <span
+                    className={`whitespace-nowrap ${item?.active ? "font-bold" : ""} `}
+                  >
+                    {item.value} ({item.count})
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
           <div className="w-full mx-auto">
-            {filteredContent?.map((cont, i) => (
-              <div
-                data-id={cont.id}
-                key={cont.id}
-                className="border border-themeBlack"
-              >
-                <p>{cont.categoryCode}</p>
-                <p>{cont.title}</p>
-              </div>
-            ))}
+            {filteredContent?.map((cont, i) => {
+              //return cont?.categoryCode === "sh0101" ?
+            })}
+
+            <BoardList />
+            <ListCol3 />
+            <ListCol4 />
           </div>
         </div>
       )}

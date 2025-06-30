@@ -9,7 +9,7 @@ import { AuthContext } from "./AuthContext";
 
 export function AuthProvider({ children }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
-  const accessToken = useAuthStore((state) => state.accessToken);
+  const getAccessToken = useAuthStore((state) => state.getAccessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const [showLogin, setShowLogin] = useState(false);
   const [showPwChange, setShowPwChange] = useState(false);
@@ -18,10 +18,16 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!hasHydrated) return;
 
-    if (!accessToken) {
-      setShowLogin(true);
-    }
-  }, [hasHydrated, accessToken]);
+    const checkAuth = async () => {
+      const token = await getAccessToken();
+      if (!token) {
+        setShowLogin(true);
+        removeAccessToken();
+      }
+    };
+
+    checkAuth();
+  }, [hasHydrated, getAccessToken, removeAccessToken]);
 
   const handLoginSuccess = ({ warningLogin, isInit }) => {
     // setShowPwChange(isInit);

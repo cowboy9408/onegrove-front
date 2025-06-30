@@ -229,7 +229,7 @@ export default function MeetingRoom({ params }) {
               >
                 {meetingRoom?.map((room) => (
                   <Option key={room.id} value={room.id} className="meetoption">
-                    {room.location} {room.roomName}
+                    {room.roomName} ({room.location})
                   </Option>
                 ))}
               </Select>

@@ -8,6 +8,16 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { setCookie } from "cookies-next";
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
+import useSWR from "swr";
+
+const fetchUser = async () => {
+  const token = await useAuthStore.getState().getAccessToken();
+  if (!token) {
+    useAuthStore.getState().removeAccessToken();
+  }
+
+  useAuthStore.getState().setAccessToken(token);
+};
 
 export default function Header() {
   const dict = useTranslations();
@@ -71,6 +81,8 @@ export default function Header() {
     if (accessToken) {
       const claims = parseJwt(accessToken);
       setUser(claims);
+    } else {
+      setUser(null);
     }
   }, [hasHydrated, accessToken]);
 
@@ -130,6 +142,8 @@ export default function Header() {
       setCurrentPage("");
     }
   }, [router, pathname]);
+
+  useSWR("auth", fetchUser);
 
   return (
     <header

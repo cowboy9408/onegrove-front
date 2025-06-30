@@ -104,10 +104,10 @@ export default function MeetingRoom({ params }) {
         setIsModalOpen(false);
         setDetailModalOpen(false);
       } else {
-        alert(error.response.data.message);
+        alert(error?.response?.data.message);
       }
     } catch (error) {
-      alert(error.response.data.message);
+      alert(error?.response?.data.message);
     }
   };
 
@@ -202,6 +202,7 @@ export default function MeetingRoom({ params }) {
                   content: null,
                   numberVisitors: null,
                   note: null,
+                  realUser: null,
                 });
                 setIsModalOpen(true);
               }}
@@ -230,8 +231,28 @@ export default function MeetingRoom({ params }) {
             </div>
             <CommonCalendar
               events={scheduleList}
-              onSelectSlot={handleDateClick}
               onSelectEvent={handleEventClick}
+              onCreateReservation={(dateStr) => {
+                // 내일 이후 날짜 클릭 시 예약 모달 오픈
+                setIsModalModify(false);
+                setScheduleForm({
+                  roomId: selectedRoom,
+                  companyId: userInfo.companyId,
+                  reserver: userInfo.name,
+                  email: userInfo.email,
+                  tel: userInfo.tel,
+                  paymentType: "free",
+                  status: "gs0101",
+                  resveDate: dateStr,
+                  resveStartTime: null,
+                  resveEndTime: null,
+                  content: null,
+                  numberVisitors: null,
+                  note: null,
+                  realUser: null,
+                });
+                setIsModalOpen(true);
+              }}
             />
           </div>
         </div>
@@ -418,7 +439,8 @@ export default function MeetingRoom({ params }) {
                     tel: userInfo?.tel || null,
                     status: detailModalContent?.status === "가계약" ? "gs0101" : "gs0101",
                     note: detailModalContent?.note || null,
-                    numberVisitors: detailModalContent?.numberVisitors || null
+                    numberVisitors: detailModalContent?.numberVisitors || null,
+                    realUser: detailModalContent?.realUser || null,
                   });
                   setIsModalModify(true);
                   setIsModalOpen(true);

@@ -10,6 +10,11 @@
   font-size: 12px;
 }
 
+.custom-event-content div {
+  display: block;
+  white-space: normal;
+}
+
 .rbc-show-more {
   font-size: 12px;
 }
@@ -23,6 +28,10 @@
   overflow: initial;
   height: auto;
   padding-bottom: 10px;
+}
+
+.rbc-row {
+  color: #666;
 }
 
 .rbc-today {
@@ -43,4 +52,8 @@
 .rbc-day-bg {
   border-bottom-left-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
+}
+
+.rbc-event, .rbc-day-slot .rbc-background-event {
+  cursor: normal;
 }

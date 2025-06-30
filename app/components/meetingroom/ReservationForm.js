@@ -273,7 +273,7 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">사용자</dt>
             <dd className="text-f14">
               <Input
-                value={Number(formData?.realUser) || ""}
+                value={formData?.realUser || ""}
                 onChange={(e) =>
                   setFormData({
                     ...formData,

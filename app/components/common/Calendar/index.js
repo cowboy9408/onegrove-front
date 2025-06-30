@@ -96,9 +96,9 @@ export default function CommonCalendar({
       <div className="custom-event-content">
         {isOwner ? (
           <>
-            <div className="text-[#3C3A34] text-[12px] hover:bg-[#E6E2E1] py-[2px] px-[4px] cursor-pointer">
-              <span className="inline-block mr-[4px]">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
-              <span className="inline-block font-bold text-[#3C3A34] text-[12px]">{resource.paymentType}예약</span>
+            <div className="text-[#3C3A34] text-[12px] hover:bg-[#E6E2E180] hover:bg-opacity-50 py-[2px] px-[4px] cursor-pointer">
+              <span className="inline-block font-bold text-[#9B9691] text-[12px] mr-[4px] bg-[#E6E2E1] py-[3px] px-[7px]">{resource.paymentType}</span>
+              <span className="inline-block text-[#3C3A34]">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
               <div className="text-[#666] text-[12px]">{resource.reserver} ({resource.companyName})</div>
             </div>
           </>

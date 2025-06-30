@@ -388,9 +388,6 @@ export default function MeetingRoom({ params }) {
                       <tr>
                         <td className="border text-center p-2">운영 시간</td><td className="border text-center p-2">09:00 ~ 18:00</td><td className="border text-center p-2">미운영</td><td className="border text-center p-2">-</td>
                       </tr>
-                      <tr>
-                        <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">20py</td><td className="border text-center p-2">15명</td><td className="border text-center p-2">-</td>
-                      </tr>
                     </tbody>
                   </table>
                 </li>
@@ -562,43 +559,46 @@ export default function MeetingRoom({ params }) {
           </div>
 
           <div className="mt-[40px] flex gap-[20px] justify-center">
-            <button
-              className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-              onClick={() => {
-                const userConfirmed = confirm("Meeting Room을 예약 수정하시겠습니까?");
-                if (userConfirmed) {
-                  setDetailModalOpen(false);
-                  setScheduleForm({
-                    id: detailModalContent?.id,
-                    userId: user?.id || null,
-                    roomId: selectedRoom || 1,
-                    companyId: userInfo?.companyId || null,
-                    paymentType: detailModalContent?.paymentType === "무료 예약" ? "free" : "payed",
-                    content: detailModalContent?.content || null,
-                    resveDate: detailModalContent?.resveDate || null,
-                    resveStartTime: detailModalContent?.resveStartTime?.length === 5
-                      ? detailModalContent.resveStartTime + ":00"
-                      : detailModalContent?.resveStartTime,
-                    resveEndTime: detailModalContent?.resveEndTime?.length === 5
-                      ? detailModalContent.resveEndTime + ":00"
-                      : detailModalContent?.resveEndTime,
-                    email: userInfo?.email || null,
-                    reserver: userInfo?.name || null,
-                    tel: userInfo?.tel || null,
-                    status: detailModalContent?.status === "가계약" ? "gs0101" : "gs0101",
-                    note: detailModalContent?.note || null,
-                    numberVisitors: detailModalContent?.numberVisitors || null,
-                    realUser: detailModalContent?.realUser || null,
-                  });
-                  setIsModalModify(true);
-                  setIsModalOpen(true);
-                  console.log("수정될 내용", scheduleForm);
-                }
-              }}
-            >
-              수정 하기
-            </button>
+            {detailModalContent?.status !== "예약 확정" && (
+              <button
+                className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                  text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                onClick={() => {
+                  const userConfirmed = confirm("Meeting Room을 예약 수정하시겠습니까?");
+                  if (userConfirmed) {
+                    setDetailModalOpen(false);
+                    setScheduleForm({
+                      id: detailModalContent?.id,
+                      userId: user?.id || null,
+                      roomId: selectedRoom || 1,
+                      companyId: userInfo?.companyId || null,
+                      paymentType: detailModalContent?.paymentType === "무료 예약" ? "free" : "payed",
+                      content: detailModalContent?.content || null,
+                      resveDate: detailModalContent?.resveDate || null,
+                      resveStartTime: detailModalContent?.resveStartTime?.length === 5
+                        ? detailModalContent.resveStartTime + ":00"
+                        : detailModalContent?.resveStartTime,
+                      resveEndTime: detailModalContent?.resveEndTime?.length === 5
+                        ? detailModalContent.resveEndTime + ":00"
+                        : detailModalContent?.resveEndTime,
+                      email: userInfo?.email || null,
+                      reserver: userInfo?.name || null,
+                      tel: userInfo?.tel || null,
+                      status: detailModalContent?.status === "가계약" ? "gs0101" : "gs0101",
+                      note: detailModalContent?.note || null,
+                      numberVisitors: detailModalContent?.numberVisitors || null,
+                      realUser: detailModalContent?.realUser || null,
+                    });
+                    setIsModalModify(true);
+                    setIsModalOpen(true);
+                    console.log("수정될 내용", scheduleForm);
+                  }
+                }}
+              >
+                수정 하기
+              </button>
+            )}
+            
             <button
               className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
                 text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"

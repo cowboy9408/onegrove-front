@@ -551,7 +551,8 @@
       "subTitle" : "ONEGROVE Website Privacy Policy "
     },
     "terms" : {
-      "title": "ONEGROVE Website Terms of Use "
+      "title": "ONEGROVE Website Terms of Use ",
+      "subTitle": ""
     }
   },
   "search"  : {

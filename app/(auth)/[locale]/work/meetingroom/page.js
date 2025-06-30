@@ -81,6 +81,7 @@ export default function MeetingRoom({ params }) {
     try {
       removeAccessToken();
       setUser(null);
+      router.push("/work");
     } catch (error) {
       console.error(error);
     }
@@ -151,7 +152,7 @@ export default function MeetingRoom({ params }) {
       setDetailId(event);
       setDetailModalOpen(true);
     } else {
-      alert("해당 예약은 상세정보를 확인할 수 없습니다.");
+      // alert("해당 예약은 상세정보를 확인할 수 없습니다.");
     }
   };
 

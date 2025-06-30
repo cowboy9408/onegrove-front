@@ -149,6 +149,8 @@ export default function MeetingRoom({ params }) {
     }
   }, [hasHydrated, accessToken]);
 
+    
+
   const handleEventClick = (event) => {
     if (event.isOwner) {
       setDetailId(event);

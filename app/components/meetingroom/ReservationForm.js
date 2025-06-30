@@ -255,6 +255,7 @@ export default function ReservationForm({
               <Input
                 placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
                 value={Number(formData?.numberVisitors) || ""}
+                maxLength={2}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
@@ -272,8 +273,14 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">사용자</dt>
             <dd className="text-f14">
               <Input
-                value={username || ""}
-                onChange={(e) => setUsername(e.target.value)}
+                value={Number(formData?.realUser) || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    realUser: e.target.value,
+                  })
+                }
+                maxLength={20}
                 placeholder={dict("work.guestservices.meetingroom.userPlaceholder")}
                 className="p-2.5 rounded border w-full"
               />

@@ -202,6 +202,7 @@ export default function MeetingRoom({ params }) {
                   content: null,
                   numberVisitors: null,
                   note: null,
+                  realUser: null,
                 });
                 setIsModalOpen(true);
               }}
@@ -248,6 +249,7 @@ export default function MeetingRoom({ params }) {
                   content: null,
                   numberVisitors: null,
                   note: null,
+                  realUser: null,
                 });
                 setIsModalOpen(true);
               }}
@@ -437,7 +439,8 @@ export default function MeetingRoom({ params }) {
                     tel: userInfo?.tel || null,
                     status: detailModalContent?.status === "가계약" ? "gs0101" : "gs0101",
                     note: detailModalContent?.note || null,
-                    numberVisitors: detailModalContent?.numberVisitors || null
+                    numberVisitors: detailModalContent?.numberVisitors || null,
+                    realUser: detailModalContent?.realUser || null,
                   });
                   setIsModalModify(true);
                   setIsModalOpen(true);

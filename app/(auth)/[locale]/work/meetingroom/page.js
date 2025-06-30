@@ -366,13 +366,13 @@ export default function MeetingRoom({ params }) {
                   <table className="p-2 w-full border m-2">
                     <tbody>
                       <tr>
-                        <th className="border">구분</th><th className="border">면적(py)</th><th className="border">수용 인원</th><th className="border">비 고</th>
+                        <th className="border font-bold text-center p-2">구분</th><th className="border font-bold text-center p-2">면적(py)</th><th className="border font-bold text-center p-2">수용 인원</th><th className="border font-bold text-center p-2">비 고</th>
                       </tr>
                       <tr>
-                        <td className="border">Meeting Room 1</td><td className="border">50py</td><td className="border">64명</td><td className="border">-</td>
+                        <td className="border text-center p-2">Meeting Room 1</td><td className="border text-center p-2">50py</td><td className="border text-center p-2">64명</td><td className="border text-center p-2">-</td>
                       </tr>
                       <tr>
-                        <td className="border">Meeting Room 2</td><td className="border">20py</td><td className="border">15명</td><td className="border">-</td>
+                        <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">20py</td><td className="border text-center p-2">15명</td><td className="border text-center p-2">-</td>
                       </tr>
                     </tbody>
                   </table>
@@ -381,13 +381,13 @@ export default function MeetingRoom({ params }) {
                   <table className="p-2 w-full border m-2">
                     <tbody>
                       <tr>
-                        <th className="border">구분</th><th className="border">평일</th><th className="border">토/일요일(공유일 포함)</th><th className="border">비 고</th>
+                        <th className="border font-bold text-center p-2">구분</th><th className="border font-bold text-center p-2">평일</th><th className="border font-bold text-center p-2">토/일요일(공유일 포함)</th><th className="border font-bold text-center p-2">비 고</th>
                       </tr>
                       <tr>
-                        <td className="border">운영 시간</td><td className="border">09:00 ~ 18:00</td><td className="border">미운영</td><td className="border">-</td>
+                        <td className="border text-center p-2">운영 시간</td><td className="border text-center p-2">09:00 ~ 18:00</td><td className="border text-center p-2">미운영</td><td className="border text-center p-2">-</td>
                       </tr>
                       <tr>
-                        <td className="border">Meeting Room 2</td><td className="border">20py</td><td className="border">15명</td><td className="border">-</td>
+                        <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">20py</td><td className="border text-center p-2">15명</td><td className="border text-center p-2">-</td>
                       </tr>
                     </tbody>
                   </table>
@@ -411,35 +411,41 @@ export default function MeetingRoom({ params }) {
               <table className="p-2 w-full border m-2">
                 <tbody>
                   <tr>
-                    <th colspan="2" className="border">구분</th><th className="border">내용</th>
+                    <th colspan="2" className="border font-bold text-center p-2">구분</th><th className="border font-bold text-center p-2">내용</th>
                   </tr>
                   <tr>
-                    <td className="border">무료 이용 시간 제공 기준</td><td className="border">1개층 전체 임차</td><td className="border">1개층당 6시간/개월 제공</td>
+                    <td className="border text-center p-2" rowspan="2">무료 이용 시간 제공 기준</td><td className="border text-center p-2">1개층 전체 임차</td><td className="border text-center p-2">1개층당 6시간/개월 제공</td>
+                  </tr>
+                  <tr>
+                    <td className="border text-center p-2">1개층 분할 임차</td><td className="border text-center p-2">
+                      200py 미만 1시간/개월 제공<br />
+                      200py 이상 400py 미만 2시간/개월 제공<br />
+                      400py 이상 600py 미만 3시간/개월 제공<br />
+                      600py 이상 800py 미만 4시간/개월 제공<br />
+                      800py 이상 1,00py 미만 5시간/개월 제공<br />
+                      1,000py 이상 6시간/개월 제공
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="border text-center p-2" rowspan="2">무료 이용 시간 차감 기준</td><td className="border text-center p-2">Meeting Room 1</td><td className="border text-center p-2">1시간 이용 기준 무료 이용 시간 2시간 차감</td>
+                  </tr>
+                  <tr>
+                    <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">1시간 이용 기준 무료 이용 시간 1시간 차감</td>
+                  </tr>
+                  <tr>
+                    <td className="border text-center p-2" rowspan="2" colspan="2">예약 변경 및 취소</td><td className="border text-center p-2">이용 1일 전까지 취소 및 변경 가능</td>
+                  </tr>
+                  <tr>
+                    <td className="border text-center p-2">이용 당일 취소 및 변경 불가</td>
+                  </tr>
+                  <tr>
+                    <td className="border font-bold text-center" colspan="3">&lt;임차인 Meeting Room 무료 이용 시간 제공 기준표&gt;</td>
                   </tr>
                 </tbody>
               </table>
-
             </li>
+            <li>4. 임차인은 무료 이용 시간 외에도 유료로 Meeting Room을 이용할 수 있다.</li>
           </ul>
-
-{/* 1개층 분할 임차
-200py 미만 1시간/개월 제공
-200py 이상 400py 미만 2시간/개월 제공
-400py 이상 600py 미만 3시간/개월 제공
-600py 이상 800py 미만 4시간/개월 제공
-800py 이상 1,00py 미만 5시간/개월 제공
-1,000py 이상 6시간/개월 제공
-무료 이용 시간
-차감 기준
-Meeting Room 1
-1시간 이용 기준 무료 이용 시간 2시간 차감
-Meeting Room 2
-1시간 이용 기준 무료 이용 시간 1시간 차감
-예약 변경 및 취소
-이용 1일 전까지 취소 및 변경 가능
-이용 당일 취소 및 변경 불가
-&lt;임차인 Meeting Room 무료 이용 시간 제공 기준표&gt;
-임차인은 무료 이용 시간 외에도 유료로 Meeting Room을 이용할 수 있다. */}
         </div>
       </Modal>
 
@@ -489,7 +495,7 @@ Meeting Room 2
               <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Meeting Room</th>
               <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.roomName} {detailModalContent?.location}</td>
               <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약자</th>
-              <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.reserver} ({detailModalContent?.companyName})</td>
+              <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.realUser} {detailModalContent?.companyName}</td>
             </tr>
             <tr>
               <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약일시</th>

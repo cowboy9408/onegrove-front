@@ -400,17 +400,17 @@ export default function Header() {
                     - {dict("header.menu.sleepingroom")}
                   </Link>
                 </li>
-                {/* <li
+                <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
-                    href="/work/meetingroom"
+                    href="/work/executiveroom"
                     onClick={() => setIsActive(false)}
                   >
                     - {dict("header.menu.vipresister")}
                   </Link>
-                </li> */}
+                </li>
                 {/* <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >

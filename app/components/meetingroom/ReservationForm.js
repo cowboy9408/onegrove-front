@@ -34,18 +34,22 @@ export default function ReservationForm({
   const fetchRoomInfo = async () => {
     if (!formData?.roomId) return;
 
-    const apiUrl = formData.resveDate ? `/api/v1/meeting/room-info?roomId=${formData.roomId}&resvDate=${formData.resveDate}` : `/api/v1/meeting/room-info?roomId=${formData.roomId}`;
+    const todayDate = dayjs().format("YYYY-MM-DD");
+    const targetDate = formData.resveDate || todayDate;
+
+    const apiUrl = `/api/v1/meeting/room-info?roomId=${formData.roomId}&resvDate=${targetDate}`;
+
     try {
       const res = await _axios.get(apiUrl);
       if (res.data.success) {
         const { remainingTime, capacity } = res.data.data;
         setUsertime(remainingTime > 0 ? remainingTime : null);
         setRoomCapacity(capacity);
-        // 유저타임 없으면 유료 설정
+
         if (!remainingTime || remainingTime <= 0) {
           setFormData((prev) => ({ ...prev, paymentType: "paid" }));
         }
-        // 인원 초과 시 알림 및 수정
+
         const currentCount = Number(formData?.numberVisitors || 0);
         if (currentCount > capacity) {
           alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
@@ -149,6 +153,18 @@ export default function ReservationForm({
   }, [formData]);
 
   const saveSchedule = async () => {
+    // 무료예약 시 사용시간 초과 체크
+    if (formData.paymentType === "free") {
+      const start = dayjs(formData.resveStartTime, "HH:mm:ss");
+      const end = dayjs(formData.resveEndTime, "HH:mm:ss");
+      const duration = end.diff(start, "hour");
+
+      if (usertime !== null && duration > usertime) {
+        alert("잔여 무료 시간이 부족합니다. 유료 예약을 선택하거나 시간을 조정해주세요.");
+        return;
+      }
+    }
+
     try {
       const res = await _axios.post("/api/v1/meeting/insert", formData);
       alert(res.data.message);

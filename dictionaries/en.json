@@ -583,8 +583,9 @@
     }
   },
   "search"  : {
-    "nodata": "검색 결과가 없습니다.\n철자나 띄어쓰기를 확인해보세요.",
+    "nodata": "We couldn't find any results.\nPlease verify your spelling and spacing.",
     "placeholder" : "검색어를 입력해주세요",
-    "all" : "All"
+    "all" : "All",
+    "moreBtn" : "더보기"
   }
 }

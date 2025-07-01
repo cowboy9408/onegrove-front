@@ -6,14 +6,16 @@ import useSWR from "swr";
 import Image from "next/image";
 import { debounce } from "next/dist/server/utils";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Input } from "antd";
-import Nodata from "@/app/components/common/NoData/nodata";
-import searchBlack from "@images/icon/ic-search.svg";
-import "./style.scss";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
 import ListCol3 from "@/app/components/common/ListCol3/page";
-import Link from "next/link";
+import Nodata from "@/app/components/common/NoData/nodata";
+import "./style.scss";
+import icoArrow from "@images/icon/ic20_down.svg";
+import icoArrowMo from "@images/icon/chevron_forward.svg";
+import searchBlack from "@images/icon/ic-search.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
@@ -137,7 +139,6 @@ export default function Search() {
 
   const onSearchKeyUp = useCallback(
     (e) => {
-      console.log(e.currentTarget.value, "검색어");
       setKeyword(e.currentTarget.value);
       handleSearch(e.currentTarget.value);
     },
@@ -153,7 +154,7 @@ export default function Search() {
     return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
   }
   return (
-    <div className="content-wrap">
+    <div className="content-wrap scroll-smooth">
       <div>
         <Input
           rootClassName="search-input"
@@ -180,17 +181,16 @@ export default function Search() {
           }
         />
       </div>
-
-      {filteredContent === null ? (
+      {filteredContent === null || filteredContent?.length === 0 ? (
         <Nodata description={dict("search.nodata")} lang={currentLocale} />
       ) : (
         // 콘텐츠 있을 때
         <div className="contents-wrap mt-6 lg:mt-[60px]">
-          {allContent && (
+          {filteredContent && (
             <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
               {/*카테고리 리스트*/}
               {allCategories?.map((item, index) => (
-                <button
+                <a
                   className={`w-fit flex items-center justify-center text-f16 ${
                     item?.active
                       ? "text-themeBlack font-bold"
@@ -201,13 +201,14 @@ export default function Search() {
                     //console.log(item, index, e);
                     tabClickHandler(item, index);
                   }}
+                  href="#test"
                 >
                   <span
                     className={`whitespace-nowrap ${item?.active ? "font-bold" : ""} `}
                   >
                     {item.value} ({item.count})
                   </span>
-                </button>
+                </a>
               ))}
             </div>
           )}
@@ -218,9 +219,44 @@ export default function Search() {
               </div>
             ))}
 
-            {/*<BoardList />*/}
-            {/*<ListCol3 />*/}
-            {/*<ListCol4 />*/}
+            <div id="test">
+              <p className="pb-2 lg:pb-3 text-f22 lg:text-f26 text-bold text-themeBlack font-bold border-b border-theme-black">
+                title
+                <span className="lg:ml-2 ml-[6px] text-themeGrey lg:text-f22 text-f18 font-medium">
+                  (00)
+                </span>
+              </p>
+              {category === "lifestyle" && <ListCol4 />}
+              {category === "event" && <ListCol3 />}
+              {category === "pressMedia" && <BoardList />}
+              {category === "stories" && <ListCol3 />}
+
+              <button
+                className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                onClick={() => {
+                  console.log("click 할때 카데고리 값 물고 api 찌르기");
+                }}
+              >
+                {dict("search.moreBtn")}
+                <Image
+                  src={icoArrow}
+                  alt={"icon"}
+                  width={20}
+                  height={20}
+                  className="lg:block hidden"
+                />
+                <Image
+                  src={icoArrowMo}
+                  alt={"icon"}
+                  width={18}
+                  height={18}
+                  className="lg:hidden block"
+                />
+              </button>
+            </div>
           </div>
         </div>
       )}

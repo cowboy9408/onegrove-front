@@ -46,6 +46,7 @@ export default function WhatsonPage({ params }) {
   const [basePath, setBasePath] = useState(null);
   const [categoryList, setCategoryList] = useState([]);
   const [category, setCategory] = useState("");
+  const [pSize, setPSize] = useState("15");
   const searchParams = useSearchParams();
 
   //list
@@ -59,7 +60,7 @@ export default function WhatsonPage({ params }) {
   } = useSWRInfinite(
     (index) =>
       currentLocale
-        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&pageSize=12`
+        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&countPerPage=${pSize}`
         : null,
     scrollFetcher,
   );
@@ -100,23 +101,15 @@ export default function WhatsonPage({ params }) {
 
   const lastElementRef = useCallback(
     (node) => {
-      console.log("Last element node:", node); //
       if (isValidating) return;
       if (observerRef.current) observerRef.current.disconnect();
       observerRef.current = new IntersectionObserver((entries) => {
-        console.log(
-          "IntersectionObserver triggered:",
-          entries[0].isIntersecting,
-        );
-        // if (entries[0].isIntersecting && allData?.length < totalElements) {
-        //   setSize((prev) => prev + 1);
-        // }
         if (
           entries[0].isIntersecting &&
           allDataRef.current?.length < totalElementsRef.current
         ) {
-          console.log("Increasing size..."); // 디버깅
           setSize((prev) => prev + 1);
+          setPSize("12");
         }
       });
       if (node) observerRef.current.observe(node);
@@ -170,13 +163,10 @@ export default function WhatsonPage({ params }) {
     //   { revalidate: false },
     // );
 
-    router.replace(
-      `?lang=${currentLocale}?tPageNo=${1}&category=${item?.code}`,
-      {
-        scroll: false, // 명시적 설정 (일부 무시됨)
-        shallow: true, // App Router에서는 큰 효과 없음, but keep it
-      },
-    );
+    router.replace(`?lang=${currentLocale}&category=${item?.code}`, {
+      scroll: false, // 명시적 설정 (일부 무시됨)
+      shallow: true, // App Router에서는 큰 효과 없음, but keep it
+    });
   };
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);

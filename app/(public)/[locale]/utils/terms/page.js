@@ -25,7 +25,7 @@ export default function TermsPage() {
   const content = {
     v1: {
       key: "v1",
-      title: `${dict("util.terms.title")}`,
+      title: dict("util.terms.title"),
       subTitle: dict("util.terms.subTitle"),
       link: "/policy/privacy/v1",
       version: "v1.0",

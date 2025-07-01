@@ -76,27 +76,9 @@ export default function RelaxRoom({ params }) {
     }
   };
 
-  const modifySchedule = async () => {
-    try {
-      const res = await _axios.post(`/api/v1/sleep/reserve/update`, {
-        id: detailData.id,
-        roomInfoId: roomInfoList[0]?.roomInfoId,
-        reserveDt: detailData.reserveDt,
-        reserveTime: detailData.reserveTime.substring(0, 5),
-      });
-      if (res.status === 200) {
-        alert(res.data.message);
-        onClose();
-      }
-    } catch (error) {
-      alert(error?.response?.data?.message || "수정 실패");
-      if ([401, 403].includes(error?.response?.status)) logout();
-    }
-  };
-
   const deleteSchedule = async () => {
     try {
-      const res = await _axios.post(`/api/v1/sleep/reserve/delete?${detailData.id}`);
+      const res = await _axios.get(`/api/v1/sleep/reserve/delete?${detailData.id}`);
       if (res.status === 200) {
         alert(res.data.message);
         onClose();
@@ -127,11 +109,16 @@ export default function RelaxRoom({ params }) {
 
   const openDetailModal = async (time) => {
     try {
-      const slotData = (await _axios.get(
-        `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`
-      )).data.data;
-      setDetailData(slotData);
-      setDetailModalOpen(true);
+      const res = await _axios.get(`/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`);
+      if (res.status === 200) {
+        console.log(res);
+        const slotData = (await _axios.get(
+          `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`
+        )).data.data;
+        setDetailData(slotData);
+        setDetailModalOpen(true);
+      }
+      
     } catch (e) {
       console.error(e);
     }
@@ -402,7 +389,16 @@ export default function RelaxRoom({ params }) {
                 onClick={() => {
                   const userConfirmed = confirm("선택한 예약을 수정하시겠습니까?");
                   if (userConfirmed) {
-                    modifySchedule();
+                    setIsModalModify(true);
+                    setScheduleForm({
+                      roomInfoId: detailData.roomInfoId,
+                      reserveDt: detailData.reserveDt,
+                      reserveTime: detailData.reserveTime.slice(0, 5), // HH:mm
+                      tel: detailData.phoneNumber,
+                      id: detailData.id, // optional: 수정에 필요하다면
+                    });
+                    setIsModalOpen(true);
+                    setDetailModalOpen(false); 
                   }
                 }}
               >

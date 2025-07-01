@@ -1,35 +1,34 @@
 "use client";
 import React, { useState, useEffect, useCallback } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
-import InOnegrove from "@/app/components/work/InOnegrove/page";
-import FullImage from "@/app/components/work/FullImage/page";
-import BottomList from "@/app/components/common/BottomList/bottomList";
-import LineBanner from "@/app/components/common/LineBanner/page";
-import Tab from "@/app/components/common/Tab/Tab";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
-import searchBlack from "@images/icon/ic-search.svg";
-import Nodata from "@/app/components/common/NoData/nodata";
+import Image from "next/image";
 import { debounce } from "next/dist/server/utils";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { Input } from "antd";
+import Nodata from "@/app/components/common/NoData/nodata";
+import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
+import ListCol4 from "@/app/components/common/ListCol4/page";
+import BoardList from "@/app/components/whatson/pm/BoardList";
+import ListCol3 from "@/app/components/common/ListCol3/page";
+import Link from "next/link";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
-export default function Search({ params }) {
+export default function Search() {
   const router = useRouter();
   const dict = useTranslations();
   const currentLocale = useLocale();
   const [keyword, setKeyword] = useState("");
-  const [categoryList, setCategoryList] = useState([]);
   const [category, setCategory] = useState("");
-  const [content, setContent] = useState(null);
+  const [allCategories, setAllCategories] = useState([]);
+  const [allContent, setAllContent] = useState([]);
+  const [filteredContent, setFilteredContent] = useState([]);
 
-  //content
+  //allContent
   const {
     data: searchContent,
     isLoading,
@@ -39,50 +38,95 @@ export default function Search({ params }) {
     fetcherOnly,
   );
   //category
-  const { data: searchCategoryList } = useSWR(
+  const { data: searchAllCategories } = useSWR(
     `/api/v1/search/cateCode?lang=${currentLocale}`,
     fetcherOnly,
   );
-  // 검색시 카테고리 전체 리스트
+
+  //초기값
   useEffect(() => {
-    if (searchCategoryList) {
-      const newCate = searchCategoryList.map((item) => ({
+    if (
+      !searchContent ||
+      !searchContent?.data ||
+      searchContent.data.length <= 0
+    ) {
+      setAllContent(null);
+      setFilteredContent(null);
+      setCategory(null);
+      setAllCategories(null);
+    }
+    //  모든 데이터
+    let newContent = searchContent?.data;
+    setAllContent(newContent);
+    setFilteredContent(newContent);
+  }, [allContent, category, searchContent, searchAllCategories]);
+
+  useEffect(() => {
+    console.log(filteredContent);
+  }, [filteredContent]);
+
+  useEffect(() => {
+    if (searchAllCategories && Array.isArray(searchAllCategories)) {
+      const newCate = searchAllCategories?.map((item) => ({
         code: item?.code,
         value: item?.value,
         active: false,
+        count: 0,
       }));
 
-      const updateCate = [
-        { code: "", value: "All", active: !category },
-        ...newCate,
-      ];
-      console.log(updateCate, "update cate" + "");
-      if (category) {
-        const foundIndex = newCate.findIndex((item) => item.code === category);
-        if (foundIndex !== -1) {
-          updateCate[foundIndex + 1].active = true; // "All" 다음 인덱스부터 시작
-        }
-      }
+      const categoryCounts =
+        allContent?.reduce((acc, contentItem) => {
+          const code = contentItem?.categoryCode || "";
+          acc[code] = (acc[code] || 0) + 1;
+          return acc;
+        }, {}) || {};
 
-      setCategoryList(updateCate);
+      const matchedCategories = newCate
+        .map((cateItem) => ({
+          ...cateItem,
+          count: categoryCounts[cateItem.code] || 0,
+        }))
+        .filter((cateItem) => cateItem.count > 0);
+
+      // 검색된 item 카테고리가 있는 경우
+      if (matchedCategories.length > 0) {
+        const updateCate = [
+          {
+            code: "",
+            value: "All",
+            active: !category,
+            count: allContent.length,
+          },
+          ...matchedCategories,
+        ];
+
+        if (category && category !== "") {
+          updateCate.forEach((item) => {
+            item.active = item.code === category;
+          });
+        }
+
+        setAllCategories(updateCate);
+      }
     }
-  }, [searchCategoryList, category]);
+  }, [allContent, category, searchAllCategories]);
 
   useEffect(() => {
-    if (!searchContent) {
-      setContent(null);
+    if (category) {
+      let filted = allContent?.filter((cont) => cont.categoryCode === category);
+      setFilteredContent(filted);
     } else {
-      setContent(searchContent?.data);
-      console.log(searchContent);
+      setFilteredContent(allContent);
     }
-  }, [searchContent]);
+  }, [category, allContent]);
 
+  useEffect(() => {}, []);
   const handleSearch = useCallback(
     debounce((val) => {
       router.push(`?lang=${currentLocale}&keyword=${val}`, {
         scroll: false,
       });
-    }, 1000), // 500ms 딜레이 적용
+    }, 500), // 500ms 딜레이 적용
     [currentLocale, router],
   );
 
@@ -93,11 +137,16 @@ export default function Search({ params }) {
 
   const onSearchKeyUp = useCallback(
     (e) => {
+      console.log(e.currentTarget.value, "검색어");
       setKeyword(e.currentTarget.value);
       handleSearch(e.currentTarget.value);
     },
     [handleSearch],
   );
+
+  const tabClickHandler = (item, index) => {
+    setCategory(item?.code);
+  };
 
   if (error) {
     console.error(error, 12);
@@ -132,54 +181,46 @@ export default function Search({ params }) {
         />
       </div>
 
-      {content === null ? (
+      {filteredContent === null ? (
         <Nodata description={dict("search.nodata")} lang={currentLocale} />
       ) : (
         // 콘텐츠 있을 때
-        <div className="contents-wrap">
-          <div
-            className="flex overflow-x-auto items-center justify-start sm:justify-center gap-2.5 px-[20px] xl:px-0 mt-[24px] xl:gap-[16px] xl:mt-[20px] scrollbar-none"
-            style={{
-              scrollbarWidth: "none",
-              msOverflowStyle: "none",
-            }}
-          >
-            {/*카테고리 리스트*/}
-            {categoryList?.map((item, index) => (
-              <button
-                className={`w-fit flex items-center justify-center ${
-                  item?.active
-                    ? "bg-themeBlack font-bold text-white border-none"
-                    : ""
-                } h-[30px] p-[6px_12px] border rounded border-themeBlack box-border text-f12 text-themeBlack xl:h-[37px] xl:p-[8px_16px] xl:text-f14`}
-                key={index}
-                onClick={(e) => {
-                  //console.log(item, index, e);
-                  //tabClickHandler(item, index);
-                }}
-              >
-                <span
-                  className={`whitespace-nowrap ${
-                    item?.active ? "font-bold text-white" : "font-medium"
+        <div className="contents-wrap mt-6 lg:mt-[60px]">
+          {allContent && (
+            <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
+              {/*카테고리 리스트*/}
+              {allCategories?.map((item, index) => (
+                <button
+                  className={`w-fit flex items-center justify-center text-f16 ${
+                    item?.active
+                      ? "text-themeBlack font-bold"
+                      : "text-themeGrey"
                   }`}
+                  key={index}
+                  onClick={(e) => {
+                    //console.log(item, index, e);
+                    tabClickHandler(item, index);
+                  }}
                 >
-                  {item.value}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="w-full mx-auto ">
-            {content.map((cont, i) => (
-              <div
-                data-id={cont.id}
-                key={cont.id}
-                className="border border-themeBlack"
-              >
-                <p>{cont.categoryCode}</p>
-                <p>{cont.title}</p>
+                  <span
+                    className={`whitespace-nowrap ${item?.active ? "font-bold" : ""} `}
+                  >
+                    {item.value} ({item.count})
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="w-full mx-auto">
+            {filteredContent?.map((cont, i) => (
+              <div key={i}>
+                <Link href={"/"}>{cont.title}</Link>
               </div>
             ))}
+
+            {/*<BoardList />*/}
+            {/*<ListCol3 />*/}
+            {/*<ListCol4 />*/}
           </div>
         </div>
       )}

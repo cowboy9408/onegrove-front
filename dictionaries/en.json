@@ -578,11 +578,13 @@
       "subTitle" : "ONEGROVE Website Privacy Policy "
     },
     "terms" : {
-      "title": "ONEGROVE Website Terms of Use "
+      "title": "ONEGROVE Website Terms of Use ",
+      "subTitle": ""
     }
   },
   "search"  : {
     "nodata": "검색 결과가 없습니다.\n철자나 띄어쓰기를 확인해보세요.",
-    "placeholder" : "검색어를 입력해주세요"
+    "placeholder" : "검색어를 입력해주세요",
+    "all" : "All"
   }
 }

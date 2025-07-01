@@ -40,9 +40,6 @@ export default function RelaxRoom({ params }) {
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [scheduleForm, setScheduleForm] = useState(null);
-  const [detailModalContent, setDetailModalContent] = useState(null);
-  const [detailRoom, setDetailRoom] = useState(null);
-  const [detailId, setDetailId] = useState(null);
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [selectedDate, setSelectedDate] = useState(dayjs().format("YYYY-MM-DD"));
   const [detailData, setDetailData] = useState(null);
@@ -109,6 +106,8 @@ export default function RelaxRoom({ params }) {
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };
+
+  
 
   useEffect(() => {
     if (!hasHydrated || !accessToken) return;
@@ -240,44 +239,59 @@ export default function RelaxRoom({ params }) {
                     const remaining = room.roomCount - cntObj.reserveCount;
                     const isReserved = cntObj.reserveCount > 0;
 
+                    const slotStartTime = dayjs(`${selectedDate} ${timeStr}`);
+                    const now = dayjs();
+                    const isToday = selectedDate === dayjs().format("YYYY-MM-DD");
+                    const isBeforeLimit = isToday && slotStartTime.isBefore(now.add(20, "minute"));
+
                     // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
                     const reservedName = isReserved && roomInfoList[0]?.roomName;
 
                     slots.push(
-                      <li key={timeStr} className={`border relative ${remaining<=0?'opacity-20':''}`}>
-                        <div className="p-5 text-center">
-                          <div className="text-f22 font-semibold">{timeStr} ~ {current.add(50,'m').format("HH:mm")}</div>
+                      <li key={timeStr} className={`border relative`}>
+                        <div className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}>
+                          <div className="text-f22 font-semibold">
+                            {timeStr} ~ {current.add(50, "m").format("HH:mm")}
+                          </div>
                           <div className="text-f18 font-medium text-[#828282]">잔여 Relax Room 수 : {remaining}</div>
                         </div>
-                        {isReserved ? (
+
+                        {isBeforeLimit ? (
                           <div className="border-t text-center py-2">
-                            <button onClick={() => openDetailModal(timeStr)} className="underline">
-                              예약 정보 확인
-                            </button>
+                            <div className={`text-[#999] font-medium opacity-20`}>예약 마감</div>
+                          </div>
+                        ) : isReserved ? (
+                          <>
+                            <div className="border-t text-center py-2 cursor-pointer" onClick={() => openDetailModal(timeStr)}>
+                              <span  className="underline">
+                                예약 정보 확인
+                              </span>
+                            </div>
                             {reservedName && (
                               <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
                                 {reservedName} 예약 완료
                               </div>
                             )}
-                          </div>
+                          </>
+                          
                         ) : (
-                          <div className="border-t text-center py-2">
-                            <button className="text-[#666666]" onClick={() => {
-                              setScheduleForm({
-                                roomInfoId: roomInfoList[0]?.roomInfoId,
-                                reserveDt: selectedDate,
-                                reserveTime: timeStr,
-                                tel: userInfo?.tel || "",
-                                roomId: selectedRoom,
-                              });
-                              setIsModalModify(false);
-                              setIsModalOpen(true);
-                            }}>
-                              예약 가능
-                            </button>
+                          <div className="border-t text-center py-2 text-[#666666] cursor-pointer"
+                            onClick={() => {
+                            setScheduleForm({
+                              roomInfoId: roomInfoList[0]?.roomInfoId,
+                              reserveDt: selectedDate,
+                              reserveTime: timeStr,
+                              tel: userInfo?.tel || "",
+                              roomId: selectedRoom,
+                            });
+                            setIsModalModify(false);
+                            setIsModalOpen(true);
+                          }}>
+                            예약 가능
                           </div>
                         )}
                       </li>
+                      
                     );
 
                     current = current.add(1, 'hour');
@@ -359,20 +373,20 @@ export default function RelaxRoom({ params }) {
             <table className="w-full border-collapse">
               <tbody>
               <tr>
-                <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약자</th>
+                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약자</th>
                 <td colspan="3" className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.userName} ({detailData.companyName})</td>
               </tr>
               <tr>
-                <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room</th>
-                <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.roomName} {detailData.location}</td>
-                <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room 호실</th>
-                <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.roomNumberName}</td>
+                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room</th>
+                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.roomName} {detailData.location}</td>
+                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room 호실</th>
+                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.roomNumberName}</td>
               </tr>
               <tr>
-                <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약일시</th>
-                <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.reserveDt} {detailData.reserveTime.slice(0,5)}</td>
-                <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">전화번호</th>
-                <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.phoneNumber}</td>
+                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약일시</th>
+                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.reserveDt} {detailData.reserveTime.slice(0,5)}</td>
+                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">전화번호</th>
+                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.phoneNumber}</td>
               </tr>
               </tbody>
             </table>

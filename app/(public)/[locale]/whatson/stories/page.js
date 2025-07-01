@@ -31,9 +31,11 @@ export default function PressMedia() {
   const [page, setPage] = useState(searchParams.get("page") || 1);
 
   const basePath = pathname
-    ? currentLocale === "en"
-      ? pathname.split("/").slice(3, 4).join("/")
-      : pathname.split("/").slice(2, 4).join("/")
+    ? pathname
+        .replace(/^\/(?:en\/)?/, "")
+        .split("/")
+        .slice(0, 2)
+        .join("/")
     : null;
 
   // listData api

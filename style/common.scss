@@ -5,7 +5,7 @@
 //디자인 가이드가 수정 중이라 추후 수정 가능
 :root {
   font-family: $font;
-  font-size: $default-font-size + px;
+  font-size: 16px;
 
   --lineheight-base: 1.5;
   --lineheight-120: 1.2;
@@ -51,7 +51,7 @@
   --line-height-20: 150%;
   --letter-spacing-20: 0;
 
-  --font-size-18: 1.125em;
+  --font-size-18: 1.125rem;
   --line-height-18: 150%;
   --letter-spacing-18: 0;
 

@@ -46,6 +46,7 @@ export default function WhatsonPage({ params }) {
   const [basePath, setBasePath] = useState(null);
   const [categoryList, setCategoryList] = useState([]);
   const [category, setCategory] = useState("");
+  const [pSize, setPSize] = useState("15");
   const searchParams = useSearchParams();
 
   //list
@@ -59,7 +60,7 @@ export default function WhatsonPage({ params }) {
   } = useSWRInfinite(
     (index) =>
       currentLocale
-        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&pageSize=12`
+        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&countPerPage=${pSize}`
         : null,
     scrollFetcher,
   );
@@ -117,6 +118,7 @@ export default function WhatsonPage({ params }) {
         ) {
           console.log("Increasing size..."); // 디버깅
           setSize((prev) => prev + 1);
+          setPSize("12");
         }
       });
       if (node) observerRef.current.observe(node);

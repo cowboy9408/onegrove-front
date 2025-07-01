@@ -91,7 +91,7 @@ export default function Header() {
     try {
       removeAccessToken();
       setUser(null);
-      if( pathname === "/work/meetingroom") {
+      if (pathname === "/work/meetingroom") {
         router.push(`/work`);
       }
     } catch (error) {
@@ -114,16 +114,17 @@ export default function Header() {
     "whatson/pressmedia/",
     "whatson/details/",
     "whatson/stories/",
-    "utils/"
+    "utils/",
+    "search",
   ];
 
   useEffect(() => {
     // console.log(pathname);
     if (
       DetailPathList.some((item) => pathname?.includes(item)) ||
-      ((pathname?.includes("whatson/" || pathname?.includes("whatson_/")) &&
+      (pathname?.includes("whatson/" || pathname?.includes("whatson_/")) &&
         !pathname?.includes("whatson/pressmedia") &&
-        !pathname?.includes("whatson/stories")))
+        !pathname?.includes("whatson/stories"))
     ) {
       setIsCurrentDetail(true);
     } else {
@@ -194,17 +195,25 @@ export default function Header() {
               >
                 {dict("header.menu.whatson")}
               </Link>
-              <button className={`absolute lg:hidden right-0 top-[19px] ${mobileMenuOpen === 1 ? '' : 'rotate-180'} transition-transform duration-300 ease-in-out`}
+              <button
+                className={`absolute lg:hidden right-0 top-[19px] ${mobileMenuOpen === 1 ? "" : "rotate-180"} transition-transform duration-300 ease-in-out`}
                 onClick={() => setMobileMenuOpen(mobileMenuOpen === 1 ? 0 : 1)}
               >
-                <Image src={'images/icon/btn_nav_arrow.svg'} width={20} height={20} alt={''} />
+                <Image
+                  src={"images/icon/btn_nav_arrow.svg"}
+                  width={20}
+                  height={20}
+                  alt={""}
+                />
               </button>
 
               {/* 서브메뉴 */}
-              <ul className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
+              <ul
+                className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[500px]
-                ${mobileMenuOpen === 1 ? 'max-h-40 py-[6px] border-t' : 'max-h-0 py-0'}
-              `}>
+                ${mobileMenuOpen === 1 ? "max-h-40 py-[6px] border-t" : "max-h-0 py-0"}
+              `}
+              >
                 <li
                   className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
@@ -343,10 +352,12 @@ export default function Header() {
                 {dict("header.menu.work")}
               </Link>
               {/* 서브메뉴 */}
-              <ul className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
+              <ul
+                className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[400px]
-                ${mobileMenuOpen === 1 ? 'max-h-40 py-[6px] border-t' : 'max-h-0 py-0'}
-              `}>
+                ${mobileMenuOpen === 1 ? "max-h-40 py-[6px] border-t" : "max-h-0 py-0"}
+              `}
+              >
                 <li
                   className={`text-left text-[16px] font-medium p-[10px] bg-opacity-50 transition-[display] delay-700`}
                 >

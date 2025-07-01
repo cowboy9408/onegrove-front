@@ -121,6 +121,18 @@ export default function GuestserviceForm({
     }
   };
 
+  const isFormValid = formData.visitDate &&
+    formData.visitTime &&
+    formData.visitBuilding &&
+    formData.companyId &&
+    formData.visitPurpose &&
+    formData.name &&
+    formData.visitNumber &&
+    formData.email &&
+    formData.tel &&
+    formData.agreedPrivacyPolicy === 'Y' &&
+    formData.agreedTerms === 'Y';
+
   return (
     <div className="guestmodal px-auto pb-[150px]">
       <h4 className="text-f24 font-bold mb-[20px]">입주사 정보</h4>
@@ -133,9 +145,13 @@ export default function GuestserviceForm({
               <div className="w-full">
                 <DatePicker
                   locale={dayjs.locale()}
+                  placeholder={'날짜를 선택해 주세요'}
                   value={formData?.visitDate ? dayjs(formData?.visitDate) : null}
                   onChange={(date, dateString) =>
                     setFormData({ ...formData, visitDate: dateString })
+                  }
+                  disabledDate={(current) =>
+                    current && (current.day() === 0 || current.day() === 6) // 일, 토 비활성화
                   }
                   className="w-full"
                 />
@@ -162,18 +178,12 @@ export default function GuestserviceForm({
                   }}
                   className="w-full inputselect"
                 >
-                  {Array.from({ length: 9 }, (_, i) => {
-                    const hour = 9 + i;
-                    const formatted = `${hour.toString().padStart(2, "0")}:00`;
-                    const time = dayjs(formatted, "HH:mm");
-                    // const isDisabled = isTimeDisabled(time);
-
+                  {Array.from({ length: 18 }, (_, i) => {
+                    const hour = 9 + Math.floor(i / 2);
+                    const minute = i % 2 === 0 ? "00" : "30";
+                    const formatted = `${hour.toString().padStart(2, "0")}:${minute}`;
                     return (
-                      <Select.Option
-                        key={formatted}
-                        value={formatted}
-                        className="inputoption"
-                      >
+                      <Select.Option key={formatted} value={formatted} className="inputoption">
                         {formatted}
                       </Select.Option>
                     );
@@ -325,7 +335,7 @@ export default function GuestserviceForm({
                 }
                 className="p-2.5 rounded border w-full"
               />
-              <p>* 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한 작성이 필요합니다.</p>
+              <p className="mt-[4px]">* 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한 작성이 필요합니다.</p>
             </dd>
           </dl>
         </li>
@@ -359,8 +369,12 @@ export default function GuestserviceForm({
         </div>
       </div>
 
-      <div className="mt-6 text-center">
-        <button className="bg-black text-white px-4 py-2 rounded" onClick={saveSchedule}>
+      <div className="mt-[60px] text-center">
+        <button
+          className={`px-4 py-2 rounded ${isFormValid ? "bg-black text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+          onClick={saveSchedule}
+          disabled={!isFormValid}
+        >
           방문예약 등록
         </button>
       </div>

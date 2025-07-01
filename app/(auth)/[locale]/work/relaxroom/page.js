@@ -79,24 +79,6 @@ export default function RelaxRoom({ params }) {
     }
   };
 
-  const modifySchedule = async () => {
-    try {
-      const res = await _axios.post(`/api/v1/sleep/reserve/update`, {
-        id: detailData.id,
-        roomInfoId: roomInfoList[0]?.roomInfoId,
-        reserveDt: detailData.reserveDt,
-        reserveTime: detailData.reserveTime.substring(0, 5),
-      });
-      if (res.status === 200) {
-        alert(res.data.message);
-        onClose();
-      }
-    } catch (error) {
-      alert(error?.response?.data?.message || "수정 실패");
-      if ([401, 403].includes(error?.response?.status)) logout();
-    }
-  };
-
   const deleteSchedule = async () => {
     try {
       const res = await _axios.get(`/api/v1/sleep/reserve/delete?${detailData.id}`);
@@ -128,11 +110,16 @@ export default function RelaxRoom({ params }) {
 
   const openDetailModal = async (time) => {
     try {
-      const slotData = (await _axios.get(
-        `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`
-      )).data.data;
-      setDetailData(slotData);
-      setDetailModalOpen(true);
+      const res = await _axios.get(`/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`);
+      if (res.status === 200) {
+        console.log(res);
+        const slotData = (await _axios.get(
+          `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`
+        )).data.data;
+        setDetailData(slotData);
+        setDetailModalOpen(true);
+      }
+      
     } catch (e) {
       console.error(e);
     }
@@ -360,7 +347,7 @@ export default function RelaxRoom({ params }) {
               <tbody>
               <tr>
                 <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약자</th>
-                <td colspan="3" className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.userName} ({detailData.companyName})</td>
+                <td colSpan={3} className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.userName} ({detailData.companyName})</td>
               </tr>
               <tr>
                 <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room</th>
@@ -388,7 +375,16 @@ export default function RelaxRoom({ params }) {
                 onClick={() => {
                   const userConfirmed = confirm("선택한 예약을 수정하시겠습니까?");
                   if (userConfirmed) {
-                    modifySchedule();
+                    setIsModalModify(true);
+                    setScheduleForm({
+                      roomInfoId: detailData.roomInfoId,
+                      reserveDt: detailData.reserveDt,
+                      reserveTime: detailData.reserveTime.slice(0, 5), // HH:mm
+                      tel: detailData.phoneNumber,
+                      id: detailData.id, // optional: 수정에 필요하다면
+                    });
+                    setIsModalOpen(true);
+                    setDetailModalOpen(false); 
                   }
                 }}
               >

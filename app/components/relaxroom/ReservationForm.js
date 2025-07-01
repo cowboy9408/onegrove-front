@@ -210,10 +210,10 @@ export default function ReservationForm({
       <div className="mt-6 text-center gap-[20px]">
         {isModify ? (
           <>
-            <button className="bg-black text-white px-4 py-2 rounded mr-2" onClick={updateSchedule}>
+            <button className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2" onClick={updateSchedule}>
               수정하기
             </button>
-            <button className="bg-red-600 text-white px-4 py-2 rounded" onClick={cancelSchedule}>
+            <button className="bg-[#D2CDC7] text-themeBlack px-4 py-2 rounded" onClick={cancelSchedule}>
               예약취소
             </button>
           </>

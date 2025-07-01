@@ -1,4 +1,3 @@
-// meetingroom/page.js
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -221,7 +220,7 @@ export default function MeetingRoom({ params }) {
             <div>
               <Select
                 label={dict("work.guestservices.meetingroom.select")}
-                placeholder={'회의실선택'}
+                placeholder={'회의실 선택'}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
                 className="w-[120px] absolute left-0 top-[24px] meetselect"

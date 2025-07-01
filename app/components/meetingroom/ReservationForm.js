@@ -26,16 +26,31 @@ export default function ReservationForm({
 
   const [usertime, setUsertime] = useState(null);
   const [disabledTimes, setDisabledTimes] = useState([]);
+  const [roomCapacity, setRoomCapacity] = useState(null);
+  const [isFormValid, setIsFormValid] = useState(false);
+  const [canModifyOrCancel, setCanModifyOrCancel] = useState(true);
 
-  // 유저 남은 시간 조회
-  const mutateUsertime = async () => {
+  // 유저 남은 시간 및 최대 인원 조회
+  const fetchRoomInfo = async () => {
+    if (!formData?.roomId) return;
+
+    const apiUrl = formData.resveDate ? `/api/v1/meeting/room-info?roomId=${formData.roomId}&resvDate=${formData.resveDate}` : `/api/v1/meeting/room-info?roomId=${formData.roomId}`;
     try {
-      const res = await _axios.get(`/api/v1/meeting/room-info?roomId=${formData?.roomId}`);
-      if (res.data.success && res.data.data?.remainingTime > 0) {
-        setUsertime(res.data.data?.remainingTime);
-      } else {
-        setUsertime(null);
-        setFormData((prev) => ({ ...prev, paymentType: "paid" }));
+      const res = await _axios.get(apiUrl);
+      if (res.data.success) {
+        const { remainingTime, capacity } = res.data.data;
+        setUsertime(remainingTime > 0 ? remainingTime : null);
+        setRoomCapacity(capacity);
+        // 유저타임 없으면 유료 설정
+        if (!remainingTime || remainingTime <= 0) {
+          setFormData((prev) => ({ ...prev, paymentType: "paid" }));
+        }
+        // 인원 초과 시 알림 및 수정
+        const currentCount = Number(formData?.numberVisitors || 0);
+        if (currentCount > capacity) {
+          alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
+          setFormData((prev) => ({ ...prev, numberVisitors: String(capacity) }));
+        }
       }
     } catch (err) {
       console.error(err);
@@ -77,14 +92,61 @@ export default function ReservationForm({
     });
   };
 
-  // 필요한 값 변경 시만 effect 호출
   useEffect(() => {
-    if (formData?.roomId) mutateUsertime();
-  }, [formData?.roomId]);
+    if (formData?.roomId && formData?.resveDate) {
+      fetchRoomInfo();
+      mutateTimeList();
+    }
+  }, [formData?.roomId, formData?.resveDate]);
+
 
   useEffect(() => {
     if (formData?.roomId && formData?.resveDate) mutateTimeList();
   }, [formData?.roomId, formData?.resveDate]);
+
+  useEffect(() => {
+    const {
+      roomId,
+      resveDate,
+      resveStartTime,
+      resveEndTime,
+      content,
+      numberVisitors,
+      realUser,
+      paymentType,
+    } = formData || {};
+
+    const requiredFields = [
+      roomId,
+      resveDate,
+      resveStartTime,
+      resveEndTime,
+      content,
+      numberVisitors,
+      realUser,
+      paymentType,
+    ];
+
+    // 모든 필수 항목이 true인 경우에만 버튼 활성화
+    const isAllFilled = requiredFields.every((field) => field !== null && field !== "" && field !== undefined);
+    setIsFormValid(isAllFilled);
+
+    // 수정/취소 가능 여부 체크
+    if (resveDate) {
+      const now = dayjs();
+      const reserveDate = dayjs(resveDate);
+
+      if (paymentType === "paid") {
+        // 3일 전까지 수정/취소 가능
+        setCanModifyOrCancel(now.isBefore(reserveDate.subtract(3, "day"), "day"));
+      } else if (paymentType === "free") {
+        // 당일은 수정/취소 불가
+        setCanModifyOrCancel(!now.isSame(reserveDate, "day"));
+      } else {
+        setCanModifyOrCancel(true);
+      }
+    }
+  }, [formData]);
 
   const saveSchedule = async () => {
     try {
@@ -206,7 +268,10 @@ export default function ReservationForm({
                     setFormData({ ...formData, resveDate: dateString })
                   }
                   disabledDate={(current) =>
-                    current <= today.endOf("day") || current > nextMonthEnd
+                    // 오늘 이전 + 한 달 뒤 이후 + 주말(0: 일, 6: 토) 비활성화
+                    current <= today.endOf("day") ||
+                    current > nextMonthEnd ||
+                    [0, 6].includes(current.day())
                   }
                   className="w-full"
                 />
@@ -312,12 +377,18 @@ export default function ReservationForm({
                 placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
                 value={Number(formData?.numberVisitors) || ""}
                 maxLength={2}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    numberVisitors: e.target.value.replace(/\D/g, ""),
-                  })
-                }
+                type="number"
+                min={1}
+                max={roomCapacity || 99}
+                onChange={(e) => {
+                  let val = e.target.value.replace(/\D/g, "");
+                  const num = Number(val);
+                  if (roomCapacity && num > roomCapacity) {
+                    alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
+                    val = String(roomCapacity);
+                  }
+                  setFormData({ ...formData, numberVisitors: val });
+                }}
                 className="p-2.5 rounded border w-full"
               />
             </dd>
@@ -369,11 +440,19 @@ export default function ReservationForm({
 
       <div className="mt-6 text-center">
         {isModify ? (
-          <button className="bg-black text-white px-4 py-2 rounded" onClick={updateSchedule}>
+          <button
+            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            onClick={updateSchedule}
+            disabled={!isFormValid || !canModifyOrCancel}
+          >
             수정하기
           </button>
         ) : (
-          <button className="bg-black text-white px-4 py-2 rounded" onClick={saveSchedule}>
+          <button
+            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            onClick={saveSchedule}
+            disabled={!isFormValid}
+          >
             {dict("work.guestservices.meetingroom.confirm")}
           </button>
         )}

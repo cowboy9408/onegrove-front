@@ -29,6 +29,15 @@ import Nodata from "@/app/components/common/NoData/nodata";
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
 
+const scrollFetcher = (url) =>
+  _axios.get(url).then((res) => {
+    const data = res.data || {};
+    return {
+      data: data.data || {},
+      pageable: data.pageable || { totalElements: 0 },
+    };
+  });
+
 export default function WhatsonPage({ params }) {
   const dict = useTranslations();
   const currentLocale = useLocale();
@@ -42,7 +51,7 @@ export default function WhatsonPage({ params }) {
   //list
   const {
     data: eventApiList = [],
-    size: size,
+    size,
     setSize,
     error,
     isLoading,
@@ -50,9 +59,9 @@ export default function WhatsonPage({ params }) {
   } = useSWRInfinite(
     (index) =>
       currentLocale
-        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}`
+        ? `/api/v1/event-promotion?lang=${currentLocale}&currentPageNo=${index + 1}&category=${category}&pageSize=12`
         : null,
-    fetcher,
+    scrollFetcher,
   );
 
   //category
@@ -78,22 +87,41 @@ export default function WhatsonPage({ params }) {
   // }
 
   const observerRef = useRef();
+  const allData = eventApiList?.flatMap((page) => page?.data || []) || [];
+  const totalElements = eventApiList?.[0]?.pageable?.totalElements || 0;
 
-  const allData = eventApiList?.flatMap((page) => page || []);
-  const totalElements = eventApiList?.pageable?.totalElements || 0;
+  const allDataRef = useRef(allData);
+  const totalElementsRef = useRef(totalElements);
+
+  useEffect(() => {
+    allDataRef.current = allData;
+    totalElementsRef.current = totalElements;
+  }, [allData, totalElements]);
 
   const lastElementRef = useCallback(
     (node) => {
+      console.log("Last element node:", node); //
       if (isValidating) return;
       if (observerRef.current) observerRef.current.disconnect();
       observerRef.current = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && allData?.length < totalElements) {
+        console.log(
+          "IntersectionObserver triggered:",
+          entries[0].isIntersecting,
+        );
+        // if (entries[0].isIntersecting && allData?.length < totalElements) {
+        //   setSize((prev) => prev + 1);
+        // }
+        if (
+          entries[0].isIntersecting &&
+          allDataRef.current?.length < totalElementsRef.current
+        ) {
+          console.log("Increasing size..."); // 디버깅
           setSize((prev) => prev + 1);
         }
       });
       if (node) observerRef.current.observe(node);
     },
-    [isValidating, allData?.length, totalElements, setSize],
+    [isValidating, setSize],
   );
 
   useEffect(() => {
@@ -247,10 +275,8 @@ export default function WhatsonPage({ params }) {
             ) : (
               <>
                 <ListCol3 data={allData} path={basePath} />
-                <div ref={lastElementRef} className="h-[1px]" />
-                {isValidating && (
-                  <p className="text-center mt-4">불러오는 중...</p>
-                )}
+                <div ref={lastElementRef} className="h-[50px]" />
+                {isValidating && <p className="text-center mt-4"></p>}
               </>
             )}
           </div>

@@ -1,21 +1,20 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { useAuthStore } from "@/app/store/auth";
-import _axios from "@/app/lib/axios";
-import { useTranslations, useLocale } from "next-intl";
 import { Input, DatePicker, Select, Radio } from "antd";
+import { useLocale } from "next-intl";
 import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+import _axios from "@/app/lib/axios";
 dayjs.extend(isSameOrBefore);
 
 const { Option } = Select;
-import "./style.scss";
 
 export default function ReservationForm({
   isModify,
   formData,
   setFormData,
   onClose,
+  logout,
   userInfo,
   dict,
   selectedRoom,
@@ -23,32 +22,29 @@ export default function ReservationForm({
 }) {
   const today = dayjs();
   const nextMonthEnd = today.add(1, "month").endOf("month");
-  const [usertime, setUsertime] = useState(null);
-  const [disabledTimes, setDisabledTimes] = useState([]);
   const currentLocale = useLocale();
 
-  const logout = () => {
-    try {
-      useAuthStore.getState().removeAccessToken();
-      onClose();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const [usertime, setUsertime] = useState(null);
+  const [disabledTimes, setDisabledTimes] = useState([]);
 
+  // 유저 남은 시간 조회
   const mutateUsertime = async () => {
-    if (formData?.roomId) {
+    try {
       const res = await _axios.get(`/api/v1/meeting/room-info?roomId=${formData?.roomId}`);
       if (res.data.success && res.data.data?.remainingTime > 0) {
         setUsertime(res.data.data?.remainingTime);
       } else {
         setUsertime(null);
+        setFormData((prev) => ({ ...prev, paymentType: "paid" }));
       }
+    } catch (err) {
+      console.error(err);
     }
   };
 
+  // 예약 불가능 시간 조회
   const mutateTimeList = async () => {
-    if (formData?.roomId && formData?.resveDate) {
+    try {
       const res = await _axios.get(`/api/v1/meeting?roomId=${formData.roomId}&isVip=N&lang=${currentLocale}`);
       if (res.data.success && res.data.data?.length) {
         const reserved = res.data.data
@@ -60,50 +56,52 @@ export default function ReservationForm({
           }));
         setDisabledTimes(reserved);
       }
+    } catch (err) {
+      console.error(err);
     }
   };
 
+  // 겹치는 시간 여부 판단
   const isTimeDisabled = (start, end = null) => {
     return disabledTimes.some(({ start: ds, end: de, id }) => {
       if (formData?.id && formData?.id === id) return false;
-      const dePlus1Hour = dayjs(de, "HH:mm").add(1, "hour");
-      const dsMinus2Hour = dayjs(ds, "HH:mm").subtract(2, "hour");
-      const dsMinus1Hour = dayjs(ds, "HH:mm").subtract(1, "hour");
+
+      const dePlus1 = de.add(1, "hour");
+      const dsMinus2 = ds.subtract(2, "hour");
+      const dsMinus1 = ds.subtract(1, "hour");
+
       if (end) {
-        // 종료 시간은 다음 예약 시작 - 1시간보다 늦으면 안됨
-        return (
-          start.isBefore(dePlus1Hour) && end.isAfter(dsMinus1Hour)
-        );
-      } else {
-        // 시작 시간은 기존 예약 시작 - 2시간보다 이후면 안됨
-        return (
-          start.isAfter(dsMinus2Hour) && start.isBefore(dePlus1Hour)
-        );
+        return start.isBefore(dePlus1) && end.isAfter(dsMinus1);
       }
+      return start.isAfter(dsMinus2) && start.isBefore(dePlus1);
     });
   };
 
+  // 필요한 값 변경 시만 effect 호출
   useEffect(() => {
     if (formData?.roomId) mutateUsertime();
+  }, [formData?.roomId]);
+
+  useEffect(() => {
     if (formData?.roomId && formData?.resveDate) mutateTimeList();
-  }, [formData]);
+  }, [formData?.roomId, formData?.resveDate]);
 
   const saveSchedule = async () => {
     try {
       const res = await _axios.post("/api/v1/meeting/insert", formData);
-      if (res.status === 200) {
-        alert(res.data.message);
-        onClose();
-      }
+      alert(res.data.message);
+      onClose();
     } catch (error) {
       const msg = error?.response?.data?.message;
-      if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("회의실의 해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
-      } else if ([401, 403].includes(error?.response?.status)) {
+      const status = error?.response?.status;
+
+      if (status === 400) {
+        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
+        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+      } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();
-      } else if (error?.response?.status === 500) {
+      } else {
         alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
       }
     }
@@ -121,25 +119,25 @@ export default function ReservationForm({
       resveEndTime: formData?.resveEndTime,
       content: formData?.content,
       numberVisitors: formData?.numberVisitors,
-      realUser: fromData?.realUser,
+      realUser: formData?.realUser,
       note: formData?.note,
     };
 
     try {
       const res = await _axios.post("/api/v1/meeting/update", payload);
-      if (res.status === 200) {
-        alert(res.data.message);
-        onClose();
-      }
+      alert(res.data.message);
+      onClose();
     } catch (error) {
       const msg = error?.response?.data?.message;
-      if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("회의실의 해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
-      } else if ([401, 403].includes(error?.response?.status)) {
+      const status = error?.response?.status;
+
+      if (status === 400) {
+        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
+        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+      } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();
-      } else if (error?.response?.status === 500) {
+      } else {
         alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
       }
     }
@@ -153,11 +151,11 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
-                defaultValue={formData.paymentType === "paid" ? 2 : 1}
+                defaultValue={formData.paymentType === "free" ? 1 : 2}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    paymentType: e.target.value === 2 ? "paid" : "free",
+                    paymentType: e.target.value === 1 ? "free" : "paid",
                   })
                 }
                 options={[
@@ -166,7 +164,8 @@ export default function ReservationForm({
                     label:
                       dict("work.guestservices.meetingroom.type1") + (usertime
                         ? ` (${dict("work.guestservices.meetingroom.type1_time1")} : ${usertime}${dict("work.guestservices.meetingroom.type1_time2")})`
-                        : "")
+                        : ` (${dict("work.guestservices.meetingroom.type1_time1")} : 0${dict("work.guestservices.meetingroom.type1_time2")})`),
+                    disabled: !usertime
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}

@@ -80,17 +80,14 @@ export default function RelaxRoom({ params }) {
   };
 
   useEffect(() => {
-    if (!hasHydrated) return;
-    if (accessToken) {
-      const claims = parseJwt(accessToken);
-      if (claims?.isReservation === "Y") {
-        setUser(claims);
-      } else {
-        alert("회의실 예약이 불가능한 계정입니다.");
-        router.push("/work");
-      }
+    if (!hasHydrated || !accessToken) return;
+    const claims = parseJwt(accessToken);
+    if (claims?.isReservation === "Y") setUser(claims);
+    else {
+      alert("수면실 예약 권한이 없는 계정입니다.");
+      router.push("/work");
     }
-  }, [hasHydrated, accessToken]);
+  }, [hasHydrated, accessToken, router]);
 
   useEffect(() => {
     if (relaxRoom && relaxRoom.length > 0 && !selectedRoom) {
@@ -223,7 +220,7 @@ export default function RelaxRoom({ params }) {
                         </div>
                         {isReserved ? (
                           <div>
-                            <button className="btn" onClick={() => openDetailModal(timeStr)} className="underline">
+                            <button onClick={() => openDetailModal(timeStr)} className="underline">
                               예약 정보 확인
                             </button>
                             {reservedName && (
@@ -296,7 +293,6 @@ export default function RelaxRoom({ params }) {
 
       {/* 예약 상세 모달 */}
       <Modal
-        closable={{ "aria-label": "" }}
         open={detailModalOpen}
         centered
         title={

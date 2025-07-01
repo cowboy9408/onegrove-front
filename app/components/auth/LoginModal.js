@@ -112,7 +112,13 @@ export function LoginModal({ open, onClose, onSuccess }) {
           xxl: "40%",
         }}
       >
-        <div className="flex flex-col gap-2 gap-[12px] max-w-[400px] w-full mx-auto">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleLogin();
+          }}
+          className="flex flex-col gap-[12px] max-w-[400px] w-full mx-auto"
+        >
           <Input
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
@@ -141,7 +147,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
           >
             {errorMessage}
           </p>
-        </div>
+        </form>
 
         <div className="max-w-[400px] w-full mx-auto mt-6 lg:mt-10">
           <p className="text-f12 lg:text-f14 text-themeBlack font-medium">

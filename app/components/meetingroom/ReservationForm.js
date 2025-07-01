@@ -1,7 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
+import { useTranslations, useLocale } from "next-intl";
 import { Input, DatePicker, Select, Radio } from "antd";
 import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
@@ -22,7 +23,9 @@ export default function ReservationForm({
 }) {
   const today = dayjs();
   const nextMonthEnd = today.add(1, "month").endOf("month");
-  const [username, setUsername] = useState("");
+  const [usertime, setUsertime] = useState(null);
+  const [disabledTimes, setDisabledTimes] = useState([]);
+  const currentLocale = useLocale();
 
   const logout = () => {
     try {
@@ -66,6 +69,53 @@ export default function ReservationForm({
     }
   };
 
+  const mutateUsertime = async () => {
+    if (formData?.roomId) {
+      const res = await _axios.get(`/api/v1/meeting/room-info?roomId=${formData?.roomId}`);
+      if (res.data.success && res.data.data?.remainingTime > 0) {
+        setUsertime(res.data.data?.remainingTime);
+      } else {
+        setUsertime(null);
+      }
+    }
+  };
+
+  const mutateTimeList = async () => {
+    if (formData?.roomId && formData?.resveDate) {
+      const res = await _axios.get(`/api/v1/meeting?roomId=${formData.roomId}&isVip=N&lang=${currentLocale}`);
+      if (res.data.success && res.data.data?.length) {
+        const reserved = res.data.data
+          .filter(item => item.resveDate === formData.resveDate)
+          .map(item => ({
+            start: dayjs(item.resveStartTime, "HH:mm"),
+            end: dayjs(item.resveEndTime, "HH:mm"),
+          }));
+        setDisabledTimes(reserved);
+      }
+    }
+  };
+
+  const isTimeDisabled = (start, end = null) => {
+    return disabledTimes.some(({ start: ds, end: de }) => {
+      const dePlus1Hour = dayjs(de, "HH:mm").add(1, "hour");
+      if (end) {
+        return (
+          start.isBefore(dePlus1Hour) && end.isAfter(ds)
+        );
+      } else {
+        return (
+          start.isSame(ds) ||
+          (start.isAfter(ds) && start.isBefore(dePlus1Hour))
+        );
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (formData?.roomId) mutateUsertime();
+    if (formData?.roomId && formData?.resveDate) mutateTimeList();
+  }, [formData]);
+
   const updateSchedule = async () => {
     const payload = {
       id: formData?.id,
@@ -88,6 +138,7 @@ export default function ReservationForm({
         onClose(); // 수정 성공 시 모달 닫기
       }
     } catch (error) {
+      console.log(error);
       if (error?.response?.status === 400) {
         if (error?.response?.data.message === "예약할 수 없습니다.") {
           alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
@@ -122,8 +173,9 @@ export default function ReservationForm({
                   {
                     value: 1,
                     label:
-                      dict("work.guestservices.meetingroom.type1") +
-                      ` ( ${dict("work.guestservices.meetingroom.type1_time1")} : 10${dict("work.guestservices.meetingroom.type1_time2")} )`,
+                      dict("work.guestservices.meetingroom.type1") + (usertime
+                        ? ` (${dict("work.guestservices.meetingroom.type1_time1")} : ${usertime}${dict("work.guestservices.meetingroom.type1_time2")})`
+                        : "")
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}
@@ -187,6 +239,9 @@ export default function ReservationForm({
                   {Array.from({ length: 9 }, (_, i) => {
                     const hour = 9 + i;
                     const formatted = `${hour.toString().padStart(2, "0")}:00`;
+                    const time = dayjs(formatted, "HH:mm");
+                    if (isTimeDisabled(time)) return null;
+
                     return (
                       <Select.Option key={formatted} value={formatted} className="inputoption">
                         {formatted}
@@ -214,7 +269,9 @@ export default function ReservationForm({
                     const options = [];
                     for (let i = 1; i <= 9; i++) {
                       const next = start.add(i, "hour");
-                      if (next.hour() > 18 || next.isSameOrBefore(start)) break;
+                      if (next.hour() > 18) break;
+                      if (isTimeDisabled(start, next)) continue;
+
                       options.push(
                         <Select.Option key={next.format("HH:mm")} value={next.format("HH:mm")} className="inputoption">
                           {next.format("HH:mm")}
@@ -255,6 +312,7 @@ export default function ReservationForm({
               <Input
                 placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
                 value={Number(formData?.numberVisitors) || ""}
+                maxLength={2}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
@@ -272,8 +330,14 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">사용자</dt>
             <dd className="text-f14">
               <Input
-                value={username || ""}
-                onChange={(e) => setUsername(e.target.value)}
+                value={formData?.realUser || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    realUser: e.target.value,
+                  })
+                }
+                maxLength={20}
                 placeholder={dict("work.guestservices.meetingroom.userPlaceholder")}
                 className="p-2.5 rounded border w-full"
               />

@@ -5,8 +5,6 @@ import Image from "next/image";
 import moment from "moment";
 import icoNext from "@images/guestservices/icon-next.svg";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { Modal } from "antd";
-
 import "./style.scss";
 
 const localizer = momentLocalizer(moment);
@@ -14,7 +12,7 @@ const localizer = momentLocalizer(moment);
 export default function CommonCalendar({
   events = [],
   onSelectEvent,
-  onCreateReservation, // 새 예약 생성을 위한 콜백 추가
+  onCreateReservation,
 }) {
   const [currentDate, setCurrentDate] = useState(new Date());
 
@@ -25,16 +23,8 @@ export default function CommonCalendar({
 
   const handleSelectSlot = ({ start }) => {
     const clicked = moment(start).startOf("day");
-
-    // 내일 이후 날짜만 처리
     if (clicked.isSameOrAfter(tomorrow)) {
       const clickedDateStr = clicked.format("YYYY-MM-DD");
-
-      const filteredEvents = events.filter(
-        (e) => moment(e.start).format("YYYY-MM-DD") === clickedDateStr
-      );
-
-      // 예약 생성 콜백 실행
       onCreateReservation?.(clickedDateStr);
     }
   };
@@ -96,6 +86,31 @@ export default function CommonCalendar({
     );
   };
 
+  const CustomDateHeader = ({ date }) => {
+    return <span>{moment(date).date()}</span>; // 0 제거된 숫자만 표시
+  };
+
+  const CustomEvent = ({ event }) => {
+    const { isOwner, resource } = event;
+    return (
+      <div className="custom-event-content">
+        {isOwner ? (
+          <>
+            <div className="text-[#3C3A34] text-[12px] hover:bg-[#E6E2E180] hover:bg-opacity-50 py-[2px] px-[4px] cursor-pointer">
+              <span className="inline-block font-bold text-[#9B9691] text-[12px] mr-[4px] bg-[#E6E2E1] py-[3px] px-[7px]">{resource.paymentType}</span>
+              <span className="inline-block text-[#3C3A34]">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
+              <div className="text-[#666] text-[12px]">{resource.reserver} ({resource.companyName})</div>
+            </div>
+          </>
+        ) : (
+          <div className="text-[#3c3a344d] text-[12px] py-[2px] px-[4px]">
+            {resource.resveStartTime} ~ {resource.resveEndTime} 예약됨
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="bg-white">
       <Calendar
@@ -111,21 +126,17 @@ export default function CommonCalendar({
         date={currentDate}
         popup
         dayLayoutAlgorithm="no-overlap"
-        eventPropGetter={(event) => {
-          const isOwner = event.isOwner;
-          return {
-            style: {
-              backgroundColor: "transparent",
-              color: isOwner ? "#3C3A34" : "#3c3a344d",
-              whiteSpace: "normal",
-              overflow: "visible",
-              textOverflow: "clip",
-              fontSize: "12px",
-              padding: "2px 4px",
-              borderRadius: "4px",
-            },
-          };
-        }}
+        eventPropGetter={(event) => ({
+          style: {
+            backgroundColor: "transparent",
+            whiteSpace: "normal",
+            overflow: "visible",
+            textOverflow: "clip",
+            fontSize: "12px",
+            padding: "2px 4px",
+            borderRadius: "4px",
+          },
+        })}
         messages={{
           next: "다음",
           previous: "이전",
@@ -134,6 +145,10 @@ export default function CommonCalendar({
         }}
         components={{
           toolbar: CustomToolbar,
+          event: CustomEvent,
+          month: {
+            dateHeader: CustomDateHeader,
+          },
         }}
         onSelectEvent={onSelectEvent}
       />

@@ -43,6 +43,10 @@ export default function ReservationForm({
         setUsertime(res.data.data?.remainingTime);
       } else {
         setUsertime(null);
+        setFormData({
+          ...formData,
+          paymentType: "paid"
+        })
       }
     }
   };
@@ -153,11 +157,11 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
-                defaultValue={formData.paymentType === "paid" ? 2 : 1}
+                defaultValue={formData.paymentType === "free" ? 1 : 2}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    paymentType: e.target.value === 2 ? "paid" : "free",
+                    paymentType: e.target.value === 1 ? "free" : "paid",
                   })
                 }
                 options={[
@@ -166,7 +170,8 @@ export default function ReservationForm({
                     label:
                       dict("work.guestservices.meetingroom.type1") + (usertime
                         ? ` (${dict("work.guestservices.meetingroom.type1_time1")} : ${usertime}${dict("work.guestservices.meetingroom.type1_time2")})`
-                        : "")
+                        : ` (${dict("work.guestservices.meetingroom.type1_time1")} : 0${dict("work.guestservices.meetingroom.type1_time2")})`),
+                    disabled: !usertime
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}

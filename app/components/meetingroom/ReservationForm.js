@@ -121,6 +121,7 @@ export default function ReservationForm({
       resveEndTime: formData?.resveEndTime,
       content: formData?.content,
       numberVisitors: formData?.numberVisitors,
+      realUser: fromData?.realUser,
       note: formData?.note,
     };
 

@@ -20,6 +20,7 @@ export default function GuestserviceForm({
   const today = dayjs();
   const currentLocale = useLocale();
   const nextMonthEnd = today.add(1, "month").endOf("month");
+  const [buildingList, setBuildingList] = useState(null);
   const [officeList, setOfficeList] = useState(null);
   const [disabledTimes, setDisabledTimes] = useState([]);
   const [formData, setFormData] = useState(
@@ -48,21 +49,34 @@ export default function GuestserviceForm({
     }
   };
 
-  const mutateOfficeList = async () => {
-    const res = await _axios.get(`/api/v1/visit/office-info?lang=${currentLocale}`);
+  const mutateBuildingList = async () => {
+    const res = await _axios.get(`/api/v1/visit/building-list`);
     if (res.data.success) {
-      setOfficeList(res.data.data);
+      setBuildingList(res.data?.data);
     } else {
-      setOfficeList(null);
+      setBuildingList(null);
     }
   };
 
-  useEffect(() => {
-    console.log(formData)
-  }, [formData]);
+  const mutateOfficeList = async (officeCode) => {
+    try {
+      const res = await _axios.get(`/api/v1/visit/office-info?lang=${currentLocale}&officeCode=${officeCode}`);
+      if (res.data.success) {
+        setOfficeList(res.data?.data);
+      } else {
+        setOfficeList(null);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // useEffect(() => {
+  //   console.log(formData)
+  // }, [formData]);
 
   useEffect(() => {
-    mutateOfficeList();
+    mutateBuildingList();
   }, []);
 
   const saveSchedule = async () => {
@@ -86,39 +100,21 @@ export default function GuestserviceForm({
     }
   };
 
-  const updateSchedule = async () => {
-    const payload = {
-      id: formData?.id,
-      userId: formData?.userId,
-      roomId: formData?.roomId,
-      companyId: userInfo?.companyId,
-      paymentType: formData?.paymentType,
-      visitDate: formData?.visitDate,
-      visitTime: formData?.visitTime,
-      resveEndTime: formData?.resveEndTime,
-      content: formData?.content,
-      numberVisitors: formData?.numberVisitors,
-      note: formData?.note,
-    };
+  const getTimeOptions = () => {
+    const now = dayjs();
+    const selectedDate = dayjs(formData.visitDate);
+    return Array.from({ length: 18 }, (_, i) => {
+      const hour = 9 + Math.floor(i / 2);
+      const minute = i % 2 === 0 ? "00" : "30";
+      const timeString = `${hour.toString().padStart(2, "0")}:${minute}`;
+      const fullDateTime = dayjs(`${selectedDate.format("YYYY-MM-DD")} ${timeString}`, "YYYY-MM-DD HH:mm");
 
-    try {
-      const res = await _axios.post("/api/v1/meeting/update", payload);
-      if (res.status === 200) {
-        alert(res.data.message);
-        onClose();
+      // 오늘이고 현재 시간보다 이전이면 제외
+      if (selectedDate.isSame(dayjs(), 'day') && fullDateTime.isBefore(now)) {
+        return null;
       }
-    } catch (error) {
-      const msg = error?.response?.data?.message;
-      if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("회의실의 해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
-      } else if ([401, 403].includes(error?.response?.status)) {
-        alert(msg);
-        logout();
-      } else if (error?.response?.status === 500) {
-        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
-      }
-    }
+      return timeString;
+    }).filter(Boolean);
   };
 
   const isFormValid = formData.visitDate &&
@@ -150,9 +146,11 @@ export default function GuestserviceForm({
                   onChange={(date, dateString) =>
                     setFormData({ ...formData, visitDate: dateString })
                   }
-                  disabledDate={(current) =>
-                    current && (current.day() === 0 || current.day() === 6) // 일, 토 비활성화
-                  }
+                  disabledDate={(current) => {
+                    const isBeforeToday = current && current.isBefore(dayjs().startOf('day'));
+                    const isWeekend = current && (current.day() === 0 || current.day() === 6);
+                    return isBeforeToday || isWeekend;
+                  }}
                   className="w-full"
                 />
               </div>
@@ -173,21 +171,18 @@ export default function GuestserviceForm({
                   onChange={(val) => {
                     setFormData((prev) => ({
                       ...prev,
-                      visitTime: `${val}:00`
+                      visitTime: `${val}:00`,
                     }));
                   }}
                   className="w-full inputselect"
+                  open={getTimeOptions().length > 0 ? undefined : false} // 드롭다운 강제 닫기
+                  disabled={getTimeOptions().length === 0}
                 >
-                  {Array.from({ length: 18 }, (_, i) => {
-                    const hour = 9 + Math.floor(i / 2);
-                    const minute = i % 2 === 0 ? "00" : "30";
-                    const formatted = `${hour.toString().padStart(2, "0")}:${minute}`;
-                    return (
-                      <Select.Option key={formatted} value={formatted} className="inputoption">
-                        {formatted}
-                      </Select.Option>
-                    );
-                  })}
+                  {getTimeOptions().map((formatted) => (
+                    <Option key={formatted} value={formatted} className="inputoption">
+                      {formatted}
+                    </Option>
+                  ))}
                 </Select>
               </div>
             </dd>
@@ -201,13 +196,14 @@ export default function GuestserviceForm({
               <div className="w-full flex gap-[10px] items-center">
                 <Select
                   value={formData?.visitBuilding}
-                  onChange={(value) =>
-                    setFormData({ ...formData, visitBuilding: value })
-                  }
+                  onChange={(value) => {
+                    setFormData({ ...formData, visitBuilding: value, companyId: null  });
+                    mutateOfficeList(value);
+                  }}
                   className="w-full inputselect"
                   placeholder={'방문 동을 선택해 주세요.'}
                 >
-                  {officeList?.buildingList?.map((office) => (
+                  {buildingList?.map((office) => (
                     <Option key={office.code} value={office.code} className="inputoption">
                       {office.value}
                     </Option>
@@ -223,13 +219,13 @@ export default function GuestserviceForm({
               <div className="w-full flex gap-[10px] items-center">
                 <Select
                   value={formData?.companyId}
-                  onChange={(value) =>
-                    setFormData({ ...formData, companyId: value })
-                  }
+                  onChange={(value) => setFormData({ ...formData, companyId: value })}
                   className="w-full inputselect"
-                  placeholder={'방문 입주사를 선택해 주세요.'}
+                  placeholder={formData?.visitBuilding ? '방문 입주사를 선택해 주세요.' : '방문 동을 먼저 선택해 주세요.'}
+                  open={officeList?.length > 0 ? undefined : false}
+                  disabled={!officeList || officeList.length === 0}
                 >
-                  {officeList?.companyList?.map((company) => (
+                  {officeList?.map((company) => (
                     <Option key={company.companyId} value={company.companyId} className="inputoption">
                       {company.companyName}
                     </Option>
@@ -307,7 +303,7 @@ export default function GuestserviceForm({
               <Input
                 placeholder={'방문자 이메일을 입력해 주세요.'}
                 value={formData?.email || ""}
-                maxLength={20}
+                maxLength={50}
                 onChange={(e) =>
                   setFormData({
                     ...formData,

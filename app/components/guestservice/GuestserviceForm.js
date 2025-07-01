@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "@/i18n/routing"
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
+import { parseJwt } from "@/app/lib/jwtUtils";
 import { useTranslations, useLocale } from "next-intl";
 import { Input, DatePicker, Select, Checkbox } from "antd";
 import dayjs from "dayjs";
@@ -17,12 +18,15 @@ export default function GuestserviceForm({
   userInfo,
   dict
 }) {
+  const hasHydrated = useAuthStore((state) => state._hasHydrated);
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const today = dayjs();
   const currentLocale = useLocale();
-  const nextMonthEnd = today.add(1, "month").endOf("month");
+  const [user, setUser] = useState(null);
   const [buildingList, setBuildingList] = useState(null);
   const [officeList, setOfficeList] = useState(null);
-  const [disabledTimes, setDisabledTimes] = useState([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState(
     {
       companyId: null,
@@ -38,6 +42,19 @@ export default function GuestserviceForm({
       agreedTerms: 'N'
     }
   );
+
+  useEffect(() => {
+    if (!hasHydrated) return;
+    if (accessToken) {
+      const claims = parseJwt(accessToken);
+      if (claims?.isReservation === "Y") {
+        setUser(claims);
+      } else {
+        alert("회의실 예약이 불가능한 계정입니다.");
+        router.push("/work");
+      }
+    }
+  }, [hasHydrated, accessToken]);
 
 
   const logout = () => {
@@ -80,11 +97,26 @@ export default function GuestserviceForm({
   }, []);
 
   const saveSchedule = async () => {
+    setIsSubmitting(true); // 버튼 비활성화 및 로딩 표시
+
     try {
       const res = await _axios.post("/api/v1/visit/insert", formData);
       if (res.status === 200) {
         alert(res.data.message);
-        onClose();
+        // form 초기화
+        setFormData({
+          companyId: null,
+          visitDate: null,
+          visitTime: null,
+          visitBuilding: null,
+          visitPurpose: null,
+          name: null,
+          visitNumber: null,
+          email: null,
+          tel: null,
+          agreedPrivacyPolicy: 'N',
+          agreedTerms: 'N',
+        });
       }
     } catch (error) {
       const msg = error?.response?.data?.message;
@@ -97,8 +129,11 @@ export default function GuestserviceForm({
       } else if (error?.response?.status === 500) {
         alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
       }
+    } finally {
+      setIsSubmitting(false); // 등록 후 버튼 복원
     }
   };
+
 
   const getTimeOptions = () => {
     const now = dayjs();
@@ -342,6 +377,7 @@ export default function GuestserviceForm({
         <div className="flex">
           <Checkbox
             className="w-full"
+            value={formData?.agreedPrivacyPolicy === 'Y' ? true : false}
             onChange={(e) => {
               setFormData({
                 ...formData,
@@ -353,6 +389,7 @@ export default function GuestserviceForm({
           </Checkbox>
           <Checkbox
             className="w-full"
+            value={formData?.agreedTerms === 'Y' ? true : false}
             onChange={(e) => {
               setFormData({
                 ...formData,
@@ -367,11 +404,11 @@ export default function GuestserviceForm({
 
       <div className="mt-[60px] text-center">
         <button
-          className={`px-4 py-2 rounded ${isFormValid ? "bg-black text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+          className={`px-4 py-2 rounded ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
           onClick={saveSchedule}
-          disabled={!isFormValid}
+          disabled={!isFormValid || isSubmitting}
         >
-          방문예약 등록
+          {isSubmitting ? "등록 중" : "방문예약 등록"}
         </button>
       </div>
     </div>

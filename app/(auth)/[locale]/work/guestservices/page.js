@@ -5,8 +5,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
-import CommonCalendar from "@/app/components/common/Calendar/index"; // 공통 캘린더 컴포넌트
-import LineBanner from "@/app/components/common/LineBanner/page";
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
@@ -15,6 +13,8 @@ import { Input, InputNumber, Modal, Select, Radio, DatePicker, TimePicker } from
 import dayjs from "dayjs";
 import "dayjs/locale/ko";
 import locale from "antd/es/date-picker/locale/ko_KR";
+
+import GuestserviceForm from "@/app/components/guestservice/GuestserviceForm";
 
 
 import ReserveTap from "@/app/components/common/Tab/ReserveTap";
@@ -48,28 +48,12 @@ export default function GuestServicePage({ params }) {
     {
       id: 0,
       value: "resist",
-      title: "방문자 사전 등록",
-      contents: [
-        {
-          title: "입주사 정보",
-          subtitle: <>{"입주사 정보"}</>,
-        },
-        {
-          title: "방문자 정보",
-          subtitle: <>{"방문자 정보"}</>,
-        },
-      ],
+      title: "방문자 사전 등록"
     },
     {
       id: 1,
       value: "detail",
-      title: "방문자 사전 등록 조회",
-      contents: [
-        {
-          title: <>{"방문자 정보"}</>,
-          subtitle: <>{"방문자 정보"}</>,
-        },
-      ],
+      title: "방문자 사전 등록 조회"
     }
   ];
 
@@ -97,7 +81,22 @@ export default function GuestServicePage({ params }) {
           </p>
         </div>
         <div className="max-w-[1200px] mx-[20px] lg:mx-auto min-h-[50vh]">
-           <ReserveTap tabData={tabData}></ReserveTap>
+          <ReserveTap tabData={tabData}></ReserveTap>
+            
+          <div className="overflow-hidden pt-[36px] xl:pt-[60px] xl:pl-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
+            <div className="flex flex-col justify-center gap-[20px]">
+              <GuestserviceForm
+                dict={dict}
+              />
+              {/* <div className="font-bold text-f14 xl:text-f24 leading-[150%] text-[#3C3A34]">
+                입주사 정보
+              </div>
+              <div className="mt-[4px] text-f14 xl:text-f16 leading-[150%] text-themeGray82 whitespace-pre-line">
+                
+              </div> */}
+            </div>
+          </div>
+
         </div>
       </div>
     </div>

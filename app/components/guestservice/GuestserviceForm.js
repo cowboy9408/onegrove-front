@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { Link } from "@/i18n/routing"
+import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
 import { parseJwt } from "@/app/lib/jwtUtils";
@@ -22,6 +23,7 @@ export default function GuestserviceForm({
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const today = dayjs();
+  const router = useRouter();
   const currentLocale = useLocale();
   const [user, setUser] = useState(null);
   const [buildingList, setBuildingList] = useState(null);
@@ -385,7 +387,9 @@ export default function GuestserviceForm({
               })
             }}
           >
-            <button className="underline">개인정보 처리방침</button>에 동의합니다.
+            <button className="underline cursor-pointer"
+              onClick={() => {router.push("/utils/privacy");}}
+            >개인정보 처리방침</button>에 동의합니다.
           </Checkbox>
           <Checkbox
             className="w-full"
@@ -397,7 +401,9 @@ export default function GuestserviceForm({
               })
             }}
           >
-            <button className="underline">이용약관</button>에 동의합니다.
+            <button className="underline cursor-pointer"
+              onClick={() => {router.push("/utils/terms");}}
+            >이용약관</button>에 동의합니다.
           </Checkbox>
         </div>
       </div>

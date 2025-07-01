@@ -509,14 +509,14 @@ export default function Header() {
               {dict("header.menu.leasing")}
             </Link> */}
             <Link
-              href="/work/meetingroom"
+              href="/work/guestservices"
               className={`
                 relative border rounded-[4px] py-[8px] px-[25px] ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
                 before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
                 hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
               `}
             >
-              {dict("header.menu.cabinet")}
+              {dict("header.menu.guestservice")}
             </Link>
           </li>
           <li className="flex gap-[16px] lg:gap-[24px] items-center">
@@ -584,14 +584,14 @@ export default function Header() {
             {dict("header.menu.leasing")}
           </Link> */}
           <Link
-            href="/work/meetingroom"
+            href="/work/guestservices"
             className={`
               relative border rounded-[4px] py-[8px] px-[12px] text-center border-white text-white font-semibold text-f12 overflow-hidden w-full transition delay-500 duration-300
               before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
               hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
             `}
           >
-            {dict("header.menu.cabinet")}
+            {dict("header.menu.guestservice")}
           </Link>
         </div>
       </nav>

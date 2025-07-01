@@ -83,7 +83,7 @@ export default function GuestServicePage({ params }) {
         <div className="max-w-[1200px] mx-[20px] lg:mx-auto min-h-[50vh]">
           <ReserveTap tabData={tabData}></ReserveTap>
             
-          <div className="overflow-hidden pt-[36px] xl:pt-[60px] xl:pl-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
+          <div className="overflow-hidden pt-[36px] xl:pt-[60px] xl:px-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
             <div className="flex flex-col justify-center gap-[20px]">
               <GuestserviceForm
                 dict={dict}

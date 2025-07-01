@@ -79,6 +79,37 @@ export default function RelaxRoom({ params }) {
     }
   };
 
+  const modifySchedule = async () => {
+    try {
+      const res = await _axios.post(`/api/v1/sleep/reserve/update`, {
+        id: detailData.id,
+        roomInfoId: roomInfoList[0]?.roomInfoId,
+        reserveDt: detailData.reserveDt,
+        reserveTime: detailData.reserveTime.substring(0, 5),
+      });
+      if (res.status === 200) {
+        alert(res.data.message);
+        onClose();
+      }
+    } catch (error) {
+      alert(error?.response?.data?.message || "수정 실패");
+      if ([401, 403].includes(error?.response?.status)) logout();
+    }
+  };
+
+  const deleteSchedule = async () => {
+    try {
+      const res = await _axios.post(`/api/v1/sleep/reserve/delete?${detailData.id}`);
+      if (res.status === 200) {
+        alert(res.data.message);
+        onClose();
+      }
+    } catch (error) {
+      alert(error?.response?.data?.message || "예약 취소 실패");
+      if ([401, 403].includes(error?.response?.status)) logout();
+    }
+  };
+
   useEffect(() => {
     if (!hasHydrated || !accessToken) return;
     const claims = parseJwt(accessToken);
@@ -98,7 +129,7 @@ export default function RelaxRoom({ params }) {
   const openDetailModal = async (time) => {
     try {
       const slotData = (await _axios.get(
-        `/api/v1/sleep/reserve/detail?lang=${currentLocale}&time=${time}&roomId=${selectedRoom}&reserveDt=${selectedDate}`
+        `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`
       )).data.data;
       setDetailData(slotData);
       setDetailModalOpen(true);
@@ -219,7 +250,7 @@ export default function RelaxRoom({ params }) {
                           <div className="text-f18 font-medium text-[#828282]">잔여 Relax Room 수 : {remaining}</div>
                         </div>
                         {isReserved ? (
-                          <div>
+                          <div className="border-t text-center py-2">
                             <button onClick={() => openDetailModal(timeStr)} className="underline">
                               예약 정보 확인
                             </button>
@@ -333,7 +364,7 @@ export default function RelaxRoom({ params }) {
               </tr>
               <tr>
                 <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room</th>
-                <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailModalContent?.roomName} {detailModalContent?.location}</td>
+                <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.roomName} {detailData.location}</td>
                 <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room 호실</th>
                 <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.roomNumberName}</td>
               </tr>
@@ -355,6 +386,10 @@ export default function RelaxRoom({ params }) {
                 className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
                   text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                 onClick={() => {
+                  const userConfirmed = confirm("선택한 예약을 수정하시겠습니까?");
+                  if (userConfirmed) {
+                    modifySchedule();
+                  }
                 }}
               >
                 수정 하기

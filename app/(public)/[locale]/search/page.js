@@ -13,6 +13,7 @@ import "./style.scss";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
 import ListCol3 from "@/app/components/common/ListCol3/page";
+import Link from "next/link";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
@@ -211,13 +212,15 @@ export default function Search() {
             </div>
           )}
           <div className="w-full mx-auto">
-            {filteredContent?.map((cont, i) => {
-              //return cont?.categoryCode === "sh0101" ?
-            })}
+            {filteredContent?.map((cont, i) => (
+              <div key={i}>
+                <Link href={"/"}>{cont.title}</Link>
+              </div>
+            ))}
 
-            <BoardList />
-            <ListCol3 />
-            <ListCol4 />
+            {/*<BoardList />*/}
+            {/*<ListCol3 />*/}
+            {/*<ListCol4 />*/}
           </div>
         </div>
       )}

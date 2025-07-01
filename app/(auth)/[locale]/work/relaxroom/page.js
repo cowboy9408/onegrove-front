@@ -99,7 +99,7 @@ export default function RelaxRoom({ params }) {
 
   const deleteSchedule = async () => {
     try {
-      const res = await _axios.post(`/api/v1/sleep/reserve/delete?${detailData.id}`);
+      const res = await _axios.get(`/api/v1/sleep/reserve/delete?${detailData.id}`);
       if (res.status === 200) {
         alert(res.data.message);
         onClose();

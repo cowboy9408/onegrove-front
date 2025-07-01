@@ -47,14 +47,18 @@ export default function MeetingRoom({ params }) {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [scheduleList, setScheduleList] = useState([]);
 
-  const shouldFetch = hasHydrated && accessToken && selectedRoom;
+  const shouldFetchRoomList = hasHydrated && accessToken;
+  const shouldFetchRoomDetail = hasHydrated && accessToken && selectedRoom;
+
 
   const { data: meetingRoom } = useSWR(
-    shouldFetch ? `/api/v1/meeting/room-list?isVip=N` : null,
+    shouldFetchRoomList ? `/api/v1/meeting/room-list?isVip=N` : null,
     fetcher
   );
   const { data: roomList, mutate: mutateRoomList } = useSWR(
-    shouldFetch ? `/api/v1/meeting?roomId=${selectedRoom}&isVip=N&lang=${currentLocale}` : null,
+    shouldFetchRoomDetail
+      ? `/api/v1/meeting?roomId=${selectedRoom}&isVip=N&lang=${currentLocale}`
+      : null,
     fetcher
   );
 
@@ -150,10 +154,10 @@ export default function MeetingRoom({ params }) {
   }, [hasHydrated, accessToken]);
 
   useEffect(() => {
-    if (!selectedRoom && meetingRoom?.length > 0) {
+    if (meetingRoom && meetingRoom.length > 0 && !selectedRoom) {
       setSelectedRoom(meetingRoom[0].id);
     }
-  }, [meetingRoom, selectedRoom]);
+  }, [meetingRoom]);
 
   const handleEventClick = (event) => {
     if (event.isOwner) {

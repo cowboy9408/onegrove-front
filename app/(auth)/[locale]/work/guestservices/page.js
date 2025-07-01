@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
 import { useAuthStore } from "@/app/store/auth";
+import { parseJwt } from "@/app/lib/jwtUtils";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 import { Input, InputNumber, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
@@ -30,7 +31,7 @@ export default function GuestServicePage({ params }) {
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const userInfo = useAuthStore((state) => state.userInfo);
-
+  const [user, setUser] = useState(null);
   const router = useRouter();
   const searchParams = useSearchParams();
   const tab = searchParams.get("tab") || "resist"; // 기본값 설정
@@ -47,6 +48,19 @@ export default function GuestServicePage({ params }) {
       title: "방문자 사전 등록 조회"
     }
   ];
+
+  useEffect(() => {
+    if (!hasHydrated) return;
+    if (accessToken) {
+      const claims = parseJwt(accessToken);
+      if (claims?.isReservation === "Y") {
+        setUser(claims);
+      } else {
+        alert("회의실 예약이 불가능한 계정입니다.");
+        router.push("/work");
+      }
+    }
+  }, [hasHydrated, accessToken]);
 
   const workData = {
     mainImg: {

@@ -136,7 +136,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
           />
           <button
             disabled={disabled}
-            onClick={handleLogin}
+            // onClick={handleLogin}
             className="lg:max-w-[400px] w-full lg:h-10  h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:bg-themeWhite disabled:!text-themeGrey"
           >
             {dict("common.login.button")}

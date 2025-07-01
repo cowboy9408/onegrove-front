@@ -393,7 +393,7 @@ export default function GuestserviceForm({
             onChange={(e) => {
               setFormData({
                 ...formData,
-                agreedTerms: e.target.checked ? 'Y' : 'N',
+                agreeTerms: e.target.checked ? 'Y' : 'N',
               })
             }}
           >

@@ -32,12 +32,19 @@ export default function ReservationForm({
 
   // 유저 남은 시간 및 최대 인원 조회
   const fetchRoomInfo = async () => {
-    if (!formData?.roomId) return;
+    const fallbackRoomId = formData?.roomId || meetingRoom?.[0]?.id;
+
+    if (!fallbackRoomId) return;
+
+    // formData에 roomId가 없었다면 초기화
+    if (!formData?.roomId && fallbackRoomId) {
+      setFormData((prev) => ({ ...prev, roomId: fallbackRoomId }));
+    }
 
     const todayDate = dayjs().format("YYYY-MM-DD");
     const targetDate = formData.resveDate || todayDate;
 
-    const apiUrl = `/api/v1/meeting/room-info?roomId=${formData.roomId}&resvDate=${targetDate}`;
+    const apiUrl = `/api/v1/meeting/room-info?roomId=${fallbackRoomId}&resvDate=${targetDate}`;
 
     try {
       const res = await _axios.get(apiUrl);
@@ -97,11 +104,13 @@ export default function ReservationForm({
   };
 
   useEffect(() => {
-    if (formData?.roomId && formData?.resveDate) {
+    if (formData?.roomId || meetingRoom?.length > 0) {
       fetchRoomInfo();
+    }
+    if ((formData?.roomId || meetingRoom?.length > 0) && formData?.resveDate) {
       mutateTimeList();
     }
-  }, [formData?.roomId, formData?.resveDate]);
+  }, [formData?.roomId, formData?.resveDate, meetingRoom]);
 
 
   useEffect(() => {
@@ -229,11 +238,11 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
-                defaultValue={formData.paymentType === "free" ? 1 : 2}
+                defaultValue={formData?.paymentType === "paid" ? 2 : 1}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    paymentType: e.target.value === 1 ? "free" : "paid",
+                    paymentType: e.target.value === 2 ? "paid" : "free",
                   })
                 }
                 options={[

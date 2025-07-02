@@ -140,9 +140,7 @@ export default function Detail() {
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
 
-      {bannerData?.url !== "" || bannerData?.url === null ? (
-        <div className=" mt-[60px] lg:mt-[120px]"></div>
-      ) : (
+      {bannerData?.brandMasterId !== "" && (
         <BrandBanner lang={currentLocale} data={bannerData} />
       )}
     </div>

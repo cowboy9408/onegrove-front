@@ -371,44 +371,48 @@ export default function Header() {
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
-                    className={`text-left text-themeWhite lg:text-themeBlack`}
+                    className={`text-left text-themeWhite lg:text-themeBlack flex `}
                     href="/work/guestservices"
                     onClick={() => setIsActive(false)}
                   >
-                    - {dict("header.menu.resister")}
+                    <span className="h-full ">- &nbsp;</span>
+                    {dict("header.menu.resister")}
                   </Link>
                 </li>
                 <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
-                    className={`text-left text-themeWhite lg:text-themeBlack`}
+                    className={`text-left text-themeWhite lg:text-themeBlack flex`}
                     href="/work/meetingroom"
                     onClick={() => setIsActive(false)}
                   >
-                    - {dict("header.menu.cabinet")}
+                    <span className="h-full ">- &nbsp;</span>
+                    {dict("header.menu.cabinet")}
                   </Link>
                 </li>
                 <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
-                    className={`text-left text-themeWhite lg:text-themeBlack`}
+                    className={`text-left text-themeWhite lg:text-themeBlack flex`}
                     href="/work/relaxroom"
                     onClick={() => setIsActive(false)}
                   >
-                    - {dict("header.menu.sleepingroom")}
+                    <span className="h-full ">- &nbsp;</span>
+                    {dict("header.menu.sleepingroom")}
                   </Link>
                 </li>
                 <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
-                    className={`text-left text-themeWhite lg:text-themeBlack`}
+                    className={`text-left text-themeWhite lg:text-themeBlack flex`}
                     href="/work/executiveroom"
                     onClick={() => setIsActive(false)}
                   >
-                    - {dict("header.menu.vipresister")}
+                    <span className="h-full ">- &nbsp;</span>
+                    {dict("header.menu.vipresister")}
                   </Link>
                 </li>
                 {/* <li

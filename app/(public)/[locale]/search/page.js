@@ -18,7 +18,7 @@ import icoArrowMo from "@images/icon/chevron_forward.svg";
 import searchBlack from "@images/icon/ic-search.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
-const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || null);
 
 export default function Search() {
   const router = useRouter();
@@ -26,14 +26,14 @@ export default function Search() {
   const currentLocale = useLocale();
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
-  const [allCategories, setAllCategories] = useState(null);
+  const [allCategories, setAllCategories] = useState([]);
   const [filteredContent, setFilteredContent] = useState([]);
   const [baseBrand, setBaseBrand] = useState({});
   const [baseEvent, setBaseEvent] = useState({});
   const [baseStories, setBaseStories] = useState({});
   const [basePress, setBasePress] = useState({});
   const [viewList, setViewList] = useState(false);
-  const [viewButton, setVIewButton] = useState({
+  const [viewButton, setViewButton] = useState({
     brand: false,
     event: false,
     press: false,
@@ -49,37 +49,46 @@ export default function Search() {
     keyword
       ? `/api/v1/search?lang=${currentLocale}&keyword=${keyword}&currentPageNo=1`
       : null,
-    fetcher,
+    fetcherOnly,
   );
   //category
   const { data: searchAllCategories } = useSWR(
     `/api/v1/search/cateCode?lang=${currentLocale}`,
     fetcherOnly,
   );
+  //banner
+  const { data: banner } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
 
   //초기값
   useEffect(() => {
-    if (allSearchContent) {
+    console.log(
+      allSearchContent?.pageable?.totalElements > 0,
+      "all LIst 전체 리스트 값 ",
+    );
+    if (allSearchContent?.pageable?.totalElements > 0) {
       // brand 섹션 처리
-      if (allSearchContent.brand?.totalCount > 0) {
-        setBaseBrand(allSearchContent.brand);
-        setVIewButton((prev) => ({
+      if (allSearchContent?.data?.brand?.totalCount > 0) {
+        setBaseBrand(allSearchContent.data?.brand);
+        setViewButton((prev) => ({
           ...prev,
-          brand: allSearchContent.brand?.totalCount > 3,
+          brand: allSearchContent.data?.brand?.totalCount > 3,
         }));
       }
       // event 섹션 처리
-      if (allSearchContent.event?.totalCount > 0) {
+      if (allSearchContent.data?.event?.totalCount > 0) {
         setBaseEvent(allSearchContent.event);
-        setVIewButton((prev) => ({
+        setViewButton((prev) => ({
           ...prev,
-          event: allSearchContent.event?.totalCount > 3,
+          event: allSearchContent.data?.event?.totalCount > 3,
         }));
       }
       // press 섹션 처리
-      if (allSearchContent.press?.totalCount > 0) {
-        setBasePress(allSearchContent.press);
-        setVIewButton((prev) => ({
+      if (allSearchContent.data?.press?.totalCount > 0) {
+        setBasePress(allSearchContent.data?.press);
+        setViewButton((prev) => ({
           ...prev,
           press: allSearchContent.press?.totalCount > 3,
         }));
@@ -87,76 +96,67 @@ export default function Search() {
       // stories 섹션 처리
       if (allSearchContent.stories?.totalCount > 0) {
         setBaseStories(allSearchContent.stories);
-        setVIewButton((prev) => ({
+        setViewButton((prev) => ({
           ...prev,
           stories: allSearchContent.stories?.totalCount > 3,
         }));
       }
+      //view List
+      setViewList(true);
+    } else {
+      setViewList(false);
     }
-    //console.log("allSearchContent", allSearchContent);
   }, [allSearchContent]);
 
-  //검색 결과
   useEffect(() => {
-    setViewList(
-      baseEvent?.totalCount > 0 ||
-        basePress?.totalCount > 0 ||
-        baseStories?.totalCount > 0 ||
-        baseBrand?.totalCount > 0,
-    );
-  }, [baseEvent, basePress, baseStories, baseBrand]);
-
-  useEffect(() => {
-    console.log("viewList", viewList);
-  }, [viewList]);
-
-  useEffect(() => {
-    if (allSearchContent && searchAllCategories) {
-      setAllCategories([
+    console.log(allSearchContent, searchAllCategories);
+    if (allSearchContent?.pageable?.totalElements > 0) {
+      console.log("검색, 전체 카테고리가 있을 떄 ");
+      setAllCategories((prevList) => [
         {
           id: "brand",
           name: dict("search.all"),
+          length: allSearchContent?.pageable?.totalElements,
           active: true,
         },
         {
           id: "brand",
           name: "Lifestyle",
-          length: allSearchContent?.brand?.totalCount,
+          length: allSearchContent?.data?.brand?.totalCount,
           active: false,
         },
         {
           id: "event",
           name: "Event & Promotion",
-          length: allSearchContent?.event?.totalCount,
+          length: allSearchContent?.data?.event?.totalCount,
           active: false,
         },
         {
           id: "press",
           name: "Press & Media",
-          length: allSearchContent?.press?.totalCount,
+          length: allSearchContent?.data?.press?.totalCount,
           active: false,
         },
         {
           id: "stories",
           name: "Stories of One Grove",
-          length: allSearchContent?.stories?.totalCount,
+          length: allSearchContent?.data?.stories?.totalCount,
         },
       ]);
     }
   }, [allSearchContent, searchAllCategories, category, dict]);
 
+  useEffect(() => {
+    console.log(allCategories, "카테고리 셋팅 확인");
+  }, [allCategories]);
+
   const handleSearch = useCallback(
     debounce((val) => {
-      router.push(`?lang=${currentLocale}&keyword=${val}`, {
+      router.push(`?lang=${currentLocale}&keyword=${val}&currentPageNo=1`, {
         scroll: false,
       });
     }, 500), // 500ms 딜레이 적용
     [currentLocale, router, allSearchContent],
-  );
-
-  const { data: banner } = useSWR(
-    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
-    fetcherOnly,
   );
 
   const onSearchKeyUp = useCallback(
@@ -211,46 +211,47 @@ export default function Search() {
           allowClear
         />
       </div>
-      {!viewList ? (
-        <Nodata description={dict("search.nodata")} lang={currentLocale} />
-      ) : (
+      {viewList ? (
         <div className="contents-wrap mt-6 lg:mt-[60px]">
           <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
             {/* 카테고리 영역 */}
-            {allCategories?.map((item, index) => (
-              <a
-                className={`w-fit flex items-center justify-center text-f16 ${
-                  item?.active ? "" : "text-themeGrey"
-                }`}
-                key={index}
-                onClick={(e) => {
-                  e.preventDefault();
-                  console.log(e.currentTarget);
-                  //return !e.currentTarget?.active;
-                  //console.log(item, index, e);
-                  tabClickHandler(item, index);
-                }}
-                href={`#${item?.id}`}
-              >
-                {index === 0 && (
-                  <span
-                    className={`whitespace-nowrap ${item?.active ? "font-bold" : ""} text-themeBlack font-bold `}
+            {allCategories?.map(
+              (item, index) =>
+                item?.length > 0 && (
+                  <a
+                    className={`w-fit flex items-center justify-center text-f16 ${
+                      item?.active ? "" : "text-themeGrey"
+                    }`}
+                    key={index}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      console.log(e.currentTarget);
+                      //return !e.currentTarget?.active;
+                      //console.log(item, index, e);
+                      tabClickHandler(item, index);
+                    }}
+                    href={`#${item?.id}`}
                   >
-                    {item.name}
-                  </span>
-                )}
-                {index > 0 && item.length > 0 && (
-                  <span
-                    className={`whitespace-nowrap ${item?.active ? "font-bold" : ""} `}
-                  >
-                    {item.name} ({item.length})
-                  </span>
-                )}
-              </a>
-            ))}
+                    <span
+                      className={`whitespace-nowrap ${item?.active ? "text-themeBlack font-bold" : ""} `}
+                    >
+                      {item.name}
+                      {index !== 0 && (
+                        <span
+                          className={`text-f14 ${item?.active ? "text-themeBlack font-bold" : ""}`}
+                        >
+                          ({item.length})
+                        </span>
+                      )}
+                    </span>
+                  </a>
+                ),
+            )}
             {/* //카테고리영역 */}
           </div>
         </div>
+      ) : (
+        <Nodata description={dict("search.nodata")} lang={currentLocale} />
       )}
     </div>
   );

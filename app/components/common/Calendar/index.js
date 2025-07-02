@@ -23,8 +23,13 @@ export default function CommonCalendar({
 
   const handleSelectSlot = ({ start }) => {
     const clicked = moment(start).startOf("day");
-    if (clicked.isSameOrAfter(tomorrow)) {
-      const clickedDateStr = clicked.format("YYYY-MM-DD");
+    const clickedDateStr = clicked.format("YYYY-MM-DD");
+
+    if (clicked.isSame(moment(), 'day')) {
+      // 오늘 클릭한 경우에도 알림을 위해 onCreateReservation 호출
+      onCreateReservation?.(clickedDateStr); // MeetingRoom에서 알림 처리
+    } else if (clicked.isAfter(moment(), 'day')) {
+      // 내일 이후만 예약 가능
       onCreateReservation?.(clickedDateStr);
     }
   };

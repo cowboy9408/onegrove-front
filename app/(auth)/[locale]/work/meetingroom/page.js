@@ -268,7 +268,15 @@ export default function MeetingRoom({ params }) {
               events={scheduleList}
               onSelectEvent={handleEventClick}
               onCreateReservation={(dateStr) => {
-                // 내일 이후 날짜 클릭 시 예약 모달 오픈
+                const today = dayjs().startOf("day");
+                const selected = dayjs(dateStr).startOf("day");
+                if (selected.isSame(today)) {
+                  alert(
+                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST : 02-6444-7510  /  WEST : 02-6444-7512"
+                  );
+                  return; // 모달은 열지 않음
+                }
+                // 내일 이후 예약 가능
                 setIsModalModify(false);
                 setScheduleForm({
                   roomId: selectedRoom,

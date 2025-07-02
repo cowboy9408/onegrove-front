@@ -41,7 +41,7 @@ export default function GuestserviceForm({
       email: null,
       tel: null,
       agreedPrivacyPolicy: 'N',
-      agreeTerms: 'N'
+      agreedTerms: 'N'
     }
   );
 
@@ -117,7 +117,7 @@ export default function GuestserviceForm({
           email: null,
           tel: null,
           agreedPrivacyPolicy: 'N',
-          agreeTerms: 'N',
+          agreedTerms: 'N',
         });
       }
     } catch (error) {
@@ -164,7 +164,7 @@ export default function GuestserviceForm({
     formData.email &&
     formData.tel &&
     formData.agreedPrivacyPolicy === 'Y' &&
-    formData.agreeTerms === 'Y';
+    formData.agreedTerms === 'Y';
 
   return (
     <div className="guestmodal px-auto pb-[150px]">
@@ -399,11 +399,11 @@ export default function GuestserviceForm({
           </Checkbox>
           <Checkbox
             className="w-full"
-            checked={formData?.agreeTerms === 'Y'}
+            checked={formData?.agreedTerms === 'Y'}
             onChange={(e) => {
               setFormData({
                 ...formData,
-                agreeTerms: e.target.checked ? 'Y' : 'N',
+                agreedTerms: e.target.checked ? 'Y' : 'N',
               })
             }}
           >

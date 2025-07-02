@@ -1,0 +1,487 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import { Input, DatePicker, Select, Radio } from "antd";
+import { useLocale } from "next-intl";
+import dayjs from "dayjs";
+import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+import _axios from "@/app/lib/axios";
+dayjs.extend(isSameOrBefore);
+
+const { Option } = Select;
+
+export default function ExecutiveForm({
+  isModify,
+  formData,
+  setFormData,
+  onClose,
+  logout,
+  userInfo,
+  dict,
+  selectedRoom,
+  meetingRoom,
+}) {
+  const today = dayjs();
+  const nextMonthEnd = today.add(1, "month").endOf("month");
+  const currentLocale = useLocale();
+
+  const [usertime, setUsertime] = useState(null);
+  const [disabledTimes, setDisabledTimes] = useState([]);
+  const [roomCapacity, setRoomCapacity] = useState(null);
+  const [isFormValid, setIsFormValid] = useState(false);
+  const [canModifyOrCancel, setCanModifyOrCancel] = useState(true);
+
+  // 유저 남은 시간 및 최대 인원 조회
+  const fetchRoomInfo = async () => {
+    const fallbackRoomId = formData?.roomId || meetingRoom?.[0]?.id;
+
+    if (!fallbackRoomId) return;
+
+    // formData에 roomId가 없었다면 초기화
+    if (!formData?.roomId && fallbackRoomId) {
+      setFormData((prev) => ({ ...prev, roomId: fallbackRoomId }));
+    }
+
+    const todayDate = dayjs().format("YYYY-MM-DD");
+    const targetDate = formData.resveDate || todayDate;
+
+    const apiUrl = `/api/v1/meeting/room-info?roomId=${fallbackRoomId}&resvDate=${targetDate}`;
+
+    try {
+      const res = await _axios.get(apiUrl);
+      if (res.data.success) {
+        const { remainingTime, capacity } = res.data.data;
+        setUsertime(remainingTime > 0 ? remainingTime : null);
+        setRoomCapacity(capacity);
+
+        if (!remainingTime || remainingTime <= 0) {
+          setFormData((prev) => ({ ...prev, paymentType: "paid" }));
+        }
+
+        const currentCount = Number(formData?.numberVisitors || 0);
+        if (currentCount > capacity) {
+          alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
+          setFormData((prev) => ({ ...prev, numberVisitors: String(capacity) }));
+        }
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // 예약 불가능 시간 조회
+  const mutateTimeList = async () => {
+    try {
+      const res = await _axios.get(`/api/v1/meeting?roomId=${formData.roomId}&isVip=N&lang=${currentLocale}`);
+      if (res.data.success && res.data.data?.length) {
+        const reserved = res.data.data
+          .filter(item => item.resveDate === formData.resveDate)
+          .map(item => ({
+            id: item.id,
+            start: dayjs(item.resveStartTime, "HH:mm"),
+            end: dayjs(item.resveEndTime, "HH:mm"),
+          }));
+        setDisabledTimes(reserved);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // 겹치는 시간 여부 판단
+  const isTimeDisabled = (start, end = null) => {
+    return disabledTimes.some(({ start: ds, end: de, id }) => {
+      if (formData?.id && formData?.id === id) return false;
+
+      const dePlus1 = de.add(1, "hour");
+      const dsMinus2 = ds.subtract(2, "hour");
+      const dsMinus1 = ds.subtract(1, "hour");
+
+      if (end) {
+        return start.isBefore(dePlus1) && end.isAfter(dsMinus1);
+      }
+      return start.isAfter(dsMinus2) && start.isBefore(dePlus1);
+    });
+  };
+
+  useEffect(() => {
+    if (formData?.roomId || meetingRoom?.length > 0) {
+      fetchRoomInfo();
+    }
+    if ((formData?.roomId || meetingRoom?.length > 0) && formData?.resveDate) {
+      mutateTimeList();
+    }
+  }, [formData?.roomId, formData?.resveDate, meetingRoom]);
+
+
+  useEffect(() => {
+    if (formData?.roomId && formData?.resveDate) mutateTimeList();
+  }, [formData?.roomId, formData?.resveDate]);
+
+  useEffect(() => {
+    const {
+      roomId,
+      resveDate,
+      resveStartTime,
+      resveEndTime,
+      content,
+      numberVisitors,
+      realUser,
+      paymentType,
+    } = formData || {};
+
+    const requiredFields = [
+      roomId,
+      resveDate,
+      resveStartTime,
+      resveEndTime,
+      content,
+      numberVisitors,
+      realUser,
+      paymentType,
+    ];
+
+    // 모든 필수 항목이 true인 경우에만 버튼 활성화
+    const isAllFilled = requiredFields.every((field) => field !== null && field !== "" && field !== undefined);
+    setIsFormValid(isAllFilled);
+
+    // 수정/취소 가능 여부 체크
+    if (resveDate) {
+      const now = dayjs();
+      const reserveDate = dayjs(resveDate);
+
+      if (paymentType === "paid") {
+        // 3일 전까지 수정/취소 가능
+        setCanModifyOrCancel(now.isBefore(reserveDate.subtract(3, "day"), "day"));
+      } else if (paymentType === "free") {
+        // 당일은 수정/취소 불가
+        setCanModifyOrCancel(!now.isSame(reserveDate, "day"));
+      } else {
+        setCanModifyOrCancel(true);
+      }
+    }
+  }, [formData]);
+
+  const saveSchedule = async () => {
+    // 무료예약 시 사용시간 초과 체크
+    if (formData.paymentType === "free") {
+      const start = dayjs(formData.resveStartTime, "HH:mm:ss");
+      const end = dayjs(formData.resveEndTime, "HH:mm:ss");
+      const duration = end.diff(start, "hour");
+
+      if (usertime !== null && duration > usertime) {
+        alert("잔여 무료 시간이 부족합니다. 유료 예약을 선택하거나 시간을 조정해주세요.");
+        return;
+      }
+    }
+
+    try {
+      const res = await _axios.post("/api/v1/meeting/insert", formData);
+      alert(res.data.message);
+      onClose();
+    } catch (error) {
+      const msg = error?.response?.data?.message;
+      const status = error?.response?.status;
+
+      if (status === 400) {
+        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
+        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+      } else if ([401, 403].includes(status)) {
+        alert(msg);
+        logout();
+      } else {
+        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+      }
+    }
+  };
+
+  const updateSchedule = async () => {
+    const payload = {
+      id: formData?.id,
+      userId: formData?.userId,
+      roomId: formData?.roomId,
+      companyId: userInfo?.companyId,
+      paymentType: formData?.paymentType,
+      resveDate: formData?.resveDate,
+      resveStartTime: formData?.resveStartTime,
+      resveEndTime: formData?.resveEndTime,
+      content: formData?.content,
+      numberVisitors: formData?.numberVisitors,
+      realUser: formData?.realUser,
+      note: formData?.note,
+    };
+
+    try {
+      const res = await _axios.post("/api/v1/meeting/update", payload);
+      alert(res.data.message);
+      onClose();
+    } catch (error) {
+      const msg = error?.response?.data?.message;
+      const status = error?.response?.status;
+
+      if (status === 400) {
+        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
+        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+      } else if ([401, 403].includes(status)) {
+        alert(msg);
+        logout();
+      } else {
+        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+      }
+    }
+  };
+
+  return (
+    <div className="guestmodal px-[16px] pb-[20px]">
+      <ul className="flex flex-col gap-[20px] items-start">
+        <li className="w-full">
+          <dl className="flex flex-col gap-[18px]">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
+            <dd className="text-f14 pb-[10px]">
+              <Radio.Group
+                defaultValue={formData.paymentType === "free" ? 1 : 2}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    paymentType: e.target.value === 1 ? "free" : "paid",
+                  })
+                }
+                options={[
+                  {
+                    value: 1,
+                    label:
+                      dict("work.guestservices.meetingroom.type1") + (usertime
+                        ? ` (${dict("work.guestservices.meetingroom.type1_time1")} : ${usertime}${dict("work.guestservices.meetingroom.type1_time2")})`
+                        : ` (${dict("work.guestservices.meetingroom.type1_time1")} : 0${dict("work.guestservices.meetingroom.type1_time2")})`),
+                    disabled: !usertime
+                  },
+                  { value: 2, label: dict("work.guestservices.meetingroom.type2") },
+                ]}
+                className="grid grid-cols-2 w-full"
+              />
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full">
+          <dl className="flex flex-col gap-[18px]">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.title")}</dt>
+            <dd className="text-f14">
+              <Input
+                placeholder={dict("work.guestservices.meetingroom.titlePlaceholder")}
+                value={formData?.content}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    content: e.target.value,
+                  })
+                }
+                className="p-2.5 rounded border w-full"
+              />
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full flex gap-4">
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.date")}</dt>
+            <dd className="flex gap-[20px] items-center">
+              <div className="w-full">
+                <DatePicker
+                  locale={dayjs.locale()}
+                  value={formData.resveDate ? dayjs(formData.resveDate) : null}
+                  onChange={(date, dateString) =>
+                    setFormData({ ...formData, resveDate: dateString })
+                  }
+                  disabledDate={(current) =>
+                    // 오늘 이전 + 한 달 뒤 이후 + 주말(0: 일, 6: 토) 비활성화
+                    current <= today.endOf("day") ||
+                    current > nextMonthEnd ||
+                    [0, 6].includes(current.day())
+                  }
+                  className="w-full"
+                />
+              </div>
+              <div className="w-full flex gap-[10px] items-center">
+                {/* 시작 시간 선택 */}
+                <Select
+                  placeholder="시작 시간 선택"
+                  value={
+                    formData.resveStartTime
+                      ? dayjs(formData.resveStartTime, "HH:mm:ss").format("HH:mm")
+                      : undefined
+                  }
+                  onChange={(val) => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      resveStartTime: `${val}:00`,
+                      resveEndTime: null, // 시작 시간 변경 시 종료 시간 초기화
+                    }));
+                  }}
+                  className="w-full inputselect"
+                >
+                  {Array.from({ length: 9 }, (_, i) => {
+                    const hour = 9 + i;
+                    const formatted = `${hour.toString().padStart(2, "0")}:00`;
+                    const time = dayjs(formatted, "HH:mm");
+                    const isDisabled = isTimeDisabled(time); // ← 새 로직 반영됨
+
+                    return (
+                      <Select.Option
+                        key={formatted}
+                        value={formatted}
+                        className="inputoption"
+                        disabled={isDisabled}
+                      >
+                        {formatted}
+                      </Select.Option>
+                    );
+                  })}
+                </Select>
+                ~
+                {/* 종료 시간 선택 */}
+                <Select
+                  placeholder="종료 시간 선택"
+                  value={formData.resveEndTime ? dayjs(formData.resveEndTime, "HH:mm:ss").format("HH:mm") : undefined}
+                  onChange={(val) => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      resveEndTime: `${val}:00`,
+                    }));
+                  }}
+                  className="w-full inputselect"
+                  disabled={!formData.resveStartTime}
+                >
+                  {(() => {
+                    if (!formData.resveStartTime) return null;
+
+                    const start = dayjs(formData.resveStartTime, "HH:mm:ss");
+                    const options = [];
+                    for (let i = 1; i <= 9; i++) {
+                      const next = start.add(i, "hour");
+                      if (next.hour() > 18) break;
+                      if (isTimeDisabled(start, next)) continue;
+
+                      options.push(
+                        <Select.Option key={next.format("HH:mm")} value={next.format("HH:mm")} className="inputoption" disabled={false}>
+                          {next.format("HH:mm")}
+                        </Select.Option>
+                      );
+                    }
+                    return options;
+                  })()}
+                </Select>
+              </div>
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full flex gap-[20px]">
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.meeting")}</dt>
+            <dd className="text-f14">
+              <Select
+                value={formData.roomId}
+                onChange={(value) =>
+                  setFormData({ ...formData, roomId: value })
+                }
+                className="w-full inputselect"
+              >
+                {meetingRoom?.map((room) => (
+                  <Option key={room.id} value={room.id} className="inputoption">
+                    {room.location} {room.roomName}
+                  </Option>
+                ))}
+              </Select>
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.member")}</dt>
+            <dd className="text-f14">
+              <Input
+                placeholder={dict("work.guestservices.meetingroom.memberPlaceholder")}
+                value={Number(formData?.numberVisitors) || ""}
+                maxLength={2}
+                type="number"
+                min={1}
+                max={roomCapacity || 99}
+                onChange={(e) => {
+                  let val = e.target.value.replace(/\D/g, "");
+                  const num = Number(val);
+                  if (roomCapacity && num > roomCapacity) {
+                    alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
+                    val = String(roomCapacity);
+                  }
+                  setFormData({ ...formData, numberVisitors: val });
+                }}
+                className="p-2.5 rounded border w-full"
+              />
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full">
+          <dl className="flex flex-col gap-[18px]">
+            <dt className="text-f16 font-medium">사용자</dt>
+            <dd className="text-f14">
+              <Input
+                value={formData?.realUser || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    realUser: e.target.value,
+                  })
+                }
+                maxLength={20}
+                placeholder={dict("work.guestservices.meetingroom.userPlaceholder")}
+                className="p-2.5 rounded border w-full"
+              />
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full">
+          <dl className="flex flex-col gap-[18px]">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.note")}</dt>
+            <dd className="text-f14">
+              <Input
+                value={formData?.note || ""}
+                placeholder={dict("work.guestservices.meetingroom.notePlaceholder")}
+                onChange={(e) =>
+                  setFormData({ ...formData, note: e.target.value })
+                }
+                className="p-2.5 rounded border w-full"
+              />
+            </dd>
+          </dl>
+        </li>
+      </ul>
+
+      <div className="mt-6 text-center text-[#CC0000]">
+        {formData.paymentType === "paid"
+          ? "유료 예약 이용 3일 전부터 예약 수정 또는 취소가 불가능합니다."
+          : "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다."}
+      </div>
+
+      <div className="mt-6 text-center">
+        {isModify ? (
+          <button
+            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            onClick={updateSchedule}
+            disabled={!isFormValid || !canModifyOrCancel}
+          >
+            수정하기
+          </button>
+        ) : (
+          <button
+            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            onClick={saveSchedule}
+            disabled={!isFormValid}
+          >
+            {dict("work.guestservices.meetingroom.confirm")}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

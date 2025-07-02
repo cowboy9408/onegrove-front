@@ -66,31 +66,6 @@ export default function ReserveTap({ tabData }) {
           ))}
         </div>
       </div>
-
-      <div className="tab-content mt-[32px] lg:mt-[80px]">
-        {tabData?.map((tab, index) => (
-          <div
-            key={index}
-            id={tab?.value}
-            className={`${activeTab(tab?.value) ? "active" : "hidden"} flex flex-col xl:flex-row`}
-          >
-            <div className="overflow-hidden pt-[36px] xl:pt-[40px] xl:pl-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
-              {tab?.contents?.map((content, idx) => (
-                <div key={idx} className="flex gap-[8px] xl:gap-[12px]">
-                  <div className="flex flex-col justify-center">
-                    <div className="font-bold text-f14 xl:text-f18 leading-[150%] text-[#3C3A34]">
-                      {content?.title}
-                    </div>
-                    <div className="mt-[4px] text-f14 xl:text-f16 leading-[150%] text-themeGray82 whitespace-pre-line">
-                      {content?.subtitle}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
     </section>
   );
 }

@@ -1,0 +1,434 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import { Link } from "@/i18n/routing"
+import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/app/store/auth";
+import _axios from "@/app/lib/axios";
+import { parseJwt } from "@/app/lib/jwtUtils";
+import { useTranslations, useLocale } from "next-intl";
+import { Input, DatePicker, Select, Checkbox } from "antd";
+import dayjs from "dayjs";
+import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+dayjs.extend(isSameOrBefore);
+const { Option } = Select;
+const { TextArea } = Input;
+import "./style.scss";
+
+export default function GuestserviceForm({
+  onClose,
+  userInfo,
+  dict
+}) {
+  const hasHydrated = useAuthStore((state) => state._hasHydrated);
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
+  const today = dayjs();
+  const router = useRouter();
+  const currentLocale = useLocale();
+  const [user, setUser] = useState(null);
+  const [buildingList, setBuildingList] = useState(null);
+  const [officeList, setOfficeList] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState(
+    {
+      companyId: null,
+      visitDate: null,
+      visitTime: null,
+      visitBuilding: null,
+      visitPurpose: null,
+      name: null,
+      visitNumber: null,
+      email: null,
+      tel: null,
+      agreedPrivacyPolicy: 'N',
+      agreeTerms: 'N'
+    }
+  );
+
+  useEffect(() => {
+    if (!hasHydrated) return;
+    if (accessToken) {
+      const claims = parseJwt(accessToken);
+      if (claims?.isReservation === "Y") {
+        setUser(claims);
+      } else {
+        alert("회의실 예약이 불가능한 계정입니다.");
+        router.push("/work");
+      }
+    }
+  }, [hasHydrated, accessToken]);
+
+
+  const logout = () => {
+    try {
+      useAuthStore.getState().removeAccessToken();
+      onClose();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const mutateBuildingList = async () => {
+    const res = await _axios.get(`/api/v1/visit/building-list`);
+    if (res.data.success) {
+      setBuildingList(res.data?.data);
+    } else {
+      setBuildingList(null);
+    }
+  };
+
+  const mutateOfficeList = async (officeCode) => {
+    try {
+      const res = await _axios.get(`/api/v1/visit/office-info?lang=${currentLocale}&officeCode=${officeCode}`);
+      if (res.data.success) {
+        setOfficeList(res.data?.data);
+      } else {
+        setOfficeList(null);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // useEffect(() => {
+  //   console.log(formData)
+  // }, [formData]);
+
+  useEffect(() => {
+    mutateBuildingList();
+  }, []);
+
+  const saveSchedule = async () => {
+    setIsSubmitting(true); // 버튼 비활성화 및 로딩 표시
+
+    try {
+      const res = await _axios.post("/api/v1/visit/insert", formData);
+      if (res.status === 200) {
+        alert(res.data.message);
+        // form 초기화
+        setFormData({
+          companyId: null,
+          visitDate: null,
+          visitTime: null,
+          visitBuilding: null,
+          visitPurpose: null,
+          name: null,
+          visitNumber: null,
+          email: null,
+          tel: null,
+          agreedPrivacyPolicy: 'N',
+          agreeTerms: 'N',
+        });
+      }
+    } catch (error) {
+      const msg = error?.response?.data?.message;
+      if (error?.response?.status === 400) {
+        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
+        else if (msg === "이미 등록된 예약이 있습니다.") alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
+      } else if ([401, 403].includes(error?.response?.status)) {
+        alert(msg);
+        logout();
+      } else if (error?.response?.status === 500) {
+        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+      }
+    } finally {
+      setIsSubmitting(false); // 등록 후 버튼 복원
+    }
+  };
+
+
+  const getTimeOptions = () => {
+    const now = dayjs();
+    const selectedDate = dayjs(formData.visitDate);
+    return Array.from({ length: 18 }, (_, i) => {
+      const hour = 9 + Math.floor(i / 2);
+      const minute = i % 2 === 0 ? "00" : "30";
+      const timeString = `${hour.toString().padStart(2, "0")}:${minute}`;
+      const fullDateTime = dayjs(`${selectedDate.format("YYYY-MM-DD")} ${timeString}`, "YYYY-MM-DD HH:mm");
+
+      // 오늘이고 현재 시간보다 이전이면 제외
+      if (selectedDate.isSame(dayjs(), 'day') && fullDateTime.isBefore(now)) {
+        return null;
+      }
+      return timeString;
+    }).filter(Boolean);
+  };
+
+  const isFormValid = formData.visitDate &&
+    formData.visitTime &&
+    formData.visitBuilding &&
+    formData.companyId &&
+    formData.visitPurpose &&
+    formData.name &&
+    formData.visitNumber &&
+    formData.email &&
+    formData.tel &&
+    formData.agreedPrivacyPolicy === 'Y' &&
+    formData.agreeTerms === 'Y';
+
+  return (
+    <div className="guestmodal px-auto pb-[150px]">
+      <h4 className="text-f24 font-bold mb-[20px]">입주사 정보</h4>
+      <ul className="flex flex-col gap-[20px] items-start">
+        
+        <li className="w-full flex gap-4">
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문 날짜</dt>
+            <dd className="flex gap-[20px] items-center">
+              <div className="w-full">
+                <DatePicker
+                  locale={dayjs.locale()}
+                  placeholder={'날짜를 선택해 주세요'}
+                  value={formData?.visitDate ? dayjs(formData?.visitDate) : null}
+                  onChange={(date, dateString) =>
+                    setFormData({ ...formData, visitDate: dateString })
+                  }
+                  disabledDate={(current) => {
+                    const isBeforeToday = current && current.isBefore(dayjs().startOf('day'));
+                    const isWeekend = current && (current.day() === 0 || current.day() === 6);
+                    return isBeforeToday || isWeekend;
+                  }}
+                  className="w-full"
+                />
+              </div>
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문 시간</dt>
+            <dd>
+              <div className="w-full flex gap-[10px] items-center">
+                <Select
+                  placeholder="방문 시간을 선택해 주세요."
+                  value={
+                    formData?.visitTime
+                      ? dayjs(formData?.visitTime, "HH:mm:ss").format("HH:mm")
+                      : undefined
+                  }
+                  onChange={(val) => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      visitTime: `${val}:00`,
+                    }));
+                  }}
+                  className="w-full inputselect"
+                  open={getTimeOptions().length > 0 ? undefined : false} // 드롭다운 강제 닫기
+                  disabled={getTimeOptions().length === 0}
+                >
+                  {getTimeOptions().map((formatted) => (
+                    <Option key={formatted} value={formatted} className="inputoption">
+                      {formatted}
+                    </Option>
+                  ))}
+                </Select>
+              </div>
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full flex gap-4">
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문 동</dt>
+            <dd>
+              <div className="w-full flex gap-[10px] items-center">
+                <Select
+                  value={formData?.visitBuilding}
+                  onChange={(value) => {
+                    setFormData({ ...formData, visitBuilding: value, companyId: null  });
+                    mutateOfficeList(value);
+                  }}
+                  className="w-full inputselect"
+                  placeholder={'방문 동을 선택해 주세요.'}
+                >
+                  {buildingList?.map((office) => (
+                    <Option key={office.code} value={office.code} className="inputoption">
+                      {office.value}
+                    </Option>
+                  ))}
+                </Select>
+              </div>
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문 입주사</dt>
+            <dd>
+              <div className="w-full flex gap-[10px] items-center">
+                <Select
+                  value={formData?.companyId}
+                  onChange={(value) => setFormData({ ...formData, companyId: value })}
+                  className="w-full inputselect"
+                  placeholder={formData?.visitBuilding ? '방문 입주사를 선택해 주세요.' : '방문 동을 먼저 선택해 주세요.'}
+                  open={officeList?.length > 0 ? undefined : false}
+                  disabled={!officeList || officeList.length === 0}
+                >
+                  {officeList?.map((company) => (
+                    <Option key={company.companyId} value={company.companyId} className="inputoption">
+                      {company.companyName}
+                    </Option>
+                  ))}
+                </Select>
+              </div>
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full">
+          <dl className="flex flex-col gap-[18px]">
+            <dt className="text-f16 font-medium">방문 목적</dt>
+            <dd className="text-f14">
+              <TextArea
+                placeholder={'방문 목적을 입력해 주세요.'}
+                value={formData?.visitPurpose}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    visitPurpose: e.target.value,
+                  })
+                }
+                className="p-2.5 rounded border w-full"
+              />
+            </dd>
+          </dl>
+        </li>
+      </ul>
+
+      <h4 className="text-f24 font-bold mb-[20px] mt-[40px]">방문자 정보</h4>
+      <ul className="flex flex-col gap-[20px] items-start">
+        <li className="w-full flex gap-[20px]">
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문자명</dt>
+            <dd className="text-f14">
+              <Input
+                placeholder={'방문자명을 입력해 주세요.'}
+                value={formData?.name || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    name: e.target.value,
+                  })
+                }
+                className="p-2.5 rounded border w-full"
+              />
+              
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문 인원</dt>
+            <dd className="text-f14">
+              <Input
+                placeholder={'방문 인원을 입력해 주세요.'}
+                value={Number(formData?.visitNumber) || ""}
+                maxLength={2}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    visitNumber: e.target.value.replace(/\D/g, ""),
+                  })
+                }
+                className="p-2.5 rounded border w-full"
+              />
+            </dd>
+          </dl>
+        </li>
+
+        <li className="w-full flex gap-[20px]">
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문자 이메일</dt>
+            <dd className="text-f14">
+              <Input
+                placeholder={'방문자 이메일을 입력해 주세요.'}
+                value={formData?.email || ""}
+                maxLength={50}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    email: e.target.value,
+                  })
+                }
+                className="p-2.5 rounded border w-full"
+              />
+              
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-[18px] w-full">
+            <dt className="text-f16 font-medium">방문자 연락처</dt>
+            <dd className="text-f14">
+              <Input
+                placeholder={'ex) 010-1234-5678 형식으로 입력해 주세요.'}
+                value={formData?.tel || ""}
+                maxLength={14}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    tel: e.target.value,
+                  })
+                }
+                className="p-2.5 rounded border w-full"
+              />
+              <p className="mt-[4px]">* 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한 작성이 필요합니다.</p>
+            </dd>
+          </dl>
+        </li>
+      </ul>
+
+      <div className="mt-[40px] bg-[#E6E2E14D] p-[24px]">
+        <h4>방문자 사전 등록을 위한 필수 동의사항</h4>
+        <div className="flex">
+          <Checkbox
+            className="w-full"
+            checked={formData?.agreedPrivacyPolicy === 'Y'}
+            onChange={(e) => {
+              setFormData({
+                ...formData,
+                agreedPrivacyPolicy: e.target.checked ? 'Y' : 'N',
+              })
+            }}
+          >
+            <a
+              href="/utils/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              onClick={(e) => e.stopPropagation()} // 체크박스 클릭 방지
+            >
+              개인정보 처리방침
+            </a>에 동의합니다.
+          </Checkbox>
+          <Checkbox
+            className="w-full"
+            checked={formData?.agreeTerms === 'Y'}
+            onChange={(e) => {
+              setFormData({
+                ...formData,
+                agreeTerms: e.target.checked ? 'Y' : 'N',
+              })
+            }}
+          >
+            <a
+              href="/utils/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              onClick={(e) => e.stopPropagation()} // 체크박스 클릭 방지
+            >
+              이용약관
+            </a>에 동의합니다.
+          </Checkbox>
+        </div>
+      </div>
+
+      <div className="mt-[60px] text-center">
+        <button
+          className={`px-4 py-2 rounded ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+          onClick={saveSchedule}
+          disabled={!isFormValid || isSubmitting}
+        >
+          {isSubmitting ? "등록 중" : "방문예약 등록"}
+        </button>
+      </div>
+    </div>
+  );
+}

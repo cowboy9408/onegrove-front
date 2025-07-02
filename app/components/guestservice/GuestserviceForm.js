@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Link } from "@/i18n/routing"
+import { Link } from "@/i18n/routing";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
@@ -13,12 +13,10 @@ dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
 import "./style.scss";
+import ModalPrivacy from "@/app/components/util/ModalPrivacy";
+import ModalTerms from "@/app/components/util/ModalTerms";
 
-export default function GuestserviceForm({
-  onClose,
-  userInfo,
-  dict
-}) {
+export default function GuestserviceForm({ onClose, userInfo, dict }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
@@ -29,21 +27,22 @@ export default function GuestserviceForm({
   const [buildingList, setBuildingList] = useState(null);
   const [officeList, setOfficeList] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState(
-    {
-      companyId: null,
-      visitDate: null,
-      visitTime: null,
-      visitBuilding: null,
-      visitPurpose: null,
-      name: null,
-      visitNumber: null,
-      email: null,
-      tel: null,
-      agreedPrivacyPolicy: 'N',
-      agreedTerms: 'N'
-    }
-  );
+  const [formData, setFormData] = useState({
+    companyId: null,
+    visitDate: null,
+    visitTime: null,
+    visitBuilding: null,
+    visitPurpose: null,
+    name: null,
+    visitNumber: null,
+    email: null,
+    tel: null,
+    agreedPrivacyPolicy: "N",
+    agreedTerms: "N",
+  });
+
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+  const [termsModalOpen, setTermsModalOpen] = useState(false);
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -57,7 +56,6 @@ export default function GuestserviceForm({
       }
     }
   }, [hasHydrated, accessToken]);
-
 
   const logout = () => {
     try {
@@ -79,7 +77,9 @@ export default function GuestserviceForm({
 
   const mutateOfficeList = async (officeCode) => {
     try {
-      const res = await _axios.get(`/api/v1/visit/office-info?lang=${currentLocale}&officeCode=${officeCode}`);
+      const res = await _axios.get(
+        `/api/v1/visit/office-info?lang=${currentLocale}&officeCode=${officeCode}`,
+      );
       if (res.data.success) {
         setOfficeList(res.data?.data);
       } else {
@@ -93,6 +93,36 @@ export default function GuestserviceForm({
   // useEffect(() => {
   //   console.log(formData)
   // }, [formData]);
+
+  const showModal = (val) => {
+    console.log(val);
+    if (val === "terms") {
+      console.log(1);
+      setTermsModalOpen(true);
+    } else if (val === "privacy") {
+      setPrivacyModalOpen(true);
+    }
+  };
+
+  const handleOk = () => {
+    setTermsModalOpen(false);
+    setPrivacyModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setTermsModalOpen(false);
+    setPrivacyModalOpen(false);
+  };
+
+  useEffect(() => {
+    if (termsModalOpen) {
+      console.log(2);
+    } else {
+      console.log(3);
+    }
+
+    console.log("click", termsModalOpen);
+  }, [termsModalOpen]);
 
   useEffect(() => {
     mutateBuildingList();
@@ -116,15 +146,17 @@ export default function GuestserviceForm({
           visitNumber: null,
           email: null,
           tel: null,
-          agreedPrivacyPolicy: 'N',
-          agreedTerms: 'N',
+          agreedPrivacyPolicy: "N",
+          agreedTerms: "N",
         });
       }
     } catch (error) {
       const msg = error?.response?.data?.message;
       if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
+        if (msg === "예약할 수 없습니다.")
+          alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
+        else if (msg === "이미 등록된 예약이 있습니다.")
+          alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
       } else if ([401, 403].includes(error?.response?.status)) {
         alert(msg);
         logout();
@@ -136,7 +168,6 @@ export default function GuestserviceForm({
     }
   };
 
-
   const getTimeOptions = () => {
     const now = dayjs();
     const selectedDate = dayjs(formData.visitDate);
@@ -144,17 +175,21 @@ export default function GuestserviceForm({
       const hour = 9 + Math.floor(i / 2);
       const minute = i % 2 === 0 ? "00" : "30";
       const timeString = `${hour.toString().padStart(2, "0")}:${minute}`;
-      const fullDateTime = dayjs(`${selectedDate.format("YYYY-MM-DD")} ${timeString}`, "YYYY-MM-DD HH:mm");
+      const fullDateTime = dayjs(
+        `${selectedDate.format("YYYY-MM-DD")} ${timeString}`,
+        "YYYY-MM-DD HH:mm",
+      );
 
       // 오늘이고 현재 시간보다 이전이면 제외
-      if (selectedDate.isSame(dayjs(), 'day') && fullDateTime.isBefore(now)) {
+      if (selectedDate.isSame(dayjs(), "day") && fullDateTime.isBefore(now)) {
         return null;
       }
       return timeString;
     }).filter(Boolean);
   };
 
-  const isFormValid = formData.visitDate &&
+  const isFormValid =
+    formData.visitDate &&
     formData.visitTime &&
     formData.visitBuilding &&
     formData.companyId &&
@@ -163,14 +198,13 @@ export default function GuestserviceForm({
     formData.visitNumber &&
     formData.email &&
     formData.tel &&
-    formData.agreedPrivacyPolicy === 'Y' &&
-    formData.agreedTerms === 'Y';
+    formData.agreedPrivacyPolicy === "Y" &&
+    formData.agreedTerms === "Y";
 
   return (
     <div className="guestmodal px-auto pb-[150px]">
       <h4 className="text-f24 font-bold mb-[20px]">입주사 정보</h4>
       <ul className="flex flex-col gap-[20px] items-start">
-        
         <li className="w-full flex gap-4">
           <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">방문 날짜</dt>
@@ -178,14 +212,18 @@ export default function GuestserviceForm({
               <div className="w-full">
                 <DatePicker
                   locale={dayjs.locale()}
-                  placeholder={'날짜를 선택해 주세요'}
-                  value={formData?.visitDate ? dayjs(formData?.visitDate) : null}
+                  placeholder={"날짜를 선택해 주세요"}
+                  value={
+                    formData?.visitDate ? dayjs(formData?.visitDate) : null
+                  }
                   onChange={(date, dateString) =>
                     setFormData({ ...formData, visitDate: dateString })
                   }
                   disabledDate={(current) => {
-                    const isBeforeToday = current && current.isBefore(dayjs().startOf('day'));
-                    const isWeekend = current && (current.day() === 0 || current.day() === 6);
+                    const isBeforeToday =
+                      current && current.isBefore(dayjs().startOf("day"));
+                    const isWeekend =
+                      current && (current.day() === 0 || current.day() === 6);
                     return isBeforeToday || isWeekend;
                   }}
                   className="w-full"
@@ -216,7 +254,11 @@ export default function GuestserviceForm({
                   disabled={getTimeOptions().length === 0}
                 >
                   {getTimeOptions().map((formatted) => (
-                    <Option key={formatted} value={formatted} className="inputoption">
+                    <Option
+                      key={formatted}
+                      value={formatted}
+                      className="inputoption"
+                    >
                       {formatted}
                     </Option>
                   ))}
@@ -234,14 +276,22 @@ export default function GuestserviceForm({
                 <Select
                   value={formData?.visitBuilding}
                   onChange={(value) => {
-                    setFormData({ ...formData, visitBuilding: value, companyId: null  });
+                    setFormData({
+                      ...formData,
+                      visitBuilding: value,
+                      companyId: null,
+                    });
                     mutateOfficeList(value);
                   }}
                   className="w-full inputselect"
-                  placeholder={'방문 동을 선택해 주세요.'}
+                  placeholder={"방문 동을 선택해 주세요."}
                 >
                   {buildingList?.map((office) => (
-                    <Option key={office.code} value={office.code} className="inputoption">
+                    <Option
+                      key={office.code}
+                      value={office.code}
+                      className="inputoption"
+                    >
                       {office.value}
                     </Option>
                   ))}
@@ -256,14 +306,24 @@ export default function GuestserviceForm({
               <div className="w-full flex gap-[10px] items-center">
                 <Select
                   value={formData?.companyId}
-                  onChange={(value) => setFormData({ ...formData, companyId: value })}
+                  onChange={(value) =>
+                    setFormData({ ...formData, companyId: value })
+                  }
                   className="w-full inputselect"
-                  placeholder={formData?.visitBuilding ? '방문 입주사를 선택해 주세요.' : '방문 동을 먼저 선택해 주세요.'}
+                  placeholder={
+                    formData?.visitBuilding
+                      ? "방문 입주사를 선택해 주세요."
+                      : "방문 동을 먼저 선택해 주세요."
+                  }
                   open={officeList?.length > 0 ? undefined : false}
                   disabled={!officeList || officeList.length === 0}
                 >
                   {officeList?.map((company) => (
-                    <Option key={company.companyId} value={company.companyId} className="inputoption">
+                    <Option
+                      key={company.companyId}
+                      value={company.companyId}
+                      className="inputoption"
+                    >
                       {company.companyName}
                     </Option>
                   ))}
@@ -278,7 +338,7 @@ export default function GuestserviceForm({
             <dt className="text-f16 font-medium">방문 목적</dt>
             <dd className="text-f14">
               <TextArea
-                placeholder={'방문 목적을 입력해 주세요.'}
+                placeholder={"방문 목적을 입력해 주세요."}
                 value={formData?.visitPurpose}
                 onChange={(e) =>
                   setFormData({
@@ -300,7 +360,7 @@ export default function GuestserviceForm({
             <dt className="text-f16 font-medium">방문자명</dt>
             <dd className="text-f14">
               <Input
-                placeholder={'방문자명을 입력해 주세요.'}
+                placeholder={"방문자명을 입력해 주세요."}
                 value={formData?.name || ""}
                 onChange={(e) =>
                   setFormData({
@@ -310,7 +370,6 @@ export default function GuestserviceForm({
                 }
                 className="p-2.5 rounded border w-full"
               />
-              
             </dd>
           </dl>
 
@@ -318,7 +377,7 @@ export default function GuestserviceForm({
             <dt className="text-f16 font-medium">방문 인원</dt>
             <dd className="text-f14">
               <Input
-                placeholder={'방문 인원을 입력해 주세요.'}
+                placeholder={"방문 인원을 입력해 주세요."}
                 value={Number(formData?.visitNumber) || ""}
                 maxLength={2}
                 onChange={(e) =>
@@ -338,7 +397,7 @@ export default function GuestserviceForm({
             <dt className="text-f16 font-medium">방문자 이메일</dt>
             <dd className="text-f14">
               <Input
-                placeholder={'방문자 이메일을 입력해 주세요.'}
+                placeholder={"방문자 이메일을 입력해 주세요."}
                 value={formData?.email || ""}
                 maxLength={50}
                 onChange={(e) =>
@@ -349,7 +408,6 @@ export default function GuestserviceForm({
                 }
                 className="p-2.5 rounded border w-full"
               />
-              
             </dd>
           </dl>
 
@@ -357,7 +415,7 @@ export default function GuestserviceForm({
             <dt className="text-f16 font-medium">방문자 연락처</dt>
             <dd className="text-f14">
               <Input
-                placeholder={'ex) 010-1234-5678 형식으로 입력해 주세요.'}
+                placeholder={"ex) 010-1234-5678 형식으로 입력해 주세요."}
                 value={formData?.tel || ""}
                 maxLength={14}
                 onChange={(e) =>
@@ -368,7 +426,10 @@ export default function GuestserviceForm({
                 }
                 className="p-2.5 rounded border w-full"
               />
-              <p className="mt-[4px]">* 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한 작성이 필요합니다.</p>
+              <p className="mt-[4px]">
+                * 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한
+                작성이 필요합니다.
+              </p>
             </dd>
           </dl>
         </li>
@@ -379,43 +440,44 @@ export default function GuestserviceForm({
         <div className="flex">
           <Checkbox
             className="w-full"
-            checked={formData?.agreedPrivacyPolicy === 'Y'}
+            checked={formData?.agreedPrivacyPolicy === "Y"}
             onChange={(e) => {
               setFormData({
                 ...formData,
-                agreedPrivacyPolicy: e.target.checked ? 'Y' : 'N',
-              })
+                agreedPrivacyPolicy: e.target.checked ? "Y" : "N",
+              });
             }}
           >
-            <a
-              href="/utils/privacy"
-              target="_blank"
+            <button
               rel="noopener noreferrer"
               className="underline"
-              onClick={(e) => e.stopPropagation()} // 체크박스 클릭 방지
+              onClick={(e) => {
+                e.stopPropagation();
+                showModal("privacy");
+              }} // 체크박스 클릭 방지
             >
               개인정보 처리방침
-            </a>에 동의합니다.
+            </button>
+            에 동의합니다.
           </Checkbox>
           <Checkbox
             className="w-full"
-            checked={formData?.agreedTerms === 'Y'}
+            checked={formData?.agreedTerms === "Y"}
             onChange={(e) => {
               setFormData({
                 ...formData,
-                agreedTerms: e.target.checked ? 'Y' : 'N',
-              })
+                agreedTerms: e.target.checked ? "Y" : "N",
+              });
             }}
           >
-            <a
-              href="/utils/privacy"
-              target="_blank"
+            <button
               rel="noopener noreferrer"
               className="underline"
-              onClick={(e) => e.stopPropagation()} // 체크박스 클릭 방지
+              onClick={(e) => showModal("terms")} // 체크박스 클릭 방지
             >
               이용약관
-            </a>에 동의합니다.
+            </button>
+            에 동의합니다.
           </Checkbox>
         </div>
       </div>
@@ -429,6 +491,16 @@ export default function GuestserviceForm({
           {isSubmitting ? "등록 중" : "방문예약 등록"}
         </button>
       </div>
+      <ModalPrivacy
+        open={privacyModalOpen}
+        onOk={handleOk}
+        onCancel={handleCancel}
+      />
+      <ModalTerms
+        open={termsModalOpen}
+        onOk={handleOk}
+        onCancel={handleCancel}
+      />
     </div>
   );
 }

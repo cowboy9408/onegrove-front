@@ -102,11 +102,7 @@ export default function RelaxRoom({ params }) {
   useEffect(() => {
     if (!hasHydrated || !accessToken) return;
     const claims = parseJwt(accessToken);
-    if (claims?.isReservation === "Y") setUser(claims);
-    else {
-      alert("수면실 예약 권한이 없는 계정입니다.");
-      router.push("/work");
-    }
+    if (claims) setUser(claims);
   }, [hasHydrated, accessToken, router]);
 
   useEffect(() => {
@@ -211,12 +207,13 @@ export default function RelaxRoom({ params }) {
 
             <div className="flex justify-center items-center pt-[96px]">
               <button
-                onClick={() =>
-                  setSelectedDate((prev) =>
-                    dayjs(prev).subtract(1, "day").format("YYYY-MM-DD"),
-                  )
-                }
-                disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
+                // onClick={() =>
+                //   setSelectedDate((prev) =>
+                //     dayjs(prev).subtract(1, "day").format("YYYY-MM-DD"),
+                //   )
+                // }
+                // disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
+                disabled={true}
                 className="disabled:opacity-30"
               >
                 <Image
@@ -231,11 +228,13 @@ export default function RelaxRoom({ params }) {
                 {dayjs(selectedDate).format("YYYY년 MM월 DD일")}
               </span>
               <button
-                onClick={() =>
-                  setSelectedDate(
-                    dayjs(selectedDate).add(1, "day").format("YYYY-MM-DD"),
-                  )
-                }
+                // onClick={() =>
+                //   setSelectedDate(
+                //     dayjs(selectedDate).add(1, "day").format("YYYY-MM-DD"),
+                //   )
+                // }
+                disabled={true}
+                className="disabled:opacity-30"
               >
                 <Image
                   alt="next"
@@ -470,8 +469,8 @@ export default function RelaxRoom({ params }) {
             </table>
 
             <div className="mt-6 text-center text-[#CC0000]">
-              원그로브 Relax Room 이용 시 사원증을 통한 본인 확인을 하고
-              있습니다. 사원증을 꼭 지참해주세요.
+              원그로브 Relax Room 이용 시 신분증을 통한 본인 확인을 하고
+              있습니다. 신분증을 꼭 지참해주세요.
             </div>
 
             <div className="mt-[40px] flex gap-[20px] justify-center">

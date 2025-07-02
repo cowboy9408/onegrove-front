@@ -412,15 +412,16 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
             <dt className="text-f16 font-medium">방문자 연락처</dt>
             <dd className="text-f14">
               <Input
-                placeholder={"ex) 010-1234-5678 형식으로 입력해 주세요."}
+                placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
                 value={formData?.tel || ""}
                 maxLength={14}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const onlyNumbers = e.target.value.replace(/[^0-9]/g, "");
                   setFormData({
                     ...formData,
                     tel: e.target.value,
                   })
-                }
+                }}
                 className="p-2.5 rounded border w-full"
               />
               <p className="mt-[4px]">

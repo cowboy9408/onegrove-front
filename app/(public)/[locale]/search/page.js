@@ -26,18 +26,30 @@ export default function Search() {
   const currentLocale = useLocale();
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
-  const [allCategories, setAllCategories] = useState([]);
-  const [allContent, setAllContent] = useState([]);
+  const [allCategories, setAllCategories] = useState(null);
   const [filteredContent, setFilteredContent] = useState([]);
+  const [baseBrand, setBaseBrand] = useState({});
+  const [baseEvent, setBaseEvent] = useState({});
+  const [baseStories, setBaseStories] = useState({});
+  const [basePress, setBasePress] = useState({});
+  const [viewList, setViewList] = useState(false);
+  const [viewButton, setVIewButton] = useState({
+    brand: false,
+    event: false,
+    press: false,
+    stories: false,
+  });
 
   //allContent
   const {
-    data: searchContent,
+    data: allSearchContent,
     isLoading,
     error,
   } = useSWR(
-    keyword ? `/api/v1/search?lang=${currentLocale}&keyword=${keyword}` : null,
-    fetcherOnly,
+    keyword
+      ? `/api/v1/search?lang=${currentLocale}&keyword=${keyword}&currentPageNo=1`
+      : null,
+    fetcher,
   );
   //category
   const { data: searchAllCategories } = useSWR(
@@ -47,89 +59,99 @@ export default function Search() {
 
   //초기값
   useEffect(() => {
-    if (
-      !searchContent ||
-      !searchContent?.data ||
-      searchContent.data.length <= 0
-    ) {
-      setAllContent(null);
-      setFilteredContent(null);
-      setCategory(null);
-      setAllCategories(null);
-    }
-    //  모든 데이터
-    let newContent = searchContent?.data;
-    setAllContent(newContent);
-    setFilteredContent(newContent);
-  }, [allContent, category, searchContent, searchAllCategories]);
-
-  useEffect(() => {
-    console.log(filteredContent);
-  }, [filteredContent]);
-
-  useEffect(() => {
-    if (searchAllCategories && Array.isArray(searchAllCategories)) {
-      const newCate = searchAllCategories?.map((item) => ({
-        code: item?.code,
-        value: item?.value,
-        active: false,
-        count: 0,
-      }));
-
-      const categoryCounts =
-        allContent?.reduce((acc, contentItem) => {
-          const code = contentItem?.categoryCode || "";
-          acc[code] = (acc[code] || 0) + 1;
-          return acc;
-        }, {}) || {};
-
-      const matchedCategories = newCate
-        .map((cateItem) => ({
-          ...cateItem,
-          count: categoryCounts[cateItem.code] || 0,
-        }))
-        .filter((cateItem) => cateItem.count > 0);
-
-      // 검색된 item 카테고리가 있는 경우
-      if (matchedCategories.length > 0) {
-        const updateCate = [
-          {
-            code: "",
-            value: "All",
-            active: !category,
-            count: allContent.length,
-          },
-          ...matchedCategories,
-        ];
-
-        if (category && category !== "") {
-          updateCate.forEach((item) => {
-            item.active = item.code === category;
-          });
-        }
-
-        setAllCategories(updateCate);
+    if (allSearchContent) {
+      // brand 섹션 처리
+      if (allSearchContent.brand?.totalCount > 0) {
+        setBaseBrand(allSearchContent.brand);
+        setVIewButton((prev) => ({
+          ...prev,
+          brand: allSearchContent.brand?.totalCount > 3,
+        }));
+      }
+      // event 섹션 처리
+      if (allSearchContent.event?.totalCount > 0) {
+        setBaseEvent(allSearchContent.event);
+        setVIewButton((prev) => ({
+          ...prev,
+          event: allSearchContent.event?.totalCount > 3,
+        }));
+      }
+      // press 섹션 처리
+      if (allSearchContent.press?.totalCount > 0) {
+        setBasePress(allSearchContent.press);
+        setVIewButton((prev) => ({
+          ...prev,
+          press: allSearchContent.press?.totalCount > 3,
+        }));
+      }
+      // stories 섹션 처리
+      if (allSearchContent.stories?.totalCount > 0) {
+        setBaseStories(allSearchContent.stories);
+        setVIewButton((prev) => ({
+          ...prev,
+          stories: allSearchContent.stories?.totalCount > 3,
+        }));
       }
     }
-  }, [allContent, category, searchAllCategories]);
+    //console.log("allSearchContent", allSearchContent);
+  }, [allSearchContent]);
+
+  //검색 결과
+  useEffect(() => {
+    setViewList(
+      baseEvent?.totalCount > 0 ||
+        basePress?.totalCount > 0 ||
+        baseStories?.totalCount > 0 ||
+        baseBrand?.totalCount > 0,
+    );
+  }, [baseEvent, basePress, baseStories, baseBrand]);
 
   useEffect(() => {
-    if (category) {
-      let filted = allContent?.filter((cont) => cont.categoryCode === category);
-      setFilteredContent(filted);
-    } else {
-      setFilteredContent(allContent);
-    }
-  }, [category, allContent]);
+    console.log("viewList", viewList);
+  }, [viewList]);
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+    if (allSearchContent && searchAllCategories) {
+      setAllCategories([
+        {
+          id: "brand",
+          name: dict("search.all"),
+          active: true,
+        },
+        {
+          id: "brand",
+          name: "Lifestyle",
+          length: allSearchContent?.brand?.totalCount,
+          active: false,
+        },
+        {
+          id: "event",
+          name: "Event & Promotion",
+          length: allSearchContent?.event?.totalCount,
+          active: false,
+        },
+        {
+          id: "press",
+          name: "Press & Media",
+          length: allSearchContent?.press?.totalCount,
+          active: false,
+        },
+        {
+          id: "stories",
+          name: "Stories of One Grove",
+          length: allSearchContent?.stories?.totalCount,
+        },
+      ]);
+    }
+  }, [allSearchContent, searchAllCategories, category, dict]);
+
   const handleSearch = useCallback(
     debounce((val) => {
       router.push(`?lang=${currentLocale}&keyword=${val}`, {
         scroll: false,
       });
     }, 500), // 500ms 딜레이 적용
-    [currentLocale, router],
+    [currentLocale, router, allSearchContent],
   );
 
   const { data: banner } = useSWR(
@@ -146,26 +168,33 @@ export default function Search() {
   );
 
   const tabClickHandler = (item, index) => {
+    setAllCategories((prevList) =>
+      prevList.map((ca, i) => {
+        return {
+          ...ca,
+          active: i === index,
+        };
+      }),
+    );
     setCategory(item?.code);
   };
 
   if (error) {
-    console.error(error, 12);
+    console.error(error, "error");
     return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
   }
   return (
     <div className="content-wrap scroll-smooth">
-      <div>
+      <div className="w-auto mx-auto max-w-[900px]">
         <Input
           rootClassName="search-input"
           placeholder={dict("search.placeholder")}
           onPressEnter={() => console.log("onPressEnter")}
           value={keyword}
           onChange={onSearchKeyUp}
-          allowClear
           variant="underlined"
           suffix={
-            <span>
+            <span className="">
               <Image
                 onClick={() => {
                   console.log("search");
@@ -173,90 +202,53 @@ export default function Search() {
                 src={searchBlack}
                 alt="search_black"
                 priority
-                className="max-w-[20px] cursor-pointer w-[20px] h-[20px] "
-                width={20}
-                height={20}
+                className="max-w-6 cursor-pointer w-6 h-6 "
+                width={24}
+                height={24}
               />
             </span>
           }
+          allowClear
         />
       </div>
-      {filteredContent === null || filteredContent?.length === 0 ? (
+      {!viewList ? (
         <Nodata description={dict("search.nodata")} lang={currentLocale} />
       ) : (
-        // 콘텐츠 있을 때
         <div className="contents-wrap mt-6 lg:mt-[60px]">
-          {filteredContent && (
-            <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
-              {/*카테고리 리스트*/}
-              {allCategories?.map((item, index) => (
-                <a
-                  className={`w-fit flex items-center justify-center text-f16 ${
-                    item?.active
-                      ? "text-themeBlack font-bold"
-                      : "text-themeGrey"
-                  }`}
-                  key={index}
-                  onClick={(e) => {
-                    //console.log(item, index, e);
-                    tabClickHandler(item, index);
-                  }}
-                  href="#test"
-                >
+          <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
+            {/* 카테고리 영역 */}
+            {allCategories?.map((item, index) => (
+              <a
+                className={`w-fit flex items-center justify-center text-f16 ${
+                  item?.active ? "" : "text-themeGrey"
+                }`}
+                key={index}
+                onClick={(e) => {
+                  e.preventDefault();
+                  console.log(e.currentTarget);
+                  //return !e.currentTarget?.active;
+                  //console.log(item, index, e);
+                  tabClickHandler(item, index);
+                }}
+                href={`#${item?.id}`}
+              >
+                {index === 0 && (
+                  <span
+                    className={`whitespace-nowrap ${item?.active ? "font-bold" : ""} text-themeBlack font-bold `}
+                  >
+                    {item.name}
+                  </span>
+                )}
+                {index > 0 && item.length > 0 && (
                   <span
                     className={`whitespace-nowrap ${item?.active ? "font-bold" : ""} `}
                   >
-                    {item.value} ({item.count})
+                    {item.name} ({item.length})
                   </span>
-                </a>
-              ))}
-            </div>
-          )}
-          <div className="w-full mx-auto">
-            {filteredContent?.map((cont, i) => (
-              <div key={i}>
-                <Link href={"/"}>{cont.title}</Link>
-              </div>
+                )}
+              </a>
             ))}
-
-            <div id="test">
-              <p className="pb-2 lg:pb-3 text-f22 lg:text-f26 text-bold text-themeBlack font-bold border-b border-theme-black">
-                title
-                <span className="lg:ml-2 ml-[6px] text-themeGrey lg:text-f22 text-f18 font-medium">
-                  (00)
-                </span>
-              </p>
-              {category === "lifestyle" && <ListCol4 />}
-              {category === "event" && <ListCol3 />}
-              {category === "pressMedia" && <BoardList />}
-              {category === "stories" && <ListCol3 />}
-
-              <button
-                className="
-              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
-              text-f12 lg:text-f14 rounded border border-themeBlack box-border
-              "
-                onClick={() => {
-                  console.log("click 할때 카데고리 값 물고 api 찌르기");
-                }}
-              >
-                {dict("search.moreBtn")}
-                <Image
-                  src={icoArrow}
-                  alt={"icon"}
-                  width={20}
-                  height={20}
-                  className="lg:block hidden"
-                />
-                <Image
-                  src={icoArrowMo}
-                  alt={"icon"}
-                  width={18}
-                  height={18}
-                  className="lg:hidden block"
-                />
-              </button>
-            </div>
+            {/* //카테고리영역 */}
           </div>
         </div>
       )}

@@ -76,7 +76,7 @@ export default function Detail() {
       );
       router.push(`/${basePath}/whatson`);
     }
-  }, [currentData]);
+  }, [basePath, currentData, currentLocale, router]);
 
   if (error) return notFound();
   if (isLoading) return <></>;

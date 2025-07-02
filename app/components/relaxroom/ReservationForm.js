@@ -189,7 +189,7 @@ export default function ReservationForm({
                 }
                 className="w-full inputselect"
               >
-                {Array.from({ length: 12 }).map((_, idx) => {
+                {Array.from({ length: 9 }).map((_, idx) => {
                   const time = `${(9 + idx).toString().padStart(2, "0")}:00`;
                   return (
                     <Option key={time} value={time} className="inputoption">

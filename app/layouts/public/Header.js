@@ -352,7 +352,7 @@ export default function Header() {
                 {dict("header.menu.work")}
               </Link>
               {/* 서브메뉴 */}
-              {/* <ul
+              <ul
                 className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[400px]
                 ${mobileMenuOpen === 1 ? "max-h-40 py-[6px] border-t" : "max-h-0 py-0"}
@@ -410,7 +410,7 @@ export default function Header() {
                   >
                     - {dict("header.menu.vipresister")}
                   </Link>
-                </li> */}
+                </li>
                 {/* <li
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
@@ -422,7 +422,7 @@ export default function Header() {
                     - {dict("header.menu.amenity")}
                   </Link>
                 </li> */}
-              {/* </ul> */}
+              </ul>
             </li>
 
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
@@ -469,7 +469,7 @@ export default function Header() {
                 </li>
               </ul> */}
             </li>
-            {/* {user && (
+            {user && (
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
                 <button
                   className={`font-medium text-f14 underline cursor-pointer text-white fill-white`}
@@ -478,19 +478,19 @@ export default function Header() {
                   {dict("header.menu.logout")}
                 </button>
               </li>
-            )} */}
+            )}
           </ul>
         </div>
 
         <ul className="flex leading-[50px] lg:leading-[60px] gap-[6px] lg:gap-[20px] items-center lg:my-[30px] duration-0 delay-0">
-          {/* {user && (
+          {user && (
             <li
               className={`font-medium hidden lg:block text-f16 underline cursor-pointer ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
               onClick={() => headerLogout()}
             >
               {dict("header.menu.logout")}
             </li>
-          )} */}
+          )}
           <li
             className={`font-medium text-f16 lg:text-f18 ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
             id="switcherselect"
@@ -508,7 +508,7 @@ export default function Header() {
             >
               {dict("header.menu.leasing")}
             </Link> */}
-            {/* <Link
+            <Link
               href="/work/guestservices"
               className={`
                 relative border rounded-[4px] py-[8px] px-[25px] ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
@@ -517,7 +517,7 @@ export default function Header() {
               `}
             >
               {dict("header.menu.guestservice")}
-            </Link> */}
+            </Link>
           </li>
           <li className="flex gap-[16px] lg:gap-[24px] items-center">
             <Link href="/about" onClick={() => setIsActive(false)}>
@@ -583,7 +583,7 @@ export default function Header() {
           >
             {dict("header.menu.leasing")}
           </Link> */}
-          {/* <Link
+          <Link
             href="/work/guestservices"
             className={`
               relative border rounded-[4px] py-[8px] px-[12px] text-center border-white text-white font-semibold text-f12 overflow-hidden w-full transition delay-500 duration-300
@@ -592,7 +592,7 @@ export default function Header() {
             `}
           >
             {dict("header.menu.guestservice")}
-          </Link> */}
+          </Link>
         </div>
       </nav>
     </header>

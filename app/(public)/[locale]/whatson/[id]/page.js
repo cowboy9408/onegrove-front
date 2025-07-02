@@ -76,7 +76,7 @@ export default function Detail() {
       );
       router.push(`/${basePath}/whatson`);
     }
-  }, [currentData]);
+  }, [basePath, currentData, currentLocale, router]);
 
   if (error) return notFound();
   if (isLoading) return <></>;
@@ -140,9 +140,7 @@ export default function Detail() {
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
 
-      {bannerData?.url !== "" || bannerData?.url === null ? (
-        <div className=" mt-[60px] lg:mt-[120px]"></div>
-      ) : (
+      {bannerData?.brandMasterId !== "" && (
         <BrandBanner lang={currentLocale} data={bannerData} />
       )}
     </div>

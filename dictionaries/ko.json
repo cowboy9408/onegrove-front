@@ -514,6 +514,10 @@
         "userPlaceholder": "사용자를 입력해주세요",
         "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
         "confirm": "예약하기"
+      },
+      "executiveroom" : {
+        "listTitle" : "Executive Room Booking",
+        "listSubTitle" : "원그로브 Executive Room 예약"
       }
     },
     "leasing": {
@@ -769,7 +773,7 @@
     },
     "terms" : {
       "title": "이용약관",
-      "subtitle": "원그로브 웹사이트 이용약관"
+      "subTitle": "원그로브 웹사이트 이용약관"
     }
   },
   "search"  : {

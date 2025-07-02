@@ -729,14 +729,10 @@ export default function GrandOpen() {
       editor04: (
         <>
           <h4 className="text-left">
-            <span>
-              📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4`)}
-            </span>
+            <span>📍{dict(`whatsOnSubMain.details.inside.6.editor04.h4`)}</span>
           </h4>
           <p>
-            <span>
-              {dict(`whatsOnSubMain.details.inside.6.editor04.p`)}
-            </span>
+            <span>{dict(`whatsOnSubMain.details.inside.6.editor04.p`)}</span>
           </p>
           <br />
           <h4 className="text-left">
@@ -745,9 +741,7 @@ export default function GrandOpen() {
             </span>
           </h4>
           <p>
-            <span>
-              {dict(`whatsOnSubMain.details.inside.6.editor04.p2`)}
-            </span>
+            <span>{dict(`whatsOnSubMain.details.inside.6.editor04.p2`)}</span>
           </p>
           <br />
           <p>{dict(`whatsOnSubMain.details.inside.6.editor04.p3`)}</p>
@@ -904,7 +898,7 @@ export default function GrandOpen() {
       setCurrentData(null);
       setBList([]);
     }
-  }, []);
+  }, [data, listData.list]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1280px)");

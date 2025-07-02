@@ -148,7 +148,8 @@ export default function TermsModal({
               <p>
                 1. ONEGROVE shall not disclose or distribute users’ personal
                 information obtained through service provision to third parties
-                without the user's prior consent, except in the following cases:
+                without the user&#39;s prior consent, except in the following
+                cases:
                 <br />
                 1) Where required by a government authority pursuant to legal
                 regulations such as the Telecommunications Basic Act
@@ -158,9 +159,9 @@ export default function TermsModal({
                 <br />
                 2. Within the scope of Paragraph 1, ONEGROVE may compile and use
                 statistical data of all or part of user information for business
-                purposes and may transmit cookies to users' devices through the
-                Services. Users may refuse or adjust cookie settings via their
-                browser settings.
+                purposes and may transmit cookies to users&#39; devices through
+                the Services. Users may refuse or adjust cookie settings via
+                their browser settings.
               </p>
             </section>
 
@@ -277,7 +278,7 @@ export default function TermsModal({
                 <br />
                 4) Using the Services maliciously or for public harm
                 <br />
-                5) Damaging others' reputations or causing harm
+                5) Damaging others&#39; reputations or causing harm
                 <br />
                 6) Violating these Terms or applicable laws
               </p>
@@ -302,7 +303,7 @@ export default function TermsModal({
               <h4>Article 15 (Jurisdiction)</h4>
               <p>
                 In the event of a legal dispute arising from the use of the
-                Services, the court with jurisdiction over the plaintiff's
+                Services, the court with jurisdiction over the plaintiff&#39;s
                 location shall have exclusive jurisdiction.
               </p>
             </section>
@@ -327,8 +328,8 @@ export default function TermsModal({
               <p>
                 본 약관은 이지스자산운용 주식회사의 자산 원그로브(이하
                 “원그로브”)가 운영하는 웹사이트 ‘https://onegrove.kr/’에서
-                제공하는 서비스(이하 "서비스")를 이용함에 있어 원그로브 이용자의
-                권리, 의무 및 책임사항 등을 규정함을 목적으로 합니다.
+                제공하는 서비스(이하 &#34;서비스&#34;)를 이용함에 있어 원그로브
+                이용자의 권리, 의무 및 책임사항 등을 규정함을 목적으로 합니다.
               </p>
             </section>
 

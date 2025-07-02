@@ -53,7 +53,7 @@ export default function NeighborhoodDetail() {
           : null,
       );
     }
-  }, [id]);
+  }, [dict, id]);
 
   useEffect(() => {
     console.log(currentData, "data");

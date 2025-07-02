@@ -41,29 +41,37 @@ export default function RelaxRoom({ params }) {
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [scheduleForm, setScheduleForm] = useState(null);
   const [selectedRoom, setSelectedRoom] = useState(null);
-  const [selectedDate, setSelectedDate] = useState(dayjs().format("YYYY-MM-DD"));
+  const [selectedDate, setSelectedDate] = useState(
+    dayjs().format("YYYY-MM-DD"),
+  );
   const [detailData, setDetailData] = useState(null);
 
   const canFetchRoomList = hasHydrated && accessToken;
   const canFetchRoomDetails = hasHydrated && accessToken && selectedRoom;
 
   const { data: relaxRoom } = useSWR(
-    canFetchRoomList ? `/api/v1/sleep/reserve/room-list?lang=${currentLocale}` : null,
-    fetcher
+    canFetchRoomList
+      ? `/api/v1/sleep/reserve/room-list?lang=${currentLocale}`
+      : null,
+    fetcher,
   );
 
   const { data: roomInfoList } = useSWR(
-    canFetchRoomDetails ? `/api/v1/sleep/reserve/room-info-list?roomId=${selectedRoom}` : null,
-    fetcher
+    canFetchRoomDetails
+      ? `/api/v1/sleep/reserve/room-info-list?roomId=${selectedRoom}`
+      : null,
+    fetcher,
   );
   const { data: roomCount } = useSWR(
-    canFetchRoomDetails ? `/api/v1/sleep/reserve/count?roomId=${selectedRoom}&reserveDt=${selectedDate}` : null,
-    fetcher
+    canFetchRoomDetails
+      ? `/api/v1/sleep/reserve/count?roomId=${selectedRoom}&reserveDt=${selectedDate}`
+      : null,
+    fetcher,
   );
 
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
-    fetcherOnly
+    fetcherOnly,
   );
 
   const logout = () => {
@@ -78,7 +86,9 @@ export default function RelaxRoom({ params }) {
 
   const deleteSchedule = async () => {
     try {
-      const res = await _axios.get(`/api/v1/sleep/reserve/delete?${detailData.id}`);
+      const res = await _axios.get(
+        `/api/v1/sleep/reserve/delete?${detailData.id}`,
+      );
       if (res.status === 200) {
         alert(res.data.message);
         onClose();
@@ -88,8 +98,6 @@ export default function RelaxRoom({ params }) {
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };
-
-  
 
   useEffect(() => {
     if (!hasHydrated || !accessToken) return;
@@ -109,16 +117,19 @@ export default function RelaxRoom({ params }) {
 
   const openDetailModal = async (time) => {
     try {
-      const res = await _axios.get(`/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`);
+      const res = await _axios.get(
+        `/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`,
+      );
       if (res.status === 200) {
         console.log(res);
-        const slotData = (await _axios.get(
-          `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`
-        )).data.data;
+        const slotData = (
+          await _axios.get(
+            `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`,
+          )
+        ).data.data;
         setDetailData(slotData);
         setDetailModalOpen(true);
       }
-      
     } catch (e) {
       console.error(e);
     }
@@ -126,14 +137,16 @@ export default function RelaxRoom({ params }) {
 
   return (
     <div>
-      <KeyVisualNoApi data={{
-        mainImg: {
-          src: "/images/guestservices/bg_work.png",
-          alt: dict("work.guestservices.title"),
-          title: dict("work.guestservices.title"),
-          subtitle: <>{dict("work.guestservices.subtitle")}</>,
-        }
-      }} />
+      <KeyVisualNoApi
+        data={{
+          mainImg: {
+            src: "/images/guestservices/bg_work.png",
+            alt: dict("work.guestservices.title"),
+            title: dict("work.guestservices.title"),
+            subtitle: <>{dict("work.guestservices.subtitle")}</>,
+          },
+        }}
+      />
 
       <div className="wrap">
         <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
@@ -149,7 +162,9 @@ export default function RelaxRoom({ params }) {
           <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-[20px] px-[32px] mt-[52px]">
             <div className="text-f18 font-medium">
               <span>{userInfo?.companyName}</span>
-              <span className="ml-[8px] text-f28"><span className="text-28 font-bold">{userInfo?.name}</span>님</span>
+              <span className="ml-[8px] text-f28">
+                <span className="text-28 font-bold">{userInfo?.name}</span>님
+              </span>
             </div>
             <button
               onClick={() => {
@@ -173,20 +188,21 @@ export default function RelaxRoom({ params }) {
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
             <div className="absolute flex top-[34px] left-0">
               <Select
-                placeholder={'수면실 선택'}
+                placeholder={"수면실 선택"}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
                 className="w-[220px] meetselect"
               >
                 {relaxRoom?.map((room) => (
                   <Option key={room.id} value={room.id} className="meetoption">
-                    {room?.gender === 'M' ? '남' : '여'} {room.name} ({room.location})
+                    [{room.location}] {room.name}
                   </Option>
                 ))}
               </Select>
             </div>
 
-            <div className="absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
+            <div
+              className="absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
               onClick={() => setNoticeModalOpen(true)}
             >
               Relax Room 예약 규정
@@ -195,104 +211,142 @@ export default function RelaxRoom({ params }) {
 
             <div className="flex justify-center items-center pt-[96px]">
               <button
-                onClick={() => setSelectedDate(prev => dayjs(prev).subtract(1, 'day').format('YYYY-MM-DD'))}
-                disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), 'day')}
+                onClick={() =>
+                  setSelectedDate((prev) =>
+                    dayjs(prev).subtract(1, "day").format("YYYY-MM-DD"),
+                  )
+                }
+                disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
                 className="disabled:opacity-30"
               >
-                <Image alt="prev" width={24} height={24} className="rotate-180" src="/images/guestservices/icon-next.svg" />
+                <Image
+                  alt="prev"
+                  width={24}
+                  height={24}
+                  className="rotate-180"
+                  src="/images/guestservices/icon-next.svg"
+                />
               </button>
               <span className="mx-8 text-[24px] font-bold text-themeBlack">
                 {dayjs(selectedDate).format("YYYY년 MM월 DD일")}
               </span>
               <button
-                onClick={() => setSelectedDate(dayjs(selectedDate).add(1, 'day').format('YYYY-MM-DD'))}
+                onClick={() =>
+                  setSelectedDate(
+                    dayjs(selectedDate).add(1, "day").format("YYYY-MM-DD"),
+                  )
+                }
               >
-                <Image alt="next" width={24} height={24} src="/images/guestservices/icon-next.svg" />
+                <Image
+                  alt="next"
+                  width={24}
+                  height={24}
+                  src="/images/guestservices/icon-next.svg"
+                />
               </button>
             </div>
 
-            { roomInfoList?.length > 0 ? (
+            {roomInfoList?.length > 0 ? (
               <ul className="grid grid-cols-3 gap-5 mt-20">
-                {roomInfoList && relaxRoom && roomCount && (() => {
-                  const room = relaxRoom.find(r => r.id === selectedRoom);
-                  const start = dayjs(room.startTime, "HH:mm:ss");
-                  const end = dayjs(room.endTime, "HH:mm:ss");
-                  const slots = [];
+                {roomInfoList &&
+                  relaxRoom &&
+                  roomCount &&
+                  (() => {
+                    const room = relaxRoom.find((r) => r.id === selectedRoom);
+                    const start = dayjs(room.startTime, "HH:mm:ss");
+                    const end = dayjs(room.endTime, "HH:mm:ss");
+                    const slots = [];
 
-                  let current = start;
-                  while (current.add(50, "minute").isSameOrBefore(end)) {
-                    const timeStr = current.format("HH:mm");
-                    const cntObj = roomCount.find(c => c.reserveTime.startsWith(timeStr)) || { reserveCount: 0 };
-                    const remaining = room.roomCount - cntObj.reserveCount;
-                    const isReserved = cntObj.reserveCount > 0;
+                    let current = start;
+                    while (current.add(50, "minute").isSameOrBefore(end)) {
+                      const timeStr = current.format("HH:mm");
+                      const cntObj = roomCount.find((c) =>
+                        c.reserveTime.startsWith(timeStr),
+                      ) || { reserveCount: 0 };
+                      const remaining = room.roomCount - cntObj.reserveCount;
+                      const isReserved = cntObj.reserveCount > 0;
 
-                    const slotStartTime = dayjs(`${selectedDate} ${timeStr}`);
-                    const now = dayjs();
-                    const isToday = selectedDate === dayjs().format("YYYY-MM-DD");
-                    const isBeforeLimit = isToday && slotStartTime.isBefore(now.add(20, "minute"));
+                      const slotStartTime = dayjs(`${selectedDate} ${timeStr}`);
+                      const now = dayjs();
+                      const isToday =
+                        selectedDate === dayjs().format("YYYY-MM-DD");
+                      const isBeforeLimit =
+                        isToday &&
+                        slotStartTime.isBefore(now.add(20, "minute"));
 
-                    // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
-                    const reservedName = isReserved && roomInfoList[0]?.roomName;
+                      // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
+                      const reservedName =
+                        isReserved && roomInfoList[0]?.roomName;
 
-                    slots.push(
-                      <li key={timeStr} className={`border relative`}>
-                        <div className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}>
-                          <div className="text-f22 font-semibold">
-                            {timeStr} ~ {current.add(50, "m").format("HH:mm")}
-                          </div>
-                          <div className="text-f18 font-medium text-[#828282]">잔여 Relax Room 수 : {remaining}</div>
-                        </div>
-
-                        {isBeforeLimit ? (
-                          <div className="border-t text-center py-2">
-                            <div className={`text-[#999] font-medium opacity-20`}>예약 마감</div>
-                          </div>
-                        ) : isReserved ? (
-                          <>
-                            <div className="border-t text-center py-2 cursor-pointer" onClick={() => openDetailModal(timeStr)}>
-                              <span  className="underline">
-                                예약 정보 확인
-                              </span>
+                      slots.push(
+                        <li key={timeStr} className={`border relative`}>
+                          <div
+                            className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
+                          >
+                            <div className="text-f22 font-semibold">
+                              {timeStr} ~ {current.add(50, "m").format("HH:mm")}
                             </div>
-                            {reservedName && (
-                              <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
-                                {reservedName} 예약 완료
-                              </div>
-                            )}
-                          </>
-                          
-                        ) : (
-                          <div className="border-t text-center py-2 text-[#666666] cursor-pointer"
-                            onClick={() => {
-                            setScheduleForm({
-                              roomInfoId: roomInfoList[0]?.roomInfoId,
-                              reserveDt: selectedDate,
-                              reserveTime: timeStr,
-                              tel: userInfo?.tel || "",
-                              roomId: selectedRoom,
-                            });
-                            setIsModalModify(false);
-                            setIsModalOpen(true);
-                          }}>
-                            예약 가능
+                            <div className="text-f18 font-medium text-[#828282]">
+                              잔여 Relax Room 수 : {remaining}
+                            </div>
                           </div>
-                        )}
-                      </li>
-                      
-                    );
 
-                    current = current.add(1, 'hour');
-                  }
+                          {isBeforeLimit ? (
+                            <div className="border-t text-center py-2">
+                              <div
+                                className={`text-[#999] font-medium opacity-20`}
+                              >
+                                예약 마감
+                              </div>
+                            </div>
+                          ) : isReserved ? (
+                            <>
+                              <div
+                                className="border-t text-center py-2 cursor-pointer"
+                                onClick={() => openDetailModal(timeStr)}
+                              >
+                                <span className="underline">
+                                  예약 정보 확인
+                                </span>
+                              </div>
+                              {reservedName && (
+                                <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
+                                  {reservedName} 예약 완료
+                                </div>
+                              )}
+                            </>
+                          ) : (
+                            <div
+                              className="border-t text-center py-2 text-[#666666] cursor-pointer"
+                              onClick={() => {
+                                setScheduleForm({
+                                  roomInfoId: roomInfoList[0]?.roomInfoId,
+                                  reserveDt: selectedDate,
+                                  reserveTime: timeStr,
+                                  tel: userInfo?.tel || "",
+                                  roomId: selectedRoom,
+                                });
+                                setIsModalModify(false);
+                                setIsModalOpen(true);
+                              }}
+                            >
+                              예약 가능
+                            </div>
+                          )}
+                        </li>,
+                      );
 
-                  return slots;
-                })()}
+                      current = current.add(1, "hour");
+                    }
+
+                    return slots;
+                  })()}
               </ul>
             ) : (
               <div className="h-[400px] flex items-center justify-center mt-[20px] border border-[#E6E2E1]">
-                {'예약 가능한 Room이 없습니다.'}
+                {"예약 가능한 Room이 없습니다."}
               </div>
             )}
-            
           </div>
         </div>
       </div>
@@ -304,10 +358,20 @@ export default function RelaxRoom({ params }) {
         centered
         title={
           <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
-            {isModalModify ? '예약 변경' : dict("work.guestservices.relaxroom.reservation")}
+            {isModalModify
+              ? "예약 변경"
+              : dict("work.guestservices.relaxroom.reservation")}
           </h2>
         }
-        closeIcon={<Image src={icoClose} width={40} height={40} alt="close" onClick={() => setIsModalOpen(false)} />}
+        closeIcon={
+          <Image
+            src={icoClose}
+            width={40}
+            height={40}
+            alt="close"
+            onClick={() => setIsModalOpen(false)}
+          />
+        }
         width={800}
       >
         <ReservationForm
@@ -329,8 +393,12 @@ export default function RelaxRoom({ params }) {
         centered
         title={
           <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">예약 정보</h2>
-            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">Relax Room 이용 20분 전부터는 예약 수정 또는 취소가 불가능합니다.</h4>
+            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+              예약 정보
+            </h2>
+            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
+              Relax Room 이용 20분 전부터는 예약 수정 또는 취소가 불가능합니다.
+            </h4>
           </div>
         }
         footer={null}
@@ -359,27 +427,51 @@ export default function RelaxRoom({ params }) {
           <div className="px-[14px] pb-[20px]">
             <table className="w-full border-collapse">
               <tbody>
-              <tr>
-                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약자</th>
-                <td colspan="3" className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">{detailData.userName} ({detailData.companyName})</td>
-              </tr>
-              <tr>
-                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room</th>
-                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.roomName} {detailData.location}</td>
-                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">Relax Room 호실</th>
-                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.roomNumberName}</td>
-              </tr>
-              <tr>
-                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">예약일시</th>
-                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.reserveDt} {detailData.reserveTime.slice(0,5)}</td>
-                <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">전화번호</th>
-                <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">{detailData.phoneNumber}</td>
-              </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                    예약자
+                  </th>
+                  <td
+                    colspan="3"
+                    className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]"
+                  >
+                    {detailData.userName} ({detailData.companyName})
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                    Relax Room
+                  </th>
+                  <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">
+                    {detailData.roomName} {detailData.location}
+                  </td>
+                  <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                    Relax Room 호실
+                  </th>
+                  <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">
+                    {detailData.roomNumberName}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                    예약일시
+                  </th>
+                  <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">
+                    {detailData.reserveDt} {detailData.reserveTime.slice(0, 5)}
+                  </td>
+                  <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                    전화번호
+                  </th>
+                  <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">
+                    {detailData.phoneNumber}
+                  </td>
+                </tr>
               </tbody>
             </table>
 
             <div className="mt-6 text-center text-[#CC0000]">
-              원그로브 Relax Room 이용 시 사원증을 통한 본인 확인을 하고 있습니다. 사원증을 꼭 지참해주세요.
+              원그로브 Relax Room 이용 시 사원증을 통한 본인 확인을 하고
+              있습니다. 사원증을 꼭 지참해주세요.
             </div>
 
             <div className="mt-[40px] flex gap-[20px] justify-center">
@@ -387,7 +479,8 @@ export default function RelaxRoom({ params }) {
                 className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
                   text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                 onClick={() => {
-                  const userConfirmed = confirm("선택한 예약을 수정하시겠습니까?");
+                  const userConfirmed =
+                    confirm("선택한 예약을 수정하시겠습니까?");
                   if (userConfirmed) {
                     setIsModalModify(true);
                     setScheduleForm({
@@ -398,18 +491,19 @@ export default function RelaxRoom({ params }) {
                       id: detailData.id, // optional: 수정에 필요하다면
                     });
                     setIsModalOpen(true);
-                    setDetailModalOpen(false); 
+                    setDetailModalOpen(false);
                   }
                 }}
               >
                 수정 하기
               </button>
-              
+
               <button
                 className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
                   text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                 onClick={() => {
-                  const userConfirmed = confirm("선택한 예약을 취소하시겠습니까?");
+                  const userConfirmed =
+                    confirm("선택한 예약을 취소하시겠습니까?");
                   if (userConfirmed) {
                     deleteSchedule();
                   }
@@ -426,9 +520,21 @@ export default function RelaxRoom({ params }) {
         closable={{ "aria-label": "" }}
         open={noticeModalOpen}
         centered
-        title={<h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">Relax Room 운영 규정</h2>}
+        title={
+          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+            Relax Room 운영 규정
+          </h2>
+        }
         footer={null}
-        closeIcon={<Image src={icoClose} width={40} height={40} alt="close" onClick={() => setNoticeModalOpen(false)} />}
+        closeIcon={
+          <Image
+            src={icoClose}
+            width={40}
+            height={40}
+            alt="close"
+            onClick={() => setNoticeModalOpen(false)}
+          />
+        }
         width={800}
       >
         <Operating />

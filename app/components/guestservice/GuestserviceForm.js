@@ -39,7 +39,7 @@ export default function GuestserviceForm({
       email: null,
       tel: null,
       agreedPrivacyPolicy: 'N',
-      agreedTerms: 'N'
+      agreeTerms: 'N'
     }
   );
 
@@ -115,7 +115,7 @@ export default function GuestserviceForm({
           email: null,
           tel: null,
           agreedPrivacyPolicy: 'N',
-          agreedTerms: 'N',
+          agreeTerms: 'N',
         });
       }
     } catch (error) {
@@ -162,7 +162,7 @@ export default function GuestserviceForm({
     formData.email &&
     formData.tel &&
     formData.agreedPrivacyPolicy === 'Y' &&
-    formData.agreedTerms === 'Y';
+    formData.agreeTerms === 'Y';
 
   return (
     <div className="guestmodal px-auto pb-[150px]">
@@ -377,7 +377,7 @@ export default function GuestserviceForm({
         <div className="flex">
           <Checkbox
             className="w-full"
-            value={formData?.agreedPrivacyPolicy === 'Y' ? true : false}
+            checked={formData?.agreedPrivacyPolicy === 'Y'}
             onChange={(e) => {
               setFormData({
                 ...formData,
@@ -385,11 +385,19 @@ export default function GuestserviceForm({
               })
             }}
           >
-            <button className="underline">개인정보 처리방침</button>에 동의합니다.
+            <a
+              href="/utils/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              onClick={(e) => e.stopPropagation()} // 체크박스 클릭 방지
+            >
+              개인정보 처리방침
+            </a>에 동의합니다.
           </Checkbox>
           <Checkbox
             className="w-full"
-            value={formData?.agreedTerms === 'Y' ? true : false}
+            checked={formData?.agreeTerms === 'Y'}
             onChange={(e) => {
               setFormData({
                 ...formData,
@@ -397,7 +405,15 @@ export default function GuestserviceForm({
               })
             }}
           >
-            <button className="underline">이용약관</button>에 동의합니다.
+            <a
+              href="/utils/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              onClick={(e) => e.stopPropagation()} // 체크박스 클릭 방지
+            >
+              이용약관
+            </a>에 동의합니다.
           </Checkbox>
         </div>
       </div>

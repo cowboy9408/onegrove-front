@@ -93,6 +93,32 @@ export default function Search() {
     fetcherOnly,
   );
 
+  // //more btn event
+  // const { data: addBrandData = {} } = useSWR(
+  //   keyword
+  //     ? `/api/v1/search/brand?lang=KO&keyword=${keyword}&currentPageNo=${index}`
+  //     : null,
+  //   fetcherOnly,
+  // );
+  // const { data: addEventData = {} } = useSWR(
+  //   keyword
+  //     ? `/api/v1/search/event?lang=KO&keyword=${keyword}&currentPageNo=${index}`
+  //     : null,
+  //   fetcherOnly,
+  // );
+  // const { data: addPressData = {} } = useSWR(
+  //   keyword
+  //     ? `/api/v1/search/press?lang=KO&keyword=${keyword}&currentPageNo=${index}`
+  //     : null,
+  //   fetcherOnly,
+  // );
+  // const { data: addStoriesData = {} } = useSWR(
+  //   keyword
+  //     ? `/api/v1/search/stories?lang=KO&keyword=${keyword}&currentPageNo=${index}`
+  //     : null,
+  //   fetcherOnly,
+  // );
+
   //초기 키워드 값 (헤더에서 검색시 넘어오는 키워드)
   useEffect(() => {
     const keywordVal = searchParams.get("keyword") || "";
@@ -219,6 +245,13 @@ export default function Search() {
     setCategory(item?.code);
   };
 
+  // const moreBtnCickHandler = (val) =>{
+  //   val === "" ? setBaseBrand((prev)=> {...prev.list ,
+  //   rout
+  //   })
+  // }
+  //
+
   if (error) {
     console.error(error, "error");
     return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
@@ -264,7 +297,7 @@ export default function Search() {
                     }`}
                     key={index}
                     onClick={(e) => {
-                      e.preventDefault();
+                      //e.preventDefault();
                       console.log(e.currentTarget);
                       //return !e.currentTarget?.active;
                       //console.log(item, index, e);
@@ -291,7 +324,7 @@ export default function Search() {
           <div>
             {/* //카테고리영역 */}
             {baseBrand.totalCount > 0 && (
-              <div className="search-con">
+              <div className="search-con" id="brand">
                 <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
                   Lifestyle
                   <span className="ml-2 text-f22 text-themeGrey font-medium">
@@ -329,7 +362,7 @@ export default function Search() {
               </div>
             )}
             {baseEvent.totalCount > 0 && (
-              <div className="search-con">
+              <div className="search-con" id="event">
                 <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
                   Event & Promotion
                   <span className="ml-2 text-f22 text-themeGrey font-medium">
@@ -368,7 +401,7 @@ export default function Search() {
               </div>
             )}
             {basePress.totalCount > 0 && (
-              <div className="search-con">
+              <div className="search-con" id="press">
                 <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
                   Press & Media
                   <span className="ml-2 text-f22 text-themeGrey font-medium">
@@ -406,7 +439,7 @@ export default function Search() {
               </div>
             )}
             {baseStories.totalCount > 0 && (
-              <div className="search-con" id="">
+              <div className="search-con" id="stories">
                 <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
                   Stories of One Grove
                   <span className="ml-2 text-f22 text-themeGrey font-medium">
@@ -421,7 +454,9 @@ export default function Search() {
               text-f12 lg:text-f14 rounded border border-themeBlack box-border
               "
                     onClick={() => {
-                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                      console.log(
+                        "click 할때 카데고리 값 물고 api 찌르기 , index 증가",
+                      );
                     }}
                   >
                     {dict("search.moreBtn")}

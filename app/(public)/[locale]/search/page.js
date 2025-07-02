@@ -5,7 +5,7 @@ import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 import Image from "next/image";
 import { debounce } from "next/dist/server/utils";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Input } from "antd";
 import ListCol4 from "@/app/components/common/ListCol4/page";
@@ -24,6 +24,7 @@ export default function Search() {
   const router = useRouter();
   const dict = useTranslations();
   const currentLocale = useLocale();
+  const searchParams = useSearchParams();
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
   const [allCategories, setAllCategories] = useState([
@@ -92,12 +93,15 @@ export default function Search() {
     fetcherOnly,
   );
 
-  //초기값
+  //초기 키워드 값 (헤더에서 검색시 넘어오는 키워드)
   useEffect(() => {
-    console.log(
-      allSearchContent?.pageable?.totalElements > 0,
-      "all LIst 전체 리스트 값 ",
-    );
+    const keywordVal = searchParams.get("keyword") || "";
+    setKeyword(keywordVal);
+  }, [searchParams]);
+
+  //초기 컨텐츠 값
+  useEffect(() => {
+    console.log(allSearchContent, "all LIst 전체 리스트 값 ");
     if (allSearchContent?.pageable?.totalElements > 0) {
       // brand 섹션 처리
       if (allSearchContent?.data?.brand?.totalCount > 0) {
@@ -124,8 +128,8 @@ export default function Search() {
         }));
       }
       // stories 섹션 처리
-      if (allSearchContent.stories?.totalCount > 0) {
-        setBaseStories(allSearchContent.stories);
+      if (allSearchContent.data?.stories?.totalCount > 0) {
+        setBaseStories(allSearchContent.data?.stories);
         setViewButton((prev) => ({
           ...prev,
           stories: allSearchContent.stories?.totalCount > 3,
@@ -138,10 +142,9 @@ export default function Search() {
     }
   }, [allSearchContent]);
 
+  //category setting
   useEffect(() => {
-    console.log(allSearchContent, searchAllCategories);
     if (allSearchContent?.pageable?.totalElements > 0) {
-      console.log("검색, 전체 카테고리가 있을 떄 ");
       setAllCategories((prevList) => {
         const activeIndex = prevList.findIndex((ca) => ca.active);
         console.log(activeIndex);
@@ -182,16 +185,18 @@ export default function Search() {
   }, [allSearchContent, searchAllCategories, category, dict]);
 
   useEffect(() => {
-    console.log(allCategories, "카테고리 셋팅 확인");
-  }, [allCategories]);
+    const keywordVal = searchParams.get("keyword");
+    setKeyword(keywordVal);
+  }, [searchParams]);
 
+  //search
   const handleSearch = useCallback(
     debounce((val) => {
       router.push(`?lang=${currentLocale}&keyword=${val}&currentPageNo=1`, {
         scroll: false,
       });
     }, 500), // 500ms 딜레이 적용
-    [currentLocale, router, allSearchContent],
+    [currentLocale, router],
   );
 
   const onSearchKeyUp = useCallback(
@@ -282,7 +287,162 @@ export default function Search() {
                   </a>
                 ),
             )}
+          </div>
+          <div>
             {/* //카테고리영역 */}
+            {baseBrand.totalCount > 0 && (
+              <div className="search-con">
+                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                  Lifestyle
+                  <span className="ml-2 text-f22 text-themeGrey font-medium">
+                    ({baseBrand.totalCount})
+                  </span>
+                </h3>
+                <ListCol4 data={baseBrand?.list} />
+                {baseBrand.totalCount > 3 && (
+                  <button
+                    className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                    onClick={() => {
+                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                    }}
+                  >
+                    {dict("search.moreBtn")}
+                    <Image
+                      src={icoArrow}
+                      alt={"icon"}
+                      width={20}
+                      height={20}
+                      className="lg:block hidden"
+                    />
+                    <Image
+                      src={icoArrowMo}
+                      alt={"icon"}
+                      width={18}
+                      height={18}
+                      className="lg:hidden block"
+                    />
+                  </button>
+                )}
+              </div>
+            )}
+            {baseEvent.totalCount > 0 && (
+              <div className="search-con">
+                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                  Event & Promotion
+                  <span className="ml-2 text-f22 text-themeGrey font-medium">
+                    ({baseEvent.totalCount})
+                  </span>
+                </h3>
+                <ListCol3 data={baseEvent?.list} />
+
+                {baseEvent.totalCount > 3 && (
+                  <button
+                    className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                    onClick={() => {
+                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                    }}
+                  >
+                    {dict("search.moreBtn")}
+                    <Image
+                      src={icoArrow}
+                      alt={"icon"}
+                      width={20}
+                      height={20}
+                      className="lg:block hidden"
+                    />
+                    <Image
+                      src={icoArrowMo}
+                      alt={"icon"}
+                      width={18}
+                      height={18}
+                      className="lg:hidden block"
+                    />
+                  </button>
+                )}
+              </div>
+            )}
+            {basePress.totalCount > 0 && (
+              <div className="search-con">
+                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                  Press & Media
+                  <span className="ml-2 text-f22 text-themeGrey font-medium">
+                    ({basePress?.totalCount})
+                  </span>
+                </h3>
+                <BoardList data={basePress?.list} />
+                {basePress.totalCount > 3 && (
+                  <button
+                    className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                    onClick={() => {
+                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                    }}
+                  >
+                    {dict("search.moreBtn")}
+                    <Image
+                      src={icoArrow}
+                      alt={"icon"}
+                      width={20}
+                      height={20}
+                      className="lg:block hidden"
+                    />
+                    <Image
+                      src={icoArrowMo}
+                      alt={"icon"}
+                      width={18}
+                      height={18}
+                      className="lg:hidden block"
+                    />
+                  </button>
+                )}
+              </div>
+            )}
+            {baseStories.totalCount > 0 && (
+              <div className="search-con" id="">
+                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                  Stories of One Grove
+                  <span className="ml-2 text-f22 text-themeGrey font-medium">
+                    ({baseStories.totalCount})
+                  </span>
+                </h3>
+                <ListCol3 data={baseStories?.list} />
+                {baseStories.totalCount > 3 && (
+                  <button
+                    className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                    onClick={() => {
+                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                    }}
+                  >
+                    {dict("search.moreBtn")}
+                    <Image
+                      src={icoArrow}
+                      alt={"icon"}
+                      width={20}
+                      height={20}
+                      className="lg:block hidden"
+                    />
+                    <Image
+                      src={icoArrowMo}
+                      alt={"icon"}
+                      width={18}
+                      height={18}
+                      className="lg:hidden block"
+                    />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       ) : (

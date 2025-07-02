@@ -53,11 +53,8 @@ export default function GuestServicePage({ params }) {
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
-      if (claims?.isReservation === "Y") {
+      if (claims) {
         setUser(claims);
-      } else {
-        alert("회의실 예약이 불가능한 계정입니다.");
-        router.push("/work");
       }
     }
   }, [hasHydrated, accessToken]);

@@ -190,10 +190,10 @@ export default function MeetingRoom({ params }) {
       <div className="wrap">
         <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
           <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
-            {dict("work.guestservices.meetingroom.listTitle")}
+            {dict("work.guestservices.executiveroom.listTitle")}
           </h3>
           <p className="text-themeBlack font-medium text-center text-f14 xl:text-f18">
-            {dict("work.guestservices.meetingroom.listSubTitle")}
+            {dict("work.guestservices.executiveroom.listSubTitle")}
           </p>
         </div>
         <div className="max-w-[1200px] mx-[20px] lg:mx-auto">

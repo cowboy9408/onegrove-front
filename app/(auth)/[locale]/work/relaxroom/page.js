@@ -247,99 +247,96 @@ export default function RelaxRoom({ params }) {
 
             {roomInfoList?.length > 0 ? (
               <ul className="grid grid-cols-3 gap-5 mt-20">
-                {roomInfoList &&
-                  relaxRoom &&
-                  roomCount &&
-                  (() => {
-                    const room = relaxRoom.find((r) => r.id === selectedRoom);
-                    const start = dayjs(room.startTime, "HH:mm:ss");
-                    const end = dayjs(room.endTime, "HH:mm:ss");
-                    const slots = [];
+                {roomInfoList && relaxRoom && roomCount && (() => {
+                  const room = relaxRoom.find((r) => r.id === selectedRoom);
+                  const start = dayjs(room.startTime, "HH:mm:ss");
+                  const end = dayjs(room.endTime, "HH:mm:ss");
+                  const slots = [];
 
-                    let current = start;
-                    while (current.add(50, "minute").isSameOrBefore(end)) {
-                      const timeStr = current.format("HH:mm");
-                      const cntObj = roomCount.find((c) =>
-                        c.reserveTime.startsWith(timeStr),
-                      ) || { reserveCount: 0 };
-                      const remaining = room.roomCount - cntObj.reserveCount;
-                      const isReserved = cntObj.reserveCount > 0;
+                  let current = start;
+                  while (current.add(50, "minute").isSameOrBefore(end)) {
+                    const timeStr = current.format("HH:mm");
+                    const cntObj = roomCount.find((c) =>
+                      c.reserveTime.startsWith(timeStr),
+                    ) || { reserveCount: 0 };
+                    const remaining = room.roomCount - cntObj.reserveCount;
+                    const isReserved = cntObj.reserveCount > 0;
 
-                      const slotStartTime = dayjs(`${selectedDate} ${timeStr}`);
-                      const now = dayjs();
-                      const isToday =
-                        selectedDate === dayjs().format("YYYY-MM-DD");
-                      const isBeforeLimit =
-                        isToday &&
-                        slotStartTime.isBefore(now.add(20, "minute"));
+                    const slotStartTime = dayjs(`${selectedDate} ${timeStr}`);
+                    const now = dayjs();
+                    const isToday =
+                      selectedDate === dayjs().format("YYYY-MM-DD");
+                    const isBeforeLimit =
+                      isToday &&
+                      slotStartTime.isBefore(now.add(20, "minute"));
 
-                      // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
-                      const reservedName =
-                        isReserved && roomInfoList[0]?.roomName;
+                    // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
+                    const reservedName =
+                      isReserved && roomInfoList[0]?.roomName;
 
-                      slots.push(
-                        <li key={timeStr} className={`border relative`}>
-                          <div
-                            className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
-                          >
-                            <div className="text-f22 font-semibold">
-                              {timeStr} ~ {current.add(50, "m").format("HH:mm")}
-                            </div>
-                            <div className="text-f18 font-medium text-[#828282]">
-                              잔여 Relax Room 수 : {remaining}
+                    slots.push(
+                      <li key={timeStr} className={`border relative`}>
+                        <div
+                          className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
+                        >
+                          <div className="text-f22 font-semibold">
+                            {timeStr} ~ {current.add(50, "m").format("HH:mm")}
+                          </div>
+                          <div className="text-f18 font-medium text-[#828282]">
+                            잔여 Relax Room 수 : {remaining}
+                          </div>
+                        </div>
+
+                        {isBeforeLimit ? (
+                          <div className="border-t text-center py-2">
+                            <div
+                              className={`text-[#999] font-medium opacity-20`}
+                            >
+                              예약 마감
                             </div>
                           </div>
-
-                          {isBeforeLimit ? (
-                            <div className="border-t text-center py-2">
-                              <div
-                                className={`text-[#999] font-medium opacity-20`}
-                              >
-                                예약 마감
-                              </div>
-                            </div>
-                          ) : isReserved ? (
-                            <>
-                              <div
-                                className="border-t text-center py-2 cursor-pointer"
-                                onClick={() => openDetailModal(timeStr)}
-                              >
-                                <span className="underline">
-                                  예약 정보 확인
-                                </span>
-                              </div>
-                              {reservedName && (
-                                <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
-                                  {reservedName} 예약 완료
-                                </div>
-                              )}
-                            </>
-                          ) : (
+                        ) : isReserved ? (
+                          <>
                             <div
-                              className="border-t text-center py-2 text-[#666666] cursor-pointer"
-                              onClick={() => {
-                                setScheduleForm({
-                                  roomInfoId: roomInfoList[0]?.roomInfoId,
-                                  reserveDt: selectedDate,
-                                  reserveTime: timeStr,
-                                  tel: userInfo?.tel || "",
-                                  roomId: selectedRoom,
-                                });
-                                setIsModalModify(false);
-                                setIsModalOpen(true);
-                              }}
+                              className="border-t text-center py-2 cursor-pointer"
+                              onClick={() => openDetailModal(timeStr)}
                             >
-                              예약 가능
+                              <span className="underline">
+                                예약 정보 확인
+                              </span>
                             </div>
-                          )}
-                        </li>,
-                      );
+                            {reservedName && (
+                              <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
+                                {reservedName} 예약 완료
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <div
+                            className="border-t text-center py-2 text-[#666666] cursor-pointer"
+                            onClick={() => {
+                              setScheduleForm({
+                                roomInfoId: roomInfoList[0]?.roomInfoId,
+                                reserveDt: selectedDate,
+                                reserveTime: timeStr,
+                                tel: userInfo?.tel || "",
+                                roomId: selectedRoom,
+                              });
+                              setIsModalModify(false);
+                              setIsModalOpen(true);
+                            }}
+                          >
+                            예약 가능
+                          </div>
+                        )}
+                      </li>,
+                    );
 
-                      current = current.add(1, "hour");
-                    }
+                    current = current.add(1, "hour");
+                  }
 
-                    return slots;
-                  })()}
+                  return slots;
+                })()}
               </ul>
             ) : (
               <div className="h-[400px] flex items-center justify-center mt-[20px] border border-[#E6E2E1]">

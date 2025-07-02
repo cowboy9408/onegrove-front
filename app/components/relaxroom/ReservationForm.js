@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import _axios from "@/app/lib/axios";
 import { useLocale } from "next-intl";
 import { Input, DatePicker, Select } from "antd";
+import moment from 'moment';
 import dayjs from "dayjs";
 
 const { Option } = Select;
@@ -162,9 +163,13 @@ export default function ReservationForm({
                     reserveDt: dateString,
                   }))
                 }
-                disabledDate={(current) =>
-                  current && current < dayjs().startOf("day")
-                }
+                disabledDate={(current)  => {
+                  return current && (current < moment().startOf('day') || current > moment().endOf('day'));
+                }}
+                allowClear={false}
+                // disabledDate={(current) =>
+                //   current && current < dayjs().startOf("day")
+                // }
                 className="w-full"
               />
             </dd>

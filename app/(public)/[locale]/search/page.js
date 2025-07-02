@@ -26,7 +26,37 @@ export default function Search() {
   const currentLocale = useLocale();
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
-  const [allCategories, setAllCategories] = useState([]);
+  const [allCategories, setAllCategories] = useState([
+    {
+      id: "brand",
+      name: dict("search.all"),
+      active: true,
+    },
+    {
+      id: "lifestyle",
+      name: "Lifestyle",
+      length: 0,
+      active: false,
+    },
+    {
+      id: "event",
+      name: "Event & Promotion",
+      length: 0,
+      active: false,
+    },
+    {
+      id: "press",
+      name: "Press & Media",
+      length: 0,
+      active: false,
+    },
+    {
+      id: "stories",
+      name: "Stories of One Grove",
+      length: 0,
+      active: false,
+    },
+  ]);
   const [filteredContent, setFilteredContent] = useState([]);
   const [baseBrand, setBaseBrand] = useState({});
   const [baseEvent, setBaseEvent] = useState({});
@@ -112,37 +142,42 @@ export default function Search() {
     console.log(allSearchContent, searchAllCategories);
     if (allSearchContent?.pageable?.totalElements > 0) {
       console.log("검색, 전체 카테고리가 있을 떄 ");
-      setAllCategories((prevList) => [
-        {
-          id: "brand",
-          name: dict("search.all"),
-          length: allSearchContent?.pageable?.totalElements,
-          active: true,
-        },
-        {
-          id: "brand",
-          name: "Lifestyle",
-          length: allSearchContent?.data?.brand?.totalCount,
-          active: false,
-        },
-        {
-          id: "event",
-          name: "Event & Promotion",
-          length: allSearchContent?.data?.event?.totalCount,
-          active: false,
-        },
-        {
-          id: "press",
-          name: "Press & Media",
-          length: allSearchContent?.data?.press?.totalCount,
-          active: false,
-        },
-        {
-          id: "stories",
-          name: "Stories of One Grove",
-          length: allSearchContent?.data?.stories?.totalCount,
-        },
-      ]);
+      setAllCategories((prevList) => {
+        const activeIndex = prevList.findIndex((ca) => ca.active);
+        console.log(activeIndex);
+        return [
+          {
+            id: "brand",
+            name: dict("search.all"),
+            length: allSearchContent?.pageable?.totalElements,
+            active: activeIndex === 0,
+          },
+          {
+            id: "brand",
+            name: "Lifestyle",
+            length: allSearchContent?.data?.brand?.totalCount,
+            active: activeIndex === 1,
+          },
+          {
+            id: "event",
+            name: "Event & Promotion",
+            length: allSearchContent?.data?.event?.totalCount,
+            active: activeIndex === 2,
+          },
+          {
+            id: "press",
+            name: "Press & Media",
+            length: allSearchContent?.data?.press?.totalCount,
+            active: activeIndex === 3,
+          },
+          {
+            id: "stories",
+            name: "Stories of One Grove",
+            length: allSearchContent?.data?.stories?.totalCount,
+            active: activeIndex === 4,
+          },
+        ];
+      });
     }
   }, [allSearchContent, searchAllCategories, category, dict]);
 

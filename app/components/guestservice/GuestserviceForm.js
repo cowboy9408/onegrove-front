@@ -364,6 +364,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     name: e.target.value,
                   })
                 }
+                maxLength={20}
                 className="p-2.5 rounded border w-full"
               />
             </dd>

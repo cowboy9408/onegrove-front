@@ -416,11 +416,11 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 value={formData?.tel || ""}
                 maxLength={14}
                 onChange={(e) => {
-                  const onlyNumbers = e.target.value.replace(/[^0-9]/g, "");
+                  const onlyNumbers = e.target.value.replace(/[^0-9]/g, ""); // 숫자만 추출
                   setFormData({
                     ...formData,
-                    tel: e.target.value,
-                  })
+                    tel: onlyNumbers, // 숫자만 반영
+                  });
                 }}
                 className="p-2.5 rounded border w-full"
               />

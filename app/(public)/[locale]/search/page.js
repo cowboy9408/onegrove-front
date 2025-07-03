@@ -17,6 +17,7 @@ import "./style.scss";
 import icoArrow from "@images/icon/ic20_down.svg";
 import icoArrowMo from "@images/icon/chevron_forward.svg";
 import searchBlack from "@images/icon/ic-search.svg";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || null);
@@ -106,7 +107,7 @@ export default function Search() {
   );
   //banner
   const { data: banner } = useSWR(
-    currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
+    currentLocale ? `/api/v1/banner/detail/bn0101?lang=${currentLocale}` : null,
     fetcherOnly,
   );
 
@@ -329,7 +330,7 @@ export default function Search() {
       router.push(`?lang=${currentLocale}&keyword=${val}&currentPageNo=1`, {
         scroll: false,
       });
-    }, 500), // 500ms 딜레이 적용
+    }, 1000), // 500ms 딜레이 적용
     [currentLocale, router],
   );
   //키업이벤트
@@ -364,10 +365,9 @@ export default function Search() {
 
   //더보기 클릭 핸들러
   const moreBtnClickHandler = (category) => {
-    console.log(category, keyword, "필수값 체크 카테고리 키워드 ");
+    // console.log(category, keyword, "필수값 체크 카테고리 키워드 ");
     if (keyword) {
       const newIndex = indices[category];
-
       const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${keyword}&currentPageNo=${newIndex}`;
       console.log(newIndex, "indices[category]", newKey, "123");
       setSearchKeys((prev) => ({ ...prev, [category]: newKey }));
@@ -380,234 +380,250 @@ export default function Search() {
     return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
   }
   return (
-    <div className="content-wrap scroll-smooth">
-      <div className="w-auto mx-auto max-w-[900px]">
-        <Input
-          rootClassName="search-input"
-          placeholder={dict("search.placeholder")}
-          onPressEnter={() => console.log("onPressEnter")}
-          value={keyword}
-          onChange={onSearchKeyUp}
-          variant="underlined"
-          suffix={
-            <span className="">
-              <Image
-                onClick={() => {
-                  console.log("search");
-                }}
-                src={searchBlack}
-                alt="search_black"
-                priority
-                className="max-w-6 cursor-pointer w-6 h-6 "
-                width={24}
-                height={24}
-              />
-            </span>
-          }
-          allowClear
-        />
-      </div>
-      {viewList ? (
-        <div className="contents-wrap mt-6 lg:mt-[60px]">
-          <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
-            {/* 카테고리 영역 */}
-            {allCategories?.map(
-              (item, index) =>
-                item?.length > 0 && (
-                  <a
-                    className={`w-fit flex items-center justify-center text-f16 ${
-                      item?.active ? "" : "text-themeGrey"
-                    }`}
-                    key={index}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      console.log(e.currentTarget.href, "href");
-                      //return !e.currentTarget?.active;
-                      //console.log(item, index, e);
-                      tabClickHandler(item, index);
-                    }}
-                    href={`#${item?.id}`}
-                  >
-                    <span
-                      className={`whitespace-nowrap ${item?.active ? "text-themeBlack font-bold" : ""} `}
-                    >
-                      {item.name}
-                      {index !== 0 && (
-                        <span
-                          className={`text-f14 ${item?.active ? "text-themeBlack font-bold" : ""}`}
-                        >
-                          ({item.length})
-                        </span>
-                      )}
-                    </span>
-                  </a>
-                ),
-            )}
-          </div>
-          <div>
-            {/* //카테고리영역 */}
-            {baseBrand.totalCount > 0 && (
-              <div className="search-con" id="brand">
-                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
-                  Lifestyle
-                  <span className="ml-2 text-f22 text-themeGrey font-medium">
-                    ({baseBrand.totalCount})
-                  </span>
-                </h3>
-                <ListCol4 data={baseBrand?.list} />
-
-                {viewButton.brand && (
-                  <button
-                    className="
-              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
-              text-f12 lg:text-f14 rounded border border-themeBlack box-border
-              "
-                    onClick={() => {
-                      moreBtnClickHandler("brand");
-                    }}
-                  >
-                    {dict("search.moreBtn")}
-                    <Image
-                      src={icoArrow}
-                      alt={"icon"}
-                      width={20}
-                      height={20}
-                      className="lg:block hidden"
-                    />
-                    <Image
-                      src={icoArrowMo}
-                      alt={"icon"}
-                      width={18}
-                      height={18}
-                      className="lg:hidden block"
-                    />
-                  </button>
-                )}
-              </div>
-            )}
-            {baseEvent?.totalCount > 0 && (
-              <div className="search-con" id="event">
-                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
-                  Event & Promotion
-                  <span className="ml-2 text-f22 text-themeGrey font-medium">
-                    ({baseEvent.totalCount})
-                  </span>
-                </h3>
-                <ListCol3 data={baseEvent?.list} />
-
-                {viewButton.event && (
-                  <button
-                    className="
-              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
-              text-f12 lg:text-f14 rounded border border-themeBlack box-border
-              "
-                    onClick={() => {
-                      moreBtnClickHandler("event");
-                    }}
-                  >
-                    {dict("search.moreBtn")}
-                    <Image
-                      src={icoArrow}
-                      alt={"icon"}
-                      width={20}
-                      height={20}
-                      className="lg:block hidden"
-                    />
-                    <Image
-                      src={icoArrowMo}
-                      alt={"icon"}
-                      width={18}
-                      height={18}
-                      className="lg:hidden block"
-                    />
-                  </button>
-                )}
-              </div>
-            )}
-            {basePress.totalCount > 0 && (
-              <div className="search-con" id="press">
-                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
-                  Press & Media
-                  <span className="ml-2 text-f22 text-themeGrey font-medium">
-                    ({basePress?.totalCount})
-                  </span>
-                </h3>
-                <BoardList data={basePress?.list} />
-                {viewButton.press && (
-                  <button
-                    className="
-              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
-              text-f12 lg:text-f14 rounded border border-themeBlack box-border
-              "
-                    onClick={() => {
-                      moreBtnClickHandler("press");
-                    }}
-                  >
-                    {dict("search.moreBtn")}
-                    <Image
-                      src={icoArrow}
-                      alt={"icon"}
-                      width={20}
-                      height={20}
-                      className="lg:block hidden"
-                    />
-                    <Image
-                      src={icoArrowMo}
-                      alt={"icon"}
-                      width={18}
-                      height={18}
-                      className="lg:hidden block"
-                    />
-                  </button>
-                )}
-              </div>
-            )}
-            {baseStories.totalCount > 0 && (
-              <div className="search-con" id="stories">
-                <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
-                  Stories of One Grove
-                  <span className="ml-2 text-f22 text-themeGrey font-medium">
-                    ({baseStories.totalCount})
-                  </span>
-                </h3>
-                <StoriesListCol3
-                  data={baseStories?.list}
-                  path={"whatson/stories"}
+    <div className=" scroll-smooth ">
+      <div className="search-wrap content-wrap">
+        <div className="w-auto mx-auto max-w-[900px]">
+          <Input
+            rootClassName="search-input"
+            placeholder={dict("search.placeholder")}
+            onPressEnter={() => console.log("onPressEnter")}
+            value={keyword}
+            onChange={onSearchKeyUp}
+            variant="underlined"
+            suffix={
+              <span className="">
+                <Image
+                  onClick={() => {
+                    console.log("search");
+                  }}
+                  src={searchBlack}
+                  alt="search_black"
+                  priority
+                  className="max-w-6 cursor-pointer w-6 h-6 "
+                  width={24}
+                  height={24}
                 />
-                {viewButton.stories && (
-                  <button
-                    className="
+              </span>
+            }
+            allowClear
+          />
+        </div>
+        {viewList ? (
+          <div className="contents-wrap mt-6 lg:mt-[60px]">
+            <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
+              {/* 카테고리 영역 */}
+              {allCategories?.map(
+                (item, index) =>
+                  item?.length > 0 && (
+                    <a
+                      className={`w-fit flex items-center justify-center text-f16 ${
+                        item?.active ? "" : "text-themeGrey"
+                      }`}
+                      key={index}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        console.log(e.currentTarget.href, "href");
+                        //return !e.currentTarget?.active;
+                        //console.log(item, index, e);
+                        tabClickHandler(item, index);
+                      }}
+                      href={`#${item?.id}`}
+                    >
+                      <span
+                        className={`whitespace-nowrap ${item?.active ? "text-themeBlack font-bold" : ""} `}
+                      >
+                        {item.name}
+                        {index !== 0 && (
+                          <span
+                            className={`text-f14 ${item?.active ? "text-themeBlack font-bold" : ""}`}
+                          >
+                            ({item.length})
+                          </span>
+                        )}
+                      </span>
+                    </a>
+                  ),
+              )}
+            </div>
+            <div>
+              {/* //카테고리영역 */}
+              {baseBrand.totalCount > 0 && (
+                <div className="search-con" id="brand">
+                  <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                    Lifestyle
+                    <span className="ml-2 text-f22 text-themeGrey font-medium">
+                      ({baseBrand.totalCount})
+                    </span>
+                  </h3>
+                  <div className="lg:mt-10 mt-5 lg:pt-10 pt-5 border-t border-themeLGrey">
+                    <ListCol4 data={baseBrand?.list} />
+                  </div>
+
+                  {viewButton.brand && (
+                    <button
+                      className="
               flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
               text-f12 lg:text-f14 rounded border border-themeBlack box-border
               "
-                    onClick={() => {
-                      moreBtnClickHandler("stories");
-                    }}
-                  >
-                    {dict("search.moreBtn")}
-                    <Image
-                      src={icoArrow}
-                      alt={"icon"}
-                      width={20}
-                      height={20}
-                      className="lg:block hidden"
+                      onClick={() => {
+                        moreBtnClickHandler("brand");
+                      }}
+                    >
+                      {dict("search.moreBtn")}
+                      <Image
+                        src={icoArrow}
+                        alt={"icon"}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                      />
+                      <Image
+                        src={icoArrowMo}
+                        alt={"icon"}
+                        width={18}
+                        height={18}
+                        className="lg:hidden block"
+                      />
+                    </button>
+                  )}
+                </div>
+              )}
+              {baseEvent?.totalCount > 0 && (
+                <div className="search-con" id="event">
+                  <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                    Event & Promotion
+                    <span className="ml-2 text-f22 text-themeGrey font-medium">
+                      ({baseEvent.totalCount})
+                    </span>
+                  </h3>
+                  <div className="lg:mt-10 mt-5  lg:pt-10 pt-5 border-t border-themeLGrey">
+                    <ListCol3 data={baseEvent?.list} />
+                  </div>
+
+                  {viewButton.event && (
+                    <button
+                      className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                      onClick={() => {
+                        moreBtnClickHandler("event");
+                      }}
+                    >
+                      {dict("search.moreBtn")}
+                      <Image
+                        src={icoArrow}
+                        alt={"icon"}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                      />
+                      <Image
+                        src={icoArrowMo}
+                        alt={"icon"}
+                        width={18}
+                        height={18}
+                        className="lg:hidden block"
+                      />
+                    </button>
+                  )}
+                </div>
+              )}
+              {basePress.totalCount > 0 && (
+                <div className="search-con" id="press">
+                  <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                    Press & Media
+                    <span className="ml-2 text-f22 text-themeGrey font-medium">
+                      ({basePress?.totalCount})
+                    </span>
+                  </h3>
+                  <div className="lg:mt-10 mt-5  lg:pt-10 pt-5 border-t border-themeLGrey">
+                    <BoardList data={basePress?.list} />
+                  </div>
+
+                  {viewButton.press && (
+                    <button
+                      className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                      onClick={() => {
+                        moreBtnClickHandler("press");
+                      }}
+                    >
+                      {dict("search.moreBtn")}
+                      <Image
+                        src={icoArrow}
+                        alt={"icon"}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                      />
+                      <Image
+                        src={icoArrowMo}
+                        alt={"icon"}
+                        width={18}
+                        height={18}
+                        className="lg:hidden block"
+                      />
+                    </button>
+                  )}
+                </div>
+              )}
+              {baseStories.totalCount > 0 && (
+                <div className="search-con" id="stories">
+                  <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
+                    Stories of One Grove
+                    <span className="ml-2 text-f22 text-themeGrey font-medium">
+                      ({baseStories.totalCount})
+                    </span>
+                  </h3>
+                  <div className="lg:mt-10 mt-5 lg:pt-10 pt-5 border-t border-themeLGrey">
+                    <StoriesListCol3
+                      data={baseStories?.list}
+                      path={"whatson/stories"}
                     />
-                    <Image
-                      src={icoArrowMo}
-                      alt={"icon"}
-                      width={18}
-                      height={18}
-                      className="lg:hidden block"
-                    />
-                  </button>
-                )}
-              </div>
-            )}
+                  </div>
+
+                  {viewButton.stories && (
+                    <button
+                      className="
+              flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
+              text-f12 lg:text-f14 rounded border border-themeBlack box-border
+              "
+                      onClick={() => {
+                        moreBtnClickHandler("stories");
+                      }}
+                    >
+                      {dict("search.moreBtn")}
+                      <Image
+                        src={icoArrow}
+                        alt={"icon"}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                      />
+                      <Image
+                        src={icoArrowMo}
+                        alt={"icon"}
+                        width={18}
+                        height={18}
+                        className="lg:hidden block"
+                      />
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      ) : (
-        <Nodata description={dict("search.nodata")} lang={currentLocale} />
-      )}
+        ) : (
+          <Nodata description={dict("search.nodata")} lang={currentLocale} />
+        )}
+      </div>
+
+      <div className="mt-[60px] xl:mt-[120px]">
+        <LineBanner data={banner} />
+      </div>
     </div>
   );
 }

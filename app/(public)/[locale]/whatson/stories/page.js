@@ -73,7 +73,6 @@ export default function PressMedia() {
     setPage(currentPage);
   }, [searchParams]);
 
-  // 추후 삭제 데이터
   const storiesData = {
     mainImg: {
       title: dict("whatsOnSubMain.stories.title"),

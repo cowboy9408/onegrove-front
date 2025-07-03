@@ -2,6 +2,7 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 export default function ListCol3({ data, path }) {
+  console.log(data, "스토리지 확인");
   return (
     <div
       className={`grid grid-cols-1 gap-y-8 mx-auto lg:grid-cols-3 lg:gap-x-5 lg:gap-y-[56px] `}
@@ -21,7 +22,7 @@ export default function ListCol3({ data, path }) {
               className={`relative aspect-[387/260] bg-themeLGrey overflow-hidden ${item.close ? "closed" : ""}`}
             >
               <Image
-                src={`${item?.img ? item.img : imgUrl}`}
+                src={`${item?.img ? item?.img : imgUrl}`}
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={387}
                 height={260}

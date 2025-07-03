@@ -11,6 +11,7 @@ import { Input } from "antd";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
 import ListCol3 from "@/app/components/common/ListCol3/page";
+import StoriesListCol3 from "@/app/components/common/StoriesListCol3/page";
 import Nodata from "@/app/components/common/NoData/nodata";
 import "./style.scss";
 import icoArrow from "@images/icon/ic20_down.svg";
@@ -114,10 +115,10 @@ export default function Search() {
   const { data: addEventData = {} } = useSWR(searchKeys.event, fetcherOnly);
   const { data: addPressData = {} } = useSWR(searchKeys.press, fetcherOnly);
   const { data: addStoriesData = {} } = useSWR(searchKeys.stories, fetcherOnly);
-
-  useEffect(() => {
-    console.log("api 출력", addBrandData);
-  }, [addBrandData]);
+  //todo 추후 삭제
+  // useEffect(() => {
+  //   console.log("api 출력", addBrandData);
+  // }, [addBrandData]);
 
   //초기 키워드 값 (헤더에서 검색시 넘어오는 키워드)
   useEffect(() => {
@@ -232,7 +233,7 @@ export default function Search() {
     setKeyword(keywordVal);
   }, [searchParams]);
 
-  //addData
+  //addData brand
   useEffect(() => {
     if (addBrandData?.data) {
       setBaseBrand((prev) => {
@@ -253,17 +254,11 @@ export default function Search() {
       setSearchKeys((prev) => ({ ...prev, brand: null }));
     }
   }, [addBrandData, indices.brand]);
-
-  useEffect(() => {
-    console.log("view Btn", viewButton);
-  }, [viewButton]);
-
+  //addData event
   useEffect(() => {
     if (addEventData?.data) {
       setBaseEvent((prev) => {
         const newList = [...prev.list, ...addEventData.data];
-        console.log(prev, "이전");
-
         setViewButton((prevButton) => ({
           ...prevButton,
           event: indices.event <= Math.ceil(prev.totalCount / 3),
@@ -280,7 +275,7 @@ export default function Search() {
       setSearchKeys((prev) => ({ ...prev, event: null }));
     }
   }, [addEventData, indices.event]);
-
+  //addData press
   useEffect(() => {
     if (addPressData?.data) {
       setBasePress((prev) => {
@@ -302,7 +297,7 @@ export default function Search() {
       setSearchKeys((prev) => ({ ...prev, press: null }));
     }
   }, [addPressData, indices.press]);
-
+  //addData stroies
   useEffect(() => {
     if (addStoriesData?.data) {
       setBaseStories((prev) => {
@@ -323,6 +318,11 @@ export default function Search() {
       setSearchKeys((prev) => ({ ...prev, stories: null }));
     }
   }, [addStoriesData, indices.stories]);
+
+  useEffect(() => {
+    console.log(baseStories, "tㅡㅌㅗㄹㅣㅈㅣ ㄷㅔㅇㅣㅌㅓ");
+  }, [baseStories]);
+
   //search
   const handleSearch = useCallback(
     debounce((val) => {
@@ -570,7 +570,10 @@ export default function Search() {
                     ({baseStories.totalCount})
                   </span>
                 </h3>
-                <ListCol3 data={baseStories?.list} />
+                <StoriesListCol3
+                  data={baseStories?.list}
+                  path={"whatson/stories"}
+                />
                 {viewButton.stories && (
                   <button
                     className="

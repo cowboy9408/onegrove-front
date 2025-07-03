@@ -343,6 +343,14 @@ export default function Search() {
 
   // 메뉴 active
   const tabClickHandler = (item, index) => {
+    const section = document.getElementById(item?.id);
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "center", // 요소를 뷰포트의 중앙에 위치
+      });
+    }
+
     setAllCategories((prevList) =>
       prevList.map((ca, i) => {
         return {
@@ -412,8 +420,8 @@ export default function Search() {
                     }`}
                     key={index}
                     onClick={(e) => {
-                      //e.preventDefault();
-                      console.log(e.currentTarget);
+                      e.preventDefault();
+                      console.log(e.currentTarget.href, "href");
                       //return !e.currentTarget?.active;
                       //console.log(item, index, e);
                       tabClickHandler(item, index);

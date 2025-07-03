@@ -218,6 +218,7 @@ export default function GuestserviceView({
                         name: e.target.value,
                       })
                     }
+                    maxLength={20}
                     className="p-2.5 rounded border w-full"
                   />
                 </dd>

@@ -11,7 +11,7 @@ import React, {
 import useSWRInfinite from "swr/infinite";
 import _axios from "@/app/lib/axios";
 import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
-import ListCol4 from "@/app/components/common/ListCol4Api/page";
+import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import MapPage from "@/app/components/mappage/page";

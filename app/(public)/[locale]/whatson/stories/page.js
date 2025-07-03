@@ -34,7 +34,8 @@ export default function PressMedia() {
     ? pathname
         .replace(/^\/(?:en\/)?/, "")
         .split("/")
-        .slice(0, 2)
+        .slice(1, 2)
+
         .join("/")
     : null;
 

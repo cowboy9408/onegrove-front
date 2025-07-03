@@ -33,6 +33,16 @@
   }
 }
 
+@media (max-width: 767px) {
+  .rbc-toolbar {
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+      flex-direction: row;
+  }
+}
+
+
 .inputselect {
   height: 41px !important;
   .ant-select-selector {

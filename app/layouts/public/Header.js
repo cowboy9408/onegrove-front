@@ -72,7 +72,9 @@ export default function Header() {
   const onSearchKeyUp = useCallback(
     (e) => {
       setKeyword(e.currentTarget.value);
-      handleSearch(e.currentTarget.value);
+      // if (e.key === 'Enter') {
+      //   handleSearch(e.currentTarget.value);
+      // }
     },
     [handleSearch],
   );
@@ -671,7 +673,11 @@ export default function Header() {
             rootClassName="search-input"
             className="text-f18 lg:text-f24"
             placeholder={dict("search.placeholder")}
-            onPressEnter={() => console.log("onPressEnter")}
+            onPressEnter={() => {
+              router.push(`/search?keyword=${keyword}`);
+              setKeyword("");
+              setIsSearchOpen(false);
+            }}
             value={keyword}
             onChange={onSearchKeyUp}
             variant="underlined"

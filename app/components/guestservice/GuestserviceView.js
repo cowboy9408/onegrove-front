@@ -228,7 +228,7 @@ export default function GuestserviceView({
                 <dt className="text-f16 font-medium">방문자 연락처</dt>
                 <dd className="text-f14">
                   <Input
-                    placeholder={'방문자 연락처를 입력해 주세요'}
+                    placeholder={'ex) 01012345678 형식으로 입력해 주세요.'}
                     value={formData?.tel || ""}
                     maxLength={14}
                     onChange={(e) => {

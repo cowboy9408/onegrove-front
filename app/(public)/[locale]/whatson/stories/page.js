@@ -34,7 +34,8 @@ export default function PressMedia() {
     ? pathname
         .replace(/^\/(?:en\/)?/, "")
         .split("/")
-        .slice(0, 2)
+        .slice(1, 2)
+
         .join("/")
     : null;
 
@@ -73,7 +74,6 @@ export default function PressMedia() {
     setPage(currentPage);
   }, [searchParams]);
 
-  // 추후 삭제 데이터
   const storiesData = {
     mainImg: {
       title: dict("whatsOnSubMain.stories.title"),

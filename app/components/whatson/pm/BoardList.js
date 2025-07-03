@@ -4,7 +4,7 @@ import "./style.scss";
 export default function BoardList({ data, path }) {
   console.log(data);
   return (
-    <div className="mt-10 px-5 lg:mt-[52px] w-full max-w-[1320px] mx-auto h-fit overflow-hidden border-b border-themeWhite">
+    <div className="border-b border-themeWhite">
       {data?.map((item, index) => {
         // 임시 이미지
         const imgUrl = `${item?.thumbImgPcPath}`;

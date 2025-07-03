@@ -109,7 +109,7 @@ export default function PressMedia() {
           ) : pressList?.data?.length < 1 ? (
             <Nodata description={""} lang={currentLocale} />
           ) : (
-            <>
+            <div className="mt-10 px-5 lg:mt-[52px] w-full max-w-[1240px] mx-auto h-fit overflow-hidden ">
               <BoardList data={pressList?.data} path={basePath} />
               <Pagination
                 current={pressList?.pageable?.currentPageNo || 1}
@@ -121,7 +121,7 @@ export default function PressMedia() {
                 }}
                 maxVisible={5}
               />
-            </>
+            </div>
           )}
 
           {eventRandomList?.length > 1 ? (

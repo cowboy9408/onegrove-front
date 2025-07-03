@@ -85,7 +85,7 @@ export default function ReservationForm({
 
   const cancelSchedule = async () => {
     try {
-      const res = await _axios.get(`/api/v1/sleep/reserve/delete?${formData.id}`);
+      const res = await _axios.get(`/api/v1/sleep/reserve/delete?id=${formData.id}`);
       if (res.status === 200) {
         alert(res.data.message);
         onClose();

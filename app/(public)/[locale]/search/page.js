@@ -183,7 +183,6 @@ export default function Search() {
     }
 
     setSearchKeys({ brand: null, event: null, press: null, stories: null });
-    setIndices({ brand: 2, event: 2, press: 2, stories: 2 });
   }, [allSearchContent]);
 
   //category setting
@@ -191,7 +190,6 @@ export default function Search() {
     if (allSearchContent?.pageable?.totalElements > 0) {
       setAllCategories((prevList) => {
         const activeIndex = prevList.findIndex((ca) => ca.active);
-        console.log(activeIndex);
         return [
           {
             id: "brand",
@@ -236,21 +234,19 @@ export default function Search() {
 
   //addData
   useEffect(() => {
-    if (addBrandData?.list) {
+    if (addBrandData?.data) {
       setBaseBrand((prev) => {
-        const newList = [...prev.list, ...addBrandData.list];
+        const newList = [...prev.list, ...addBrandData.data];
         setViewButton((prevButton) => ({
           ...prevButton,
-          brand: indices.brand <= prev.pageable.totalPages,
+          brand: indices.brand <= Math.ceil(prev.totalCount / 4),
         }));
         return {
           ...prev,
           list: newList,
           pageable: {
             ...prev.pageable,
-            currentPageNo:
-              addBrandData.pageable?.currentPageNo ||
-              prev.pageable.currentPageNo,
+            currentPageNo: addBrandData.pageable?.currentPageNo,
           },
         };
       });
@@ -259,21 +255,25 @@ export default function Search() {
   }, [addBrandData, indices.brand]);
 
   useEffect(() => {
-    if (addEventData?.list) {
+    console.log("view Btn", viewButton);
+  }, [viewButton]);
+
+  useEffect(() => {
+    if (addEventData?.data) {
       setBaseEvent((prev) => {
-        const newList = [...prev.list, ...addEventData.list];
+        const newList = [...prev.list, ...addEventData.data];
+        console.log(prev, "이전");
+
         setViewButton((prevButton) => ({
           ...prevButton,
-          event: indices.event <= prev.pageable.totalPages,
+          event: indices.event <= Math.ceil(prev.totalCount / 3),
         }));
         return {
           ...prev,
           list: newList,
           pageable: {
             ...prev.pageable,
-            currentPageNo:
-              addBrandData.pageable?.currentPageNo ||
-              prev.pageable.currentPageNo,
+            currentPageNo: addBrandData.pageable?.currentPageNo,
           },
         };
       });
@@ -282,21 +282,20 @@ export default function Search() {
   }, [addEventData, indices.event]);
 
   useEffect(() => {
-    if (addPressData?.list) {
+    if (addPressData?.data) {
       setBasePress((prev) => {
-        const newList = [...prev.list, ...addPressData.list];
+        const newList = [...prev.list, ...addPressData.data];
+
         setViewButton((prevButton) => ({
           ...prevButton,
-          press: indices.press <= prev.pageable.totalPages,
+          press: indices.press <= Math.ceil(prev.totalCount / 3),
         }));
         return {
           ...prev,
           list: newList,
           pageable: {
             ...prev.pageable,
-            currentPageNo:
-              addBrandData.pageable?.currentPageNo ||
-              prev.pageable.currentPageNo,
+            currentPageNo: addBrandData.pageable?.currentPageNo,
           },
         };
       });
@@ -305,21 +304,19 @@ export default function Search() {
   }, [addPressData, indices.press]);
 
   useEffect(() => {
-    if (addStoriesData?.list) {
+    if (addStoriesData?.data) {
       setBaseStories((prev) => {
-        const newList = [...prev.list, ...addStoriesData.list];
+        const newList = [...prev.list, ...addStoriesData.data];
         setViewButton((prevButton) => ({
           ...prevButton,
-          stories: indices.stories <= prev.pageable.totalPages,
+          stories: indices.stories <= Math.ceil(prev.totalCount / 3),
         }));
         return {
           ...prev,
           list: newList,
           pageable: {
             ...prev.pageable,
-            currentPageNo:
-              addBrandData.pageable?.currentPageNo ||
-              prev.pageable.currentPageNo,
+            currentPageNo: addBrandData.pageable?.currentPageNo,
           },
         };
       });
@@ -362,11 +359,14 @@ export default function Search() {
     console.log(category, keyword, "필수값 체크 카테고리 키워드 ");
     if (keyword) {
       const newIndex = indices[category];
+
       const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${keyword}&currentPageNo=${newIndex}`;
+      console.log(newIndex, "indices[category]", newKey, "123");
       setSearchKeys((prev) => ({ ...prev, [category]: newKey }));
       setIndices((prev) => ({ ...prev, [category]: prev[category] + 1 }));
     }
   };
+
   if (error) {
     console.error(error, "error");
     return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
@@ -494,7 +494,7 @@ export default function Search() {
               text-f12 lg:text-f14 rounded border border-themeBlack box-border
               "
                     onClick={() => {
-                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                      moreBtnClickHandler("event");
                     }}
                   >
                     {dict("search.moreBtn")}
@@ -532,7 +532,7 @@ export default function Search() {
               text-f12 lg:text-f14 rounded border border-themeBlack box-border
               "
                     onClick={() => {
-                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                      moreBtnClickHandler("press");
                     }}
                   >
                     {dict("search.moreBtn")}
@@ -570,9 +570,7 @@ export default function Search() {
               text-f12 lg:text-f14 rounded border border-themeBlack box-border
               "
                     onClick={() => {
-                      console.log(
-                        "click 할때 카데고리 값 물고 api 찌르기 , index 증가",
-                      );
+                      moreBtnClickHandler("stories");
                     }}
                   >
                     {dict("search.moreBtn")}

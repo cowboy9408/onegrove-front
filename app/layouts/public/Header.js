@@ -200,7 +200,7 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(mobileMenuOpen === 1 ? 0 : 1)}
               >
                 <Image
-                  src={"images/icon/btn_nav_arrow.svg"}
+                  src={"/images/icon/btn_nav_arrow.svg"}
                   width={20}
                   height={20}
                   alt={""}
@@ -211,7 +211,7 @@ export default function Header() {
               <ul
                 className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[500px]
-                ${mobileMenuOpen === 1 ? "max-h-40 py-[6px] border-t" : "max-h-0 py-0"}
+                ${mobileMenuOpen === 1 ? "max-h-100 py-[6px] border-t" : "max-h-0 py-0"}
               `}
               >
                 <li
@@ -351,11 +351,22 @@ export default function Header() {
               >
                 {dict("header.menu.work")}
               </Link>
+              <button
+                className={`absolute lg:hidden right-0 top-[19px] ${mobileMenuOpen === 3 ? "" : "rotate-180"} transition-transform duration-300 ease-in-out`}
+                onClick={() => setMobileMenuOpen(mobileMenuOpen === 3 ? 0 : 3)}
+              >
+                <Image
+                  src={"/images/icon/btn_nav_arrow.svg"}
+                  width={20}
+                  height={20}
+                  alt={""}
+                />
+              </button>
               {/* 서브메뉴 */}
               <ul
                 className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
                 lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[400px]
-                ${mobileMenuOpen === 1 ? "max-h-40 py-[6px] border-t" : "max-h-0 py-0"}
+                ${mobileMenuOpen === 3 ? "max-h-100 py-[6px] border-t" : "max-h-0 py-0"}
               `}
               >
                 <li

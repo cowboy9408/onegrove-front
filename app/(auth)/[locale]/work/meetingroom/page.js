@@ -240,7 +240,7 @@ export default function MeetingRoom({ params }) {
                 placeholder={"회의실 선택"}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
-                className="w-[120px] absolute left-0 top-[24px] meetselect"
+                className="w-[120px] relative lg:absolute left-0 top-[24px] meetselect"
                 style={{ width: 220 }}
               >
                 {meetingRoom?.map((room) => (
@@ -251,7 +251,7 @@ export default function MeetingRoom({ params }) {
               </Select>
 
               <div
-                className="absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
+                className="relative lg:absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
                 onClick={() => {
                   setNoticeModalOpen(true);
                 }}

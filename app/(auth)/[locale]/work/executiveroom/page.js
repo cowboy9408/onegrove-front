@@ -43,6 +43,9 @@ export default function MeetingRoom({ params }) {
   const [detailRoom, setDetailRoom] = useState(null);
   const [detailId, setDetailId] = useState(null);
 
+  const [selectedLocation, setSelectedLocation] = useState("");
+  const [locationList, setLocationList] = useState([]);
+  const [roomListByLocation, setRoomListByLocation] = useState([]);
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [scheduleList, setScheduleList] = useState([]);
 
@@ -130,7 +133,8 @@ export default function MeetingRoom({ params }) {
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
       const isOwner =
-        item.companyId === userInfo.companyId && item.userId === user.id;
+        // item.companyId === userInfo.companyId &&
+        item.userId === user.id;
       return {
         title: isOwner
           ? `${item.paymentType} ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
@@ -162,6 +166,23 @@ export default function MeetingRoom({ params }) {
       setSelectedRoom(meetingRoom[0].id);
     }
   }, [meetingRoom]);
+
+  useEffect(() => {
+    _axios.get("/api/v1/meeting/location-list").then(res => {
+      const data = res.data?.data || [];
+      setLocationList(data);
+      if (data.length > 0) setSelectedLocation(data[0].code);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!selectedLocation) return;
+    _axios.get(`/api/v1/meeting/room-list?isVip=Y&location=${selectedLocation}`).then(res => {
+      const data = res.data?.data || [];
+      setRoomListByLocation(data);
+      if (data.length > 0) setSelectedRoom(data[0].id);
+    });
+  }, [selectedLocation]);
 
   const handleEventClick = (event) => {
     if (event.isOwner) {
@@ -211,7 +232,7 @@ export default function MeetingRoom({ params }) {
                 setIsModalModify(false);
                 setScheduleForm({
                   roomId: selectedRoom,
-                  companyId: userInfo.companyId,
+                  companyId: userInfo.companyId ?? 119,
                   reserver: userInfo.name,
                   email: userInfo.email,
                   tel: userInfo.tel,
@@ -235,21 +256,30 @@ export default function MeetingRoom({ params }) {
 
           <div className="relative overflow-hidden bg-white space-y-4">
             <div>
-              <Select
-                label={dict("work.guestservices.meetingroom.select")}
-                placeholder={"회의실 선택"}
-                value={selectedRoom}
-                onChange={(e) => setSelectedRoom(e)}
-                className="w-[120px] absolute left-0 top-[24px] meetselect"
-                style={{ width: 220 }}
-              >
-                {meetingRoom?.map((room) => (
-                  <Option key={room.id} value={room.id} className="meetoption">
-                    [{room.location}] {room.roomName}
-                    {/*{room.roomName} ({room.location})*/}
-                  </Option>
-                ))}
-              </Select>
+              <div className="flex gap-[8px] relative lg:absolute left-0 top-[24px]">
+                <Select
+                  value={selectedLocation}
+                  onChange={value => setSelectedLocation(value)}
+                  placeholder={"오피스 선택"}
+                  className="w-[100px] meetselect"
+                  style={{ width: 100 }}
+                >
+                  {locationList.map(loc => (
+                    <Option key={loc.code} value={loc.code} className="meetoption">{loc.location}</Option>
+                  ))}
+                </Select>
+                <Select
+                  value={selectedRoom ? String(selectedRoom) : ""}
+                  onChange={value => setSelectedRoom(Number(value))}
+                  placeholder={"회의실 선택"}
+                  className="w-[120px] meetselect"
+                  style={{ width: 220 }}
+                >
+                  {roomListByLocation.map(room => (
+                    <Option key={room.id} value={String(room.id)} className="meetoption">{room.roomName}</Option>
+                  ))}
+                </Select>
+              </div>
 
               <div
                 className="absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
@@ -283,7 +313,7 @@ export default function MeetingRoom({ params }) {
                 setIsModalModify(false);
                 setScheduleForm({
                   roomId: selectedRoom,
-                  companyId: userInfo.companyId,
+                  companyId: userInfo.companyId ?? 119,
                   reserver: userInfo.name,
                   email: userInfo.email,
                   tel: userInfo.tel,
@@ -349,6 +379,11 @@ export default function MeetingRoom({ params }) {
           userInfo={userInfo}
           dict={dict}
           selectedRoom={selectedRoom}
+          setSelectedRoom={setSelectedRoom}
+          selectedLocation={selectedLocation}
+          setSelectedLocation={setSelectedLocation}
+          locationList={locationList}
+          roomListByLocation={roomListByLocation}
           meetingRoom={meetingRoom}
         />
       </Modal>

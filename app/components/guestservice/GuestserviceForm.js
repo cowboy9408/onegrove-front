@@ -217,11 +217,10 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     setFormData({ ...formData, visitDate: dateString })
                   }
                   disabledDate={(current) => {
-                    const isBeforeToday =
-                      current && current.isBefore(dayjs().startOf("day"));
-                    const isWeekend =
-                      current && (current.day() === 0 || current.day() === 6);
-                    return isBeforeToday || isWeekend;
+                    const today = dayjs().startOf("day");
+                    const isNotAfterToday = current && !current.isAfter(today); // 오늘 포함 이전 날짜 비활성화
+                    const isWeekend = current && (current.day() === 0 || current.day() === 6);
+                    return isNotAfterToday || isWeekend;
                   }}
                   className="w-full"
                 />

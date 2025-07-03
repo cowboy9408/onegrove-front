@@ -398,7 +398,7 @@ export default function MeetingRoom({ params }) {
               예약 정보
             </h2>
             <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
-              Meeting Room 이용 당일에는 예약 수정 또는 취소가 불가능합니다.
+              Meeting Room 예약 시 3일 내로 견적서를 보내드립니다. 
             </h4>
           </div>
         }
@@ -479,7 +479,7 @@ export default function MeetingRoom({ params }) {
                     예약상태
                   </th>
                   <td
-                    className={`border border-themeGrayCC w-[30%] py-[12px] px-[16px] ${detailModalContent?.status === "가계약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
+                    className={`border border-themeGrayCC w-[30%] py-[12px] px-[16px] ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
                   >
                     {detailModalContent?.status}
                   </td>
@@ -605,7 +605,7 @@ export default function MeetingRoom({ params }) {
                           reserver: userInfo?.name || null,
                           tel: userInfo?.tel || null,
                           status:
-                            detailModalContent?.status === "가계약"
+                            detailModalContent?.status === "가예약"
                               ? "gs0101"
                               : "gs0101",
                           note: detailModalContent?.note || null,

@@ -484,7 +484,7 @@
         "note": "비고",
         "notePlaceholder": "비고 내용을 입력해주세요",
         "user": "사용자",
-        "userPlaceholder": "사용자를 입력해주세요",
+        "userPlaceholder": "실사용자를 입력해주세요",
         "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
         "confirm": "예약하기"
       },
@@ -511,7 +511,7 @@
         "note": "비고",
         "notePlaceholder": "비고 내용을 입력해주세요",
         "user": "사용자",
-        "userPlaceholder": "사용자를 입력해주세요",
+        "userPlaceholder": "실사용자를 입력해주세요",
         "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
         "confirm": "예약하기"
       },
@@ -650,7 +650,7 @@
       "lifeWellness": "Wellness",
       "lifeCulture": "Culture",
       "guestservice": "Guest Services",
-      "resister": "방문등록",
+      "resister": "방문 등록",
       "cabinet": "Meeting Room 예약",
       "sleepingroom": "Relax Room 예약",
       "vipresister": "Executive Room 예약",

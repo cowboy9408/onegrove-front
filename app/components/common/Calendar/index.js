@@ -21,15 +21,28 @@ export default function CommonCalendar({
   const minDate = moment().subtract(1, "month").startOf("month").toDate();
   const maxDate = moment().add(1, "month").endOf("month").toDate();
 
+  const HOLIDAYS = [
+  "2025-01-01",
+  "2025-03-01",
+  "2025-05-05",
+  "2025-06-06",
+  "2025-08-15",
+  "2025-10-03",
+  "2025-10-09",
+  "2025-12-25",
+];
+
   const handleSelectSlot = ({ start }) => {
     const clicked = moment(start).startOf("day");
     const clickedDateStr = clicked.format("YYYY-MM-DD");
+    const day = clicked.day();
 
-    if (clicked.isSame(moment(), 'day')) {
-      // 오늘 클릭한 경우에도 알림을 위해 onCreateReservation 호출
-      onCreateReservation?.(clickedDateStr); // MeetingRoom에서 알림 처리
-    } else if (clicked.isAfter(moment(), 'day')) {
-      // 내일 이후만 예약 가능
+    // 주말 또는 공휴일이면 클릭 무시
+    if (day === 0 || day === 6 || HOLIDAYS.includes(clickedDateStr)) return;
+
+    if (clicked.isSame(moment(), "day")) {
+      onCreateReservation?.(clickedDateStr);
+    } else if (clicked.isAfter(moment(), "day")) {
       onCreateReservation?.(clickedDateStr);
     }
   };

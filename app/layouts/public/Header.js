@@ -2,13 +2,16 @@
 import Image from "next/image";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { useAuthStore } from "@/app/store/auth";
+import { Input } from "antd";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState, useCallback } from "react";
+import { debounce } from "next/dist/server/utils";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { setCookie, deleteCookie } from "cookies-next";
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 import useSWR from "swr";
+import searchBlack from "@images/icon/ic-search.svg";
 
 const fetchUser = async () => {
   const token = await useAuthStore.getState().getAccessToken();
@@ -28,6 +31,7 @@ export default function Header() {
   const [lastScrollTop, setLastScrollTop] = useState(0);
   const [isMobile, setIsMobile] = useState(true);
   const [isActive, setIsActive] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isScrollUp, setIsScrollUp] = useState(false);
   const [isCurrentDetail, setIsCurrentDetail] = useState(false);
   const [currentPage, setCurrentPage] = useState("");
@@ -35,6 +39,7 @@ export default function Header() {
   const router = useRouter();
   const currentLocale = useLocale();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(0);
+  const [keyword, setKeyword] = useState("");
 
   const headerScrollUpDown = useCallback(
     (e) => {
@@ -53,6 +58,26 @@ export default function Header() {
     },
     [lastScrollTop, isActive],
   );
+
+
+  const handleSearch = useCallback(
+    debounce((val) => {
+      router.push(`/search?keyword=${val}`, {
+        scroll: false,
+      });
+    }, 1000), // 500ms 딜레이 적용
+    [currentLocale, router],
+  );
+
+  const onSearchKeyUp = useCallback(
+    (e) => {
+      setKeyword(e.currentTarget.value);
+      handleSearch(e.currentTarget.value);
+    },
+    [handleSearch],
+  );
+
+  
 
   useEffect(() => {
     setCookie("locale", currentLocale);
@@ -534,7 +559,7 @@ export default function Header() {
               {dict("header.menu.guestservice")}
             </Link>
           </li>
-          <li className="flex gap-[16px] lg:gap-[24px] items-center">
+          <li className="flex gap-[16px] lg:gap-[16px] items-center">
             <Link href="/about" onClick={() => setIsActive(false)}>
               <Image
                 src={
@@ -550,14 +575,41 @@ export default function Header() {
                 className={`w-[20px] lg:w-[24px] h-auto duration-0 delay-0`}
               />
             </Link>
-            {/* <Link href="/">
-              <Image
-                src="/images/icon/icon_search_black.svg"
-                width={30}
-                height={30}
-                alt={"icon search"}
-              />
-            </Link> */}
+
+            {isSearchOpen ? (
+              <button
+                onClick={() => {
+                  setIsSearchOpen(false);
+                }}
+              >
+                <Image
+                  src="/images/icon/icon_search_close.svg"
+                  width={24}
+                  height={24}
+                  alt={"icon search"}
+                />
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  setIsSearchOpen(true);
+                }}
+              >
+                <Image
+                  src={
+                    lastScrollTop >= 5 ||
+                    (isActive && isMobile) ||
+                    isCurrentDetail
+                      ? "/images/icon/icon_search_black.svg"
+                      : "/images/icon/icon_search.svg"
+                  }
+                  width={24}
+                  height={24}
+                  alt={"icon search"}
+                />
+              </button>
+            )}
+            
             <button className="block lg:hidden">
               <Image
                 src={
@@ -585,6 +637,8 @@ export default function Header() {
           </li>
         </ul>
 
+        
+
         <div
           className={`items-center lg:hidden bg-themeBlack p-[20px] flex gap-[20px] justfy-between fixed bottom-0 w-full z-50 ${isActive && isMobile ? "left-0" : "left-[-100%]"}`}
         >
@@ -610,6 +664,39 @@ export default function Header() {
           </Link>
         </div>
       </nav>
+
+      <div className={`searchbox bg-white mx-[20px] lg:mx-auto py-[140px] border-b border-b-[#000] border-opacity-30 ${!isSearchOpen && 'hidden'}`}>
+        <div className="w-auto mx-auto max-w-[900px]">
+          <Input
+            rootClassName="search-input"
+            className="text-f18 lg:text-f24"
+            placeholder={dict("search.placeholder")}
+            onPressEnter={() => console.log("onPressEnter")}
+            value={keyword}
+            onChange={onSearchKeyUp}
+            variant="underlined"
+            suffix={
+              <span className="">
+                <Image
+                  onClick={() => {
+                    // console.log("search");
+                    router.push(`/search?keyword=${keyword}`);
+                    setKeyword("");
+                    setIsSearchOpen(false);
+                  }}
+                  src={searchBlack}
+                  alt="search_black"
+                  priority
+                  className="cursor-pointer w-6 h-6 lg:w-[24px] lg:h-[24px]"
+                  width={24}
+                  height={24}
+                />
+              </span>
+            }
+            allowClear
+          />
+        </div>
+      </div>
     </header>
   );
 }

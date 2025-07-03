@@ -116,6 +116,8 @@ export default function MeetingRoom({ params }) {
       }
     } catch (error) {
       alert(error?.response?.data.message);
+    } finally {
+      mutateRoomList();
     }
   };
 
@@ -338,7 +340,10 @@ export default function MeetingRoom({ params }) {
           isModify={isModalModify}
           formData={scheduleForm}
           setFormData={setScheduleForm}
-          onClose={() => setIsModalOpen(false)}
+          onClose={() => {
+            setIsModalOpen(false);
+            mutateRoomList();
+          }}
           logout={() => logout()}
           userInfo={userInfo}
           dict={dict}
@@ -609,6 +614,7 @@ export default function MeetingRoom({ params }) {
                         });
                         setIsModalModify(true);
                         setIsModalOpen(true);
+                        mutateRoomList();
                         console.log("수정될 내용", scheduleForm);
                       }
                     }}

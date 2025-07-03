@@ -58,16 +58,17 @@ export default function GuestserviceView({
     mutateOfficeList();
   }, []);
 
-  const checkSchedule = async () => {
+  const checkSchedule = async (value) => {
     try {
       const res = await _axios.get(`/api/v1/visit/check?visitDate=${formData?.visitDate}&name=${formData?.name}&tel=${formData?.tel}`, formData);
       if (res.status === 200) {
         if(res.data.data) {
-          alert(res.data.message);
+          if(!value) {
+            alert(res.data.message);
+          }
           setDataChecked(res.data.data);
           setIsDataChecked(true);
         }
-        
       }
     } catch (error) {
       const msg = error?.response?.data?.message;
@@ -91,7 +92,7 @@ export default function GuestserviceView({
       });
       if (res.status === 200) {
         alert(res.data.message);
-        checkSchedule();
+        checkSchedule('reload');
       }
     } catch (error) {
       const msg = error?.response?.data?.message;

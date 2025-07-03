@@ -168,7 +168,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
   const getTimeOptions = () => {
     const now = dayjs();
     const selectedDate = dayjs(formData.visitDate);
-    return Array.from({ length: 18 }, (_, i) => {
+    return Array.from({ length: 19 }, (_, i) => {
       const hour = 9 + Math.floor(i / 2);
       const minute = i % 2 === 0 ? "00" : "30";
       const timeString = `${hour.toString().padStart(2, "0")}:${minute}`;
@@ -218,9 +218,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   }
                   disabledDate={(current) => {
                     const today = dayjs().startOf("day");
-                    const isNotAfterToday = current && !current.isAfter(today); // 오늘 포함 이전 날짜 비활성화
+                    const isBeforeToday = current && current.isBefore(today); // 오늘 이전 날짜만 비활성화
                     const isWeekend = current && (current.day() === 0 || current.day() === 6);
-                    return isNotAfterToday || isWeekend;
+                    return isBeforeToday || isWeekend;
                   }}
                   className="w-full"
                 />

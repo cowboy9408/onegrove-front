@@ -428,7 +428,7 @@ export default function RelaxRoom({ params }) {
                     예약자
                   </th>
                   <td
-                    colspan="3"
+                    colSpan={3}
                     className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]"
                   >
                     {detailData.userName} ({detailData.companyName})

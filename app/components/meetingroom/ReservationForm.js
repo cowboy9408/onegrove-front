@@ -18,6 +18,11 @@ export default function ReservationForm({
   userInfo,
   dict,
   selectedRoom,
+  setSelectedRoom,
+  selectedLocation,
+  setSelectedLocation,
+  locationList,
+  roomListByLocation,
   meetingRoom,
 }) {
   const today = dayjs();
@@ -199,7 +204,7 @@ export default function ReservationForm({
       id: formData?.id,
       userId: formData?.userId,
       roomId: formData?.roomId,
-      companyId: userInfo?.companyId,
+      companyId: userInfo?.companyId || 119,
       paymentType: formData?.paymentType,
       resveDate: formData?.resveDate,
       resveStartTime: formData?.resveStartTime,
@@ -378,18 +383,30 @@ export default function ReservationForm({
         <li className="w-full flex gap-[20px]">
           <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.meeting")}</dt>
-            <dd className="text-f14">
+            <dd className="text-f14 flex gap-2">
               <Select
-                value={formData.roomId}
-                onChange={(value) =>
-                  setFormData({ ...formData, roomId: value })
-                }
-                className="w-full inputselect"
+                value={selectedLocation}
+                onChange={value => setSelectedLocation(value)}
+                placeholder="오피스 선택"
+                className="w-[100px] inputselect"
+                style={{ width: '100%' }}
               >
-                {meetingRoom?.map((room) => (
-                  <Option key={room.id} value={room.id} className="inputoption">
-                    {room.location} {room.roomName}
-                  </Option>
+                {(locationList || []).map(loc => (
+                  <Option key={loc.code} value={loc.code} className="inputoption">{loc.location}</Option>
+                ))}
+              </Select>
+              <Select
+                value={selectedRoom ? String(selectedRoom) : ""}
+                onChange={value => {
+                  setSelectedRoom(Number(value));
+                  setFormData({ ...formData, roomId: Number(value) });
+                }}
+                placeholder="회의실 선택"
+                className="w-[160px] inputselect"
+                style={{ width: '100%' }}
+              >
+                {(roomListByLocation || []).map(room => (
+                  <Option key={room.id} value={String(room.id)} className="inputoption">{room.roomName}</Option>
                 ))}
               </Select>
             </dd>

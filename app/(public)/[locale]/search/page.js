@@ -320,10 +320,6 @@ export default function Search() {
     }
   }, [addStoriesData, indices.stories]);
 
-  useEffect(() => {
-    console.log(baseStories, "tㅡㅌㅗㄹㅣㅈㅣ ㄷㅔㅇㅣㅌㅓ");
-  }, [baseStories]);
-
   //search
   const handleSearch = useCallback(
     debounce((val) => {
@@ -456,7 +452,7 @@ export default function Search() {
                     </span>
                   </h3>
                   <div className="lg:mt-10 mt-5 lg:pt-10 pt-5 border-t border-themeLGrey">
-                    <ListCol4 data={baseBrand?.list} />
+                    <ListCol4 data={baseBrand?.list} path={"lifestyle"} />
                   </div>
 
                   {viewButton.brand && (
@@ -497,7 +493,7 @@ export default function Search() {
                     </span>
                   </h3>
                   <div className="lg:mt-10 mt-5  lg:pt-10 pt-5 border-t border-themeLGrey">
-                    <ListCol3 data={baseEvent?.list} />
+                    <ListCol3 data={baseEvent?.list} path={"whatson"} />
                   </div>
 
                   {viewButton.event && (
@@ -537,8 +533,11 @@ export default function Search() {
                       ({basePress?.totalCount})
                     </span>
                   </h3>
-                  <div className="lg:mt-10 mt-5  lg:pt-10 pt-5 border-t border-themeLGrey">
-                    <BoardList data={basePress?.list} />
+                  <div className="lg:mt-10 mt-5">
+                    <BoardList
+                      data={basePress?.list}
+                      path={"whatson/pressmedia"}
+                    />
                   </div>
 
                   {viewButton.press && (

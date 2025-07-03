@@ -58,17 +58,33 @@ export default function Search() {
       active: false,
     },
   ]);
-  const [filteredContent, setFilteredContent] = useState([]);
-  const [baseBrand, setBaseBrand] = useState({});
-  const [baseEvent, setBaseEvent] = useState({});
-  const [baseStories, setBaseStories] = useState({});
-  const [basePress, setBasePress] = useState({});
+  //base ~ 맨 처음 데이터
+  const [baseBrand, setBaseBrand] = useState({ list: [], totalCount: 0 });
+  const [baseEvent, setBaseEvent] = useState({ list: [], totalCount: 0 });
+  const [baseStories, setBaseStories] = useState({ list: [], totalCount: 0 });
+  const [basePress, setBasePress] = useState({ list: [], totalCount: 0 });
+  // 리스트
   const [viewList, setViewList] = useState(false);
+  // 더보기 버튼
   const [viewButton, setViewButton] = useState({
     brand: false,
     event: false,
     press: false,
     stories: false,
+  });
+  // 더보기 눌렀을 때 가져올 데이터
+  const [searchKeys, setSearchKeys] = useState({
+    brand: null,
+    event: null,
+    press: null,
+    stories: null,
+  });
+  //더보기 이후 currentPage
+  const [indices, setIndices] = useState({
+    brand: 2,
+    event: 2,
+    press: 2,
+    stories: 2,
   });
 
   //allContent
@@ -93,31 +109,15 @@ export default function Search() {
     fetcherOnly,
   );
 
-  // //more btn event
-  // const { data: addBrandData = {} } = useSWR(
-  //   keyword
-  //     ? `/api/v1/search/brand?lang=KO&keyword=${keyword}&currentPageNo=${index}`
-  //     : null,
-  //   fetcherOnly,
-  // );
-  // const { data: addEventData = {} } = useSWR(
-  //   keyword
-  //     ? `/api/v1/search/event?lang=KO&keyword=${keyword}&currentPageNo=${index}`
-  //     : null,
-  //   fetcherOnly,
-  // );
-  // const { data: addPressData = {} } = useSWR(
-  //   keyword
-  //     ? `/api/v1/search/press?lang=KO&keyword=${keyword}&currentPageNo=${index}`
-  //     : null,
-  //   fetcherOnly,
-  // );
-  // const { data: addStoriesData = {} } = useSWR(
-  //   keyword
-  //     ? `/api/v1/search/stories?lang=KO&keyword=${keyword}&currentPageNo=${index}`
-  //     : null,
-  //   fetcherOnly,
-  // );
+  // 더보기 버튼 눌렀을 때 추가 데이터
+  const { data: addBrandData = {} } = useSWR(searchKeys.brand, fetcherOnly);
+  const { data: addEventData = {} } = useSWR(searchKeys.event, fetcherOnly);
+  const { data: addPressData = {} } = useSWR(searchKeys.press, fetcherOnly);
+  const { data: addStoriesData = {} } = useSWR(searchKeys.stories, fetcherOnly);
+
+  useEffect(() => {
+    console.log("api 출력", addBrandData);
+  }, [addBrandData]);
 
   //초기 키워드 값 (헤더에서 검색시 넘어오는 키워드)
   useEffect(() => {
@@ -127,19 +127,24 @@ export default function Search() {
 
   //초기 컨텐츠 값
   useEffect(() => {
-    console.log(allSearchContent, "all LIst 전체 리스트 값 ");
     if (allSearchContent?.pageable?.totalElements > 0) {
       // brand 섹션 처리
       if (allSearchContent?.data?.brand?.totalCount > 0) {
-        setBaseBrand(allSearchContent.data?.brand);
+        setBaseBrand({
+          list: allSearchContent.data?.brand?.list || [],
+          totalCount: allSearchContent.data?.brand?.totalCount || 0,
+        });
         setViewButton((prev) => ({
           ...prev,
-          brand: allSearchContent.data?.brand?.totalCount > 3,
+          brand: allSearchContent.data?.brand?.totalCount > 4,
         }));
       }
       // event 섹션 처리
       if (allSearchContent.data?.event?.totalCount > 0) {
-        setBaseEvent(allSearchContent.event);
+        setBaseEvent({
+          list: allSearchContent.data?.event?.list || [],
+          totalCount: allSearchContent.data?.event?.totalCount || 0,
+        });
         setViewButton((prev) => ({
           ...prev,
           event: allSearchContent.data?.event?.totalCount > 3,
@@ -147,7 +152,10 @@ export default function Search() {
       }
       // press 섹션 처리
       if (allSearchContent.data?.press?.totalCount > 0) {
-        setBasePress(allSearchContent.data?.press);
+        setBasePress({
+          list: allSearchContent.data?.press?.list || [],
+          totalCount: allSearchContent.data?.press?.totalCount || 0,
+        });
         setViewButton((prev) => ({
           ...prev,
           press: allSearchContent.press?.totalCount > 3,
@@ -155,7 +163,10 @@ export default function Search() {
       }
       // stories 섹션 처리
       if (allSearchContent.data?.stories?.totalCount > 0) {
-        setBaseStories(allSearchContent.data?.stories);
+        setBaseStories({
+          list: allSearchContent.data?.stories?.list || [],
+          totalCount: allSearchContent.data?.stories?.totalCount || 0,
+        });
         setViewButton((prev) => ({
           ...prev,
           stories: allSearchContent.stories?.totalCount > 3,
@@ -165,7 +176,14 @@ export default function Search() {
       setViewList(true);
     } else {
       setViewList(false);
+      setBaseBrand({ list: [], totalCount: 0 });
+      setBaseEvent({ list: [], totalCount: 0 });
+      setBasePress({ list: [], totalCount: 0 });
+      setBaseStories({ list: [], totalCount: 0 });
     }
+
+    setSearchKeys({ brand: null, event: null, press: null, stories: null });
+    setIndices({ brand: 2, event: 2, press: 2, stories: 2 });
   }, [allSearchContent]);
 
   //category setting
@@ -210,11 +228,104 @@ export default function Search() {
     }
   }, [allSearchContent, searchAllCategories, category, dict]);
 
+  //keyword params 감지
   useEffect(() => {
     const keywordVal = searchParams.get("keyword");
     setKeyword(keywordVal);
   }, [searchParams]);
 
+  //addData
+  useEffect(() => {
+    if (addBrandData?.list) {
+      setBaseBrand((prev) => {
+        const newList = [...prev.list, ...addBrandData.list];
+        setViewButton((prevButton) => ({
+          ...prevButton,
+          brand: indices.brand <= prev.pageable.totalPages,
+        }));
+        return {
+          ...prev,
+          list: newList,
+          pageable: {
+            ...prev.pageable,
+            currentPageNo:
+              addBrandData.pageable?.currentPageNo ||
+              prev.pageable.currentPageNo,
+          },
+        };
+      });
+      setSearchKeys((prev) => ({ ...prev, brand: null }));
+    }
+  }, [addBrandData, indices.brand]);
+
+  useEffect(() => {
+    if (addEventData?.list) {
+      setBaseEvent((prev) => {
+        const newList = [...prev.list, ...addEventData.list];
+        setViewButton((prevButton) => ({
+          ...prevButton,
+          event: indices.event <= prev.pageable.totalPages,
+        }));
+        return {
+          ...prev,
+          list: newList,
+          pageable: {
+            ...prev.pageable,
+            currentPageNo:
+              addBrandData.pageable?.currentPageNo ||
+              prev.pageable.currentPageNo,
+          },
+        };
+      });
+      setSearchKeys((prev) => ({ ...prev, event: null }));
+    }
+  }, [addEventData, indices.event]);
+
+  useEffect(() => {
+    if (addPressData?.list) {
+      setBasePress((prev) => {
+        const newList = [...prev.list, ...addPressData.list];
+        setViewButton((prevButton) => ({
+          ...prevButton,
+          press: indices.press <= prev.pageable.totalPages,
+        }));
+        return {
+          ...prev,
+          list: newList,
+          pageable: {
+            ...prev.pageable,
+            currentPageNo:
+              addBrandData.pageable?.currentPageNo ||
+              prev.pageable.currentPageNo,
+          },
+        };
+      });
+      setSearchKeys((prev) => ({ ...prev, press: null }));
+    }
+  }, [addPressData, indices.press]);
+
+  useEffect(() => {
+    if (addStoriesData?.list) {
+      setBaseStories((prev) => {
+        const newList = [...prev.list, ...addStoriesData.list];
+        setViewButton((prevButton) => ({
+          ...prevButton,
+          stories: indices.stories <= prev.pageable.totalPages,
+        }));
+        return {
+          ...prev,
+          list: newList,
+          pageable: {
+            ...prev.pageable,
+            currentPageNo:
+              addBrandData.pageable?.currentPageNo ||
+              prev.pageable.currentPageNo,
+          },
+        };
+      });
+      setSearchKeys((prev) => ({ ...prev, stories: null }));
+    }
+  }, [addStoriesData, indices.stories]);
   //search
   const handleSearch = useCallback(
     debounce((val) => {
@@ -224,7 +335,7 @@ export default function Search() {
     }, 500), // 500ms 딜레이 적용
     [currentLocale, router],
   );
-
+  //키업이벤트
   const onSearchKeyUp = useCallback(
     (e) => {
       setKeyword(e.currentTarget.value);
@@ -233,6 +344,7 @@ export default function Search() {
     [handleSearch],
   );
 
+  // 메뉴 active
   const tabClickHandler = (item, index) => {
     setAllCategories((prevList) =>
       prevList.map((ca, i) => {
@@ -245,13 +357,16 @@ export default function Search() {
     setCategory(item?.code);
   };
 
-  // const moreBtnCickHandler = (val) =>{
-  //   val === "" ? setBaseBrand((prev)=> {...prev.list ,
-  //   rout
-  //   })
-  // }
-  //
-
+  //더보기 클릭 핸들러
+  const moreBtnClickHandler = (category) => {
+    console.log(category, keyword, "필수값 체크 카테고리 키워드 ");
+    if (keyword) {
+      const newIndex = indices[category];
+      const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${keyword}&currentPageNo=${newIndex}`;
+      setSearchKeys((prev) => ({ ...prev, [category]: newKey }));
+      setIndices((prev) => ({ ...prev, [category]: prev[category] + 1 }));
+    }
+  };
   if (error) {
     console.error(error, "error");
     return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
@@ -332,14 +447,15 @@ export default function Search() {
                   </span>
                 </h3>
                 <ListCol4 data={baseBrand?.list} />
-                {baseBrand.totalCount > 3 && (
+
+                {viewButton.brand && (
                   <button
                     className="
               flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
               text-f12 lg:text-f14 rounded border border-themeBlack box-border
               "
                     onClick={() => {
-                      console.log("click 할때 카데고리 값 물고 api 찌르기");
+                      moreBtnClickHandler("brand");
                     }}
                   >
                     {dict("search.moreBtn")}
@@ -361,7 +477,7 @@ export default function Search() {
                 )}
               </div>
             )}
-            {baseEvent.totalCount > 0 && (
+            {baseEvent?.totalCount > 0 && (
               <div className="search-con" id="event">
                 <h3 className="text-f26 text-themeBlack font-semibold flex items-center">
                   Event & Promotion
@@ -371,7 +487,7 @@ export default function Search() {
                 </h3>
                 <ListCol3 data={baseEvent?.list} />
 
-                {baseEvent.totalCount > 3 && (
+                {viewButton.event && (
                   <button
                     className="
               flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
@@ -409,7 +525,7 @@ export default function Search() {
                   </span>
                 </h3>
                 <BoardList data={basePress?.list} />
-                {basePress.totalCount > 3 && (
+                {viewButton.press && (
                   <button
                     className="
               flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2
@@ -447,7 +563,7 @@ export default function Search() {
                   </span>
                 </h3>
                 <ListCol3 data={baseStories?.list} />
-                {baseStories.totalCount > 3 && (
+                {viewButton.stories && (
                   <button
                     className="
               flex items-center justify-center gap-1 w-[150px] lg:w-[200px] mt-10 lg:mt-12 mx-auto py-2

@@ -41,6 +41,17 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(0);
   const [keyword, setKeyword] = useState("");
 
+  useEffect(() => {
+    console.log("isactive 변경됨");
+  }, [isActive]);
+  useEffect(() => {
+    console.log(isScrollUp, "스크롤 업 변경됨");
+  }, [isScrollUp]);
+
+  useEffect(() => {
+    console.log(isSearchOpen, 123);
+  }, [isSearchOpen]);
+
   const headerScrollUpDown = useCallback(
     (e) => {
       const scrollTop = window?.scrollY;
@@ -58,7 +69,6 @@ export default function Header() {
     },
     [lastScrollTop, isActive],
   );
-
 
   const handleSearch = useCallback(
     debounce((val) => {
@@ -78,8 +88,6 @@ export default function Header() {
     },
     [handleSearch],
   );
-
-  
 
   useEffect(() => {
     setCookie("locale", currentLocale);
@@ -176,11 +184,11 @@ export default function Header() {
   return (
     <header
       className={`
-        header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-themeBlack lg:before:bg-white before:z-[-1]
+        header fixed left-0 top-0 w-full before:content-[''] before:block before:absolute before:left-0 before:w-full before:h-full before:bg-themeBlack before:z-[-1]
         transition-top ease-in-out before:transition-opacity before:duration-300 before:ease-in-out before:delay-0 z-50
         ${isScrollUp ? "lg:top-[-101px]" : "lg:top-0"}
-        ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "before:bg-white lg:before:bg-white" : "before:bg-themeBlack lg:before:bg-white"}
-        ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
+        ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "before:bg-white lg:before:bg-white" : "before:bg-themeBlack lg:before:bg-white"}
+        ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
         ${isActive && isMobile ? "before:opacity-100 before:bg-themeBlack lg:before:bg-white" : ""}
       `}
     >
@@ -192,8 +200,9 @@ export default function Header() {
             <Link href="/" onClick={() => setIsActive(false)}>
               <Image
                 src={
-                  (lastScrollTop >= 5 || isCurrentDetail) &&
-                  !(isActive && isMobile)
+                  ((lastScrollTop >= 5 || isCurrentDetail) &&
+                    !(isActive && isMobile)) ||
+                  isSearchOpen
                     ? "/images/logo_black.svg"
                     : "/images/logo_white.svg"
                 }
@@ -213,7 +222,14 @@ export default function Header() {
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
+                  ${
+                    lastScrollTop >= 5 ||
+                    (isActive && isMobile) ||
+                    isCurrentDetail ||
+                    isSearchOpen
+                      ? "text-white lg:text-themeBlack"
+                      : "text-white lg:text-white before:bg-white"
+                  }
                   ${lastScrollTop >= 5 || !isMobile ? "lg:hover:before:w-full before:bg-themeBlack" : ""}
                   ${(currentPage === "whatson" && lastScrollTop >= 5) || (currentPage === "whatson" && isCurrentDetail) ? "lg:before:w-full before:bg-themeBlack" : ""}
                   ${currentPage === "whatson" && lastScrollTop < 5 && !isCurrentDetail ? "lg:before:w-full before:bg-white" : ""}`}
@@ -292,10 +308,10 @@ export default function Header() {
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "lg:hover:before:w-full before:bg-themeBlack" : ""}
-                  ${(currentPage === "lifestyle" && lastScrollTop >= 5) || (currentPage === "lifestyle" && isCurrentDetail) ? "lg:before:w-full before:bg-themeBlack" : ""}
-                  ${currentPage === "lifestyle" && lastScrollTop < 5 && !isCurrentDetail ? "lg:before:w-full before:bg-white" : ""}`}
+                  ${(currentPage === "lifestyle" && lastScrollTop >= 5) || (currentPage === "lifestyle" && isCurrentDetail) || isSearchOpen ? "lg:before:w-full before:bg-themeBlack" : ""}
+                  ${(currentPage === "lifestyle" && lastScrollTop < 5 && !isCurrentDetail) || isSearchOpen ? "lg:before:w-full before:bg-white" : ""}`}
                 href="/lifestyle"
                 onClick={() => setIsActive(false)}
               >
@@ -369,7 +385,7 @@ export default function Header() {
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                     before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                     before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
-                    ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
+                    ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
                     ${lastScrollTop >= 5 || !isMobile ? "lg:hover:before:w-full before:bg-themeBlack" : ""}
                     ${(currentPage === "work" && lastScrollTop >= 5) || (currentPage === "work" && isCurrentDetail) ? "lg:before:w-full before:bg-themeBlack" : ""}
                     ${currentPage === "work" && lastScrollTop < 5 && !isCurrentDetail ? "lg:before:w-full before:bg-white" : ""}`}
@@ -472,7 +488,7 @@ export default function Header() {
                 className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
-                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
+                  ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
                   ${lastScrollTop >= 5 || !isMobile ? "lg:hover:before:w-full before:bg-themeBlack" : ""}
                   ${(currentPage === "about" && lastScrollTop >= 5) || (currentPage === "about" && isCurrentDetail) ? "lg:before:w-full before:bg-themeBlack" : ""}
                   ${currentPage === "about" && lastScrollTop < 5 && !isCurrentDetail ? "lg:before:w-full before:bg-white" : ""}`}
@@ -527,14 +543,15 @@ export default function Header() {
         <ul className="flex leading-[50px] lg:leading-[60px] gap-[6px] lg:gap-[20px] items-center lg:my-[30px] duration-0 delay-0">
           {user && (
             <li
-              className={`font-medium hidden lg:block text-f16 underline cursor-pointer ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+              className={`font-medium hidden lg:block text-f16 underline cursor-pointer 
+              ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
               onClick={() => headerLogout()}
             >
               {dict("header.menu.logout")}
             </li>
           )}
           <li
-            className={`font-medium text-f16 lg:text-f18 ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+            className={`font-medium text-f16 lg:text-f18 ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
             id="switcherselect"
           >
             <LanguageSwitcher />
@@ -553,7 +570,7 @@ export default function Header() {
             <Link
               href="/work/guestservices"
               className={`
-                relative border rounded-[4px] py-[8px] px-[25px] ${(lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile) ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
+                relative border rounded-[4px] py-[8px] px-[25px] ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
                 before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
                 hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
               `}
@@ -565,8 +582,9 @@ export default function Header() {
             <Link href="/about" onClick={() => setIsActive(false)}>
               <Image
                 src={
-                  (lastScrollTop >= 5 || isCurrentDetail) &&
-                  !(isActive && isMobile)
+                  ((lastScrollTop >= 5 || isCurrentDetail) &&
+                    !(isActive && isMobile)) ||
+                  isSearchOpen
                     ? "/images/icon/icon_place_black2.svg"
                     : "/images/icon/icon_place_white2.svg"
                 }
@@ -611,7 +629,7 @@ export default function Header() {
                 />
               </button>
             )}
-            
+
             <button className="block lg:hidden">
               <Image
                 src={
@@ -639,8 +657,6 @@ export default function Header() {
           </li>
         </ul>
 
-        
-
         <div
           className={`items-center lg:hidden bg-themeBlack p-[20px] flex gap-[20px] justfy-between fixed bottom-0 w-full z-50 ${isActive && isMobile ? "left-0" : "left-[-100%]"}`}
         >
@@ -667,7 +683,9 @@ export default function Header() {
         </div>
       </nav>
 
-      <div className={`searchbox bg-white mx-[20px] lg:mx-auto py-[140px] border-b border-b-[#000] border-opacity-30 ${!isSearchOpen && 'hidden'}`}>
+      <div
+        className={`searchbox bg-white mx-[20px] lg:mx-auto py-[140px] border-b border-b-[#000] border-opacity-30 ${!isSearchOpen && "hidden"}`}
+      >
         <div className="w-auto mx-auto max-w-[900px]">
           <Input
             rootClassName="search-input"

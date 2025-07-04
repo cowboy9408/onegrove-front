@@ -85,12 +85,11 @@ export default function RelaxRoom({ params }) {
   };
 
   const deleteSchedule = async () => {
+    console.log(detailData.id)
     try {
       const res = await _axios.get(
         `/api/v1/sleep/reserve/delete?id=${detailData.id}`,
       );
-
-      
       if (res.status === 200) {
         alert(res.data.message);
         setDetailModalOpen(false);
@@ -115,7 +114,8 @@ export default function RelaxRoom({ params }) {
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
-      if (claims?.isReservation === "Y" || user?.roll?.includes("OFFICE_SECRETARY_ADMIN")) {
+      if (claims?.isReservation === "Y" || !user?.roll?.includes("OFFICE_SECRETARY_ADMIN")
+      ) {
         setUser(claims);
       } else {
         // alert("회의실 예약이 불가능한 계정입니다.");
@@ -135,15 +135,18 @@ export default function RelaxRoom({ params }) {
       const res = await _axios.get(
         `/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`,
       );
-      if (res.status === 200) {
-        console.log(res);
+
+      console.log(selectedRoom, selectedDate, res?.data?.id);
+      if (res.status === 200 && res?.data?.id) {
         const slotData = (
           await _axios.get(
-            `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${selectedRoom}`,
+            `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${res?.data?.id}`,
           )
         ).data.data;
         setDetailData(slotData);
         setDetailModalOpen(true);
+      } else {
+        // alert(res.data.message);
       }
     } catch (e) {
       console.error(e);

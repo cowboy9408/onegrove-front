@@ -1,18 +1,20 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { Input, DatePicker, Select, Checkbox } from "antd";
 import { Link } from "@/i18n/routing";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { useTranslations, useLocale } from "next-intl";
-import { Input, DatePicker, Select, Checkbox } from "antd";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import ModalPrivacy from "@/app/components/util/ModalPrivacy";
 import ModalTerms from "@/app/components/util/ModalTerms";
 import dayjs from "dayjs";
 import calendar from "@images/icon/icon-20-calendar.svg";
+import calendarMo from "@images/icon/icon-18-calendar.svg";
 import selectArrow from "@images/icon/icon-20-select-arrow.svg";
+import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
 import "./style.scss";
 import Image from "next/image";
 
@@ -208,7 +210,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
       <ul className="flex flex-col gap-5 items-start">
         <li className="w-full flex gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문 날짜</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문 날짜</dt>
             <dd className="flex gap-5 items-center">
               <div className="w-full">
                 <DatePicker
@@ -227,6 +229,24 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                       current && (current.day() === 0 || current.day() === 6);
                     return isBeforeToday || isWeekend;
                   }}
+                  suffixIcon={
+                    <div>
+                      <Image
+                        src={calendar}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                        alt={"icon"}
+                      />
+                      <Image
+                        src={calendarMo}
+                        width={18}
+                        height={18}
+                        className="block lg:hidden"
+                        alt={"icon"}
+                      />
+                    </div>
+                  }
                   className="w-full lg:h-[41px] h-[34px]"
                 />
               </div>
@@ -234,7 +254,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문 시간</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문 시간</dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
                 <Select
@@ -250,16 +270,26 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                       visitTime: `${val}:00`,
                     }));
                   }}
-                  className="w-full inputselect"
+                  className="w-full "
                   open={getTimeOptions().length > 0 ? undefined : false} // 드롭다운 강제 닫기
                   disabled={getTimeOptions().length === 0}
                   suffixIcon={
-                    <Image
-                      src={selectArrow}
-                      width={30}
-                      height={30}
-                      alt={"icon"}
-                    />
+                    <div>
+                      <Image
+                        src={selectArrow}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                        alt={"icon"}
+                      />
+                      <Image
+                        src={selectArrowMo}
+                        width={18}
+                        height={18}
+                        className="block lg:hidden"
+                        alt={"icon"}
+                      />
+                    </div>
                   }
                 >
                   {getTimeOptions().map((formatted) => (
@@ -279,7 +309,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
         <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문 동</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문 동</dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
                 <Select
@@ -292,8 +322,26 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     });
                     mutateOfficeList(value);
                   }}
-                  className="w-full inputselect"
+                  className="w-full "
                   placeholder={"방문 동을 선택해 주세요."}
+                  suffixIcon={
+                    <div>
+                      <Image
+                        src={selectArrow}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                        alt={"icon"}
+                      />
+                      <Image
+                        src={selectArrowMo}
+                        width={18}
+                        height={18}
+                        className="block lg:hidden"
+                        alt={"icon"}
+                      />
+                    </div>
+                  }
                 >
                   {buildingList?.map((office) => (
                     <Option
@@ -310,7 +358,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문 입주사</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문 입주사</dt>
             <dd className="font-0">
               <div className="w-full flex gap-[10px] items-center">
                 <Select
@@ -318,7 +366,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   onChange={(value) =>
                     setFormData({ ...formData, companyId: value })
                   }
-                  className="w-full inputselect"
+                  className="w-full "
                   placeholder={
                     formData?.visitBuilding
                       ? "방문 입주사를 선택해 주세요."
@@ -326,6 +374,24 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   }
                   open={officeList?.length > 0 ? undefined : false}
                   disabled={!officeList || officeList.length === 0}
+                  suffixIcon={
+                    <div>
+                      <Image
+                        src={selectArrow}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                        alt={"icon"}
+                      />
+                      <Image
+                        src={selectArrowMo}
+                        width={18}
+                        height={18}
+                        className="block lg:hidden"
+                        alt={"icon"}
+                      />
+                    </div>
+                  }
                 >
                   {officeList?.map((company) => (
                     <Option
@@ -344,9 +410,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
         <li className="w-full flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2">
-            <dt className="text-f16 font-medium">방문 목적</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문 목적</dt>
             <dd className="">
-              <textarea
+              <TextArea
                 placeholder={"방문 목적을 입력해 주세요."}
                 value={formData?.visitPurpose}
                 onChange={(e) =>
@@ -355,7 +421,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     visitPurpose: e.target.value,
                   })
                 }
-                className="p-2.5 rounded border w-full lg:min-h-[83px] overflow-y-auto resize-none text-f14"
+                className="p-2.5 rounded border w-full min-h-[88px] lg:min-h-[83px] overflow-y-auto resize-none text-f12 lg:text-f14"
               />
             </dd>
           </dl>
@@ -366,7 +432,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
       <ul className="flex flex-col gap-5 items-start">
         <li className="w-full flex gap-5  flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문자명</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문자명</dt>
             <dd className="">
               <Input
                 placeholder={"방문자명을 입력해 주세요."}
@@ -378,13 +444,13 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   })
                 }
                 maxLength={20}
-                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] "
+                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
               />
             </dd>
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문 인원</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문 인원</dt>
             <dd className="text-0">
               <Input
                 placeholder={"방문 인원을 입력해 주세요."}
@@ -396,7 +462,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     visitNumber: e.target.value.replace(/\D/g, ""),
                   })
                 }
-                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] "
+                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px] "
               />
             </dd>
           </dl>
@@ -404,7 +470,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
         <li className="w-full flex gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문자 이메일</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문자 이메일</dt>
             <dd className="text-f14">
               <Input
                 placeholder={"방문자 이메일을 입력해 주세요."}
@@ -416,13 +482,13 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     email: e.target.value,
                   })
                 }
-                className="p-2.5 rounded border w-full"
+                className="p-2.5 rounded border w-full  lg:h-[41px] h-[34px]"
               />
             </dd>
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f16 font-medium">방문자 연락처</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">방문자 연락처</dt>
             <dd className="text-f14">
               <Input
                 placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
@@ -435,9 +501,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     tel: onlyNumbers, // 숫자만 반영
                   });
                 }}
-                className="p-2.5 rounded border w-full"
+                className="p-2.5 rounded border w-full lg:h-[41px] h-[34px]"
               />
-              <p className="mt-2 lg:text-f12">
+              <p className="mt-2 lg:text-f12 text-themeBlack">
                 * 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한
                 작성이 필요합니다.
               </p>
@@ -501,7 +567,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
       <div className="mt-[60px] text-center">
         <button
-          className={`px-4 py-2 rounded ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+          className={`px-3 py-2 lg:px-4 lg:py-2  rounded text-f12 text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={saveSchedule}
           disabled={!isFormValid || isSubmitting}
         >

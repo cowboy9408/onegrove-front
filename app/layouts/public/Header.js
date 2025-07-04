@@ -578,7 +578,7 @@ export default function Header() {
               />
             </Link>
 
-            {/* {isSearchOpen ? (
+            {isSearchOpen ? (
               <button
                 onClick={() => {
                   setIsSearchOpen(false);
@@ -610,7 +610,7 @@ export default function Header() {
                   alt={"icon search"}
                 />
               </button>
-            )} */}
+            )}
             
             <button className="block lg:hidden">
               <Image

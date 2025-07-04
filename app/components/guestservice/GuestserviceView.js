@@ -11,6 +11,9 @@ dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
 import "./style.scss";
+import Image from "next/image";
+import calendar from "@images/icon/icon-20-calendar.svg";
+import calendarMo from "@images/icon/icon-18-calendar.svg";
 
 export default function GuestserviceView({ onClose, userInfo, dict }) {
   const today = dayjs();
@@ -112,7 +115,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
   const isFormValid = formData?.visitDate && formData?.name && formData?.tel;
 
   return (
-    <div className="guestmodal px-auto pb-[150px]">
+    <div className="guestmodal px-auto">
       {isDataChecked ? (
         <>
           <div>
@@ -166,7 +169,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                       </tbody>
                     </table>
 
-                    <div className="mt-[60px] text-center gap-[20px] mb-[120px]">
+                    <div className="mt-[60px] text-center gap-5 mb-[120px]">
                       <button
                         className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
                         onClick={() => {
@@ -196,7 +199,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                   등록된 방문 내용이 없습니다.
                 </div>
 
-                <div className="mt-[60px] text-center gap-[20px]">
+                <div className="mt-[60px] text-center gap-5">
                   <button
                     className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
                     onClick={() => {
@@ -217,12 +220,14 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
         </>
       ) : (
         <>
-          <h4 className="text-f24 font-bold mb-[20px]">방문자 정보</h4>
-          <ul className="flex flex-col gap-[20px] items-start">
-            <li className="w-full flex gap-4">
-              <dl className="flex flex-col gap-[18px] w-full">
-                <dt className="text-f16 font-medium">방문 날짜</dt>
-                <dd className="flex gap-[20px] items-center">
+          <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
+            방문자 정보
+          </h4>
+          <ul className="flex flex-col gap-5 items-start">
+            <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">방문 날짜</dt>
+                <dd className="flex gap-5 items-center">
                   <div className="w-full">
                     <DatePicker
                       locale={dayjs.locale()}
@@ -233,15 +238,33 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                       onChange={(date, dateString) =>
                         setFormData({ ...formData, visitDate: dateString })
                       }
-                      className="w-full"
+                      suffixIcon={
+                        <div>
+                          <Image
+                            src={calendar}
+                            width={20}
+                            height={20}
+                            className="lg:block hidden"
+                            alt={"icon"}
+                          />
+                          <Image
+                            src={calendarMo}
+                            width={18}
+                            height={18}
+                            className="block lg:hidden"
+                            alt={"icon"}
+                          />
+                        </div>
+                      }
+                      className="w-full lg:h-[41px] h-[34px]"
                     />
                   </div>
                 </dd>
               </dl>
 
-              <dl className="flex flex-col gap-[18px] w-full">
-                <dt className="text-f16 font-medium">방문자명</dt>
-                <dd className="text-f14">
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">방문자명</dt>
+                <dd className="">
                   <Input
                     placeholder={"방문자명을 입력해 주세요."}
                     value={formData?.name || ""}
@@ -257,9 +280,11 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                 </dd>
               </dl>
 
-              <dl className="flex flex-col gap-[18px] w-full">
-                <dt className="text-f16 font-medium">방문자 연락처</dt>
-                <dd className="text-f14">
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">
+                  방문자 연락처
+                </dt>
+                <dd className="">
                   <Input
                     placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
                     value={formData?.tel || ""}
@@ -278,9 +303,9 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
             </li>
           </ul>
 
-          <div className="mt-[60px] text-center">
+          <div className="mt-8 lg:mt-[60px] text-center">
             <button
-              className={`px-4 py-2 rounded ${isFormValid ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+              className={`px-3 py-2 lg:px-4 lg:py-2  rounded text-f12 lg:text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
               onClick={checkSchedule}
               disabled={!isFormValid}
             >

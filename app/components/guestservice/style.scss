@@ -7,28 +7,39 @@
   height: 41px !important;
 }
 //selsect
-.ant-select-selector {
-  border: 1px solid #e6e2e1 !important;
-  outline: none !important;
-  border-radius: 4px !important;
-  padding: 10px !important;
-  height: 41px !important;
-  .ant-select-selection-wrap {
-    .ant-select-selection-search {
-      padding-inline-end: 30px;
+.ant-select {
+  .ant-select-arrow {
+    width: 20px;
+    height: 20px;
+  }
+  .ant-select-selector {
+    border: 1px solid #e6e2e1 !important;
+    outline: none !important;
+    border-radius: 4px !important;
+    padding: 10px !important;
+    height: 41px !important;
+    .ant-select-selection-wrap {
+      .ant-select-selection-search {
+        padding-inline-end: 30px;
+      }
+    }
+    &:focus {
+      border: none !important;
+      outline: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    @media (max-width: 959px) {
+      height: 34px !important;
+      font-size: 12px !important;
+      .ant-select-arrow {
+        width: 18px;
+        height: 18px;
+      }
     }
   }
-  &:focus {
-    border: none !important;
-    outline: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-  @media (max-width: 1023px) {
-    height: 34px !important;
-    font-size: 12px !important;
-  }
 }
+
 //select disabled
 .ant-select-outlined.ant-select-disabled:not(.ant-select-customize-input)
   .ant-select-selector {
@@ -44,7 +55,7 @@
       font-size: 14px !important;
     }
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 959px) {
     .ant-picker-input {
       font-size: 12px !important;
       & > input {
@@ -94,13 +105,27 @@
     .ant-checkbox-inner {
       background: transparent;
     }
-    @media (max-width: 1023px) {
+    @media (max-width: 959px) {
       .ant-checkbox {
         .ant-checkbox-inner {
           width: 18px;
           height: 18px;
         }
       }
+    }
+  }
+}
+
+//input
+//ant-input  ant-input-outlined p-2.5 rounded border w-full
+.ant-input {
+  &.ant-input-outlined {
+    border-color: var(--themeWhite);
+    height: 41px;
+    font-size: 14px;
+    @media (max-width: 959px) {
+      height: 34px;
+      font-size: 12px;
     }
   }
 }

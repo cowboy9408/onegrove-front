@@ -119,52 +119,57 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
       {isDataChecked ? (
         <>
           <div>
-            <h4 className="text-f24 font-bold mb-[20px]">방문 등록 내용</h4>
+            <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
+              방문 등록 내용
+            </h4>
 
             {dataChecked?.length > 0 ? (
               <div>
                 {dataChecked?.map((datalist, index) => (
                   <div key={datalist.id}>
-                    <table className="w-full">
+                    {/*pc*/}
+                    <table className="w-full lg:table hidden custom-table">
                       <tbody>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 날짜
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.visitDate}
-                          </td>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 시간
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.visitTime}
-                          </td>
+                          <th>방문 날짜</th>
+                          <td>{datalist?.visitDate}</td>
+                          <th>방문 시간</th>
+                          <td>{datalist?.visitTime}</td>
                         </tr>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 입주사
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.companyName}
-                          </td>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 동
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.visitBuilding}
-                          </td>
+                          <th>방문 입주사</th>
+                          <td>{datalist?.companyName}</td>
+                          <th>방문 동</th>
+                          <td>{datalist?.visitBuilding}</td>
                         </tr>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 목적
-                          </th>
-                          <td
-                            className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]"
-                            colSpan={3}
-                          >
-                            {datalist?.visitPurpose}
-                          </td>
+                          <th>방문 목적</th>
+                          <td colSpan={3}>{datalist?.visitPurpose}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    {/*mo*/}
+                    <table className="w-full lg:table hidden custom-table">
+                      <tbody>
+                        <tr>
+                          <th>방문 날짜</th>
+                          <td>{datalist?.visitDate}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 시간</th>
+                          <td>{datalist?.visitTime}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 입주사</th>
+                          <td>{datalist?.companyName}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 동</th>
+                          <td>{datalist?.visitBuilding}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 목적</th>
+                          <td colSpan={3}>{datalist?.visitPurpose}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -184,7 +189,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                         확인
                       </button>
                       <button
-                        className="bg-[#D2CDC7] text-themeBlack px-4 py-2 rounded"
+                        className="bg-themeLGrey text-themeBlack px-4 py-2 rounded"
                         onClick={() => cancelSchedule(datalist?.id)}
                       >
                         예약 취소
@@ -305,7 +310,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
 
           <div className="mt-8 lg:mt-[60px] text-center">
             <button
-              className={`px-3 py-2 lg:px-4 lg:py-2  rounded text-f12 lg:text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+              className={`px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
               onClick={checkSchedule}
               disabled={!isFormValid}
             >

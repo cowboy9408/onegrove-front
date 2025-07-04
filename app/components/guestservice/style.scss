@@ -120,12 +120,37 @@
 //ant-input  ant-input-outlined p-2.5 rounded border w-full
 .ant-input {
   &.ant-input-outlined {
-    border-color: var(--themeWhite);
+    border-color: var(--themeWhite) !important;
     height: 41px;
     font-size: 14px;
     @media (max-width: 959px) {
       height: 34px;
       font-size: 12px;
+    }
+  }
+  &.custom-textarea {
+    min-height: 88px;
+    resize: none;
+    font-size: 14px;
+    @media (max-width: 959px) {
+      min-height: 83px;
+      font-size: 12px;
+    }
+  }
+}
+//table
+.custom-table {
+  th {
+    @apply border border-themeGrayCC py-3 px-4 text-f14 lg:text-f16 font-medium bg-[#E6E2E180] text-left text-themeBlack;
+  }
+  td {
+    @apply border border-themeGrayCC py-3 px-4 text-f14 lg:text-f16 text-[#666] w-[35%];
+  }
+  @media (max-width: 959px) {
+    th {
+      width: 20%;
+    }
+    td {
     }
   }
 }

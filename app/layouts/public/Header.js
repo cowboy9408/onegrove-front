@@ -614,13 +614,14 @@ export default function Header() {
               <button
                 onClick={() => {
                   setIsSearchOpen(true);
+                  setIsActive(false);
                 }}
               >
                 <Image
                   src={
-                    lastScrollTop >= 5 ||
-                    (!isActive && isMobile) ||
-                    isCurrentDetail
+                    ((lastScrollTop >= 5 || isCurrentDetail) &&
+                      !(isActive && isMobile)) ||
+                    isSearchOpen
                       ? "/images/icon/icon_search_black.svg"
                       : "/images/icon/icon_search.svg"
                   }
@@ -628,16 +629,6 @@ export default function Header() {
                   height={24}
                   alt={"icon search"}
                   className=""
-                />
-                <Image
-                  width={24}
-                  src={
-                    lastScrollTop >= 5 || isCurrentDetail
-                      ? "/images/icon/icon_search_black.svg"
-                      : "/images/icon/icon_search.svg"
-                  }
-                  height={24}
-                  alt={"icon search"}
                 />
               </button>
             )}
@@ -647,6 +638,7 @@ export default function Header() {
                 src={
                   lastScrollTop >= 5 ||
                   (isActive && isMobile) ||
+                  isSearchOpen ||
                   isCurrentDetail
                     ? "/images/icon/icon_menu_black.svg"
                     : "/images/icon/icon_menu.svg"
@@ -655,7 +647,10 @@ export default function Header() {
                 height={24}
                 alt={"icon place"}
                 className={isActive ? "hidden" : "block"}
-                onClick={() => setIsActive(true)}
+                onClick={() => {
+                  setIsActive(true);
+                  setIsSearchOpen(false);
+                }}
               />
               <Image
                 src={"/images/icon/icon_menu_close2.svg"}

@@ -15,6 +15,7 @@ import calendar from "@images/icon/icon-20-calendar.svg";
 import calendarMo from "@images/icon/icon-18-calendar.svg";
 import selectArrow from "@images/icon/icon-20-select-arrow.svg";
 import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
+
 import "./style.scss";
 import Image from "next/image";
 
@@ -205,13 +206,15 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     formData.agreedTerms === "Y";
 
   return (
-    <div className="guestmodal px-auto pb-[150px]">
-      <h4 className="text-f24 font-bold mb-5">입주사 정보</h4>
-      <ul className="flex flex-col gap-5 items-start">
-        <li className="w-full flex gap-5 flex-wrap lg:flex-nowrap">
+    <div className="guestmodal px-auto">
+      <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
+        입주사 정보
+      </h4>
+      <ul className="flex flex-col gap-3 lg:gap-5 items-start">
+        <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">방문 날짜</dt>
-            <dd className="flex gap-5 items-center">
+            <dd className="flex gap-3 lg:gap-5 items-center">
               <div className="w-full">
                 <DatePicker
                   locale={dayjs.locale()}
@@ -428,9 +431,11 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
         </li>
       </ul>
 
-      <h4 className="text-f24 font-bold mb-[20px] mt-[40px]">방문자 정보</h4>
-      <ul className="flex flex-col gap-5 items-start">
-        <li className="w-full flex gap-5  flex-wrap lg:flex-nowrap">
+      <h4 className="text-f18 lg:text-f24 font-bold mt-9 mb-4 lg:mt-10 lg:mb-5">
+        방문자 정보
+      </h4>
+      <ul className="flex flex-col gap-3 lg:gap-5 items-start">
+        <li className="w-full flex gap-3 lg:gap-5  flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">방문자명</dt>
             <dd className="">
@@ -468,7 +473,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
         </li>
 
-        <li className="w-full flex gap-5 flex-wrap lg:flex-nowrap">
+        <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">방문자 이메일</dt>
             <dd className="text-f14">
@@ -503,7 +508,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 }}
                 className="p-2.5 rounded border w-full lg:h-[41px] h-[34px]"
               />
-              <p className="mt-2 lg:text-f12 text-themeBlack">
+              <p className="mt-2 text-f12 text-f12 text-themeBlack">
                 * 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한
                 작성이 필요합니다.
               </p>
@@ -565,7 +570,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
         </div>
       </div>
 
-      <div className="mt-[60px] text-center">
+      <div className="mt-9 lg:mt-[60px] text-center">
         <button
           className={`px-3 py-2 lg:px-4 lg:py-2  rounded text-f12 text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={saveSchedule}

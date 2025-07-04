@@ -121,6 +121,7 @@ export default function MeetingRoom({ params }) {
       alert(error?.response?.data.message);
     } finally {
       mutateRoomList();
+      mutateRoomDetail();
     }
   };
 
@@ -374,6 +375,7 @@ export default function MeetingRoom({ params }) {
           onClose={() => {
             setIsModalOpen(false);
             mutateRoomList();
+            mutateRoomDetail();
           }}
           logout={() => logout()}
           userInfo={userInfo}

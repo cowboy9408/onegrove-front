@@ -136,7 +136,7 @@ export default function RelaxRoom({ params }) {
         `/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`,
       );
 
-      // console.log(selectedRoom, selectedDate, res?.data?.id);
+      console.log(selectedRoom, selectedDate, res?.data?.id);
       if (res.status === 200 && res?.data?.id) {
         const slotData = (
           await _axios.get(
@@ -146,7 +146,7 @@ export default function RelaxRoom({ params }) {
         setDetailData(slotData);
         setDetailModalOpen(true);
       } else {
-        alert(res.data.message);
+        // alert(res.data.message);
       }
     } catch (e) {
       console.error(e);

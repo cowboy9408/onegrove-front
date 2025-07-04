@@ -465,7 +465,7 @@ export default function MeetingRoom({ params }) {
               <tbody>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    회의 내용
+                    회의명
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.content}

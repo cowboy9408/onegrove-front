@@ -89,12 +89,16 @@ export default function RelaxRoom({ params }) {
       const res = await _axios.get(
         `/api/v1/sleep/reserve/delete?id=${detailData.id}`,
       );
+
+      
       if (res.status === 200) {
         alert(res.data.message);
-        onClose();
+        setDetailModalOpen(false);
+      } else {
+        console.log('res2 : ', res.data.message)
+        alert(res.data?.message || "예약 취소 실패");
       }
     } catch (error) {
-      alert(error?.response?.data?.message || "예약 취소 실패");
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };
@@ -268,7 +272,7 @@ export default function RelaxRoom({ params }) {
                       selectedDate === dayjs().format("YYYY-MM-DD");
                     const isBeforeLimit =
                       isToday &&
-                      slotStartTime.isBefore(now.add(20, "minute"));
+                      slotStartTime.isBefore(now.add(0, "minute"));
 
                     // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
                     const reservedName =

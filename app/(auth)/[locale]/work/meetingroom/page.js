@@ -164,7 +164,7 @@ export default function MeetingRoom({ params }) {
         router.push("/work");
       }
     }
-  }, [hasHydrated, accessToken]);
+  }, [hasHydrated, accessToken, router]);
 
   useEffect(() => {
     if (meetingRoom && meetingRoom.length > 0 && !selectedRoom) {

@@ -116,7 +116,7 @@ export default function Header() {
     try {
       removeAccessToken();
       setUser(null);
-      if (pathname === "/work/meetingroom") {
+      if (pathname?.includes('work/')) {
         router.push(`/work`);
       }
     } catch (error) {

@@ -20,6 +20,7 @@ import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 import "./style.scss";
+import selectArrow from "@images/icon/icon-24-black-arrow.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || {});
@@ -85,7 +86,7 @@ export default function RelaxRoom({ params }) {
   };
 
   const deleteSchedule = async () => {
-    console.log(detailData.id)
+    console.log(detailData.id);
     try {
       const res = await _axios.get(
         `/api/v1/sleep/reserve/delete?id=${detailData.id}`,
@@ -113,7 +114,9 @@ export default function RelaxRoom({ params }) {
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
-      if (claims?.isReservation === "Y" || !user?.roll?.includes("OFFICE_SECRETARY_ADMIN")
+      if (
+        claims?.isReservation === "Y" ||
+        !user?.roll?.includes("OFFICE_SECRETARY_ADMIN")
       ) {
         setUser(claims);
       } else {
@@ -175,11 +178,13 @@ export default function RelaxRoom({ params }) {
           </p>
         </div>
 
-        <div className="max-w-[1200px] mx-[20px] lg:mx-auto">
-          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-[20px] px-[32px] mt-[52px]">
-            <div className="text-f18 font-medium">
-              <span>{userInfo?.companyName}</span>
-              <span className="ml-[8px] text-f28">
+        <div className="max-w-[1240px] px-5 lg:mx-auto">
+          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
+            <div className="flex lg:gap-2 items-center flex-wrap">
+              <span className="text-f14 lg:text-f18 font-medium flex-auto lg:w-fit w-full">
+                {userInfo?.companyName}
+              </span>
+              <span className="text-f22 lg:text-f28 flex-auto lg:w-fit w-full">
                 <span className="text-28 font-bold">{userInfo?.name}</span>님
               </span>
             </div>
@@ -196,19 +201,28 @@ export default function RelaxRoom({ params }) {
                 });
                 setIsModalOpen(true);
               }}
-              className="bg-black text-white px-4 py-2 rounded"
+              className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
             >
               {dict("work.guestservices.relaxroom.reservation")}
             </button>
           </div>
 
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
-            <div className="absolute flex top-[34px] left-0">
+            <div className="absolute flex top-[76px] lg:left-0">
               <Select
                 placeholder={"수면실 선택"}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
-                className="w-[220px] meetselect"
+                className="custom-select-small"
+                suffixIcon={
+                  <Image
+                    width={24}
+                    height={24}
+                    alt={"icon"}
+                    src={selectArrow}
+                    className=""
+                  />
+                }
               >
                 {relaxRoom?.map((room) => (
                   <Option key={room.id} value={room.id} className="meetoption">
@@ -219,14 +233,20 @@ export default function RelaxRoom({ params }) {
             </div>
 
             <div
-              className="absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
+              className="absolute flex top-[82px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:font-f14 !mt-0"
               onClick={() => setNoticeModalOpen(true)}
             >
               Relax Room 예약 규정
-              <Image src={icoNotice} width={18} height={18} alt="notice" />
+              <Image
+                src={icoNotice}
+                width={18}
+                height={18}
+                alt="notice"
+                className="lg:w-[18px] lg:h-[18px] w-[14px] h-[14px]"
+              />
             </div>
 
-            <div className="flex justify-center items-center pt-[96px]">
+            <div className="flex justify-center items-center gap-2 lg:pt-10 pt-6 !mt-0">
               <button
                 // onClick={() =>
                 //   setSelectedDate((prev) =>
@@ -245,7 +265,7 @@ export default function RelaxRoom({ params }) {
                   src="/images/guestservices/icon-next.svg"
                 />
               </button>
-              <span className="mx-8 text-[24px] font-bold text-themeBlack">
+              <span className="text-f24 font-bold text-themeBlack">
                 {dayjs(selectedDate).format("YYYY년 MM월 DD일")}
               </span>
               <button
@@ -267,7 +287,7 @@ export default function RelaxRoom({ params }) {
             </div>
 
             {roomInfoList?.length > 0 ? (
-              <ul className="grid grid-cols-3 gap-5 mt-20">
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5 pt-[34px] lg:mt-20">
                 {roomInfoList &&
                   relaxRoom &&
                   roomCount &&
@@ -300,12 +320,12 @@ export default function RelaxRoom({ params }) {
                       slots.push(
                         <li key={timeStr} className={`border relative`}>
                           <div
-                            className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
+                            className={`lg:py-10 lg:px-5 pt-7 px-3 pb-6 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
                           >
-                            <div className="text-f22 font-semibold">
+                            <div className="text-f16 lg:text-f22 font-semibold">
                               {timeStr} ~ {current.add(50, "m").format("HH:mm")}
                             </div>
-                            <div className="text-f18 font-medium text-[#828282]">
+                            <div className="text-f12 lg:text-f18 font-medium text-themeGray82 mt-[2px] lg:mt-1">
                               잔여 Relax Room 수 : {remaining}
                             </div>
                           </div>
@@ -313,7 +333,7 @@ export default function RelaxRoom({ params }) {
                           {isBeforeLimit ? (
                             <div className="border-t text-center py-2">
                               <div
-                                className={`text-[#999] font-medium opacity-20`}
+                                className={`text-f12 lg:text-f14 text-themeGray66 font-medium opacity-20`}
                               >
                                 예약 마감
                               </div>
@@ -336,7 +356,7 @@ export default function RelaxRoom({ params }) {
                             </>
                           ) : (
                             <div
-                              className="border-t text-center py-2 text-[#666666] cursor-pointer"
+                              className="border-t text-center py-1 lg:py-2.5  text-f12 text-themeGray66 lg:text-f14 cursor-pointer"
                               onClick={() => {
                                 setScheduleForm({
                                   roomInfoId: roomInfoList[0]?.roomInfoId,

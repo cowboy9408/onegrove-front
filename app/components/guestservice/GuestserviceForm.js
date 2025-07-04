@@ -7,14 +7,18 @@ import _axios from "@/app/lib/axios";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { useTranslations, useLocale } from "next-intl";
 import { Input, DatePicker, Select, Checkbox } from "antd";
-import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+import ModalPrivacy from "@/app/components/util/ModalPrivacy";
+import ModalTerms from "@/app/components/util/ModalTerms";
+import dayjs from "dayjs";
+import calendar from "@images/icon/icon-20-calendar.svg";
+import selectArrow from "@images/icon/icon-20-select-arrow.svg";
+import "./style.scss";
+import Image from "next/image";
+
 dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
-import "./style.scss";
-import ModalPrivacy from "@/app/components/util/ModalPrivacy";
-import ModalTerms from "@/app/components/util/ModalTerms";
 
 export default function GuestserviceForm({ onClose, userInfo, dict }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
@@ -200,12 +204,12 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
   return (
     <div className="guestmodal px-auto pb-[150px]">
-      <h4 className="text-f24 font-bold mb-[20px]">입주사 정보</h4>
-      <ul className="flex flex-col gap-[20px] items-start">
-        <li className="w-full flex gap-4">
-          <dl className="flex flex-col gap-[18px] w-full">
+      <h4 className="text-f24 font-bold mb-5">입주사 정보</h4>
+      <ul className="flex flex-col gap-5 items-start">
+        <li className="w-full flex gap-5 flex-wrap lg:flex-nowrap">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문 날짜</dt>
-            <dd className="flex gap-[20px] items-center">
+            <dd className="flex gap-5 items-center">
               <div className="w-full">
                 <DatePicker
                   locale={dayjs.locale()}
@@ -219,16 +223,17 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   disabledDate={(current) => {
                     const today = dayjs().startOf("day");
                     const isBeforeToday = current && current.isBefore(today); // 오늘 이전 날짜만 비활성화
-                    const isWeekend = current && (current.day() === 0 || current.day() === 6);
+                    const isWeekend =
+                      current && (current.day() === 0 || current.day() === 6);
                     return isBeforeToday || isWeekend;
                   }}
-                  className="w-full"
+                  className="w-full lg:h-[41px] h-[34px]"
                 />
               </div>
             </dd>
           </dl>
 
-          <dl className="flex flex-col gap-[18px] w-full">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문 시간</dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
@@ -248,6 +253,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   className="w-full inputselect"
                   open={getTimeOptions().length > 0 ? undefined : false} // 드롭다운 강제 닫기
                   disabled={getTimeOptions().length === 0}
+                  suffixIcon={
+                    <Image
+                      src={selectArrow}
+                      width={30}
+                      height={30}
+                      alt={"icon"}
+                    />
+                  }
                 >
                   {getTimeOptions().map((formatted) => (
                     <Option
@@ -264,8 +277,8 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
         </li>
 
-        <li className="w-full flex gap-4">
-          <dl className="flex flex-col gap-[18px] w-full">
+        <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문 동</dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
@@ -296,9 +309,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
             </dd>
           </dl>
 
-          <dl className="flex flex-col gap-[18px] w-full">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문 입주사</dt>
-            <dd>
+            <dd className="font-0">
               <div className="w-full flex gap-[10px] items-center">
                 <Select
                   value={formData?.companyId}
@@ -329,11 +342,11 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
         </li>
 
-        <li className="w-full">
-          <dl className="flex flex-col gap-[18px]">
+        <li className="w-full flex-wrap lg:flex-nowrap">
+          <dl className="flex flex-col gap-2">
             <dt className="text-f16 font-medium">방문 목적</dt>
-            <dd className="text-f14">
-              <TextArea
+            <dd className="">
+              <textarea
                 placeholder={"방문 목적을 입력해 주세요."}
                 value={formData?.visitPurpose}
                 onChange={(e) =>
@@ -342,7 +355,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     visitPurpose: e.target.value,
                   })
                 }
-                className="p-2.5 rounded border w-full"
+                className="p-2.5 rounded border w-full lg:min-h-[83px] overflow-y-auto resize-none text-f14"
               />
             </dd>
           </dl>
@@ -350,11 +363,11 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
       </ul>
 
       <h4 className="text-f24 font-bold mb-[20px] mt-[40px]">방문자 정보</h4>
-      <ul className="flex flex-col gap-[20px] items-start">
-        <li className="w-full flex gap-[20px]">
-          <dl className="flex flex-col gap-[18px] w-full">
+      <ul className="flex flex-col gap-5 items-start">
+        <li className="w-full flex gap-5  flex-wrap lg:flex-nowrap">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문자명</dt>
-            <dd className="text-f14">
+            <dd className="">
               <Input
                 placeholder={"방문자명을 입력해 주세요."}
                 value={formData?.name || ""}
@@ -365,14 +378,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   })
                 }
                 maxLength={20}
-                className="p-2.5 rounded border w-full"
+                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] "
               />
             </dd>
           </dl>
 
-          <dl className="flex flex-col gap-[18px] w-full">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문 인원</dt>
-            <dd className="text-f14">
+            <dd className="text-0">
               <Input
                 placeholder={"방문 인원을 입력해 주세요."}
                 value={Number(formData?.visitNumber) || ""}
@@ -383,14 +396,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     visitNumber: e.target.value.replace(/\D/g, ""),
                   })
                 }
-                className="p-2.5 rounded border w-full"
+                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] "
               />
             </dd>
           </dl>
         </li>
 
-        <li className="w-full flex gap-[20px]">
-          <dl className="flex flex-col gap-[18px] w-full">
+        <li className="w-full flex gap-5 flex-wrap lg:flex-nowrap">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문자 이메일</dt>
             <dd className="text-f14">
               <Input
@@ -408,7 +421,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
             </dd>
           </dl>
 
-          <dl className="flex flex-col gap-[18px] w-full">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f16 font-medium">방문자 연락처</dt>
             <dd className="text-f14">
               <Input
@@ -424,7 +437,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 }}
                 className="p-2.5 rounded border w-full"
               />
-              <p className="mt-[4px]">
+              <p className="mt-2 lg:text-f12">
                 * 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한
                 작성이 필요합니다.
               </p>
@@ -433,56 +446,62 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
         </li>
       </ul>
 
-      <div className="mt-[40px] bg-[#E6E2E14D] p-[24px]">
-        <h4>방문자 사전 등록을 위한 필수 동의사항</h4>
-        <div className="flex">
-          <Checkbox
-            className="w-full"
-            checked={formData?.agreedPrivacyPolicy === "Y"}
-            onChange={(e) => {
-              setFormData({
-                ...formData,
-                agreedPrivacyPolicy: e.target.checked ? "Y" : "N",
-              });
-            }}
-          >
-            <button
-              rel="noopener noreferrer"
-              className="underline"
-              onClick={(e) => {
-                e.stopPropagation();
-                showModal("privacy");
-              }} // 체크박스 클릭 방지
+      <div className="mt-10 mt-8 bg-[#E6E2E14D] lg:p-6 p-5">
+        <h4 className="text-f16 font-semibold">
+          방문자 사전 등록을 위한 필수 동의사항
+        </h4>
+        <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
+          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
+            <Checkbox
+              className="w-full custom-checkbox "
+              checked={formData?.agreedPrivacyPolicy === "Y"}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  agreedPrivacyPolicy: e.target.checked ? "Y" : "N",
+                });
+              }}
             >
-              개인정보 처리방침
-            </button>
-            에 동의합니다.
-          </Checkbox>
-          <Checkbox
-            className="w-full"
-            checked={formData?.agreedTerms === "Y"}
-            onChange={(e) => {
-              setFormData({
-                ...formData,
-                agreedTerms: e.target.checked ? "Y" : "N",
-              });
-            }}
-          >
-            <button
-              rel="noopener noreferrer"
-              className="underline"
-              onClick={(e) => showModal("terms")} // 체크박스 클릭 방지
+              <button
+                rel="noopener noreferrer"
+                className="underline"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showModal("privacy");
+                }} // 체크박스 클릭 방지
+              >
+                개인정보 처리방침
+              </button>
+              에 동의합니다.
+            </Checkbox>
+          </div>
+          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
+            <Checkbox
+              className="w-full custom-checkbox flex-auto lg:max-w-fit"
+              checked={formData?.agreedTerms === "Y"}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  agreedTerms: e.target.checked ? "Y" : "N",
+                });
+              }}
             >
-              이용약관
-            </button>
-            에 동의합니다.
-          </Checkbox>
+              <button
+                rel="noopener noreferrer"
+                className="underline"
+                onClick={(e) => showModal("terms")} // 체크박스 클릭 방지
+              >
+                이용약관
+              </button>
+              에 동의합니다.
+            </Checkbox>
+          </div>
         </div>
       </div>
 
       <div className="mt-[60px] text-center">
         <button
-          className={`px-4 py-2 rounded ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+          className={`px-4 py-2 rounded ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={saveSchedule}
           disabled={!isFormValid || isSubmitting}
         >

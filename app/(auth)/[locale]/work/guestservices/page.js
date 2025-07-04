@@ -9,7 +9,15 @@ import { useAuthStore } from "@/app/store/auth";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
-import { Input, InputNumber, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
+import {
+  Input,
+  InputNumber,
+  Modal,
+  Select,
+  Radio,
+  DatePicker,
+  TimePicker,
+} from "antd";
 import dayjs from "dayjs";
 import "dayjs/locale/ko";
 import locale from "antd/es/date-picker/locale/ko_KR";
@@ -40,13 +48,13 @@ export default function GuestServicePage({ params }) {
     {
       id: 0,
       value: "resist",
-      title: "방문자 사전 등록"
+      title: "방문자 사전 등록",
     },
     {
       id: 1,
       value: "detail",
-      title: "방문자 사전 등록 조회"
-    }
+      title: "방문자 사전 등록 조회",
+    },
   ];
 
   useEffect(() => {
@@ -82,7 +90,7 @@ export default function GuestServicePage({ params }) {
           </p>
         </div>
 
-        <div className="max-w-[1200px] mx-[20px] lg:mx-auto min-h-[50vh]">
+        <div className="max-w-[1240px] px-5 box-border mx-auto min-h-[50vh]">
           <ReserveTap tabData={tabData} />
 
           <div className="overflow-hidden pt-[36px] xl:pt-[60px] xl:px-[60px] flex flex-col gap-[16px] xl:gap-[32px]">

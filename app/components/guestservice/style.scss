@@ -3,53 +3,65 @@
   display: none !important;
 }
 
-.meetselect {
-  .ant-select-selector {
-    border: none !important;
-    outline: none !important;
-    border-radius: none !important;
+.ant-select-selection-wrap {
+  .ant-select-selection-search {
+    padding-inline-end: 20px;
   }
+}
+//
+.ant-select-selector {
+  border: 1px solid #e6e2e1 !important;
+  outline: none !important;
+  border-radius: 4px !important;
+  padding: 10px !important;
+  height: 41px !important;
+}
 
-  .ant-select-selector:focus {
-    border: none !important;
-    outline: none !important;
-    border-radius: none !important;
-  }
-  .ant-select-selector {
-    .ant-select-selection-wrap {
-      .ant-select-selection-search {
-      }
-    }
-  }
-  .ant-select-selection-item {
-    font-size: 14px;
-    font-weight: 600 !important;
-  }
+.ant-select-selector:focus {
+  border: none !important;
+  outline: none !important;
+  border-radius: none !important;
 }
 
 .inputselect {
   height: 41px !important;
-  .ant-select-selector {
-    border: 1px solid #e6e2e1 !important;
-    outline: none !important;
-    border-radius: 4px !important;
-    padding: 5px 11px !important;
-    height: 41px !important;
-  }
-
-  .ant-select-selector:focus {
-    border: none !important;
-    outline: none !important;
-    border-radius: none !important;
-  }
 }
 
-.meetoption .ant-select-item-option-content {
-  font-size: 14px;
-  text-align: left;
-}
+//&:not(.ant-checkbox-wrapper-disabled):hover .ant-checkbox-checked:not(.ant-checkbox-disabled) .ant-checkbox-inner
+.custom-checkbox {
+  .ant-checkbox-input {
+    outline: 1px solid red;
+    display: none;
+  }
+  &.ant-checkbox-wrapper {
+    .ant-checkbox {
+      .ant-checkbox-inner {
+        border-radius: 0;
+        border-color: var(--themeBlack);
+        background: transparent;
+        width: 20px;
+        height: 20px;
+        &:after {
+          border-color: var(--themeBlack) !important;
+        }
+      }
 
-.inputoption .ant-select-item-option-content {
-  font-size: 14px;
-  text-align: left;
+      .ant-checkbox-label {
+        font-size: 14px;
+      }
+    }
+
+    &:not(.ant-checkbox-wrapper-disabled):hover
+      .ant-checkbox-checked:not(.ant-checkbox-disabled)
+      .ant-checkbox-inner {
+      background: transparent;
+      border-color: var(--themeBlack);
+    }
+
+    &:not(.ant-checkbox-wrapper-disabled):hover,
+    .ant-checkbox-checked:not(.ant-checkbox-disabled),
+    .ant-checkbox-inner {
+      background: transparent;
+    }
+  }
 }

@@ -2,21 +2,21 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
+import { useAuthStore } from "@/app/store/auth";
+import Image from "next/image";
+import dayjs from "dayjs";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
 import CommonCalendar from "@/app/components/common/Calendar/index";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { useAuthStore } from "@/app/store/auth";
-import _axios from "@/app/lib/axios";
-import useSWR from "swr";
-import { parseJwt } from "@/app/lib/jwtUtils";
-import { Input, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
-import icoClose from "@images/icon/ic_close.svg";
-import icoNotice from "@images/icon/ic_notice.svg";
-import dayjs from "dayjs";
 import ReservationForm from "@/app/components/meetingroom/ReservationForm";
 import Operating from "@/app/components/meetingroom/Operating";
+import _axios from "@/app/lib/axios";
+import useSWR from "swr";
+import { Input, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
+import { parseJwt } from "@/app/lib/jwtUtils";
+import icoClose from "@images/icon/ic_close.svg";
+import icoNotice from "@images/icon/ic_notice.svg";
 const { Option } = Select;
 import "./style.scss";
 
@@ -130,11 +130,14 @@ export default function MeetingRoom({ params }) {
 
   useEffect(() => {
     console.log(user, userInfo);
+    if (!roomList) {
+      
+    }
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
-      const isOwner =
+      const isOwner = item.userId === user.id;
         // item.companyId === userInfo.companyId &&
-        item.userId === user.id;
+        
       return {
         title: isOwner
           ? `${item.paymentType} ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
@@ -191,10 +194,6 @@ export default function MeetingRoom({ params }) {
     } else {
       // alert("해당 예약은 상세정보를 확인할 수 없습니다.");
     }
-  };
-
-  const handleDateClick = ({ start }) => {
-    console.log(start);
   };
 
   return (
@@ -431,12 +430,8 @@ export default function MeetingRoom({ params }) {
         centered
         title={
           <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-              예약 정보
-            </h2>
-            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
-              Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.
-            </h4>
+            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">예약 정보</h2>
+            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.</h4>
           </div>
         }
         footer={null}
@@ -467,7 +462,7 @@ export default function MeetingRoom({ params }) {
               <tbody>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    회의 내용
+                    회의명
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.content}

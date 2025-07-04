@@ -12,6 +12,7 @@ import { setCookie, deleteCookie } from "cookies-next";
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 import useSWR from "swr";
 import searchBlack from "@images/icon/ic-search.svg";
+import "./style.scss";
 
 const fetchUser = async () => {
   const token = await useAuthStore.getState().getAccessToken();
@@ -618,12 +619,23 @@ export default function Header() {
                 <Image
                   src={
                     lastScrollTop >= 5 ||
-                    (isActive && isMobile) ||
+                    (!isActive && isMobile) ||
                     isCurrentDetail
                       ? "/images/icon/icon_search_black.svg"
                       : "/images/icon/icon_search.svg"
                   }
                   width={24}
+                  height={24}
+                  alt={"icon search"}
+                  className=""
+                />
+                <Image
+                  width={24}
+                  src={
+                    lastScrollTop >= 5 || isCurrentDetail
+                      ? "/images/icon/icon_search_black.svg"
+                      : "/images/icon/icon_search.svg"
+                  }
                   height={24}
                   alt={"icon search"}
                 />
@@ -684,7 +696,7 @@ export default function Header() {
       </nav>
 
       <div
-        className={`searchbox bg-white mx-[20px] lg:mx-auto py-[140px] border-b border-b-[#000] border-opacity-30 ${!isSearchOpen && "hidden"}`}
+        className={`searchbox bg-white mx-[20px] lg:mx-auto py-[140px] border-b border-b-[#000] border-opacity-30 ${!isSearchOpen ? "hidden " : "dim"}`}
       >
         <div className="w-auto mx-auto max-w-[900px]">
           <Input

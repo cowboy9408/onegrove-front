@@ -12,7 +12,7 @@ import useSWR from "swr";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { Modal, Select } from "antd";
 import ReservationForm from "@/app/components/relaxroom/ReservationForm";
-import Operating from "@/app/components/relaxroom/Operating";
+import Operating3 from "@/app/components/relaxroom/Operating3";
 import icoClose from "@images/icon/ic_close.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
 import dayjs from "dayjs";
@@ -518,7 +518,7 @@ export default function RelaxRoom({ params }) {
         centered
         title={
           <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-            Relax Room 운영 규정
+            Relax Room 예약 규정
           </h2>
         }
         footer={null}
@@ -533,7 +533,7 @@ export default function RelaxRoom({ params }) {
         }
         width={800}
       >
-        <Operating />
+        <Operating3 />
       </Modal>
 
       <div className="mt-20">

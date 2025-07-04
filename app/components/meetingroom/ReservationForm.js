@@ -200,6 +200,23 @@ export default function ReservationForm({
   };
 
   const updateSchedule = async () => {
+    if (
+      !formData?.userId ||
+      !formData?.roomId ||
+      !userInfo?.companyId ||
+      !formData?.paymentType ||
+      !formData?.resveDate ||
+      !formData?.resveStartTime ||
+      !formData?.resveEndTime ||
+      !formData?.content ||
+      !formData?.numberVisitors ||
+      !formData?.realUser
+    ) {
+      alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+      return;
+    }
+    
+
     const payload = {
       id: formData?.id,
       userId: formData?.userId,
@@ -210,10 +227,12 @@ export default function ReservationForm({
       resveStartTime: formData?.resveStartTime,
       resveEndTime: formData?.resveEndTime,
       content: formData?.content,
-      numberVisitors: formData?.numberVisitors,
+      numberVisitors: Number(formData?.numberVisitors),
       realUser: formData?.realUser,
-      note: formData?.note,
+      note: formData?.note || "",
     };
+
+    // console.log(payload);
 
     try {
       const res = await _axios.post("/api/v1/meeting/update", payload);
@@ -230,7 +249,7 @@ export default function ReservationForm({
         alert(msg);
         logout();
       } else {
-        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+        alert(msg);
       }
     }
   };

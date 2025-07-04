@@ -90,12 +90,11 @@ export default function RelaxRoom({ params }) {
         `/api/v1/sleep/reserve/delete?id=${detailData.id}`,
       );
 
-      
       if (res.status === 200) {
         alert(res.data.message);
         setDetailModalOpen(false);
       } else {
-        console.log('res2 : ', res.data.message)
+        console.log("res2 : ", res.data.message);
         alert(res.data?.message || "예약 취소 실패");
       }
     } catch (error) {
@@ -105,17 +104,19 @@ export default function RelaxRoom({ params }) {
 
   useEffect(() => {
     console.log(user, userInfo);
-    if(user?.roles?.includes("OFFICE_SECRETARY_ADMIN")) {
+    if (user?.roles?.includes("OFFICE_SECRETARY_ADMIN")) {
       router.push("/work");
     }
   }, [user, userInfo]);
-
 
   useEffect(() => {
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
-      if (claims?.isReservation === "Y" || user?.roll?.includes("OFFICE_SECRETARY_ADMIN")) {
+      if (
+        claims?.isReservation === "Y" ||
+        user?.roll?.includes("OFFICE_SECRETARY_ADMIN")
+      ) {
         setUser(claims);
       } else {
         // alert("회의실 예약이 불가능한 계정입니다.");
@@ -196,7 +197,7 @@ export default function RelaxRoom({ params }) {
               }}
               className="bg-black text-white px-4 py-2 rounded"
             >
-              예약하기
+              {dict("work.guestservices.relaxroom.reservation")}
             </button>
           </div>
 
@@ -266,96 +267,98 @@ export default function RelaxRoom({ params }) {
 
             {roomInfoList?.length > 0 ? (
               <ul className="grid grid-cols-3 gap-5 mt-20">
-                {roomInfoList && relaxRoom && roomCount && (() => {
-                  const room = relaxRoom.find((r) => r.id === selectedRoom);
-                  const start = dayjs(room.startTime, "HH:mm:ss");
-                  const end = dayjs(room.endTime, "HH:mm:ss");
-                  const slots = [];
+                {roomInfoList &&
+                  relaxRoom &&
+                  roomCount &&
+                  (() => {
+                    const room = relaxRoom.find((r) => r.id === selectedRoom);
+                    const start = dayjs(room.startTime, "HH:mm:ss");
+                    const end = dayjs(room.endTime, "HH:mm:ss");
+                    const slots = [];
 
-                  let current = start;
-                  while (current.add(50, "minute").isSameOrBefore(end)) {
-                    const timeStr = current.format("HH:mm");
-                    const cntObj = roomCount.find((c) =>
-                      c.reserveTime.startsWith(timeStr),
-                    ) || { reserveCount: 0 };
-                    const remaining = room.roomCount - cntObj.reserveCount;
-                    const isReserved = cntObj.reserveCount > 0;
+                    let current = start;
+                    while (current.add(50, "minute").isSameOrBefore(end)) {
+                      const timeStr = current.format("HH:mm");
+                      const cntObj = roomCount.find((c) =>
+                        c.reserveTime.startsWith(timeStr),
+                      ) || { reserveCount: 0 };
+                      const remaining = room.roomCount - cntObj.reserveCount;
+                      const isReserved = cntObj.reserveCount > 0;
 
-                    const slotStartTime = dayjs(`${selectedDate} ${timeStr}`);
-                    const now = dayjs();
-                    const isToday =
-                      selectedDate === dayjs().format("YYYY-MM-DD");
-                    const isBeforeLimit =
-                      isToday &&
-                      slotStartTime.isBefore(now.add(0, "minute"));
+                      const slotStartTime = dayjs(`${selectedDate} ${timeStr}`);
+                      const now = dayjs();
+                      const isToday =
+                        selectedDate === dayjs().format("YYYY-MM-DD");
+                      const isBeforeLimit =
+                        isToday && slotStartTime.isBefore(now.add(0, "minute"));
 
-                    // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
-                    const reservedName =
-                      isReserved && roomInfoList[0]?.roomName;
+                      // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
+                      const reservedName =
+                        isReserved && roomInfoList[0]?.roomName;
 
-                    slots.push(
-                      <li key={timeStr} className={`border relative`}>
-                        <div
-                          className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
-                        >
-                          <div className="text-f22 font-semibold">
-                            {timeStr} ~ {current.add(50, "m").format("HH:mm")}
-                          </div>
-                          <div className="text-f18 font-medium text-[#828282]">
-                            잔여 Relax Room 수 : {remaining}
-                          </div>
-                        </div>
-
-                        {isBeforeLimit ? (
-                          <div className="border-t text-center py-2">
-                            <div
-                              className={`text-[#999] font-medium opacity-20`}
-                            >
-                              예약 마감
-                            </div>
-                          </div>
-                        ) : isReserved ? (
-                          <>
-                            <div
-                              className="border-t text-center py-2 cursor-pointer"
-                              onClick={() => openDetailModal(timeStr)}
-                            >
-                              <span className="underline">
-                                예약 정보 확인
-                              </span>
-                            </div>
-                            {reservedName && (
-                              <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
-                                {reservedName} 예약 완료
-                              </div>
-                            )}
-                          </>
-                        ) : (
+                      slots.push(
+                        <li key={timeStr} className={`border relative`}>
                           <div
-                            className="border-t text-center py-2 text-[#666666] cursor-pointer"
-                            onClick={() => {
-                              setScheduleForm({
-                                roomInfoId: roomInfoList[0]?.roomInfoId,
-                                reserveDt: selectedDate,
-                                reserveTime: timeStr,
-                                tel: userInfo?.tel || "",
-                                roomId: selectedRoom,
-                              });
-                              setIsModalModify(false);
-                              setIsModalOpen(true);
-                            }}
+                            className={`p-5 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
                           >
-                            예약 가능
+                            <div className="text-f22 font-semibold">
+                              {timeStr} ~ {current.add(50, "m").format("HH:mm")}
+                            </div>
+                            <div className="text-f18 font-medium text-[#828282]">
+                              잔여 Relax Room 수 : {remaining}
+                            </div>
                           </div>
-                        )}
-                      </li>,
-                    );
 
-                    current = current.add(1, "hour");
-                  }
+                          {isBeforeLimit ? (
+                            <div className="border-t text-center py-2">
+                              <div
+                                className={`text-[#999] font-medium opacity-20`}
+                              >
+                                예약 마감
+                              </div>
+                            </div>
+                          ) : isReserved ? (
+                            <>
+                              <div
+                                className="border-t text-center py-2 cursor-pointer"
+                                onClick={() => openDetailModal(timeStr)}
+                              >
+                                <span className="underline">
+                                  예약 정보 확인
+                                </span>
+                              </div>
+                              {reservedName && (
+                                <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
+                                  {reservedName} 예약 완료
+                                </div>
+                              )}
+                            </>
+                          ) : (
+                            <div
+                              className="border-t text-center py-2 text-[#666666] cursor-pointer"
+                              onClick={() => {
+                                setScheduleForm({
+                                  roomInfoId: roomInfoList[0]?.roomInfoId,
+                                  reserveDt: selectedDate,
+                                  reserveTime: timeStr,
+                                  tel: userInfo?.tel || "",
+                                  roomId: selectedRoom,
+                                });
+                                setIsModalModify(false);
+                                setIsModalOpen(true);
+                              }}
+                            >
+                              예약 가능
+                            </div>
+                          )}
+                        </li>,
+                      );
 
-                  return slots;
-                })()}
+                      current = current.add(1, "hour");
+                    }
+
+                    return slots;
+                  })()}
               </ul>
             ) : (
               <div className="h-[400px] flex items-center justify-center mt-[20px] border border-[#E6E2E1]">

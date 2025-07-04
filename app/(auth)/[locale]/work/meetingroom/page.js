@@ -18,6 +18,7 @@ import { parseJwt } from "@/app/lib/jwtUtils";
 import icoClose from "@images/icon/ic_close.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
 const { Option } = Select;
+import selectArrow from "@images/icon/icon-24-black-arrow.svg";
 import "./style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
@@ -219,11 +220,13 @@ export default function MeetingRoom({ params }) {
             {dict("work.guestservices.meetingroom.listSubTitle")}
           </p>
         </div>
-        <div className="max-w-[1200px] mx-[20px] lg:mx-auto">
-          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-[20px] px-[32px] mt-[52px]">
-            <div className="text-f18 font-medium">
-              <span>{userInfo?.companyName}</span>
-              <span className="ml-[8px] text-f28">
+        <div className="max-w-[1240px] px-5 lg:mx-auto">
+          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey p-5 lg:py-5 lg:px-8 mt-[52px]">
+            <div className="flex gap-2 items-center flex-wrap">
+              <span className="text-f14 lg:text-f18 font-medium flex-auto">
+                {userInfo?.companyName}
+              </span>
+              <span className="text-f22 lg:text-f28 flex-auto">
                 <span className="text-28 font-bold">{userInfo?.name}</span>님
               </span>
             </div>
@@ -248,69 +251,94 @@ export default function MeetingRoom({ params }) {
                 });
                 setIsModalOpen(true);
               }}
-              className="bg-black text-white px-4 py-2 rounded"
+              className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
             >
               {dict("work.guestservices.meetingroom.reservation")}
             </button>
           </div>
 
-          <div className="relative overflow-hidden bg-white space-y-4">
-            <div>
-              <div className="flex gap-[8px] relative lg:absolute left-0 top-[24px]">
-                <Select
-                  value={selectedLocation}
-                  onChange={(value) => setSelectedLocation(value)}
-                  label={dict("work.guestservices.meetingroom.select")}
-                  placeholder={"오피스 선택"}
-                  className="w-[100px] meetselect"
-                  style={{ width: 100 }}
-                >
-                  {locationList.map((loc) => (
-                    <Option
-                      key={loc.code}
-                      value={loc.code}
-                      className="meetoption"
-                    >
-                      {loc.location}
-                    </Option>
-                  ))}
-                </Select>
-                <Select
-                  value={selectedRoom ? String(selectedRoom) : ""}
-                  onChange={(value) => setSelectedRoom(Number(value))}
-                  label={dict("work.guestservices.meetingroom.select")}
-                  placeholder={"회의실 선택"}
-                  className="w-[120px] meetselect"
-                  style={{ width: 220 }}
-                >
-                  {roomListByLocation.map((room) => (
-                    <Option
-                      key={room.id}
-                      value={String(room.id)}
-                      className="meetoption"
-                    >
-                      {room.roomName}
-                    </Option>
-                  ))}
-                </Select>
-              </div>
-
-              <div
-                className="relative lg:absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
-                onClick={() => {
-                  setNoticeModalOpen(true);
-                }}
+          <div className="relative overflow-hidden bg-white mt-10">
+            <div className="flex gap-5 justify-center absolute top-[43px] left-1/2 -translate-x-1/2 lg:left-0 lg:top-[24px]">
+              <Select
+                value={selectedLocation}
+                onChange={(value) => setSelectedLocation(value)}
+                label={dict("work.guestservices.meetingroom.select")}
+                placeholder={"오피스 선택"}
+                className="custom-select-small"
+                suffixIcon={
+                  <Image
+                    width={24}
+                    height={24}
+                    alt={"icon"}
+                    src={selectArrow}
+                    className=""
+                  />
+                }
               >
-                Meeting Room 예약 규정
-                <Image
-                  src={icoNotice}
-                  width={18}
-                  height={18}
-                  alt="notice"
-                  className="lg:w-18 lg:h-18"
-                />
-              </div>
+                {locationList.map((loc) => (
+                  <Option
+                    key={loc.code}
+                    value={loc.code}
+                    className="meetoption"
+                  >
+                    {loc.location}
+                  </Option>
+                ))}
+              </Select>
+              <Select
+                value={selectedRoom ? String(selectedRoom) : ""}
+                onChange={(value) => setSelectedRoom(Number(value))}
+                label={dict("work.guestservices.meetingroom.select")}
+                placeholder={"회의실 선택"}
+                className="custom-select-small"
+                suffixIcon={
+                  <Image
+                    width={24}
+                    height={24}
+                    alt={"icon"}
+                    src={selectArrow}
+                    className=""
+                  />
+                }
+              >
+                {roomListByLocation.map((room) => (
+                  <Option
+                    key={room.id}
+                    value={String(room.id)}
+                    className="meetoption"
+                  >
+                    {room.roomName}
+                  </Option>
+                ))}
+              </Select>
             </div>
+
+            <div
+              className="absolute flex top-[84px] lg:top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:font-f14"
+              onClick={() => {
+                setNoticeModalOpen(true);
+              }}
+            >
+              Meeting Room 예약 규정
+              <Image
+                src={icoNotice}
+                width={18}
+                height={18}
+                alt="notice"
+                className="lg:w-[18px] lg:h-[18px] w-[14px] h-[14px]"
+              />
+            </div>
+            <div className="absolute flex top-[84px] lg:top-[6px] left-0 lg:left-auto lg:right-0 gap-2 items-center text-[#666] font-medium text-f12 lg:font-f14">
+              <p className="flex lg:gap-2 gap-1">
+                <span className="bg-[#BF754D] w-4 h-4 font-0"></span>
+                <span className="font-medium">가예약</span>
+              </p>
+              <p className="flex lg:gap-2 gap-1">
+                <span className="bg-[#798CB1] w-4 h-4 font-0"></span>
+                <span className="font-medium">예약 확정</span>
+              </p>
+            </div>
+
             <CommonCalendar
               events={scheduleList}
               onSelectEvent={handleEventClick}

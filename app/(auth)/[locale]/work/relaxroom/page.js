@@ -104,10 +104,25 @@ export default function RelaxRoom({ params }) {
   };
 
   useEffect(() => {
-    if (!hasHydrated || !accessToken) return;
-    const claims = parseJwt(accessToken);
-    if (claims) setUser(claims);
-  }, [hasHydrated, accessToken, router]);
+    console.log(user, userInfo);
+    if(user?.roles?.includes("OFFICE_SECRETARY_ADMIN")) {
+      router.push("/work");
+    }
+  }, [user, userInfo]);
+
+
+  useEffect(() => {
+    if (!hasHydrated) return;
+    if (accessToken) {
+      const claims = parseJwt(accessToken);
+      if (claims?.isReservation === "Y" || user?.roll?.includes("OFFICE_SECRETARY_ADMIN")) {
+        setUser(claims);
+      } else {
+        // alert("회의실 예약이 불가능한 계정입니다.");
+        router.push("/work");
+      }
+    }
+  }, [hasHydrated, accessToken, userInfo]);
 
   useEffect(() => {
     if (relaxRoom && relaxRoom.length > 0 && !selectedRoom) {

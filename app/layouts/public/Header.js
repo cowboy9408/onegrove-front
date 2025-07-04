@@ -558,7 +558,7 @@ export default function Header() {
                 hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
               `}
             >
-              {dict("header.menu.guestservice")}
+              {dict("header.menu.amenity")}
             </Link>
           </li>
           <li className="flex gap-[16px] lg:gap-[16px] items-center">
@@ -578,7 +578,7 @@ export default function Header() {
               />
             </Link>
 
-            {isSearchOpen ? (
+            {/* {isSearchOpen ? (
               <button
                 onClick={() => {
                   setIsSearchOpen(false);
@@ -610,7 +610,7 @@ export default function Header() {
                   alt={"icon search"}
                 />
               </button>
-            )}
+            )} */}
             
             <button className="block lg:hidden">
               <Image
@@ -662,7 +662,7 @@ export default function Header() {
               hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
             `}
           >
-            {dict("header.menu.guestservice")}
+            {dict("header.menu.amenity")}
           </Link>
         </div>
       </nav>

@@ -105,7 +105,17 @@ export default function CommonCalendar({
   };
 
   const CustomDateHeader = ({ date }) => {
-    return <span>{moment(date).date()}</span>; // 0 제거된 숫자만 표시
+    const day = moment(date).day();
+    const dateStr = moment(date).format("YYYY-MM-DD");
+    const isWeekend = day === 0 || day === 6;
+    const isHoliday = HOLIDAYS.includes(dateStr);
+    const isDisabled = isWeekend || isHoliday;
+
+    return (
+      <span className={isDisabled ? "opacity-20" : ""}>
+        {moment(date).date()}
+      </span>
+    );
   };
 
   const CustomEvent = ({ event }) => {

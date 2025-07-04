@@ -129,7 +129,7 @@ export default function MeetingRoom({ params }) {
   }, [detailId]);
 
   useEffect(() => {
-    // console.log(user, userInfo);
+    console.log(user, userInfo);
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
       const isOwner =
@@ -152,7 +152,7 @@ export default function MeetingRoom({ params }) {
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
-      if (claims?.isReservation === "Y") {
+      if (claims?.isReservation === "Y" && ) {
         setUser(claims);
       } else {
         alert("회의실 예약이 불가능한 계정입니다.");
@@ -305,7 +305,7 @@ export default function MeetingRoom({ params }) {
                 const selected = dayjs(dateStr).startOf("day");
                 if (selected.isSame(today)) {
                   alert(
-                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST : 02-6444-7510  /  WEST : 02-6444-7512"
+                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512"
                   );
                   return; // 모달은 열지 않음
                 }

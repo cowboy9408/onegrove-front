@@ -158,7 +158,7 @@ export default function MeetingRoom({ params }) {
       if (claims?.isReservation === "Y") {
         setUser(claims);
       } else {
-        alert("회의실 예약이 불가능한 계정입니다.");
+        // alert("회의실 예약이 불가능한 계정입니다.");
         router.push("/work");
       }
     }
@@ -306,9 +306,9 @@ export default function MeetingRoom({ params }) {
                 const selected = dayjs(dateStr).startOf("day");
                 if (selected.isSame(today)) {
                   alert(
-                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST : 02-6444-7510  /  WEST : 02-6444-7512"
+                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512"
                   );
-                  return; // 모달은 열지 않음
+                  return; // 모달은 열지 않음(EAST: 02-6444-7510 / WEST: 02-6444-7512)
                 }
                 // 내일 이후 예약 가능
                 setIsModalModify(false);

@@ -122,6 +122,7 @@ export default function MeetingRoom({ params }) {
     } finally {
       mutateRoomList();
       mutateRoomDetail();
+      window.location.reload();
     }
   };
 
@@ -376,6 +377,7 @@ export default function MeetingRoom({ params }) {
             setIsModalOpen(false);
             mutateRoomList();
             mutateRoomDetail();
+            window.location.reload();
           }}
           logout={() => logout()}
           userInfo={userInfo}

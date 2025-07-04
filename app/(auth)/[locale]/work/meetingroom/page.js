@@ -131,13 +131,12 @@ export default function MeetingRoom({ params }) {
   useEffect(() => {
     console.log(user, userInfo);
     if (!roomList) {
-      
     }
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
       const isOwner = item.userId === user.id;
-        // item.companyId === userInfo.companyId &&
-        
+      // item.companyId === userInfo.companyId &&
+
       return {
         title: isOwner
           ? `${item.paymentType} ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
@@ -171,7 +170,7 @@ export default function MeetingRoom({ params }) {
   }, [meetingRoom]);
 
   useEffect(() => {
-    _axios.get("/api/v1/meeting/location-list").then(res => {
+    _axios.get("/api/v1/meeting/location-list").then((res) => {
       const data = res.data?.data || [];
       setLocationList(data);
       if (data.length > 0) setSelectedLocation(data[0].code);
@@ -180,11 +179,13 @@ export default function MeetingRoom({ params }) {
 
   useEffect(() => {
     if (!selectedLocation) return;
-    _axios.get(`/api/v1/meeting/room-list?isVip=N&location=${selectedLocation}`).then(res => {
-      const data = res.data?.data || [];
-      setRoomListByLocation(data);
-      if (data.length > 0) setSelectedRoom(data[0].id);
-    });
+    _axios
+      .get(`/api/v1/meeting/room-list?isVip=N&location=${selectedLocation}`)
+      .then((res) => {
+        const data = res.data?.data || [];
+        setRoomListByLocation(data);
+        if (data.length > 0) setSelectedRoom(data[0].id);
+      });
   }, [selectedLocation]);
 
   const handleEventClick = (event) => {
@@ -249,7 +250,7 @@ export default function MeetingRoom({ params }) {
               }}
               className="bg-black text-white px-4 py-2 rounded"
             >
-              예약하기
+              {dict("work.guestservices.meetingroom.reservation")}
             </button>
           </div>
 
@@ -258,26 +259,38 @@ export default function MeetingRoom({ params }) {
               <div className="flex gap-[8px] relative lg:absolute left-0 top-[24px]">
                 <Select
                   value={selectedLocation}
-                  onChange={value => setSelectedLocation(value)}
+                  onChange={(value) => setSelectedLocation(value)}
                   label={dict("work.guestservices.meetingroom.select")}
                   placeholder={"오피스 선택"}
                   className="w-[100px] meetselect"
                   style={{ width: 100 }}
                 >
-                  {locationList.map(loc => (
-                    <Option key={loc.code} value={loc.code} className="meetoption">{loc.location}</Option>
+                  {locationList.map((loc) => (
+                    <Option
+                      key={loc.code}
+                      value={loc.code}
+                      className="meetoption"
+                    >
+                      {loc.location}
+                    </Option>
                   ))}
                 </Select>
                 <Select
                   value={selectedRoom ? String(selectedRoom) : ""}
-                  onChange={value => setSelectedRoom(Number(value))}
+                  onChange={(value) => setSelectedRoom(Number(value))}
                   label={dict("work.guestservices.meetingroom.select")}
                   placeholder={"회의실 선택"}
                   className="w-[120px] meetselect"
                   style={{ width: 220 }}
                 >
-                  {roomListByLocation.map(room => (
-                    <Option key={room.id} value={String(room.id)} className="meetoption">{room.roomName}</Option>
+                  {roomListByLocation.map((room) => (
+                    <Option
+                      key={room.id}
+                      value={String(room.id)}
+                      className="meetoption"
+                    >
+                      {room.roomName}
+                    </Option>
                   ))}
                 </Select>
               </div>
@@ -306,7 +319,7 @@ export default function MeetingRoom({ params }) {
                 const selected = dayjs(dateStr).startOf("day");
                 if (selected.isSame(today)) {
                   alert(
-                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512"
+                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512",
                   );
                   return; // 모달은 열지 않음(EAST: 02-6444-7510 / WEST: 02-6444-7512)
                 }
@@ -430,8 +443,12 @@ export default function MeetingRoom({ params }) {
         centered
         title={
           <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">예약 정보</h2>
-            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.</h4>
+            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+              예약 정보
+            </h2>
+            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
+              Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.
+            </h4>
           </div>
         }
         footer={null}

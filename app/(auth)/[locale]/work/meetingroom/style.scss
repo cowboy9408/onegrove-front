@@ -34,10 +34,10 @@
 
 @media (max-width: 767px) {
   .rbc-toolbar {
-      -webkit-box-orient: vertical;
-      -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-      flex-direction: row;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: row;
   }
 }
 
@@ -47,7 +47,7 @@
     border: 1px solid #e6e2e1 !important;
     outline: none !important;
     border-radius: 4px !important;
-    padding: 5px 11px !important;
+
     height: 41px !important;
   }
 

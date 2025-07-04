@@ -183,12 +183,15 @@ export default function Search() {
       setBasePress({ list: [], totalCount: 0 });
       setBaseStories({ list: [], totalCount: 0 });
     }
-
+    setAllCategories((prev) => {
+      return [{ ...prev, active: prev.findIndex((ca) => ca.id === "brand") }];
+    });
     setSearchKeys({ brand: null, event: null, press: null, stories: null });
-  }, [allSearchContent]);
+  }, [allSearchContent, keyword]);
 
   //category setting
   useEffect(() => {
+    console.log(allSearchContent, "allSearchContent");
     if (allSearchContent?.pageable?.totalElements > 0) {
       setAllCategories((prevList) => {
         const activeIndex = prevList.findIndex((ca) => ca.active);
@@ -365,7 +368,6 @@ export default function Search() {
     if (keyword) {
       const newIndex = indices[category];
       const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${keyword}&currentPageNo=${newIndex}`;
-      console.log(newIndex, "indices[category]", newKey, "123");
       setSearchKeys((prev) => ({ ...prev, [category]: newKey }));
       setIndices((prev) => ({ ...prev, [category]: prev[category] + 1 }));
     }
@@ -376,7 +378,7 @@ export default function Search() {
     return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
   }
   return (
-    <div className=" scroll-smooth ">
+    <div className="scroll-smooth">
       <div className="search-wrap content-wrap">
         <div className="w-auto mx-auto max-w-[900px]">
           <Input
@@ -418,7 +420,6 @@ export default function Search() {
                       key={index}
                       onClick={(e) => {
                         e.preventDefault();
-                        console.log(e.currentTarget.href, "href");
                         //return !e.currentTarget?.active;
                         //console.log(item, index, e);
                         tabClickHandler(item, index);

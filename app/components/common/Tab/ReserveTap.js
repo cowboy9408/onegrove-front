@@ -45,7 +45,7 @@ export default function ReserveTap({ tabData }) {
   if (!tabData) return;
   return (
     <section
-      className="tab-wrap mx-auto px-[20px] gap-[32px] pt-[40px] lg:pt-[52px] lg:px-[30px] lg:max-w-[1260px] lg:gap-[60px] box-border"
+      className="tab-wrap mx-auto gap-[32px] pt-[40px] lg:pt-[52px] lg:max-w-[1260px] lg:gap-[60px] box-border"
       id={"tab-wrap"}
     >
       <div className="tab-menu-area">

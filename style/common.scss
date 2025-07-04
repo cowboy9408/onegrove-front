@@ -2,6 +2,11 @@
 @import "font";
 @import "reset";
 
+html,
+body {
+  min-height: 100vh;
+}
+
 //디자인 가이드가 수정 중이라 추후 수정 가능
 :root {
   font-family: $font;
@@ -369,7 +374,7 @@ h3 {
   background-color: #ffffff !important;
 }
 .ant-picker {
-  min-height: 44px !important;
+  //min-height: 44px !important;
   border-radius: 4px !important;
   border: 1px solid #e5e7eb !important;
 }

@@ -74,7 +74,7 @@ export default function Detail() {
           ? "The page you are looking for does not exist."
           : "페이지가 존재하지 않습니다.",
       );
-      router.push(`/${basePath}/whatson`);
+      router.push(`/whatson`);
     }
   }, [basePath, currentData, currentLocale, router]);
 

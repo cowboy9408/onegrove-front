@@ -25,7 +25,7 @@ export const useAuthStore = create(
       getAccessToken: async () => {
         const token = get().accessToken;
 
-        if (!token || isExpired(token)) {
+        if (token && isExpired(token)) {
           try {
             const response = await _axios.post("/api/v1/auth/refresh");
             const newToken = response.data.accessToken;

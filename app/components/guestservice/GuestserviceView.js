@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Link } from "@/i18n/routing"
+import { Link } from "@/i18n/routing";
 import { useAuthStore } from "@/app/store/auth";
 import _axios from "@/app/lib/axios";
 import { useTranslations, useLocale } from "next-intl";
@@ -12,25 +12,18 @@ const { Option } = Select;
 const { TextArea } = Input;
 import "./style.scss";
 
-export default function GuestserviceView({
-  onClose,
-  userInfo,
-  dict
-}) {
+export default function GuestserviceView({ onClose, userInfo, dict }) {
   const today = dayjs();
   const currentLocale = useLocale();
   const nextMonthEnd = today.add(1, "month").endOf("month");
   const [officeList, setOfficeList] = useState(null);
   const [isDataChecked, setIsDataChecked] = useState(false);
   const [dataChecked, setDataChecked] = useState(null);
-  const [formData, setFormData] = useState(
-    {
-      visitDate: null,
-      name: null,
-      tel: null
-    }
-  );
-
+  const [formData, setFormData] = useState({
+    visitDate: null,
+    name: null,
+    tel: null,
+  });
 
   const logout = () => {
     try {
@@ -42,7 +35,9 @@ export default function GuestserviceView({
   };
 
   const mutateOfficeList = async () => {
-    const res = await _axios.get(`/api/v1/visit/office-info?lang=${currentLocale}`);
+    const res = await _axios.get(
+      `/api/v1/visit/office-info?lang=${currentLocale}`,
+    );
     if (res.data.success) {
       setOfficeList(res.data.data);
     } else {
@@ -51,7 +46,7 @@ export default function GuestserviceView({
   };
 
   useEffect(() => {
-    console.log(dataChecked)
+    console.log(dataChecked);
   }, [dataChecked]);
 
   useEffect(() => {
@@ -60,10 +55,13 @@ export default function GuestserviceView({
 
   const checkSchedule = async (value) => {
     try {
-      const res = await _axios.get(`/api/v1/visit/check?visitDate=${formData?.visitDate}&name=${formData?.name}&tel=${formData?.tel}`, formData);
+      const res = await _axios.get(
+        `/api/v1/visit/check?visitDate=${formData?.visitDate}&name=${formData?.name}&tel=${formData?.tel}`,
+        formData,
+      );
       if (res.status === 200) {
-        if(res.data.data) {
-          if(!value) {
+        if (res.data.data) {
+          if (!value) {
             alert(res.data.message);
           }
           setDataChecked(res.data.data);
@@ -73,8 +71,10 @@ export default function GuestserviceView({
     } catch (error) {
       const msg = error?.response?.data?.message;
       if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
+        if (msg === "예약할 수 없습니다.")
+          alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
+        else if (msg === "이미 등록된 예약이 있습니다.")
+          alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
       } else if ([401, 403].includes(error?.response?.status)) {
         alert(msg);
         logout();
@@ -85,20 +85,21 @@ export default function GuestserviceView({
   };
 
   const cancelSchedule = async (id) => {
-    
     try {
       const res = await _axios.post("/api/v1/visit/cancel", {
-          id: id
+        id: id,
       });
       if (res.status === 200) {
         alert(res.data.message);
-        checkSchedule('reload');
+        checkSchedule("reload");
       }
     } catch (error) {
       const msg = error?.response?.data?.message;
       if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("회의실의 해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
+        if (msg === "예약할 수 없습니다.")
+          alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
+        else if (msg === "이미 등록된 예약이 있습니다.")
+          alert("회의실의 해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
       } else if ([401, 403].includes(error?.response?.status)) {
         alert(msg);
         logout();
@@ -112,7 +113,6 @@ export default function GuestserviceView({
 
   return (
     <div className="guestmodal px-auto pb-[150px]">
-
       {isDataChecked ? (
         <>
           <div>
@@ -125,36 +125,65 @@ export default function GuestserviceView({
                     <table className="w-full">
                       <tbody>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">방문 날짜</th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">{datalist?.visitDate}</td>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">방문 시간</th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">{datalist?.visitTime}</td>
+                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
+                            방문 날짜
+                          </th>
+                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
+                            {datalist?.visitDate}
+                          </td>
+                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
+                            방문 시간
+                          </th>
+                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
+                            {datalist?.visitTime}
+                          </td>
                         </tr>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">방문 입주사</th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">{datalist?.companyName}</td>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">방문 동</th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">{datalist?.visitBuilding}</td>
+                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
+                            방문 입주사
+                          </th>
+                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
+                            {datalist?.companyName}
+                          </td>
+                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
+                            방문 동
+                          </th>
+                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
+                            {datalist?.visitBuilding}
+                          </td>
                         </tr>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">방문 목적</th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]" colSpan={3}>{datalist?.visitPurpose}</td>
+                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
+                            방문 목적
+                          </th>
+                          <td
+                            className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]"
+                            colSpan={3}
+                          >
+                            {datalist?.visitPurpose}
+                          </td>
                         </tr>
                       </tbody>
                     </table>
 
                     <div className="mt-[60px] text-center gap-[20px] mb-[120px]">
-                      <button className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2" onClick={() => {
-                        setFormData({
-                          visitDate: null,
-                          name: null,
-                          tel: null
-                        });
-                        setIsDataChecked(null)
-                      }}>
+                      <button
+                        className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
+                        onClick={() => {
+                          setFormData({
+                            visitDate: null,
+                            name: null,
+                            tel: null,
+                          });
+                          setIsDataChecked(null);
+                        }}
+                      >
                         확인
                       </button>
-                      <button className="bg-[#D2CDC7] text-themeBlack px-4 py-2 rounded" onClick={() => cancelSchedule(datalist?.id)}>
+                      <button
+                        className="bg-[#D2CDC7] text-themeBlack px-4 py-2 rounded"
+                        onClick={() => cancelSchedule(datalist?.id)}
+                      >
                         예약 취소
                       </button>
                     </div>
@@ -168,23 +197,24 @@ export default function GuestserviceView({
                 </div>
 
                 <div className="mt-[60px] text-center gap-[20px]">
-                  <button className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2" onClick={() => {
-                    setFormData({
-                      visitDate: null,
-                      name: null,
-                      tel: null
-                    });
-                    setIsDataChecked(null)
-                  }}>
+                  <button
+                    className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
+                    onClick={() => {
+                      setFormData({
+                        visitDate: null,
+                        name: null,
+                        tel: null,
+                      });
+                      setIsDataChecked(null);
+                    }}
+                  >
                     확인
                   </button>
                 </div>
               </>
             )}
-            
           </div>
         </>
-        
       ) : (
         <>
           <h4 className="text-f24 font-bold mb-[20px]">방문자 정보</h4>
@@ -196,8 +226,10 @@ export default function GuestserviceView({
                   <div className="w-full">
                     <DatePicker
                       locale={dayjs.locale()}
-                      placeholder={'날짜를 선택해 주세요'}
-                      value={formData?.visitDate ? dayjs(formData?.visitDate) : null}
+                      placeholder={"날짜를 선택해 주세요"}
+                      value={
+                        formData?.visitDate ? dayjs(formData?.visitDate) : null
+                      }
                       onChange={(date, dateString) =>
                         setFormData({ ...formData, visitDate: dateString })
                       }
@@ -211,7 +243,7 @@ export default function GuestserviceView({
                 <dt className="text-f16 font-medium">방문자명</dt>
                 <dd className="text-f14">
                   <Input
-                    placeholder={'방문자명을 입력해 주세요.'}
+                    placeholder={"방문자명을 입력해 주세요."}
                     value={formData?.name || ""}
                     onChange={(e) =>
                       setFormData({
@@ -229,7 +261,7 @@ export default function GuestserviceView({
                 <dt className="text-f16 font-medium">방문자 연락처</dt>
                 <dd className="text-f14">
                   <Input
-                    placeholder={'ex) 01012345678 형식으로 입력해 주세요.'}
+                    placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
                     value={formData?.tel || ""}
                     maxLength={14}
                     onChange={(e) => {
@@ -248,16 +280,15 @@ export default function GuestserviceView({
 
           <div className="mt-[60px] text-center">
             <button
-                className={`px-4 py-2 rounded ${isFormValid ? "bg-black text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
-                onClick={checkSchedule}
-                disabled={!isFormValid}
-              >
-                방문예약 확인
-              </button>
+              className={`px-4 py-2 rounded ${isFormValid ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+              onClick={checkSchedule}
+              disabled={!isFormValid}
+            >
+              방문예약 확인
+            </button>
           </div>
         </>
       )}
-      
     </div>
   );
 }

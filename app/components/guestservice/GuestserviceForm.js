@@ -7,14 +7,18 @@ import _axios from "@/app/lib/axios";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { useTranslations, useLocale } from "next-intl";
 import { Input, DatePicker, Select, Checkbox } from "antd";
-import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+import ModalPrivacy from "@/app/components/util/ModalPrivacy";
+import ModalTerms from "@/app/components/util/ModalTerms";
+import dayjs from "dayjs";
+import calendar from "@images/icon/icon-20-calendar.svg";
+import selectArrow from "@images/icon/icon-20-select-arrow.svg";
+import "./style.scss";
+import Image from "next/image";
+
 dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
-import "./style.scss";
-import ModalPrivacy from "@/app/components/util/ModalPrivacy";
-import ModalTerms from "@/app/components/util/ModalTerms";
 
 export default function GuestserviceForm({ onClose, userInfo, dict }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
@@ -223,7 +227,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                       current && (current.day() === 0 || current.day() === 6);
                     return isBeforeToday || isWeekend;
                   }}
-                  className="w-full lg:h-[41px]"
+                  className="w-full lg:h-[41px] h-[34px]"
                 />
               </div>
             </dd>
@@ -249,6 +253,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   className="w-full inputselect"
                   open={getTimeOptions().length > 0 ? undefined : false} // 드롭다운 강제 닫기
                   disabled={getTimeOptions().length === 0}
+                  suffixIcon={
+                    <Image
+                      src={selectArrow}
+                      width={30}
+                      height={30}
+                      alt={"icon"}
+                    />
+                  }
                 >
                   {getTimeOptions().map((formatted) => (
                     <Option
@@ -489,7 +501,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
       <div className="mt-[60px] text-center">
         <button
-          className={`px-4 py-2 rounded ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+          className={`px-4 py-2 rounded ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={saveSchedule}
           disabled={!isFormValid || isSubmitting}
         >

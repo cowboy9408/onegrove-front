@@ -22,15 +22,15 @@ export default function CommonCalendar({
   const maxDate = moment().add(1, "month").endOf("month").toDate();
 
   const HOLIDAYS = [
-  "2025-01-01",
-  "2025-03-01",
-  "2025-05-05",
-  "2025-06-06",
-  "2025-08-15",
-  "2025-10-03",
-  "2025-10-09",
-  "2025-12-25",
-];
+    "2025-01-01",
+    "2025-03-01",
+    "2025-05-05",
+    "2025-06-06",
+    "2025-08-15",
+    "2025-10-03",
+    "2025-10-09",
+    "2025-12-25",
+  ];
 
   const handleSelectSlot = ({ start }) => {
     const clicked = moment(start).startOf("day");
@@ -49,8 +49,14 @@ export default function CommonCalendar({
 
   const CustomToolbar = ({ date, onNavigate }) => {
     const currentMonth = moment(date).format("YYYY년 MM월");
-    const prevMonthDate = moment(date).subtract(1, "month").startOf("month").toDate();
-    const nextMonthDate = moment(date).add(1, "month").startOf("month").toDate();
+    const prevMonthDate = moment(date)
+      .subtract(1, "month")
+      .startOf("month")
+      .toDate();
+    const nextMonthDate = moment(date)
+      .add(1, "month")
+      .startOf("month")
+      .toDate();
 
     const canGoPrev = prevMonthDate >= minDate;
     const canGoNext = nextMonthDate <= maxDate;
@@ -68,11 +74,11 @@ export default function CommonCalendar({
     };
 
     return (
-      <div className="rbc-toolbar flex justify-between items-center px-4 py-2">
+      <div className="rbc-toolbar flex justify-between items-center pb-[82px] !mb-0 lg:px-4 lg:py-5">
         <button
           onClick={() => canGoPrev && handleNavigate("PREV")}
           disabled={!canGoPrev}
-          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity ${
+          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity !px-2 !lg:px-8 ${
             canGoPrev ? "" : "opacity-30 cursor-not-allowed"
           }`}
         >
@@ -81,14 +87,16 @@ export default function CommonCalendar({
             width={24}
             height={24}
             alt="prev"
-            className="lg:w-[24px] lg:h-[24px] rotate-180"
+            className="lg:w-[24px] lg:h-[24px] w-5 h-5 rotate-180"
           />
         </button>
-        <span className="text-[24px] font-bold text-themeBlack">{currentMonth}</span>
+        <span className="lg:text-f24 text-f18 font-bold text-themeBlack">
+          {currentMonth}
+        </span>
         <button
           onClick={() => canGoNext && handleNavigate("NEXT")}
           disabled={!canGoNext}
-          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity ${
+          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity !px-2 !lg:px-8 ${
             canGoNext ? "" : "opacity-30 cursor-not-allowed"
           }`}
         >
@@ -97,7 +105,7 @@ export default function CommonCalendar({
             width={24}
             height={24}
             alt="next"
-            className="lg:w-[24px] lg:h-[24px]"
+            className="lg:w-[24px] lg:h-[24px] w-5 h-5"
           />
         </button>
       </div>
@@ -125,9 +133,15 @@ export default function CommonCalendar({
         {isOwner ? (
           <>
             <div className="text-[#3C3A34] text-[12px] hover:bg-[#E6E2E180] hover:bg-opacity-50 py-[2px] px-[4px] cursor-pointer">
-              <span className="inline-block font-bold text-[#9B9691] text-[12px] mr-[4px] bg-[#E6E2E1] py-[3px] px-[7px]">{resource.paymentType}</span>
-              <span className="inline-block text-[#3C3A34]">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
-              <div className="text-[#666] text-[12px]">{resource.reserver} ({resource.companyName})</div>
+              <span className="inline-block font-bold text-[#9B9691] text-[12px] mr-[4px] bg-[#E6E2E1] py-[3px] px-[7px]">
+                {resource.paymentType}
+              </span>
+              <span className="inline-block text-[#3C3A34]">
+                {resource.resveStartTime} ~ {resource.resveEndTime}
+              </span>
+              <div className="text-[#666] text-[12px]">
+                {resource.reserver} ({resource.companyName})
+              </div>
             </div>
           </>
         ) : (
@@ -140,7 +154,7 @@ export default function CommonCalendar({
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-white pt-0">
       <Calendar
         localizer={localizer}
         events={events}

@@ -63,6 +63,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
 
         onSuccess?.({ warningLogin, isInit });
 
+        window.location.reload();
       }
     } catch (error) {
       if (error?.response?.status === 400) {

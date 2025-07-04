@@ -211,7 +211,7 @@
     },
     "lineBanner":{
       "title":"Enhancing Your Work and Life in One Grove",
-      "desc":"지금, 원그로브에서 일상의 가치를 새롭게 만나보세요!"
+      "desc":"Now, discover new values ​​in your daily life at One Grove!"
     }
   },
   "work": {
@@ -414,8 +414,8 @@
       "lifestyle": "Lifestyle",
       "work": "Work",
       "about": "About",
-      "login": "로그인",
-      "logout": "로그아웃",
+      "login": "Login",
+      "logout": "Logout",
       "event": "Event & Promotion",
       "stories": "Stories of One Grove",
       "neighborhood": "Neighborhood",
@@ -485,7 +485,7 @@
         "contact": "Contact Us"
       },
       "leasing": "Leasing",
-      "contact": "문의하기"
+      "contact": "Contact Us"
     },
     "utilmenu": {
       "terms": "Terms of Use",

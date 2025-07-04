@@ -289,7 +289,7 @@ export default function MeetingRoom({ params }) {
                   setNoticeModalOpen(true);
                 }}
               >
-                회의실 예약 규정
+                Meeting Room 예약 규정
                 <Image
                   src={icoNotice}
                   width={18}

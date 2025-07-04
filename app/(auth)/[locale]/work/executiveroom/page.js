@@ -16,7 +16,7 @@ import icoClose from "@images/icon/ic_close.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
 import dayjs from "dayjs";
 import ExecutiveForm from "@/app/components/meetingroom/ExecutiveForm";
-import Operating from "@/app/components/meetingroom/Operating";
+import Operating2 from "@/app/components/meetingroom/Operating2";
 const { Option } = Select;
 import "./style.scss";
 
@@ -394,7 +394,7 @@ export default function MeetingRoom({ params }) {
         centered
         title={
           <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-            Meeting Room 운영 규정
+            Executive Room 예약 규정
           </h2>
         }
         footer={null}
@@ -419,7 +419,7 @@ export default function MeetingRoom({ params }) {
           xxl: "800px",
         }}
       >
-        <Operating />
+        <Operating2 />
       </Modal>
 
       {/* 예약 상세 모달 */}

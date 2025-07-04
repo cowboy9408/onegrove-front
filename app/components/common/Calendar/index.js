@@ -78,7 +78,7 @@ export default function CommonCalendar({
         <button
           onClick={() => canGoPrev && handleNavigate("PREV")}
           disabled={!canGoPrev}
-          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity ${
+          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity !px-2 !lg:px-8 ${
             canGoPrev ? "" : "opacity-30 cursor-not-allowed"
           }`}
         >
@@ -87,16 +87,16 @@ export default function CommonCalendar({
             width={24}
             height={24}
             alt="prev"
-            className="lg:w-[24px] lg:h-[24px] rotate-180"
+            className="lg:w-[24px] lg:h-[24px] w-5 h-5 rotate-180"
           />
         </button>
-        <span className="text-[24px] font-bold text-themeBlack">
+        <span className="lg:text-f24 text-f18 font-bold text-themeBlack">
           {currentMonth}
         </span>
         <button
           onClick={() => canGoNext && handleNavigate("NEXT")}
           disabled={!canGoNext}
-          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity ${
+          className={`!border-0 !bg-transparent hover:bg-transparent transition-opacity !px-2 !lg:px-8 ${
             canGoNext ? "" : "opacity-30 cursor-not-allowed"
           }`}
         >
@@ -105,7 +105,7 @@ export default function CommonCalendar({
             width={24}
             height={24}
             alt="next"
-            className="lg:w-[24px] lg:h-[24px]"
+            className="lg:w-[24px] lg:h-[24px] w-5 h-5"
           />
         </button>
       </div>

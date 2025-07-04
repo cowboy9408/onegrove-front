@@ -222,7 +222,7 @@ export default function MeetingRoom({ params }) {
         </div>
         <div className="max-w-[1240px] px-5 lg:mx-auto">
           <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
-            <div className="flex gap-2 items-center flex-wrap">
+            <div className="flex lg:gap-2 items-center flex-wrap">
               <span className="text-f14 lg:text-f18 font-medium flex-auto">
                 {userInfo?.companyName}
               </span>

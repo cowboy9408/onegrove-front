@@ -42,17 +42,6 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(0);
   const [keyword, setKeyword] = useState("");
 
-  useEffect(() => {
-    console.log("isactive 변경됨");
-  }, [isActive]);
-  useEffect(() => {
-    console.log(isScrollUp, "스크롤 업 변경됨");
-  }, [isScrollUp]);
-
-  useEffect(() => {
-    console.log(isSearchOpen, 123);
-  }, [isSearchOpen]);
-
   const headerScrollUpDown = useCallback(
     (e) => {
       const scrollTop = window?.scrollY;
@@ -180,6 +169,18 @@ export default function Header() {
     }
   }, [router, pathname]);
 
+  useEffect(() => {
+    if (isSearchOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isSearchOpen]);
+
   useSWR("auth", fetchUser);
 
   return (
@@ -190,7 +191,7 @@ export default function Header() {
         ${isScrollUp ? "lg:top-[-101px]" : "lg:top-0"}
         ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "before:bg-white lg:before:bg-white" : "before:bg-themeBlack lg:before:bg-white"}
         ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "before:opacity-1000 before:top-0 duration-300 delay-300" : "before:top-0 before:opacity-0 delay-0 duration-0"}
-        ${isActive && isMobile ? "before:opacity-100 before:bg-themeBlack lg:before:bg-white" : ""}
+        ${isActive && isMobile ? "before:opacity-100 before:bg-themeBlack lg:before:bg-white" : ""} 
       `}
     >
       <nav
@@ -691,9 +692,9 @@ export default function Header() {
       </nav>
 
       <div
-        className={`searchbox bg-white mx-[20px] lg:mx-auto py-[140px] border-b border-b-[#000] border-opacity-30 ${!isSearchOpen ? "hidden " : "dim"}`}
+        className={`searchbox mx-[20px] lg:mx-auto py-[140px] border-b border-b-[#000] border-opacity-30 ${!isSearchOpen ? "hidden " : ""}`}
       >
-        <div className="w-auto mx-auto max-w-[900px]">
+        <div className="w-auto mx-auto max-w-[900px] z-40 ">
           <Input
             rootClassName="search-input"
             className="text-f18 lg:text-f24"
@@ -728,6 +729,7 @@ export default function Header() {
           />
         </div>
       </div>
+      {isSearchOpen && <span className="dimmer"></span>}
     </header>
   );
 }

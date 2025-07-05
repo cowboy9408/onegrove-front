@@ -27,9 +27,13 @@
     }
   }
   .ant-select-selection-item {
-    font-size: 14px;
-    font-weight: 600 !important;
+    font-size: 18px;
+    font-weight: 700 !important;
   }
+}
+
+.rbc-row-content {
+  min-height: 80px;
 }
 
 @media (max-width: 767px) {

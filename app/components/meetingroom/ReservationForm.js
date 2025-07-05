@@ -276,7 +276,7 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
-                defaultValue={formData?.paymentType === "paid" ? 2 : 1}
+                value={formData?.paymentType === "paid" ? 2 : 1}
                 onChange={(e) =>
                   setFormData({
                     ...formData,

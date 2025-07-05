@@ -8,45 +8,28 @@
   box-shadow: none !important;
 }
 
-.custom-select-small {
-  &.ant-select {
-    .ant-select-selector {
-      //padding: 0 28px 0 0 !important;
-      padding: 0 !important;
-      border: none !important;
-      outline: none !important;
-      border-radius: 0 !important;
+.meetselect {
+  .ant-select-selector {
+    border: none !important;
+    outline: none !important;
+    border-radius: none !important;
+  }
 
-      .ant-select-selection-wrap {
-        align-items: center;
-        .ant-select-selection-search {
-          width: 100%;
-          padding-inline-end: 28px !important;
-        }
+  .ant-select-selector:focus {
+    border: none !important;
+    outline: none !important;
+    border-radius: none !important;
+  }
+
+  .ant-select-selector {
+    .ant-select-selection-wrap {
+      .ant-select-selection-search {
       }
     }
-
-    .ant-select-selector:focus {
-      border: none !important;
-      outline: none !important;
-      border-radius: 0 !important;
-    }
-
-    .ant-select-selection-item {
-      min-width: 52px;
-      font-size: 18px;
-      font-weight: 600 !important;
-      padding-inline-end: 28px !important;
-      @media (max-width: 959px) {
-        font-size: 14px;
-      }
-    }
-    .ant-select-arrow {
-      margin-top: -12px !important;
-      right: 0;
-      width: 24px;
-      height: 24px;
-    }
+  }
+  .ant-select-selection-item {
+    font-size: 18px;
+    font-weight: 700 !important;
   }
 }
 
@@ -77,15 +60,25 @@
     outline: none !important;
     border-radius: none !important;
   }
-}
-
-.meetoption {
-  &.ant-select-item.ant-select-item-option {
-    padding: 5px;
+  @media (max-width: 1023px) {
+    height: 34px;
   }
 }
 
 .meetoption .ant-select-item-option-content {
   font-size: 14px;
   text-align: left;
+}
+
+.inputoption .ant-select-item-option-content {
+  font-size: 14px;
+  text-align: left;
+}
+
+.rbc-show-more {
+  text-align: center !important;
+  color: #3C3A34 !important;
+  font-weight: semi-bold !important;
+  font-size: 14px;
+  margin: 4px auto 0;
 }

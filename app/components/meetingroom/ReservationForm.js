@@ -35,6 +35,7 @@ export default function ReservationForm({
   const [isFormValid, setIsFormValid] = useState(false);
   const [canModifyOrCancel, setCanModifyOrCancel] = useState(true);
   const [isThreeDay, setIsThreeDay] = useState(true);
+  const [initPaymentType, setInitPaymentType] = useState("paid");
 
 
   // 유저 남은 시간 및 최대 인원 조회
@@ -61,7 +62,9 @@ export default function ReservationForm({
         setUsertime(remainingTime > 0 ? remainingTime : null);
         setRoomCapacity(capacity);
 
-        if (!remainingTime || remainingTime <= 0) {
+        console.log(remainingTime < 1, formData?.paymentType === "free", isModify);
+
+        if (!(remainingTime < 1 && formData?.paymentType === "free" && isModify) && (!remainingTime || remainingTime <= 0)) {
           setFormData((prev) => ({ ...prev, paymentType: "paid" }));
         }
 
@@ -75,6 +78,12 @@ export default function ReservationForm({
       console.error(err);
     }
   };
+
+  
+
+  useEffect(() => {
+    setInitPaymentType(formData?.paymentType);
+  }, []);
 
   
 
@@ -290,7 +299,7 @@ export default function ReservationForm({
                       dict("work.guestservices.meetingroom.type1") + (usertime
                         ? ` (${dict("work.guestservices.meetingroom.type1_time1")} : ${usertime}${dict("work.guestservices.meetingroom.type1_time2")})`
                         : ` (${dict("work.guestservices.meetingroom.type1_time1")} : 0${dict("work.guestservices.meetingroom.type1_time2")})`),
-                    disabled: !usertime
+                    disabled: (!usertime && !(initPaymentType === "free" && isModify))
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}

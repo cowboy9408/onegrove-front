@@ -70,6 +70,14 @@ export default function RelaxRoom({ params }) {
     fetcher,
   );
 
+  const { data: roomSimple } = useSWR(
+    canFetchRoomDetails
+      ? `/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`
+      : null,
+    fetcher,
+  );
+  
+
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
     fetcherOnly,
@@ -138,11 +146,11 @@ export default function RelaxRoom({ params }) {
         `/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`,
       );
 
-      console.log(selectedRoom, selectedDate, res?.data?.id);
-      if (res.status === 200 && res?.data?.id) {
+      console.log(selectedRoom, selectedDate, res?.data?.data);
+      if (res.status === 200 && res?.data?.data?.id) {
         const slotData = (
           await _axios.get(
-            `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${res?.data?.id}`,
+            `/api/v1/sleep/reserve/detail?lang=${currentLocale}&id=${res?.data?.data?.id}`,
           )
         ).data.data;
         setDetailData(slotData);
@@ -315,7 +323,7 @@ export default function RelaxRoom({ params }) {
 
                       // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
                       const reservedName =
-                        isReserved && roomInfoList[0]?.roomName;
+                        isReserved && roomSimple?.roomName;
 
                       slots.push(
                         <li key={timeStr} className={`border relative`}>

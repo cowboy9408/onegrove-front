@@ -48,6 +48,23 @@ export default function ReservationForm({
     }
   }, [selectedRoom]);
 
+  // 수정 모드일 때 formData.roomId가 있으면 해당 roomId로 roomInfoList를 불러오기
+  useEffect(() => {
+    if (isModify && formData?.roomId && !selectedRoom) {
+      _axios
+        .get(`/api/v1/sleep/reserve/room-info-list?roomId=${formData.roomId}`)
+        .then((res) => {
+          const list = res.data?.data || [];
+          setRoomInfoList(list);
+          if (list.length > 0) {
+            setIsRoomInfoDisabled(false);
+          } else {
+            setIsRoomInfoDisabled(true);
+          }
+        });
+    }
+  }, [isModify, formData?.roomId, selectedRoom]);
+
   const saveSchedule = async () => {
     try {
       const res = await _axios.post("/api/v1/sleep/reserve/insert", {
@@ -62,7 +79,11 @@ export default function ReservationForm({
         alert(res?.response?.data?.message || res?.data?.message || "예약이 실패되었습니다. 다시시도 해주세요.");
       }
     } catch (error) {
-      alert(error?.response?.data?.message || error?.data?.message || "예약이 실패되었습니다. 다시시도 해주세요.");
+      if(error?.response?.data?.message === "해당 날짜에 이미 예약한 수면실이 있습니다."){
+        alert("Relax Room은 1일 1회만 예약 가능합니다.");
+      } else {
+        alert(error?.response?.data?.message || error?.data?.message || "예약이 실패되었습니다. 다시시도 해주세요.");
+      }
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };
@@ -82,7 +103,11 @@ export default function ReservationForm({
         alert(res?.response?.data?.message || res?.data?.message || "수정이 실패되었습니다. 다시시도 해주세요.");
       }
     } catch (error) { 
-      alert(error?.response?.data?.message || error?.data?.message || "수정이 실패되었습니다. 다시시도 해주세요.");
+      if(error?.response?.data?.message === "해당 날짜에 이미 예약한 수면실이 있습니다."){
+        alert("Relax Room은 1일 1회만 예약 가능합니다.");
+      } else {
+        alert(error?.response?.data?.message || error?.data?.message || "수정이 실패되었습니다. 다시시도 해주세요.");
+      }
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };
@@ -114,7 +139,7 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">Relax Room 선택</dt>
             <dd>
               <Select
-                value={selectedRoom}
+                value={selectedRoom || formData?.roomId}
                 onChange={(value) => {
                   setFormData((prev) => ({
                     ...prev,

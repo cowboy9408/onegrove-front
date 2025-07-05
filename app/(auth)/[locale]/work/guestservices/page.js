@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
+import LineBanner from "@/app/components/common/LineBanner/page";
 import { useAuthStore } from "@/app/store/auth";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import _axios from "@/app/lib/axios";
@@ -25,7 +26,7 @@ import locale from "antd/es/date-picker/locale/ko_KR";
 import GuestserviceForm from "@/app/components/guestservice/GuestserviceForm";
 import GuestserviceView from "@/app/components/guestservice/GuestserviceView";
 import ReserveTap from "@/app/components/common/Tab/ReserveTap";
-
+const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 const { Option } = Select;
 import icoClose from "@images/icon/ic_close.svg";
 import "./style.scss";
@@ -76,6 +77,12 @@ export default function GuestServicePage({ params }) {
     },
   };
 
+  //공통 하단 배너
+  const { data: banner = {} } = useSWR(
+    currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
+    fetcherOnly,
+  );
+
   return (
     <div className="">
       <KeyVisualNoApi data={workData} />
@@ -93,12 +100,15 @@ export default function GuestServicePage({ params }) {
         <div className="max-w-[1240px] px-5 box-border mx-auto min-h-[50vh]">
           <ReserveTap tabData={tabData} />
 
-          <div className="overflow-hidden pt-[36px] xl:pt-[60px] xl:px-[60px] flex flex-col gap-[16px] xl:gap-[32px]">
+          <div className="overflow-hidden pt-10 lg:pt-[60px] lg:px-[60px] flex flex-col gap-[16px] lg:gap-[32px]">
             <div className="flex flex-col justify-center gap-[20px]">
               {tab === "resist" && <GuestserviceForm dict={dict} />}
               {tab === "detail" && <GuestserviceView dict={dict} />}
             </div>
           </div>
+        </div>
+        <div className="mt-[80px] lg:mt-[150px]">
+          <LineBanner data={banner} />
         </div>
       </div>
     </div>

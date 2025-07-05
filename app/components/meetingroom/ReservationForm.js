@@ -267,7 +267,6 @@ export default function ReservationForm({
       const status = error?.status;
       if (status === 400) {
         if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
         else if (msg === "남은 무료 예약 시간이 없습니다. 유료 예약으로 신청 바랍니다.") alert("잔여 무료 시간이 부족합니다. 유료 예약을 선택하거나 시간을 조정해주세요.");
         else alert(msg);
       } else if ([401, 403].includes(status)) {

@@ -198,11 +198,12 @@ export default function ReservationForm({
       onClose();
     } catch (error) {
       const msg = error?.response?.data?.message;
-      const status = error?.response?.status;
+      const status = error?.status;
 
-      if (status === 400) {
+      if (error.status === 400) {
         if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
         else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+        else alert(msg)
       } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();
@@ -253,7 +254,7 @@ export default function ReservationForm({
       onClose();
     } catch (error) {
       const msg = error?.response?.data?.message;
-      const status = error?.response?.status;
+      const status = error?.status;
 
       if (status === 400) {
         if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
@@ -275,7 +276,7 @@ export default function ReservationForm({
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
-                defaultValue={formData?.paymentType === "paid" ? 2 : 1}
+                value={formData?.paymentType === "paid" ? 2 : 1}
                 onChange={(e) =>
                   setFormData({
                     ...formData,

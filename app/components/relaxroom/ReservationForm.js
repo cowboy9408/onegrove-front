@@ -58,9 +58,11 @@ export default function ReservationForm({
       if (res.status === 200) {
         alert(res.data.message);
         onClose();
+      } else {
+        alert(res?.response?.data?.message || res?.data?.message || "예약이 실패되었습니다. 다시시도 해주세요.");
       }
     } catch (error) {
-      alert(error?.response?.data?.message || "예약 실패");
+      alert(error?.response?.data?.message || error?.data?.message || "예약이 실패되었습니다. 다시시도 해주세요.");
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };
@@ -76,9 +78,11 @@ export default function ReservationForm({
       if (res.status === 200) {
         alert(res.data.message);
         onClose();
+      } else {
+        alert(res?.response?.data?.message || res?.data?.message || "수정이 실패되었습니다. 다시시도 해주세요.");
       }
-    } catch (error) {
-      alert(error?.response?.data?.message || "수정 실패");
+    } catch (error) { 
+      alert(error?.response?.data?.message || error?.data?.message || "수정이 실패되었습니다. 다시시도 해주세요.");
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };
@@ -89,9 +93,11 @@ export default function ReservationForm({
       if (res.status === 200) {
         alert(res.data.message);
         onClose();
+      } else {
+        alert(res?.response?.data?.message || res?.data?.message || "예약 취소가 실패되었습니다. 다시시도 해주세요.");
       }
     } catch (error) {
-      alert(error?.response?.data?.message || "예약 취소 실패");
+      alert(error?.response?.data?.message || error?.data?.message || "예약 취소가 실패되었습니다. 다시시도 해주세요.");
       if ([401, 403].includes(error?.response?.status)) logout();
     }
   };

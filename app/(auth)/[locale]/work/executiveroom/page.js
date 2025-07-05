@@ -170,7 +170,7 @@ export default function MeetingRoom({ params }) {
   }, [meetingRoom]);
 
   useEffect(() => {
-    _axios.get("/api/v1/meeting/location-list").then(res => {
+    _axios.get("/api/v1/meeting/location-list").then((res) => {
       const data = res.data?.data || [];
       setLocationList(data);
       if (data.length > 0) setSelectedLocation(data[0].code);
@@ -179,11 +179,13 @@ export default function MeetingRoom({ params }) {
 
   useEffect(() => {
     if (!selectedLocation) return;
-    _axios.get(`/api/v1/meeting/room-list?isVip=Y&location=${selectedLocation}`).then(res => {
-      const data = res.data?.data || [];
-      setRoomListByLocation(data);
-      if (data.length > 0) setSelectedRoom(data[0].id);
-    });
+    _axios
+      .get(`/api/v1/meeting/room-list?isVip=Y&location=${selectedLocation}`)
+      .then((res) => {
+        const data = res.data?.data || [];
+        setRoomListByLocation(data);
+        if (data.length > 0) setSelectedRoom(data[0].id);
+      });
   }, [selectedLocation]);
 
   const handleEventClick = (event) => {
@@ -221,8 +223,8 @@ export default function MeetingRoom({ params }) {
             {dict("work.guestservices.executiveroom.listSubTitle")}
           </p>
         </div>
-        <div className="max-w-[1200px] mx-[20px] lg:mx-auto">
-          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-[20px] px-[32px] mt-[52px]">
+        <div className="max-w-[1240px] px-5 lg:mx-auto">
+          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
             <div className="text-f18 font-medium">
               <span>{userInfo?.companyName}</span>
               <span className="ml-[8px] text-f28">
@@ -261,24 +263,36 @@ export default function MeetingRoom({ params }) {
               <div className="flex gap-[8px] relative lg:absolute left-0 top-[24px]">
                 <Select
                   value={selectedLocation}
-                  onChange={value => setSelectedLocation(value)}
+                  onChange={(value) => setSelectedLocation(value)}
                   placeholder={"오피스 선택"}
                   className="w-[100px] meetselect"
                   style={{ width: 95 }}
                 >
-                  {locationList.map(loc => (
-                    <Option key={loc.code} value={loc.code} className="meetoption">{loc.location}</Option>
+                  {locationList.map((loc) => (
+                    <Option
+                      key={loc.code}
+                      value={loc.code}
+                      className="meetoption"
+                    >
+                      {loc.location}
+                    </Option>
                   ))}
                 </Select>
                 <Select
                   value={selectedRoom ? String(selectedRoom) : ""}
-                  onChange={value => setSelectedRoom(Number(value))}
+                  onChange={(value) => setSelectedRoom(Number(value))}
                   placeholder={"회의실 선택"}
                   className="w-[120px] meetselect"
                   style={{ width: 200 }}
                 >
-                  {roomListByLocation.map(room => (
-                    <Option key={room.id} value={String(room.id)} className="meetoption">{room.roomName}</Option>
+                  {roomListByLocation.map((room) => (
+                    <Option
+                      key={room.id}
+                      value={String(room.id)}
+                      className="meetoption"
+                    >
+                      {room.roomName}
+                    </Option>
                   ))}
                 </Select>
               </div>
@@ -316,7 +330,7 @@ export default function MeetingRoom({ params }) {
                 const selected = dayjs(dateStr).startOf("day");
                 if (selected.isSame(today)) {
                   alert(
-                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512"
+                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512",
                   );
                   return; // 모달은 열지 않음
                 }
@@ -446,7 +460,7 @@ export default function MeetingRoom({ params }) {
               예약 정보
             </h2>
             <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
-              Meeting Room 예약 시 3일 내로 견적서를 보내드립니다. 
+              Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.
             </h4>
           </div>
         }

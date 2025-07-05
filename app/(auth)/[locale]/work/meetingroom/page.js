@@ -18,6 +18,7 @@ import { parseJwt } from "@/app/lib/jwtUtils";
 import icoClose from "@images/icon/ic_close.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
 const { Option } = Select;
+import selectArrow from "@images/icon/icon-24-black-arrow.svg";
 import "./style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
@@ -222,11 +223,13 @@ export default function MeetingRoom({ params }) {
             {dict("work.guestservices.meetingroom.listSubTitle")}
           </p>
         </div>
-        <div className="max-w-[1200px] mx-[20px] lg:mx-auto">
-          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-[20px] px-[32px] mt-[52px]">
-            <div className="text-f18 font-medium">
-              <span>{userInfo?.companyName}</span>
-              <span className="ml-[8px] text-f28">
+        <div className="max-w-[1240px] px-5 lg:mx-auto">
+          <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
+            <div className="flex lg:gap-2 items-center flex-wrap">
+              <span className="text-f14 lg:text-f18 font-medium flex-auto">
+                {userInfo?.companyName}
+              </span>
+              <span className="text-f22 lg:text-f28 flex-auto">
                 <span className="text-28 font-bold">{userInfo?.name}</span>님
               </span>
             </div>
@@ -251,7 +254,7 @@ export default function MeetingRoom({ params }) {
                 });
                 setIsModalOpen(true);
               }}
-              className="bg-black text-white px-4 py-2 rounded"
+              className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
             >
               {dict("work.guestservices.meetingroom.reservation")}
             </button>
@@ -323,6 +326,7 @@ export default function MeetingRoom({ params }) {
                 />
               </div>
             </div>
+
             <CommonCalendar
               events={scheduleList}
               onSelectEvent={handleEventClick}

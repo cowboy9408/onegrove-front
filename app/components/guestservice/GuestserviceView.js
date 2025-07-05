@@ -11,6 +11,9 @@ dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
 import "./style.scss";
+import Image from "next/image";
+import calendar from "@images/icon/icon-20-calendar.svg";
+import calendarMo from "@images/icon/icon-18-calendar.svg";
 
 export default function GuestserviceView({ onClose, userInfo, dict }) {
   const today = dayjs();
@@ -112,61 +115,66 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
   const isFormValid = formData?.visitDate && formData?.name && formData?.tel;
 
   return (
-    <div className="guestmodal px-auto pb-[150px]">
+    <div className="guestmodal px-auto">
       {isDataChecked ? (
         <>
           <div>
-            <h4 className="text-f24 font-bold mb-[20px]">방문 등록 내용</h4>
+            <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
+              방문 등록 내용
+            </h4>
 
             {dataChecked?.length > 0 ? (
               <div>
                 {dataChecked?.map((datalist, index) => (
                   <div key={datalist.id}>
-                    <table className="w-full">
+                    {/*pc*/}
+                    <table className="w-full lg:table hidden custom-table">
                       <tbody>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 날짜
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.visitDate}
-                          </td>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 시간
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.visitTime}
-                          </td>
+                          <th>방문 날짜</th>
+                          <td>{datalist?.visitDate}</td>
+                          <th>방문 시간</th>
+                          <td>{datalist?.visitTime}</td>
                         </tr>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 입주사
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.companyName}
-                          </td>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 동
-                          </th>
-                          <td className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]">
-                            {datalist?.visitBuilding}
-                          </td>
+                          <th>방문 입주사</th>
+                          <td>{datalist?.companyName}</td>
+                          <th>방문 동</th>
+                          <td>{datalist?.visitBuilding}</td>
                         </tr>
                         <tr>
-                          <th className="border border-themeGrayCC py-[12px] px-[16px] text-f16 font-medium bg-[#E6E2E180] w-[15%]">
-                            방문 목적
-                          </th>
-                          <td
-                            className="border border-themeGrayCC py-[12px] px-[16px] text-f16 text-[#666] w-[35%]"
-                            colSpan={3}
-                          >
-                            {datalist?.visitPurpose}
-                          </td>
+                          <th>방문 목적</th>
+                          <td colSpan={3}>{datalist?.visitPurpose}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    {/*mo*/}
+                    <table className="w-full lg:table hidden custom-table">
+                      <tbody>
+                        <tr>
+                          <th>방문 날짜</th>
+                          <td>{datalist?.visitDate}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 시간</th>
+                          <td>{datalist?.visitTime}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 입주사</th>
+                          <td>{datalist?.companyName}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 동</th>
+                          <td>{datalist?.visitBuilding}</td>
+                        </tr>
+                        <tr>
+                          <th>방문 목적</th>
+                          <td colSpan={3}>{datalist?.visitPurpose}</td>
                         </tr>
                       </tbody>
                     </table>
 
-                    <div className="mt-[60px] text-center gap-[20px] mb-[120px]">
+                    <div className="mt-[60px] text-center gap-5 mb-[120px]">
                       <button
                         className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
                         onClick={() => {
@@ -181,7 +189,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                         확인
                       </button>
                       <button
-                        className="bg-[#D2CDC7] text-themeBlack px-4 py-2 rounded"
+                        className="bg-themeLGrey text-themeBlack px-4 py-2 rounded"
                         onClick={() => cancelSchedule(datalist?.id)}
                       >
                         예약 취소
@@ -196,7 +204,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                   등록된 방문 내용이 없습니다.
                 </div>
 
-                <div className="mt-[60px] text-center gap-[20px]">
+                <div className="mt-[60px] text-center gap-5">
                   <button
                     className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
                     onClick={() => {
@@ -217,12 +225,14 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
         </>
       ) : (
         <>
-          <h4 className="text-f24 font-bold mb-[20px]">방문자 정보</h4>
-          <ul className="flex flex-col gap-[20px] items-start">
-            <li className="w-full flex gap-4">
-              <dl className="flex flex-col gap-[18px] w-full">
-                <dt className="text-f16 font-medium">방문 날짜</dt>
-                <dd className="flex gap-[20px] items-center">
+          <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
+            방문자 정보
+          </h4>
+          <ul className="flex flex-col gap-5 items-start">
+            <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">방문 날짜</dt>
+                <dd className="flex gap-5 items-center">
                   <div className="w-full">
                     <DatePicker
                       locale={dayjs.locale()}
@@ -233,15 +243,33 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                       onChange={(date, dateString) =>
                         setFormData({ ...formData, visitDate: dateString })
                       }
-                      className="w-full"
+                      suffixIcon={
+                        <div>
+                          <Image
+                            src={calendar}
+                            width={20}
+                            height={20}
+                            className="lg:block hidden"
+                            alt={"icon"}
+                          />
+                          <Image
+                            src={calendarMo}
+                            width={18}
+                            height={18}
+                            className="block lg:hidden"
+                            alt={"icon"}
+                          />
+                        </div>
+                      }
+                      className="w-full lg:h-[41px] h-[34px]"
                     />
                   </div>
                 </dd>
               </dl>
 
-              <dl className="flex flex-col gap-[18px] w-full">
-                <dt className="text-f16 font-medium">방문자명</dt>
-                <dd className="text-f14">
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">방문자명</dt>
+                <dd className="">
                   <Input
                     placeholder={"방문자명을 입력해 주세요."}
                     value={formData?.name || ""}
@@ -257,9 +285,11 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                 </dd>
               </dl>
 
-              <dl className="flex flex-col gap-[18px] w-full">
-                <dt className="text-f16 font-medium">방문자 연락처</dt>
-                <dd className="text-f14">
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">
+                  방문자 연락처
+                </dt>
+                <dd className="">
                   <Input
                     placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
                     value={formData?.tel || ""}
@@ -278,9 +308,9 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
             </li>
           </ul>
 
-          <div className="mt-[60px] text-center">
+          <div className="mt-8 lg:mt-[60px] text-center">
             <button
-              className={`px-4 py-2 rounded ${isFormValid ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+              className={`px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
               onClick={checkSchedule}
               disabled={!isFormValid}
             >

@@ -262,12 +262,13 @@ export default function ReservationForm({
       alert(res.data.message);
       onClose();
     } catch (error) {
-      const msg = error?.response?.data?.message;
+      // console.log(error?.response?.data);
+      const msg = error?.response?.data?.message || error?.response?.data?.error;
       const status = error?.status;
-
       if (status === 400) {
         if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
         else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+        else alert(msg);
       } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();

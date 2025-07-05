@@ -266,7 +266,7 @@ export default function MeetingRoom({ params }) {
                   label={dict("work.guestservices.meetingroom.select")}
                   placeholder={"오피스 선택"}
                   className="w-[100px] meetselect"
-                  style={{ width: 100 }}
+                  style={{ width: 95 }}
                 >
                   {locationList.map((loc) => (
                     <Option
@@ -284,7 +284,7 @@ export default function MeetingRoom({ params }) {
                   label={dict("work.guestservices.meetingroom.select")}
                   placeholder={"회의실 선택"}
                   className="w-[120px] meetselect"
-                  style={{ width: 220 }}
+                  style={{ width: 180 }}
                 >
                   {roomListByLocation.map((room) => (
                     <Option
@@ -298,8 +298,17 @@ export default function MeetingRoom({ params }) {
                 </Select>
               </div>
 
+              <div className="relative lg:absolute flex top-[10px] right-0 gap-[20px] items-center justify-center">
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
+                  <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> 가예약
+                </div>
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
+                  <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> 예약 확정
+                </div>
+              </div>
+
               <div
-                className="relative lg:absolute flex top-[34px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
+                className="relative lg:absolute flex top-[38px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
                 onClick={() => {
                   setNoticeModalOpen(true);
                 }}
@@ -543,8 +552,8 @@ export default function MeetingRoom({ params }) {
 
             <div className="mt-[20px] bg-[#e6e2e180] p-[20px]">
               <p className="font-semibold">
-                · Meeting Room 정보 - {detailModalContent?.roomName}{" "}
-                {detailModalContent?.location}
+                · Meeting Room 정보 - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
+                
               </p>
               <div className="flex w-full mt-[8px] gap-[20px]">
                 <table className="w-full border-collapse">
@@ -586,7 +595,8 @@ export default function MeetingRoom({ params }) {
                         유료 예약 시 이용 금액
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
-                        시간 당 {detailRoom?.hourlyCost}원 (VAT 별도)
+                        Meeting Room 1 - 시간 당 200,000원(Vat 별도)<br />
+                        Meeting Room 2 - 시간 당 100,000원(Vat 별도)
                       </td>
                     </tr>
                     <tr>
@@ -594,15 +604,18 @@ export default function MeetingRoom({ params }) {
                         무료 예약 시 차감 시간
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
-                        1시간 사용 예약 당 무료 예약 시간 1시간 차감
+                        Meeting Room 1 - 1시간 사용 당 무료 시간 2시간 차감<br />
+                        Meeting Room 2 - 1시간 사용 당 무료 시간 1시간 차감
                       </td>
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        비고
+                        취소변경 규정
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
-                        1시간 단위로 예약 가능
+                        무료예약 : 1 영업일전까지 무료 취소 / 이용 당일 취소 및 변경 불가<br />
+                        유료예약 : 3 영업일전까지 무료 취소 / 3 영업일 이내 변경 또는 취소시 수수료 20% / 이용 당일 변경 시 수수료 20% , 취소 시 수수료 100%<br />
+                        비고: 1시간 단위로 예약 가능
                       </td>
                     </tr>
                   </tbody>

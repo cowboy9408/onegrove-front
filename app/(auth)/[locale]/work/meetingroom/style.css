@@ -21,8 +21,12 @@
 }
 
 .meetselect .ant-select-selection-item {
-  font-size: 14px;
-  font-weight: 600 !important;
+  font-size: 18px;
+  font-weight: 700 !important;
+}
+
+.rbc-row-content {
+  min-height: 80px;
 }
 
 @media (max-width: 767px) {
@@ -42,7 +46,6 @@
   border: 1px solid #e6e2e1 !important;
   outline: none !important;
   border-radius: 4px !important;
-
   height: 41px !important;
 }
 

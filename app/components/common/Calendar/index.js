@@ -124,14 +124,19 @@ export default function CommonCalendar({
       <div className="custom-event-content">
         {isOwner ? (
           <>
-            <div className="text-[#3C3A34] text-[12px] hover:bg-[#E6E2E180] hover:bg-opacity-50 py-[2px] px-[4px] cursor-pointer">
-              <span className="inline-block font-bold text-[#9B9691] text-[12px] mr-[4px] bg-[#E6E2E1] py-[3px] px-[7px]">{resource.paymentType}</span>
-              <span className="inline-block text-[#3C3A34]">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
-              <div className="text-[#666] text-[12px]">{resource.reserver} ({resource.companyName})</div>
+            <div className={`text-[#fff] text-[12px] pt-[4px] pb-[3px] px-[4px] cursor-pointer ${resource.status === "예약 확정" ? "bg-[#798CB1] hover:bg-[#4C5975]" : "bg-[#BF754D] hover:bg-[#94471C]"}`}>
+              <span className={`
+                ${resource.paymentType === "무료" ? "text-[#3C3A34] bg-[#E6E2E1]" : "text-[#E6E2E1] bg-[#3C3A34]"}
+                inline-block font-bold text-[12px] mr-[4px] py-[2px] px-[7px]`}
+              >
+                  {resource.paymentType}
+              </span>
+              <span className="inline-block text-[#fff] font-medium">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
+              <div className="text-[#fff] text-[12px]">{resource.reserver} ({resource.companyName})</div>
             </div>
           </>
         ) : (
-          <div className="text-[#3c3a344d] text-[12px] py-[2px] px-[4px]">
+          <div className="text-[#3C3A34] opacity-30 text-[12px] py-[2px] px-[4px] hover:bg-[#E6E2E180]">
             {resource.resveStartTime} ~ {resource.resveEndTime} 예약됨
           </div>
         )}

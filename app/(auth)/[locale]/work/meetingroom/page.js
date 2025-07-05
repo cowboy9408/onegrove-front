@@ -562,14 +562,14 @@ export default function MeetingRoom({ params }) {
               <div className="flex w-full mt-[8px] gap-[20px]">
                 <table className="w-full border-collapse">
                   <tbody>
-                    <tr>
+                    {/* <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         호실
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         {detailRoom?.roomNumber}
                       </td>
-                    </tr>
+                    </tr> */}
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         위치
@@ -618,8 +618,15 @@ export default function MeetingRoom({ params }) {
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         무료예약 : 1 영업일전까지 무료 취소 / 이용 당일 취소 및 변경 불가<br />
-                        유료예약 : 3 영업일전까지 무료 취소 / 3 영업일 이내 변경 또는 취소시 수수료 20% / 이용 당일 변경 시 수수료 20% , 취소 시 수수료 100%<br />
-                        비고: 1시간 단위로 예약 가능
+                        유료예약 : 3 영업일전까지 무료 취소 / 3 영업일 이내 변경 또는 취소시 수수료 20% / 이용 당일 변경 시 수수료 20% , 취소 시 수수료 100%
+                      </td>
+                    </tr>
+                    <tr>
+                      <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
+                        비고
+                      </th>
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                        1시간 단위로 예약 가능
                       </td>
                     </tr>
                   </tbody>

@@ -64,15 +64,19 @@ export default function GuestServicePage({ params }) {
       const claims = parseJwt(accessToken);
       if (claims) {
         setUser(claims);
-        // 로그인 후 50vh 자동 스크롤
-        setTimeout(() => {
-          const currentScrollY = window.scrollY;
-          const targetScrollY = currentScrollY + window.innerHeight;
-          window.scrollTo({
-            top: targetScrollY,
-            behavior: 'smooth'
-          });
-        }, 500); // 데이터 로딩 후 스크롤 실행
+        // 로그인 후 한 번만 스크롤 실행
+        const hasScrolled = sessionStorage.getItem('authPageScrolled');
+        if (!hasScrolled) {
+          setTimeout(() => {
+            const currentScrollY = window.scrollY;
+            const targetScrollY = currentScrollY + window.innerHeight;
+            window.scrollTo({
+              top: targetScrollY,
+              behavior: 'smooth'
+            });
+            sessionStorage.setItem('authPageScrolled', 'true');
+          }, 500); // 데이터 로딩 후 스크롤 실행
+        }
       }
     }
   }, [hasHydrated, accessToken]);

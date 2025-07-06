@@ -239,9 +239,9 @@ export default function MeetingRoom({ params }) {
         </div>
         <div className="max-w-[1240px] px-5 lg:px-0 lg:mx-auto">
           <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
-            <div className="text-f18 font-medium">
+            <div className="flex flex-col lg:flex-row text-f18 font-medium">
               <span>{userInfo?.companyName}</span>
-              <span className="ml-[8px] text-f28">
+              <span className="lg:ml-[8px] text-f28">
                 <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
               </span>
             </div>
@@ -274,7 +274,7 @@ export default function MeetingRoom({ params }) {
 
           <div className="relative overflow-hidden bg-white">
             <div>
-              <div className="flex gap-[8px] relative lg:absolute left-0 top-[24px]">
+              <div className="flex gap-[8px] absolute left-0 top-[42px] lg:top-[24px] w-full lg:w-auto justify-center lg:justify-start">
                 <Select
                   value={selectedLocation}
                   onChange={(value) => setSelectedLocation(value)}
@@ -311,17 +311,17 @@ export default function MeetingRoom({ params }) {
                 </Select>
               </div>
 
-              <div className="relative lg:absolute flex top-[10px] right-0 gap-[20px] items-center justify-center">
-                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
+              <div className="absolute flex top-[80px] lg:top-[10px] left-0 lg:left-auto lg:right-0 gap-[16px] lg:gap-[20px] items-center justify-center">
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
                   <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> {dict("work.executiveroom.legend.tentative")}
                 </div>
-                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
                   <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> {dict("work.executiveroom.legend.confirmed")}
                 </div>
               </div>
 
               <div
-                className="relative lg:absolute flex top-[38px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
+                className="absolute flex top-[80px] lg:top-[38px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14"
                 onClick={() => {
                   setNoticeModalOpen(true);
                 }}
@@ -379,7 +379,7 @@ export default function MeetingRoom({ params }) {
         footer={null}
         centered
         title={
-          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
+          <h2 className="mb-[24px] lg:mb-[40px] text-f20 lg:text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
             {isModalModify
               ? dict("work.forms.executiveForm.modifyTitle")
               : dict("work.forms.executiveForm.title")}
@@ -470,11 +470,11 @@ export default function MeetingRoom({ params }) {
         open={detailModalOpen}
         centered
         title={
-          <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+          <div className="flex flex-col gap-2.5 justify-start items-start mb-[24px] lg:mb-[40px]">
+            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[14px]">
               {dict("work.executiveroom.reservationInfo")}
             </h2>
-            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
+            <h4 className="text-themeGray82 mt-[4px] ml-[-4px] lg:ml-[14px]">
               {dict("work.executiveroom.reservationNotice")}
             </h4>
           </div>
@@ -502,7 +502,7 @@ export default function MeetingRoom({ params }) {
         }}
       >
         {detailModalContent && (
-          <div className="px-[14px] pb-[20px]">
+          <div className="px-[-4px] lg:px-[14px] pb-[20px]">
             <table className="w-full border-collapse">
               <tbody>
                 <tr>
@@ -569,7 +569,7 @@ export default function MeetingRoom({ params }) {
                 · {dict("work.executiveroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
                 
               </p>
-              <div className="flex w-full mt-[8px] gap-[20px]">
+              <div className="flex w-full flex-col lg:flex-row mt-[8px] gap-[20px]">
                 <table className="w-full border-collapse">
                   <tbody>
                     {/* <tr>
@@ -649,7 +649,7 @@ export default function MeetingRoom({ params }) {
                     }
                     alt="search_black"
                     priority
-                    className=""
+                    className="w-full lg:w-[330px]"
                     width={330}
                     height={222}
                   />

@@ -593,7 +593,7 @@
     },
     "forms": {
       "meetingroomForm": {
-        "title": "Meeting Room 예약",
+        "title": "예약하기",
         "modifyTitle": "예약 변경",
         "roomSelection": "회의실 선택",
         "dateSelection": "날짜 선택",
@@ -623,7 +623,7 @@
         }
       },
       "executiveForm": {
-        "title": "Executive Room 예약",
+        "title": "예약하기",
         "modifyTitle": "예약 변경",
         "roomSelection": "회의실 선택",
         "dateSelection": "날짜 선택",
@@ -635,6 +635,7 @@
         "paidReservation": "유료 예약",
         "remainingTime": "잔여 무료 시간",
         "hours": "시간",
+        "realUser": "사용자",
         "contactInfo": "연락처",
         "email": "이메일",
         "phone": "전화번호",

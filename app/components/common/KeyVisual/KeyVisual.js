@@ -27,7 +27,7 @@ export default function KeyVisual({ data }) {
         defaults: { ease: "power2.inOut" },
       });
 
-      if (data?.length > 1) {
+      if (data?.length > 0) {
         data.forEach((_, i) => {
           tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
             .to(
@@ -35,28 +35,11 @@ export default function KeyVisual({ data }) {
               { opacity: 1, duration: 8 },
               "<",
             )
-            .to(imageRefs.current[i], { scale: 1, duration: 3, delay: 6 }, "<");
-        });
-      } else if (data?.length === 1) {
-        // 1장일 때 - 1번만 실행 (repeat 없음)
-
-        imageRefs.current.forEach((ref) => {
-          if (ref) {
-            const img = ref.querySelector("img");
-            if (img) {
-              gsap.set(img, { scale: 1.25 });
-            }
-          }
-        });
-
-        //gsap.set(imageRefs.current[0], { scale: 1.1 });
-        const tl = gsap.timeline({
-          defaults: { ease: "power2.inOut" },
-        });
-
-        tl.to(imageRefs.current[0]?.querySelector("img"), {
-          scale: 1,
-          duration: 4,
+            .to(
+              imageRefs.current[i],
+              { scale: 1, duration: 3, delay: 6 },
+              "<",
+            );
         });
       }
 
@@ -71,12 +54,10 @@ export default function KeyVisual({ data }) {
             scrub: 0.3,
           },
         })
-        .to(textbox.current, {
-          y: "-120%",
-          autoAlpha: 0,
-          duration: 4.8,
-          delay: 2.4,
-        })
+        .to(
+          textbox.current,
+          { y: "-120%", autoAlpha: 0, duration: 4.8, delay: 2.4 },
+        )
         .to(
           textbox2.current,
           { y: "-280%", autoAlpha: 0, duration: 4.9, delay: 0.8 },

@@ -51,19 +51,19 @@ export default function Sitemap() {
         },
         {
           name: "Shop",
-          link: `/lifestyle?lang=${currentLocale}/category=br0101`,
+          link: `/lifestyle?lang=${currentLocale}&category=br0101`,
         },
         {
           name: "Eat & Drink",
-          link: `/lifestyle?lang=${currentLocale}/category=br0102`,
+          link: `/lifestyle?lang=${currentLocale}&category=br0102`,
         },
         {
           name: "Wellness",
-          link: `/lifestyle?lang=${currentLocale}/category=br0103`,
+          link: `/lifestyle?lang=${currentLocale}&category=br0103`,
         },
         {
           name: "Culture",
-          link: `/lifestyle?lang=${currentLocale}/category=br0104`,
+          link: `/lifestyle?lang=${currentLocale}&category=br0104`,
         },
       ],
     },

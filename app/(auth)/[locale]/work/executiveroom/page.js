@@ -138,7 +138,7 @@ export default function MeetingRoom({ params }) {
   }, [detailId]);
 
   useEffect(() => {
-    console.log(user, userInfo);
+    // console.log(user, userInfo);
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
       const isOwner = item.companyId === userInfo.companyId;

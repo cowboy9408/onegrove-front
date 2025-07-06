@@ -3,7 +3,7 @@ import "./style.scss";
 import { Link } from "@/i18n/routing";
 
 export default function BottomList({ data, title, subtitle, path }) {
-  if (!data || data.length === 0) {
+  if (!data) {
     return <></>;
   }
   // console.log(data);

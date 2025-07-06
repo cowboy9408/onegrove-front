@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import "./style.scss";
 export default function BoardList({ data, path }) {
-  //console.log(data);
+  console.log(data);
   return (
     <div className="border-b border-themeWhite">
       {data?.map((item, index) => {

@@ -371,7 +371,7 @@
     },
     "forms": {
       "meetingroomForm": {
-        "title": "Reservation",
+        "title": "Meeting Room Reservation",
         "modifyTitle": "Reservation Modification",
         "roomSelection": "Meeting Room Selection",
         "dateSelection": "Date Selection",
@@ -401,7 +401,7 @@
         }
       },
       "executiveForm": {
-        "title": "Reservation",
+        "title": "Executive Room Reservation",
         "modifyTitle": "Reservation Modification",
         "roomSelection": "Meeting Room Selection",
         "dateSelection": "Date Selection",
@@ -704,7 +704,7 @@
   },
   "search"  : {
     "nodata": "We couldn't find any results.\nPlease verify your spelling and spacing.",
-    "placeholder" : "Please enter keywords to search",
+    "placeholder" : "검색어를 입력해주세요",
     "all" : "All",
     "moreBtn" : "더보기"
   }

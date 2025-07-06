@@ -217,14 +217,17 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
   // 이메일 형식 validation을 포함한 폼 유효성 검사
   const isFormValid = formData?.visitDate && 
+                     formData?.visitTime &&
                      formData?.name && 
                      formData?.tel && 
                      isValidPhoneNumber(formData?.tel) &&
                      formData?.email && 
                      isValidEmail(formData?.email) &&
-                     formData?.companyName &&
+                     formData?.companyId &&
                      formData?.visitBuilding &&
-                     formData?.visitPurpose;
+                     formData?.visitPurpose &&
+                     formData?.agreedPrivacyPolicy === "Y" &&
+                     formData?.agreedTerms === "Y";
 
   return (
     <div className="guestmodal px-auto">

@@ -119,7 +119,7 @@ export default function Header() {
       setUser(null);
       // SWR 캐시 무효화하여 자동으로 데이터 재요청
       invalidateOnAuthChange();
-      if (pathname?.includes('work/')) {
+      if (pathname?.includes('work/') && pathname !== '/work') {
         router.push(`/work`);
       }
     } catch (error) {

@@ -105,7 +105,10 @@ export function LoginModal({ open, onClose, onSuccess }) {
             className="lg:w-10 lg:h-10"
             onClick={() => {
               onClose();
-              router.push("/work");
+              // 현재 페이지가 /work가 아닌 경우에만 리다이렉트
+              if (window.location.pathname !== '/work') {
+                router.push("/work");
+              }
             }}
           />
         }

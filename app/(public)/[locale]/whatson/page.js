@@ -141,7 +141,6 @@ export default function WhatsonPage({ params }) {
 
   useEffect(() => {
     const cateVal = searchParams.get("category") || "";
-    console.log(cateVal);
     setCategory(cateVal);
   }, [searchParams]);
 

@@ -3,7 +3,7 @@
 import { useParams, usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
@@ -53,23 +53,30 @@ export default function Detail() {
     moImg: currentData?.bannerImgMo,
   };
 
-  //en과 ko의 데이터가 다른 경우
+  //en, ko 데이터 상이한 경우
+  const hasAlertedRef = useRef({});
+
   useEffect(() => {
-    if (currentData) {
-      console.log("상세 불러오기:", currentData);
-    }
-    if (currentData === null || currentData?.length === 0) {
+    const key = `${currentLocale}_${basePath}`; // 언어와 경로 조합으로 키 생성
+
+    if (
+      !isLoading &&
+      (!currentData || currentData.length === 0) &&
+      !hasAlertedRef.current[key]
+    ) {
+      hasAlertedRef.current[key] = true;
       alert(
         currentLocale === "en"
           ? "The page you are looking for does not exist."
           : "페이지가 존재하지 않습니다.",
       );
-      router.push(`/whatson`);
+      router.push(`/${currentLocale}/whatson`);
     }
-  }, [basePath, currentData, currentLocale, router]);
+  }, [currentData, isLoading, currentLocale, router, basePath]);
 
   if (error) return notFound();
   if (isLoading) return <></>;
+  if (currentData === null || currentData?.length === 0) return null;
   return (
     <div className="detail-wrap">
       <div className="whatson-detail detail-wrap box-border">
@@ -93,6 +100,7 @@ export default function Detail() {
             width={1080}
             height={715}
             unoptimized
+            priority
             className="w-full hidden lg:block "
           />{" "}
           <Image
@@ -101,6 +109,7 @@ export default function Detail() {
             width={320}
             height={160}
             unoptimized
+            priority
             className="w-full block lg:hidden"
           />
         </div>

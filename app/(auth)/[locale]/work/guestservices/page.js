@@ -49,12 +49,12 @@ export default function GuestServicePage({ params }) {
     {
       id: 0,
       value: "resist",
-      title: "방문자 사전 등록",
+      title: dict("work.guestservices.visitor.preRegistration"),
     },
     {
       id: 1,
       value: "detail",
-      title: "방문자 사전 등록 조회",
+      title: dict("work.guestservices.visitor.preRegistrationInquiry"),
     },
   ];
 

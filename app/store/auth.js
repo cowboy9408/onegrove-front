@@ -43,9 +43,11 @@ export const useAuthStore = create(
       removeAccessToken: () => {
         set({ accessToken: null, userInfo: null }); // userInfo도 제거
         try {
-          _axios.post("/api/v1/auth/invalidate-refresh");
+          _axios.post("/api/v1/auth/invalidate-refresh").catch((error) => {
+            console.error("Failed to invalidate refresh token:", error);
+          });
         } catch (error) {
-          console.error(error);
+          console.error("Error in removeAccessToken:", error);
         }
       },
 

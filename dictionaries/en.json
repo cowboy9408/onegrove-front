@@ -7,13 +7,13 @@
       "subtitle" : "One Grove, the only forest that will change your day"
     },
     "whatsOn" : {
-      "title" : "What’s On",
+      "title" : "What's On",
       "subtitle" : "One Grove, the forest for your special day, is coming soon.\nHidden in the heart of the city, this forest will make every day a little bit more fun.",
       "slideData": {
         "1": {
           "tag": "Stories of One Grove",
-          "title": "The most delicious coffee served by robots, lounge’x",
-          "text": "Lounge’x is a one-of-a-kind cafe with a mission to “discover and spread the formula for better coffee, every time”"
+          "title": "The most delicious coffee served by robots, lounge'x",
+          "text": "Lounge'x is a one-of-a-kind cafe with a mission to \"discover and spread the formula for better coffee, every time\""
         },
         "2": {
           "tag": "Stories of One Grove",
@@ -47,7 +47,7 @@
     "banner": {
       "title": "New to One Grove",
       "semiTitle": "April 25th,\nKyobo Book Center opens in One Grove",
-      "description":"“People make books, books make people”\nWe invite you to visit our bookstore with a view of the garden beyond. "
+      "description":"People make books, books make people\"\nWe invite you to visit our bookstore with a view of the garden beyond. "
     },
     "lineBanner": {
       "title": "Enhancing Your Work and Life in One Grove",
@@ -55,7 +55,7 @@
     }
   },
   "whatsOnSubMain": {
-    "title": "WHAT’S ON",
+    "title": "WHAT'S ON",
     "subtitle": "Fashion, beauty, lifestyle, and food at One Grove.\nDiscover unique events and special promotions that only happen here.",
     "event": {
       "nodata": "Please stay tuned for upcoming Events and Promotions."
@@ -211,126 +211,206 @@
     },
     "lineBanner":{
       "title":"Enhancing Your Work and Life in One Grove",
-      "desc":"Now, discover new values ​​in your daily life at One Grove!"
+      "desc":"Now, discover new values  in your daily life at One Grove!"
     }
   },
   "work": {
-    "title": "WORK",
-    "subtitle":
-      "At One Grove, the line between work and play is seamless.\n When you need a break, you can refresh and recharge in our premium amenity spaces.",
-    "list": {
-      "1": {
-        "tag": "Event & Promotion",
-        "title": "In One Grove",
-        "text": "New office lifestyle where work and play coexist "
-      },
-      "2": {
-        "tag": "Event & Promotion",
-        "title": "In One Grove",
-        "text": "New office lifestyle where work and play coexist "
-      }
-    },
-    "guestservices": {
-      "title": "GUEST SERVICES",
-      "subtitle": "Experience One Grove’s largest office in Korea,\npremium amenities, and new office lifestyle now.",
-      "listTitle": "Conference Room Booking",
-      "listSubTitle": "Book a One Grove Office Meeting Room",
-      "visitor": {
-        "listTitle": "Visitor Reservation",
-        "listSubTitle": "방문자 사전 등록 서비스"
-      },
-      "meetingroom": {
-        "listTitle": "Meeting Room Booking",
-        "listSubTitle": "Onegrove Office Meeting Room Reservation Meeting Room",
-        "reservation": "Reservation",
-        "select": "Select Meeting Room",
-        "type": "Type",
-        "type1": "Free ",
-        "type1_time1": "Remain",
-        "type1_time2": " hour",
-        "type2": "Paid",
-        "title": "Meeting name",
-        "titlePlaceholder": "Input Meeting name",
-        "date": "Date",
-        "datePlaceholder": "Select Date",
-        "startTime": "Start Time",
-        "endTime": "End Time",
-        "meeting": "Meeting Room",
-        "meetingPlaceholder": "Select Meeting Room",
-        "member": "Member",
-        "memberPlaceholder": "Input Number of Member",
-        "note": "Note",
-        "notePlaceholder": "Input Note",
-        "user": "User",
-        "userPlaceholder": "Input User",
-        "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
-        "confirm": "Reservation"
-      },
-      "relaxroom": {
-        "listTitle": "Relax Room Booking",
-        "listSubTitle": "Onegrove Office Relax Room Reservation",
-        "reservation": "Reservation",
-        "select": "Select",
-        "type": "Type",
-        "type1": "Free ",
-        "type1_time1": "Remain",
-        "type1_time2": " hour",
-        "type2": "Paid",
-        "title": "Meeting name",
-        "titlePlaceholder": "Input Meeting name",
-        "date": "Date",
-        "datePlaceholder": "Select Date",
-        "startTime": "Start Time",
-        "endTime": "End Time",
-        "meeting": "Meeting Room",
-        "meetingPlaceholder": "Select Meeting Room",
-        "member": "참석 인원",
-        "memberPlaceholder": "Input Number of Member",
-        "note": "Note",
-        "notePlaceholder": "Input Note",
-        "user": "User",
-        "userPlaceholder": "Input User",
-        "message": "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다.",
-        "confirm": "Reservation"
-      }
-    },
     "leasing": {
-      "title": "LEASING",
-      "subtitle": "Taking the work experience to a new level",
-      "MoSubtitle": "Taking the work experience to a new level",
-      "description": "A unique business cluster in a prime office location \nFind out more about One Grove, a new space offering a unique lifestyle experience.",
+      "title": "Leasing",
+      "subtitle": "Opening New Horizons for Prime Offices",
+      "description": "Prime Office/Unique Business Cluster providing a new dimension of work experience\nLearn more about One Grove, a new space where you can experience a special lifestyle.",
       "button": "Download Brochure",
-      "download" : "/download/onegrove_Brochure_EN.pdf"
+      "download": "/download/onegrove_Brochure_EN.pdf"
     },
     "outdoor": {
       "title": "OUTDOOR SPACE",
-      "subtitle": "Relaxing space in the heart of the city",
-      "MoSubtitle": "Relaxing space in the heart of the city",
-      "description":
-        "The 7,600-square-meter central garden offers users a relaxing space and creates a pleasant work environment.\nThe 2,310-square-meter sunken garden features a small forest motif and brings nature to the city center. ",
-      "button": "Read more"
+      "subtitle": "Comfortable Rest Space in the City",
+      "description": "Comfortable Rest Space in the City\nExperience special relaxation in One Grove's beautiful outdoor spaces.",
+      "button": "Learn More"
     },
-    "banner": {
-      "title": "Walk, shop, eat and drink in One Grove",
-      "list": {
-        "1": {
-          "flag": "Event & Promotion",
-          "alt": "lifestyle",
-          "title": "Burger King is giving away coupons to celebrate their grand opening",
-          "desc": "The flavor of fire has finally landed in One Grove. Burgers are for grilling. "
-        },
-        "2": {
-          "flag": "Event & Promotion",
-          "alt": "lifestyle",
-          "title": "Tim Hortons, Closer with Shinhan Card benefits ",
-          "desc": "Tim Hortons and Shinhan Card partner to offer discount coupons for donuts. "
-        }
+    "guestservices": {
+      "title": "Guest Services",
+      "subtitle": "One Grove Tenant-Only Services",
+      "visitor": {
+        "listTitle": "Visitor Pre-Registration",
+        "listSubTitle": "Visitor pre-registration and inquiry service",
+        "preRegistration": "Visitor Pre-Registration",
+        "preRegistrationInquiry": "Visitor Pre-Registration Inquiry"
+      },
+      "executiveroom": {
+        "listTitle": "Executive Room Reservation",
+        "listSubTitle": "VIP meeting room reservation service"
+      },
+      "meetingroom": {
+        "listTitle": "Meeting Room Reservation",
+        "listSubTitle": "General meeting room reservation service",
+        "reservation": "Meeting Room Reservation",
+        "date": "Reservation Date",
+        "select": "Select",
+        "meeting": "Meeting Name",
+        "member": "Attendees",
+        "memberPlaceholder": "Enter number of attendees",
+        "userPlaceholder": "Enter actual user",
+        "note": "Notes",
+        "notePlaceholder": "Enter notes",
+        "confirm": "Reserve"
+      },
+      "relaxroom": {
+        "listTitle": "Relax Room Reservation",
+        "listSubTitle": "Sleep room reservation service"
       }
     },
-    "lineBanner": {
-      "alt": "lifestyle",
-      "title": "Enhancing Your Work and Life in One Grove",
-      "desc": "Make your day special at One Grove, the only forest in the city."
+    "executiveroom": {
+      "reserveButton": "Reserve",
+      "officeSelect": "Office Selection",
+      "roomSelect": "Meeting Room Selection",
+      "legend": {
+        "tentative": "Tentative",
+        "confirmed": "Confirmed"
+      },
+      "rules": "Executive Room Reservation Rules",
+      "sameDayReservation": "For same-day reservations, please contact the concierge.\nEAST: 02-6444-7510 / WEST: 02-6444-7512",
+      "reservationInfo": "Reservation Information",
+      "reservationNotice": "A quotation will be sent within 3 days of Meeting Room reservation.",
+      "table": {
+        "meetingName": "Meeting Name",
+        "reservationType": "Reservation Type",
+        "meetingRoom": "Meeting Room",
+        "reserver": "Reserver",
+        "reservationDateTime": "Reservation Date & Time",
+        "attendees": "Attendees",
+        "reservationStatus": "Reservation Status"
+      },
+      "roomInfo": {
+        "title": "Meeting Room Information",
+        "location": "Location",
+        "maxCapacity": "Maximum Capacity",
+        "operatingHours": "Operating Hours",
+        "paidReservationCost": "Paid Reservation Cost",
+        "freeReservationDeduction": "Free Reservation Deduction",
+        "cancellationPolicy": "Cancellation Policy",
+        "notes": "Notes"
+      },
+      "buttons": {
+        "modify": "Modify",
+        "cancel": "Cancel Reservation",
+        "modifyConfirm": "Would you like to modify the Meeting Room reservation?",
+        "cancelConfirm": "Would you like to cancel the selected reservation?"
+      },
+      "accessDenied": "You do not have permission to access this menu."
+    },
+    "meetingroom": {
+      "reserveButton": "Reserve",
+      "officeSelect": "Office Selection",
+      "roomSelect": "Meeting Room Selection",
+      "legend": {
+        "tentative": "Tentative",
+        "confirmed": "Confirmed"
+      },
+      "rules": "Meeting Room Reservation Rules",
+      "sameDayReservation": "For same-day reservations, please contact the concierge.\nEAST: 02-6444-7510 / WEST: 02-6444-7512",
+      "reservationInfo": "Reservation Information",
+      "reservationNotice": "A quotation will be sent within 3 days of Meeting Room reservation.",
+      "table": {
+        "meetingName": "Meeting Name",
+        "reservationType": "Reservation Type",
+        "meetingRoom": "Meeting Room",
+        "reserver": "Reserver",
+        "reservationDateTime": "Reservation Date & Time",
+        "attendees": "Attendees",
+        "reservationStatus": "Reservation Status"
+      },
+      "roomInfo": {
+        "title": "Meeting Room Information",
+        "location": "Location",
+        "maxCapacity": "Maximum Capacity",
+        "operatingHours": "Operating Hours",
+        "paidReservationCost": "Paid Reservation Cost",
+        "freeReservationDeduction": "Free Reservation Deduction",
+        "cancellationPolicy": "Cancellation Policy",
+        "notes": "Notes"
+      },
+      "buttons": {
+        "modify": "Modify",
+        "cancel": "Cancel Reservation",
+        "modifyConfirm": "Would you like to modify the Meeting Room reservation?",
+        "cancelConfirm": "Would you like to cancel the selected reservation?"
+      },
+      "accessDenied": "You do not have permission to access this menu."
+    },
+    "relaxroom": {
+      "reserveButton": "Reserve",
+      "roomSelect": "Relax Room Selection",
+      "dateSelect": "Date Selection",
+      "timeSelect": "Time Selection",
+      "rules": "Relax Room Reservation Rules",
+      "reservationInfo": "Reservation Information",
+      "table": {
+        "roomName": "Room Name",
+        "reservationDate": "Reservation Date",
+        "reservationTime": "Reservation Time",
+        "reserver": "Reserver"
+      },
+      "buttons": {
+        "modify": "Modify",
+        "cancel": "Cancel Reservation",
+        "modifyConfirm": "Would you like to modify the Relax Room reservation?",
+        "cancelConfirm": "Would you like to cancel the selected reservation?"
+      },
+      "accessDenied": "You do not have permission to access this menu.",
+      "oneDayOneReservation": "Relax Room can only be reserved once per day.",
+      "reservationLimit": "Relax Room can only be reserved once for 50 minutes per day.",
+      "myReservation": "(My Reservation)"
+    },
+    "forms": {
+      "executiveForm": {
+        "title": "Executive Room Reservation",
+        "modifyTitle": "Reservation Modification",
+        "roomSelection": "Meeting Room Selection",
+        "dateSelection": "Date Selection",
+        "timeSelection": "Time Selection",
+        "meetingName": "Meeting Name",
+        "attendees": "Attendees",
+        "reservationType": "Reservation Type",
+        "freeReservation": "Free Reservation",
+        "paidReservation": "Paid Reservation",
+        "remainingTime": "Remaining Free Time",
+        "hours": "hours",
+        "contactInfo": "Contact Information",
+        "email": "Email",
+        "phone": "Phone Number",
+        "notes": "Notes",
+        "buttons": {
+          "save": "Reserve",
+          "update": "Update",
+          "cancel": "Cancel"
+        },
+        "validation": {
+          "insufficientTime": "Insufficient remaining free time. Please select paid reservation or adjust the time.",
+          "invalidDateTime": "Cannot reserve for the selected date and time.",
+          "duplicateReservation": "A reservation already exists.",
+          "requiredFields": "Please fill in all required fields before clicking reserve.",
+          "capacityExceeded": "The number of attendees exceeds the limit and has been adjusted to the maximum capacity."
+        }
+      },
+      "relaxroomForm": {
+        "title": "Relax Room Reservation",
+        "modifyTitle": "Reservation Modification",
+        "roomSelection": "Relax Room Selection",
+        "dateSelection": "Date Selection",
+        "timeSelection": "Time Selection",
+        "buttons": {
+          "save": "Reserve",
+          "update": "Update",
+          "cancel": "Cancel"
+        },
+        "validation": {
+          "oneDayOneReservation": "Relax Room can only be reserved once per day.",
+          "reservationFailed": "Reservation failed. Please try again.",
+          "updateFailed": "Modification failed. Please try again.",
+          "cancelFailed": "Reservation cancellation failed. Please try again."
+        }
+      }
     }
   },
   "about": {
@@ -353,7 +433,7 @@
     "banner": {
       "title": "New to One Grove",
       "semiTitle": "April 25th,\nKyobo Book Center opens in One Grove",
-      "description":"“People make books, books make people”\nWe invite you to visit our bookstore with a view of the garden beyond. "
+      "description":"People make books, books make people\"\nWe invite you to visit our bookstore with a view of the garden beyond. "
     },
     "tabData": {
       "1": {
@@ -410,7 +490,7 @@
   "header": {
     "logo": "logo",
     "menu": {
-      "whatson": "What’s On",
+      "whatson": "What's On",
       "lifestyle": "Lifestyle",
       "work": "Work",
       "about": "About",
@@ -458,7 +538,7 @@
     },
     "menu": {
       "whatson": {
-        "title": "What’s On",
+        "title": "What's On",
         "event": "Event & Promotion",
         "stories": "Stories of One Grove",
         "neighborhood": "Neighborhood",
@@ -539,7 +619,7 @@
     "ogdescription": "One Grove, the only forest that will change your day"
   },
   "NotFound": {
-    "title": "The page you’re looking\n for doesn’t exist or was moved.",
+    "title": "The page you're looking\n for doesn't exist or was moved.",
     "button": "Go to Home"
   },
   "Error": {

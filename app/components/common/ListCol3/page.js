@@ -26,6 +26,7 @@ export default function ListCol3({ data, path }) {
                 width={387}
                 height={260}
                 unoptimized
+                priority
                 className="w-full h-full object-cover scale-100 group-hover:scale-[115%] transition-all duration-500 ease-out"
               />
             </div>

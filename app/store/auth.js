@@ -51,9 +51,9 @@ export const useAuthStore = create(
         }
         
         // 로그아웃 시 홈페이지로 리다이렉트
-        if (typeof window !== 'undefined') {
-          window.location.href = '/work';
-        }
+        // if (typeof window !== 'undefined') {
+        //   window.location.href = '/work';
+        // }
       },
 
       userInfo: null, // 사용자 정보 저장 필드 추가

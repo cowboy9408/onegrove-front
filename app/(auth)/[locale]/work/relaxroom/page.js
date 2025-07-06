@@ -353,7 +353,7 @@ export default function RelaxRoom({ params }) {
                       slots.push(
                         <li key={timeStr} className={`border relative`}>
                           <div
-                            className={`lg:py-10 lg:px-5 pt-7 px-3 pb-6 text-center ${isBeforeLimit ? "opacity-20" : ""}`}
+                            className={`lg:py-10 lg:px-5 pt-7 px-3 pb-6 text-center ${(isBeforeLimit || remaining === 0) ? "opacity-20" : ""}`}
                           >
                             <div className="text-f16 lg:text-f22 font-semibold">
                               {timeStr} ~ {current.add(50, "m").format("HH:mm")}
@@ -363,7 +363,7 @@ export default function RelaxRoom({ params }) {
                             </div>
                           </div>
 
-                          {isBeforeLimit && !myReservation ? (
+                          {((isBeforeLimit && !myReservation) || remaining === 0) ? (
                             <div className="border-t text-center py-2">
                               <div
                                 className={`text-f12 lg:text-f14 text-themeGray66 font-medium opacity-20`}

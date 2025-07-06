@@ -243,7 +243,7 @@ export default function MeetingRoom({ params }) {
             <div className="text-f18 font-medium">
               <span>{userInfo?.companyName}</span>
               <span className="ml-[8px] text-f28">
-                <span className="text-28 font-bold">{userInfo?.name}</span>님
+                <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
               </span>
             </div>
               <button

@@ -11,6 +11,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { setCookie, deleteCookie } from "cookies-next";
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 import useSWR from "swr";
+import { invalidateOnAuthChange } from "@/app/lib/swrUtils";
 import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
 
@@ -116,6 +117,8 @@ export default function Header() {
     try {
       removeAccessToken();
       setUser(null);
+      // SWR 캐시 무효화하여 자동으로 데이터 재요청
+      invalidateOnAuthChange();
       if (pathname?.includes('work/')) {
         router.push(`/work`);
       }

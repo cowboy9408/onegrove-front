@@ -46,15 +46,11 @@ export default function KeyVisualNoApi({ data }) {
 
       gsap.to(imageBox.current, {
         opacity: 1,
-        scale: 1,
         duration: 13.5,
         ease: "power3.out",
       });
 
       timeline
-        .from(textbox.current, { opacity: 1, y: 0, ease: "power3.inOut" })
-        .from(textbox2.current, { opacity: 1, y: 0 })
-        // .to(mainbox.current, { marginTop: (window.innerHeight / 4) , duration: 5.0, ease: 'power1.in'})
         .to(
           textbox.current,
           {
@@ -67,7 +63,6 @@ export default function KeyVisualNoApi({ data }) {
             // },
             delay: 0,
           },
-          "<",
         )
         .to(
           textbox2.current,

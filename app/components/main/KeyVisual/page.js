@@ -60,12 +60,12 @@ export default function KeyVisual({ data }) {
           tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
             .to(
               imageRefs.current[i == (data?.length-1) ? 0 : i + 1],
-              { opacity: 1, scale: 1, duration: 8 },
+              { opacity: 1, duration: 8 },
               "<",
             )
             .to(
               imageRefs.current[i],
-              { scale: 1.25, duration: 3, delay: 6 },
+              { scale: 1, duration: 3, delay: 6 },
               "<",
             );
         });
@@ -74,12 +74,12 @@ export default function KeyVisual({ data }) {
           tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
             .to(
               imageRefs.current[i == 4 ? 0 : i + 1],
-              { opacity: 1, scale: 1, duration: 8 },
+              { opacity: 1, duration: 8 },
               "<",
             )
             .to(
               imageRefs.current[i],
-              { scale: 1.25, duration: 3, delay: 6 },
+              { scale: 1, duration: 3, delay: 6 },
               "<",
             );
         });
@@ -97,12 +97,9 @@ export default function KeyVisual({ data }) {
             scrub: 0.3,
           },
         })
-        .from(textbox.current, { opacity: 1, y: 0 })
-        .from(textbox2.current, { opacity: 1, y: 0 }, "<")
         .to(
           textbox.current,
           { y: "-120%", autoAlpha: 0, duration: 4.8, delay: 2.4 },
-          "<",
         )
         .to(
           textbox2.current,
@@ -122,7 +119,7 @@ export default function KeyVisual({ data }) {
           <>
             {data?.map((item, index) => (
               <div
-                className={`absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0 scale-125"}`}
+                className={`absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0"}`}
                 key={index}
                 ref={(el) => (imageRefs.current[index] = el)}
               >
@@ -194,7 +191,7 @@ export default function KeyVisual({ data }) {
             
             {keyvisuals?.map((item, index) => (
               <div
-                className={`absolute top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0 scale-125"}`}
+                className={`absolute top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0"}`}
                 key={index}
                 ref={(el) => (imageRefs.current[index] = el)}
               >

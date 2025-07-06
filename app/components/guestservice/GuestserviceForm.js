@@ -132,27 +132,50 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     mutateBuildingList();
   }, []);
 
-  const saveSchedule = async () => {
-    setIsSubmitting(true); // 버튼 비활성화 및 로딩 표시
+  // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
+  const formatPhoneNumber = (phoneNumber) => {
+    const cleaned = phoneNumber.replace(/\D/g, '');
+    if (cleaned.length === 11) {
+      return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    } else if (cleaned.length === 10) {
+      return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+    }
+    return phoneNumber;
+  };
 
+  // 전화번호에서 숫자만 추출하는 함수
+  const extractNumbers = (phoneNumber) => {
+    return phoneNumber.replace(/\D/g, '');
+  };
+
+  // 전화번호 형식 validation 함수
+  const isValidPhoneNumber = (phoneNumber) => {
+    const cleaned = phoneNumber.replace(/\D/g, '');
+    // 최소 10자리, 0으로 시작하는지 확인
+    return cleaned.length >= 10 && cleaned.startsWith('0');
+  };
+
+  // 이메일 형식 validation 함수
+  const isValidEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const submitForm = async () => {
+    if (!isFormValid) return;
+    
+    setIsSubmitting(true);
     try {
-      const res = await _axios.post("/api/v1/visit/insert", formData);
+      // API 요청 시 대시가 포함된 형식으로 전송
+      const submitData = {
+        ...formData,
+        tel: formatPhoneNumber(formData.tel)
+      };
+      
+      const res = await _axios.post("/api/v1/visit/insert", submitData);
       if (res.status === 200) {
         alert(res.data.message);
-        // form 초기화
-        setFormData({
-          companyId: null,
-          visitDate: null,
-          visitTime: null,
-          visitBuilding: null,
-          visitPurpose: null,
-          name: null,
-          visitNumber: null,
-          email: null,
-          tel: null,
-          agreedPrivacyPolicy: "N",
-          agreedTerms: "N",
-        });
+        onClose();
       }
     } catch (error) {
       const msg = error?.response?.data?.message;
@@ -168,7 +191,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
         alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
       }
     } finally {
-      setIsSubmitting(false); // 등록 후 버튼 복원
+      setIsSubmitting(false);
     }
   };
 
@@ -192,18 +215,16 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     }).filter(Boolean);
   };
 
-  const isFormValid =
-    formData.visitDate &&
-    formData.visitTime &&
-    formData.visitBuilding &&
-    formData.companyId &&
-    formData.visitPurpose &&
-    formData.name &&
-    formData.visitNumber &&
-    formData.email &&
-    formData.tel &&
-    formData.agreedPrivacyPolicy === "Y" &&
-    formData.agreedTerms === "Y";
+  // 이메일 형식 validation을 포함한 폼 유효성 검사
+  const isFormValid = formData?.visitDate && 
+                     formData?.name && 
+                     formData?.tel && 
+                     isValidPhoneNumber(formData?.tel) &&
+                     formData?.email && 
+                     isValidEmail(formData?.email) &&
+                     formData?.companyName &&
+                     formData?.visitBuilding &&
+                     formData?.visitPurpose;
 
   return (
     <div className="guestmodal px-auto">
@@ -487,31 +508,47 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     email: e.target.value,
                   })
                 }
-                className="p-2.5 rounded border w-full  lg:h-[41px] h-[34px]"
+                className={`p-2.5 rounded border w-full ${
+                  formData?.email && !isValidEmail(formData?.email)
+                    ? "border-red-500"
+                    : ""
+                }`}
               />
+              {formData?.email && !isValidEmail(formData?.email) && (
+                <p className="text-red-500 text-xs mt-1">
+                  올바른 이메일 형식을 입력해 주세요.
+                </p>
+              )}
             </dd>
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">방문자 연락처</dt>
-            <dd className="text-f14">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              방문자 연락처
+            </dt>
+            <dd className="">
               <Input
                 placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
-                value={formData?.tel || ""}
-                maxLength={14}
+                value={formData?.tel ? formatPhoneNumber(formData.tel) : ""}
+                maxLength={13}
                 onChange={(e) => {
-                  const onlyNumbers = e.target.value.replace(/[^0-9]/g, ""); // 숫자만 추출
+                  const onlyNumbers = e.target.value.replace(/\D/g, "");
                   setFormData({
                     ...formData,
-                    tel: onlyNumbers, // 숫자만 반영
+                    tel: onlyNumbers,
                   });
                 }}
-                className="p-2.5 rounded border w-full lg:h-[41px] h-[34px]"
+                className={`p-2.5 rounded border w-full ${
+                  formData?.tel && !isValidPhoneNumber(formData?.tel)
+                    ? "border-red-500"
+                    : ""
+                }`}
               />
-              <p className="mt-2 text-f12 text-f12 text-themeBlack">
-                * 예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한
-                작성이 필요합니다.
-              </p>
+              {formData?.tel && !isValidPhoneNumber(formData?.tel) && (
+                <p className="text-red-500 text-xs mt-1">
+                  올바른 전화번호 형식을 입력해 주세요. (최소 10자리, 0으로 시작)
+                </p>
+              )}
             </dd>
           </dl>
         </li>
@@ -573,7 +610,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
       <div className="mt-8 lg:mt-[60px] text-center">
         <button
           className={`px-3 py-2 lg:px-4 lg:py-2.5  rounded text-f12 lg:text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
-          onClick={saveSchedule}
+          onClick={submitForm}
           disabled={!isFormValid || isSubmitting}
         >
           {isSubmitting ? "등록 중" : "방문예약 등록"}

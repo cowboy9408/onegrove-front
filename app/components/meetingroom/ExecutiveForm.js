@@ -312,11 +312,11 @@ export default function ExecutiveForm({
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
-                defaultValue={formData.paymentType === "free" ? 1 : 2}
+                value={formData?.paymentType === "paid" ? 2 : 1}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    paymentType: e.target.value === 1 ? "free" : "paid",
+                    paymentType: e.target.value === 2 ? "paid" : "free",
                   })
                 }
                 options={[

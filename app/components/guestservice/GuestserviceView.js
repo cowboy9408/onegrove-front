@@ -56,10 +56,34 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
     mutateOfficeList();
   }, []);
 
+  // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
+  const formatPhoneNumber = (phoneNumber) => {
+    const cleaned = phoneNumber.replace(/\D/g, '');
+    if (cleaned.length === 11) {
+      return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    } else if (cleaned.length === 10) {
+      return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+    }
+    return phoneNumber;
+  };
+
+  // 전화번호에서 숫자만 추출하는 함수
+  const extractNumbers = (phoneNumber) => {
+    return phoneNumber.replace(/\D/g, '');
+  };
+
+  // 전화번호 형식 validation 함수
+  const isValidPhoneNumber = (phoneNumber) => {
+    const cleaned = phoneNumber.replace(/\D/g, '');
+    // 최소 10자리, 0으로 시작하는지 확인
+    return cleaned.length >= 10 && cleaned.startsWith('0');
+  };
+
   const checkSchedule = async (value) => {
     try {
+      // API 요청 시 숫자만 전송
       const res = await _axios.get(
-        `/api/v1/visit/check?visitDate=${formData?.visitDate}&name=${formData?.name}&tel=${formData?.tel}`,
+        `/api/v1/visit/check?visitDate=${formData?.visitDate}&name=${formData?.name}&tel=${extractNumbers(formData?.tel)}`,
         formData,
       );
       if (res.status === 200) {
@@ -112,7 +136,10 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
     }
   };
 
-  const isFormValid = formData?.visitDate && formData?.name && formData?.tel;
+  const isFormValid = formData?.visitDate && 
+                     formData?.name && 
+                     formData?.tel && 
+                     isValidPhoneNumber(formData?.tel);
 
   return (
     <div className="guestmodal px-auto">
@@ -292,17 +319,26 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                 <dd className="">
                   <Input
                     placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
-                    value={formData?.tel || ""}
-                    maxLength={14}
+                    value={formData?.tel ? formatPhoneNumber(formData.tel) : ""}
+                    maxLength={13}
                     onChange={(e) => {
-                      const onlyNumbers = e.target.value.replace(/[^0-9]/g, "");
+                      const onlyNumbers = e.target.value.replace(/\D/g, "");
                       setFormData({
                         ...formData,
                         tel: onlyNumbers,
                       });
                     }}
-                    className="p-2.5 rounded border w-full"
+                    className={`p-2.5 rounded border w-full ${
+                      formData?.tel && !isValidPhoneNumber(formData?.tel)
+                        ? "border-red-500"
+                        : ""
+                    }`}
                   />
+                  {formData?.tel && !isValidPhoneNumber(formData?.tel) && (
+                    <p className="text-red-500 text-xs mt-1">
+                      올바른 전화번호 형식을 입력해 주세요. (최소 10자리, 0으로 시작)
+                    </p>
+                  )}
                 </dd>
               </dl>
             </li>

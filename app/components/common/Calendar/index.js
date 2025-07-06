@@ -40,6 +40,10 @@ export default function CommonCalendar({
     // 주말 또는 공휴일이면 클릭 무시
     if (day === 0 || day === 6 || HOLIDAYS.includes(clickedDateStr)) return;
 
+    // 이번달과 다음달까지만 선택 가능하도록 제한
+    const maxSelectableDate = moment().add(1, "month").endOf("month");
+    if (clicked.isAfter(maxSelectableDate)) return;
+
     if (clicked.isSame(moment(), "day")) {
       onCreateReservation?.(clickedDateStr);
     } else if (clicked.isAfter(moment(), "day")) {

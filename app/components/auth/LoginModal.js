@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { getCookie } from "cookies-next";
+import { invalidateOnAuthChange } from "@/app/lib/swrUtils";
 
 export function LoginModal({ open, onClose, onSuccess }) {
   const dict = useTranslations();
@@ -63,7 +64,18 @@ export function LoginModal({ open, onClose, onSuccess }) {
 
         onSuccess?.({ warningLogin, isInit });
 
-        window.location.reload();
+        // SWR 캐시 무효화하여 자동으로 데이터 재요청
+        invalidateOnAuthChange();
+        
+        // 50vh만큼 자동 스크롤
+        setTimeout(() => {
+          const currentScrollY = window.scrollY;
+          const targetScrollY = currentScrollY + window.innerHeight;
+          window.scrollTo({
+            top: targetScrollY,
+            behavior: 'smooth'
+          });
+        }, 100); // SWR 리패칭 후 스크롤 실행
       }
     } catch (error) {
       if (error?.response?.status === 400) {

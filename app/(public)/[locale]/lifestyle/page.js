@@ -210,15 +210,9 @@ export default function LifeStylePage(callback, deps) {
   };
 
   useEffect(() => {
-    console.log("=== useEffect triggered ===");
-    console.log("History length:", window.history.length);
-    console.trace("useEffect call stack");
-
     const cateVal = searchParams.get("category") || "";
     const sortVal = searchParams.get("order") || "";
     const keywordVal = searchParams.get("name") || "";
-
-    console.log("Extracted values:", { cateVal, sortVal, keywordVal });
 
     setSort(sortVal);
     setCategory(cateVal);
@@ -303,7 +297,7 @@ export default function LifeStylePage(callback, deps) {
               <Input
                 rootClassName={"custom-input"}
                 placeholder={dict("lifeStyle.placeholder")}
-                onPressEnter={() => console.log("onPressEnter")}
+                //onPressEnter={() => console.log("onPressEnter")}
                 value={keyword}
                 onChange={onSearchKeyUp}
                 allowClear
@@ -311,9 +305,9 @@ export default function LifeStylePage(callback, deps) {
                 suffix={
                   <span>
                     <Image
-                      onClick={() => {
-                        console.log("search");
-                      }}
+                      // onClick={() => {
+                      //   console.log("search");
+                      // }}
                       src={searchBlack}
                       alt="search_black"
                       priority

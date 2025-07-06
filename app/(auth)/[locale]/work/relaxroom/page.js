@@ -520,7 +520,7 @@ export default function RelaxRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    예약시간
+                  예약시간
                   </th>
                   <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">
                     {detailData.reserveTime.slice(0, 5)} ~ {detailData.reserveTime.slice(0, 3)}50

@@ -88,7 +88,7 @@ export default function ReservationForm({
 
   useEffect(() => {
     setInitPaymentType(formData?.paymentType);
-  }, []);
+  }, [formData?.paymentType]);
 
   
 
@@ -172,12 +172,12 @@ export default function ReservationForm({
       const isAfterThreeBusinessDaysAgo = resveDate.isAfter(threeBusinessDaysAgo);
       setIsThreeDay(isAfterThreeBusinessDaysAgo);
     }
-  }, [formData?.roomId, formData?.resveDate, meetingRoom]);
+  }, [formData?.roomId, formData?.resveDate, meetingRoom, fetchRoomInfo, mutateTimeList]);
 
 
   useEffect(() => {
     if (formData?.roomId && formData?.resveDate) mutateTimeList();
-  }, [formData?.roomId, formData?.resveDate]);
+  }, [formData?.roomId, formData?.resveDate, mutateTimeList]);
 
   useEffect(() => {
     const {
@@ -527,9 +527,8 @@ export default function ReservationForm({
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}
                 placeholder="오피스 선택"
-                className="w-[100px]"
-                style={{ width: '100%' }}
                 className="w-full"
+                style={{ width: '100%' }}
                 suffixIcon={
                   <div>
                     <Image

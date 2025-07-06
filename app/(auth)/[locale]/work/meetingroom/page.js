@@ -426,7 +426,7 @@ export default function MeetingRoom({ params }) {
         centered
         title={
           <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-            Meeting Room 운영 규정
+            Meeting Room 예약 규정
           </h2>
         }
         footer={null}

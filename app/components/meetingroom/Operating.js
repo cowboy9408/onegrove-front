@@ -5,10 +5,12 @@ import Image from "next/image";
 export default function Operating() {
   return (
     <div className="px-[14px] pb-[20px]">
+
+      <h4 className="mt-4 mb-2 font-bold">제 17조 [미팅룸 위치 및 운영]</h4>
       <ol>
-        <li>1. 위치 및 운영 시간
+        <li>1. 미팅룸은 각 라운지별로 2개소가 위치하며, 미팅룸의 종류 및 운영 시간은 다음과 같다
           <ul className="p-2">
-            <li>① 위치 : 라운지(EAST/WEST)별 2개소가 위치하며, Meeting Room의 종류 및 운영 시간은 아래와 같다.<br />
+            <li>① Meeting Room 위치<br />
               <Image
                 src={'/images/guestservices/img_guide.png'}
                 width={500}
@@ -27,7 +29,7 @@ export default function Operating() {
                     <td className="border text-center p-2">Meeting Room 1</td><td className="border text-center p-2">50py</td><td className="border text-center p-2">64명</td><td className="border text-center p-2">-</td>
                   </tr>
                   <tr>
-                    <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">20py</td><td className="border text-center p-2">15명</td><td className="border text-center p-2">-</td>
+                    <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">20py</td><td className="border text-center p-2">15명</td><td className="border text-center p-2">최대 26명 이용 가능</td>
                   </tr>
                 </tbody>
               </table>
@@ -47,19 +49,19 @@ export default function Operating() {
           </ul>
         </li>
         <li>
-          2. 관리자는 라운지 관리 운영상 필요하다고 판단하는 경우, 임차인에게 서면 통지 후 라운지 운영 시간을 변경할 수 있다.
+          2. 임차인은 입주한 동에 관계없이 EAST, WEST, Lounge 모두 이용 가능하다.
         </li>
         <li>
-          3. 임차인은 입주한 동에 관계없이 EAST, WEST, Lounge 모두 이용 가능하다.
+          3. 관리자는 라운지 관리 운영상 필요하다고 판단하는 경우, 임차인에게 서면 통지 후 라운지 운영 시간을 변경할 수 있다.
         </li>
       </ol>
 
-      <h4 className="mt-4 mb-2 font-bold">제 16조 [Meeting Room 이용 요금]</h4>
+      <h4 className="mt-4 mb-2 font-bold">제 18조 [Meeting Room 이용 요금]</h4>
 
       <ul>
-        <li>1. 임차인은 임대차목적물의 면적에 따라 다음과 같이 Meeting Room 무료 이용 시간을 매월 제공받아 사용할 수 있다.</li>
-        <li>2. Meeting Room 무료 이용 시간은 다른 Amenity 시설 이용 시간으로 전용하거나 익월로 이월할 수 없으며, 잔여 무료 이용 시간은 익월 초일 0시에 자동으로 소멸된다.</li>
-        <li>3. Meeting Room 무료 이용 시간 제공 기준을 다음과 같이 한다.
+        <li>1. 임차인은 임대차목적물의 면적에 따라 매월 미팅룸 무료 이용 시간을 제공받아 사용할 수 있다. </li>
+        <li>2. 미팅룸 무료 이용 시간은 익월로 이월할 수 없으며, 잔여 무료 이용 시간은 익월 초일 0시에 자동으로 소멸된다.</li>
+        <li>3. 미팅룸 무료 이용 시간 제공 기준을 다음과 같이 한다.
           <table className="p-2 w-full border m-2">
             <tbody>
               <tr>
@@ -69,13 +71,10 @@ export default function Operating() {
                 <td className="border text-center p-2" rowSpan={2}>무료 이용 시간 제공 기준</td><td className="border text-center p-2">1개층 전체 임차</td><td className="border text-center p-2">1개층당 6시간/개월 제공</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">1개층 분할 임차</td><td className="border text-center p-2">
-                  200py 미만 1시간/개월 제공<br />
-                  200py 이상 400py 미만 2시간/개월 제공<br />
-                  400py 이상 600py 미만 3시간/개월 제공<br />
-                  600py 이상 800py 미만 4시간/개월 제공<br />
-                  800py 이상 1,00py 미만 5시간/개월 제공<br />
-                  1,000py 이상 6시간/개월 제공
+                <td className="border text-center p-2">1개층 분할 임차<br />(전용면적 기준)</td><td className="border text-center p-2">
+                  400py 미만 2시간/개월 제공<br />
+                  400py 이상 800py 미만 4시간/개월 제공<br />
+                  800py 이상 한 개 층 미만 6시간/개월 제공
                 </td>
               </tr>
               <tr>
@@ -96,7 +95,7 @@ export default function Operating() {
             </tbody>
           </table>
         </li>
-        <li>4. 임차인은 무료 이용 시간 외에도 유료로 Meeting Room을 이용할 수 있다.<br />
+        <li>4. 임차인은 무료 이용 시간 외에도 다음 표와 같이 비용을 부담하고 유료로 미팅룸을 이용할 수 있다.<br />
           <table className="p-2 w-full border m-2">
             <tbody>
               <tr>
@@ -116,12 +115,12 @@ export default function Operating() {
               </tr>
               <tr>
                 <td className="border text-center p-2" rowSpan={4}>예약 변경 및 취소 수수료</td>
-                <td className="border text-center p-2">이용 3일 전</td>
+                <td className="border text-center p-2">이용 3 영업일 전</td>
                 <td className="border text-center p-2">변경/취소 가능</td>
-                <td className="border text-center p-2" rowSpan={4}>영업일 기준</td>
+                <td className="border text-center p-2" rowSpan={4}></td>
               </tr>
               <tr>
-                <td className="border text-center p-2">이용 1~3일 전</td>
+                <td className="border text-center p-2">이용 3 영업일 이내</td>
                 <td className="border text-center p-2">변경/취소 시 수수료 20%</td>
               </tr>
               <tr>

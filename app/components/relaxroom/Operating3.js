@@ -9,16 +9,7 @@ export default function Operating3() {
 
       <ul>
         <li>1. Relax Room은 각 라운지별 1개소씩 위치하며, Relax Room의 종류 및 운영 시간은 다음과 같다.<br />
-          <p className="p-2">(1) Amenity 위치</p>
-          <Image
-            src={'/images/guestservices/img_guide.png'}
-            width={500}
-            height={333}
-            alt="운영기준"
-            className="max-w-full h-auto my-3 mx-auto"
-          /><br />
-
-          <p className="p-2">(2) Relax Room 위치</p>
+          <p className="p-2">(1) Relax Room 위치</p>
           <Image
             src={'/images/guestservices/img_guide2.png'}
             width={500}
@@ -27,7 +18,7 @@ export default function Operating3() {
             className="max-w-full h-auto my-3 mx-auto"
           />
 
-          <p className="p-2">(3) Relax Room 종류</p>
+          <p className="p-2">(2) Relax Room 종류</p>
           <table className="p-2 w-full border m-2">
             <tbody>
               <tr>
@@ -48,7 +39,7 @@ export default function Operating3() {
             </tbody>
           </table><br />
 
-          <p className="p-2">(4) 운영 시간</p>
+          <p className="p-2">(3) 운영 시간</p>
           <table className="p-2 w-full border m-2">
             <tbody>
               <tr>
@@ -75,8 +66,8 @@ export default function Operating3() {
       <ul>
         <li>1. Relax Room 이용 대상은 건물 입주사 임직원이며, 1일 1회 최대 50분간 이용할 수 있다.</li>
         <li>2. Relax Room의 이용 요금은 무료로 한다.</li>
-        <li>3. 이용객은 원그로브 홈페이지를 통하여 Relax Room 이용을 예약할 수 있으며, Relax Room 입장 시 사원증을 컨시어지에 보관 후 Relax Room 번호가 적힌 카드를 수령하여 입장한다.</li>
-        <li>4. 이용객은 퇴실 시간 전까지 이용한 Relax Room 정리를 마친 후 퇴실하여야 하며, Relax Room 카드를 컨시어지에 반납하고 사원증을 반환받는다.</li>
+        <li>3. 이용객은 원그로브 홈페이지를 통하여 Relax Room 이용을 예약할 수 있으며, Relax Room 입장 시 신분증을 컨시어지에 보관 후 Relax Room 번호가 적힌 카드를 수령하여 입장한다.</li>
+        <li>4. 이용객은 퇴실 시간 전까지 이용한 Relax Room 정리를 마친 후 퇴실하여야 하며, Relax Room 카드를 컨시어지에 반납하고 신분증을 반환받는다.</li>
         <li>5. 직원은 이용 종료 10분 전에 유선으로 이용 종료 시간을 안내하며, 이용객이 퇴실 시간 이후에도 퇴실하지 않는 경우 직접 방문하여 퇴실을 안내한다.</li>
       </ul>
 

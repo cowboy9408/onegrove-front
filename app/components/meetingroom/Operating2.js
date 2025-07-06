@@ -28,6 +28,11 @@ export default function Operating2() {
                 <td className="border text-center p-2">-</td>
               </tr>
               <tr>
+                <td className="border text-center p-2">운영 시간</td>
+                <td className="border text-center p-2">평일 09:00 ~ 18:00</td>
+                <td className="border text-center p-2">주말 및 공휴일 휴무</td>
+              </tr>
+              <tr>
                 <td className="border text-center p-2">이용 인원</td>
                 <td className="border text-center p-2">3명</td>
                 <td className="border text-center p-2">최대 4명 이용 가능</td>
@@ -39,13 +44,18 @@ export default function Operating2() {
               </tr>
               <tr>
                 <td className="border text-center p-2">결제 방법</td>
-                <td className="border text-center p-2">이용 완료 후 현금/카드 결제</td>
+                <td className="border text-center p-2">이용 완료 후 카드 결제</td>
                 <td className="border text-center p-2">세금계산서 발행 가능</td>
               </tr>
               <tr>
                 <td className="border text-center p-2">주 사용 용도</td>
                 <td className="border text-center p-2">소규모 미팅/간담회 용도</td>
                 <td className="border text-center p-2">간담회, 임원 면접 등</td>
+              </tr>
+              <tr>
+                <td className="border text-center p-2">기본 구성</td>
+                <td className="border text-center p-2">정수기 / 75인치 TV / 소파(1인&3인) / 탁상</td>
+                <td className="border text-center p-2">PT 가능</td>
               </tr>
               <tr>
                 <td className="border text-center p-2">유료 서비스</td>
@@ -57,7 +67,8 @@ export default function Operating2() {
         </li>
         <li>2. Executive Room 은 각 라운지별 1개소씩 위치하며, 사용 대상은 원그로브 임차인으로 한다.</li>
         <li>3. 이용객은 원그로브 홈페이지를 통하여 예약 후 이용할 수 있다.</li>
-        <li>4. Executive Room 이용 요금은 이용 완료 후 라운지에서 현금 또는 카드결제, 세금계산서 발행의 방법으로 정산한다. 현금 또는 카드 결제의 경우 당일 운영시간 내에 결제하여야 하며, 세금계산서 발행 시에는 입금 기한은 당월 말일까지로 하며 입금일자를 사전에 통지하여야 한다.</li>
+        <li>4. 이용객은 미팅룸 무료 시간을 사용하여 Executive Room을 무료로 이용할 수 있다. 이 때, 1시간 예약 시 무료 시간 1시간을 차감한다.</li>
+        <li>5. Executive Room 이용 요금은 이용 완료 후 라운지에서 카드결제, 세금계산서 발행의 방법으로 정산한다. 카드 결제의 경우 당일 운영시간 내에 결제하여야 하며, 세금계산서 발행 시에는 입금 기한은 당월 말일까지로 하며 입금일자를 사전에 통지하여야 한다.</li>
         <li>5. Executive Room 예약 변경/취소 규정은 미팅룸 변경/취소 규정을 준용한다.</li>
       </ul>
 

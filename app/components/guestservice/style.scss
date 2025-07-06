@@ -5,6 +5,9 @@
 
 .inputselect {
   height: 41px !important;
+  @media (max-width: 959px) {
+    height: 32px !important;
+  }
 }
 //selsect
 .ant-select {
@@ -29,13 +32,17 @@
       border-radius: 0 !important;
       box-shadow: none !important;
     }
-    @media (max-width: 959px) {
+  }
+
+  @media (max-width: 959px) {
+    .ant-select-selector {
       height: 34px !important;
       font-size: 12px !important;
-      .ant-select-arrow {
-        width: 18px;
-        height: 18px;
-      }
+    }
+    .ant-select-arrow {
+      width: 18px;
+      height: auto;
+      margin-top: -8px;
     }
   }
 }

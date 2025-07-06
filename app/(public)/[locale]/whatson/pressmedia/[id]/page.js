@@ -13,7 +13,7 @@ import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner"
 import LineBanner from "@/app/components/common/LineBanner/page";
 import linkIcon from "@images/whatson/pressMedia/link.svg";
 
-const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
+const fetcher = (url) => _axios.get(url).then((res) => res.data.data || null);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 export default function PressMediaDetail() {
   const { id } = useParams();
@@ -43,9 +43,9 @@ export default function PressMediaDetail() {
 
   //en과 ko의 데이터가 다른 경우
   useEffect(() => {
-    if (currentData) {
-      console.log("상세 불러오기:", currentData);
-    }
+    // if (currentData) {
+    //   console.log("상세 불러오기:", currentData);
+    // }
     if (currentData === null) {
       alert(
         currentLocale === "en"
@@ -54,8 +54,8 @@ export default function PressMediaDetail() {
       );
       router.push("/whatson/pressmedia");
     }
-  }, [currentData]);
-
+  }, [currentData, currentLocale, router]);
+  console.log(currentData, "pressmeida");
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1024px)");
     setIsMobile(mediaQuery.matches);
@@ -80,8 +80,7 @@ export default function PressMediaDetail() {
     }
   };
 
-  if (isLoading)
-    return <div className="mt-[100px] text-center">Loading...</div>;
+  if (isLoading) return <div className="mt-[100px] text-center"></div>;
   if (error) return notFound();
   if (!currentData) return <></>;
 

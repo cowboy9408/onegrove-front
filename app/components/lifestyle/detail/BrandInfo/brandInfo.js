@@ -16,7 +16,7 @@ const snsIcon = {
 };
 
 export default function BrandInfo({ data }) {
-  console.log(data);
+  //console.log(data);
   return (
     <div className="mt-[40px] px-5 box-border text-center xl:mt-[100px]">
       {data?.call && (

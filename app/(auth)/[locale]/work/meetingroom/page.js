@@ -140,7 +140,7 @@ export default function MeetingRoom({ params }) {
   }, [detailId]);
 
   useEffect(() => {
-    console.log(user, userInfo);
+    // console.log(user, userInfo);
     if (!roomList) {
     }
     if (!roomList || !user || !userInfo) return;
@@ -161,6 +161,7 @@ export default function MeetingRoom({ params }) {
   }, [roomList, user, userInfo]);
 
   useEffect(() => {
+    // 인증 상태 확인 후 데이터 로딩 시작
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
@@ -181,30 +182,41 @@ export default function MeetingRoom({ params }) {
     }
   }, [hasHydrated, accessToken, router]);
 
+  // 위치 목록 로딩 및 초기 선택
   useEffect(() => {
-    if (meetingRoom && meetingRoom.length > 0 && !selectedRoom) {
-      setSelectedRoom(meetingRoom[0].id);
-    }
-  }, [meetingRoom]);
-
-  useEffect(() => {
+    if (!hasHydrated || !accessToken) return;
+    
     _axios.get("/api/v1/meeting/location-list").then((res) => {
       const data = res.data?.data || [];
       setLocationList(data);
-      if (data.length > 0) setSelectedLocation(data[0].code);
+      if (data.length > 0) {
+        setSelectedLocation(data[0].code);
+      }
     });
-  }, []);
+  }, [hasHydrated, accessToken]);
 
+  // 선택된 위치에 따른 회의실 목록 로딩
   useEffect(() => {
     if (!selectedLocation) return;
+    
     _axios
       .get(`/api/v1/meeting/room-list?isVip=N&location=${selectedLocation}`)
       .then((res) => {
         const data = res.data?.data || [];
         setRoomListByLocation(data);
-        if (data.length > 0) setSelectedRoom(data[0].id);
+        // 회의실 목록이 로드된 후에만 selectedRoom 설정
+        if (data.length > 0) {
+          setSelectedRoom(data[0].id);
+        }
       });
   }, [selectedLocation]);
+
+  // meetingRoom SWR 데이터는 selectedRoom이 이미 설정되어 있으면 변경하지 않음
+  useEffect(() => {
+    if (meetingRoom && meetingRoom.length > 0 && !selectedRoom) {
+      setSelectedRoom(meetingRoom[0].id);
+    }
+  }, [meetingRoom, selectedRoom]);
 
   const handleEventClick = (event) => {
     if (event.isOwner) {
@@ -665,19 +677,35 @@ export default function MeetingRoom({ params }) {
 
             <div className="mt-[40px] flex gap-[20px] justify-center">
               {detailModalContent?.status !== "예약 확정" && (() => {
-                // 날짜 비교 로직 추가
+                // 영업일 계산 함수
+                const getBusinessDays = (startDate, endDate) => {
+                  let count = 0;
+                  const current = dayjs(startDate);
+                  const end = dayjs(endDate);
+                  
+                  while (current.isBefore(end, 'day')) {
+                    const dayOfWeek = current.day(); // 0: 일요일, 6: 토요일
+                    if (dayOfWeek !== 0 && dayOfWeek !== 6) {
+                      count++;
+                    }
+                    current.add(1, 'day');
+                  }
+                  return count;
+                };
+                
+                // 날짜 비교 로직 추가 (영업일 기준)
                 const today = dayjs().startOf('day');
                 const reservationDate = dayjs(detailModalContent?.resveDate).startOf('day');
-                const daysDiff = reservationDate.diff(today, 'day');
+                const businessDays = getBusinessDays(today, reservationDate);
                 
-                // 유료예약일 경우 3일 전까지만, 무료예약일 경우 당일이 아닌 경우에만 버튼 표시
+                // 유료예약일 경우 3영업일 전까지만, 무료예약일 경우 1영업일 전까지만 버튼 표시
                 const isFreeReservation = detailModalContent?.paymentType === "무료 예약";
                 const isPaidReservation = detailModalContent?.paymentType === "유료 예약";
                 
                 const canModifyOrCancel = isFreeReservation 
-                  ? daysDiff > 0  // 무료예약: 당일이 아닌 경우
+                  ? businessDays >= 1  // 무료예약: 1영업일 전까지
                   : isPaidReservation 
-                    ? daysDiff >= 3  // 유료예약: 3일 전까지만
+                    ? businessDays >= 3  // 유료예약: 3영업일 전까지
                     : false;
                 
                 return canModifyOrCancel ? (

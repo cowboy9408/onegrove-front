@@ -124,7 +124,7 @@ export default function RelaxRoom({ params }) {
   };
 
   useEffect(() => {
-    console.log(user, userInfo);
+    // console.log(user, userInfo);
     if (user?.roles?.includes("OFFICE_SECRETARY_ADMIN")) {
       alert(dict("work.executiveroom.accessDenied"));
       router.push("/work");
@@ -160,6 +160,14 @@ export default function RelaxRoom({ params }) {
       setSelectedRoom(relaxRoom[0].id);
     }
   }, [relaxRoom, selectedRoom, user, userInfo]);
+
+  // 항상 당일로 selectedDate 고정
+  useEffect(() => {
+    const today = dayjs().format("YYYY-MM-DD");
+    if (selectedDate !== today) {
+      setSelectedDate(today);
+    }
+  }, [selectedDate]);
 
   const openDetailModal = async (time) => {
     try {
@@ -219,12 +227,20 @@ export default function RelaxRoom({ params }) {
             </div>
             <button
               onClick={() => {
+                // 07:00 이전에는 예약 불가
+                const now = dayjs();
+                const today7AM = dayjs().hour(7).minute(0).second(0);
+                if (now.isBefore(today7AM)) {
+                  alert("매일 오전 07:00부터 예약이 가능합니다.");
+                  return;
+                }
+                
                 const firstRoomInfo = roomInfoList?.[0];
                 if (!firstRoomInfo) return;
                 setIsModalModify(false);
                 setScheduleForm({
                   roomInfoId: firstRoomInfo?.roomInfoId,
-                  reserveDt: selectedDate,
+                  reserveDt: dayjs().format("YYYY-MM-DD"), // 항상 당일로 설정
                   reserveTime: null,
                   tel: userInfo?.tel || "",
                   roomId: selectedRoom,
@@ -278,44 +294,19 @@ export default function RelaxRoom({ params }) {
             </div>
 
             <div className="flex justify-center items-center gap-2 lg:pt-10 pt-6 !mt-0">
-              <button
-                // onClick={() =>
-                //   setSelectedDate((prev) =>
-                //     dayjs(prev).subtract(1, "day").format("YYYY-MM-DD"),
-                //   )
-                // }
-                // disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
-                disabled={true}
-                className="disabled:opacity-30"
-              >
-                <Image
-                  alt="prev"
-                  width={24}
-                  height={24}
-                  className="rotate-180"
-                  src="/images/guestservices/icon-next.svg"
-                />
-              </button>
               <span className="text-f24 font-bold text-themeBlack">
-                {dayjs(selectedDate).format("YYYY년 MM월 DD일")}
+                {dayjs().format("YYYY년 MM월 DD일")}
               </span>
-              <button
-                // onClick={() =>
-                //   setSelectedDate(
-                //     dayjs(selectedDate).add(1, "day").format("YYYY-MM-DD"),
-                //   )
-                // }
-                disabled={true}
-                className="disabled:opacity-30"
-              >
-                <Image
-                  alt="next"
-                  width={24}
-                  height={24}
-                  src="/images/guestservices/icon-next.svg"
-                />
-              </button>
             </div>
+            
+            {/* 07:00 이전 안내 메시지 */}
+            {/* {dayjs().isBefore(dayjs().hour(7).minute(0).second(0)) && (
+              <div className="text-center mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                <p className="text-orange-600 font-medium">
+                  매일 오전 07:00부터 예약이 가능합니다.
+                </p>
+              </div>
+            )} */}
 
             {roomInfoList?.length > 0 ? (
               <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5 lg:mt-[20px]">
@@ -341,8 +332,13 @@ export default function RelaxRoom({ params }) {
                       const now = dayjs();
                       const isToday =
                         selectedDate === dayjs().format("YYYY-MM-DD");
+                      
+                      // 매일 07:00 이전에는 예약 비활성화
+                      const today7AM = dayjs().hour(7).minute(0).second(0);
+                      const isBeforeActivation = now.isBefore(today7AM);
+                      
                       const isBeforeLimit =
-                        isToday && slotStartTime.isBefore(now.add(0, "minute"));
+                        isToday && (slotStartTime.isBefore(now.add(0, "minute")) || isBeforeActivation);
 
                       // 나의 예약 정보 확인 (roomSimple에서 해당 시간대의 예약이 있는지 확인)
                       let myReservation = false;
@@ -369,21 +365,6 @@ export default function RelaxRoom({ params }) {
                         }
                       }
 
-                      // 디버깅을 위한 로그 (개발 환경에서만)
-                      if (process.env.NODE_ENV === 'development' && roomSimple) {
-                        console.log(`[${timeStr}] 예약 정보:`, {
-                          timeStr,
-                          roomSimple,
-                          myReservation,
-                          reservedName,
-                          reservedNameType: typeof reservedName,
-                          reservedNameLength: reservedName?.length,
-                          reservedNameTrim: reservedName?.trim(),
-                          isArray: Array.isArray(roomSimple),
-                          reserveTime: Array.isArray(roomSimple) ? roomSimple.map(item => item.reserveTime) : roomSimple?.reserveTime
-                        });
-                      }
-
                       slots.push(
                         <li key={timeStr} className={`border relative`}>
                           {reservedName && reservedName.trim() && (
@@ -408,7 +389,7 @@ export default function RelaxRoom({ params }) {
                               <div
                                 className={`text-f12 lg:text-f14 text-themeGray66 font-medium opacity-20`}
                               >
-                                예약 마감
+                                {isBeforeActivation ? "예약 시간 전" : "예약 마감"}
                               </div>
                             </div>
                           ) : myReservation ? (
@@ -426,9 +407,17 @@ export default function RelaxRoom({ params }) {
                             <div
                               className="border-t text-center py-1 lg:py-2.5  text-f12 text-themeGray66 lg:text-f14 cursor-pointer"
                               onClick={() => {
+                                // 07:00 이전에는 예약 불가
+                                const now = dayjs();
+                                const today7AM = dayjs().hour(7).minute(0).second(0);
+                                if (now.isBefore(today7AM)) {
+                                  alert("매일 오전 07:00부터 예약이 가능합니다.");
+                                  return;
+                                }
+                                
                                 setScheduleForm({
                                   roomInfoId: roomInfoList[0]?.roomInfoId,
-                                  reserveDt: selectedDate,
+                                  reserveDt: dayjs().format("YYYY-MM-DD"), // 항상 당일로 설정
                                   reserveTime: timeStr,
                                   tel: userInfo?.tel || "",
                                   roomId: selectedRoom,

@@ -126,6 +126,7 @@ export default function RelaxRoom({ params }) {
   useEffect(() => {
     console.log(user, userInfo);
     if (user?.roles?.includes("OFFICE_SECRETARY_ADMIN")) {
+      alert(dict("work.executiveroom.accessDenied"));
       router.push("/work");
     }
   }, [user, userInfo]);

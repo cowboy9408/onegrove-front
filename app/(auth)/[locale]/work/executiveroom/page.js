@@ -94,6 +94,7 @@ export default function MeetingRoom({ params }) {
       sessionStorage.removeItem('authPageScrolled');
       // 현재 페이지가 /work가 아닌 경우에만 리다이렉트
       if (window.location.pathname !== '/work') {
+        alert(dict("work.executiveroom.accessDenied"));
         router.push("/work");
       }
     } catch (error) {

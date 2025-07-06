@@ -92,7 +92,10 @@ export default function MeetingRoom({ params }) {
       removeAccessToken();
       setUser(null);
       sessionStorage.removeItem('authPageScrolled');
-      router.push("/work");
+      // 현재 페이지가 /work가 아닌 경우에만 리다이렉트
+      if (window.location.pathname !== '/work') {
+        router.push("/work");
+      }
     } catch (error) {
       console.error(error);
     }

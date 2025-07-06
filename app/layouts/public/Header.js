@@ -601,7 +601,7 @@ export default function Header() {
               />
             </Link>
 
-            {/* {isSearchOpen ? (
+            {isSearchOpen ? (
               <button
                 onClick={() => {
                   setIsSearchOpen(false);
@@ -635,7 +635,7 @@ export default function Header() {
                   className=""
                 />
               </button>
-            )} */}
+            )}
 
             <button className="block lg:hidden">
               <Image

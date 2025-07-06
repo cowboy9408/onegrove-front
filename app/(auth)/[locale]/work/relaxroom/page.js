@@ -148,7 +148,7 @@ export default function RelaxRoom({ params }) {
           });
         }, 500); // 데이터 로딩 후 스크롤 실행
       } else {
-        alert("해당 메뉴 접근 권한이 없는 계정입니다.");
+        alert(dict("work.relaxroom.accessDenied"));
         router.push("/work");
       }
     }
@@ -226,22 +226,24 @@ export default function RelaxRoom({ params }) {
                   reserveDt: selectedDate,
                   reserveTime: null,
                   tel: userInfo?.tel || "",
+                  roomId: selectedRoom,
                 });
                 setIsModalOpen(true);
               }}
               className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
             >
-              {dict("work.guestservices.relaxroom.reservation")}
+              {dict("work.relaxroom.reserveButton")}
             </button>
           </div>
 
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
-            <div className="absolute flex top-[55px] lg:left-0">
+            <div className="absolute flex top-[45px] lg:left-0">
               <Select
-                placeholder={"수면실 선택"}
+                placeholder={dict("work.relaxroom.roomSelect")}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
                 className="custom-select-small"
+                style={{ width: 240 }}
                 suffixIcon={
                   <Image
                     width={24}
@@ -254,7 +256,7 @@ export default function RelaxRoom({ params }) {
               >
                 {relaxRoom?.map((room) => (
                   <Option key={room.id} value={room.id} className="meetoption">
-                    [{room.location}] {room.name}
+                    {room.location} {room.name}
                   </Option>
                 ))}
               </Select>
@@ -264,7 +266,7 @@ export default function RelaxRoom({ params }) {
               className="absolute flex top-[55px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0"
               onClick={() => setNoticeModalOpen(true)}
             >
-              Relax Room 예약 규정
+              {dict("work.relaxroom.rules")}
               <Image
                 src={icoNotice}
                 width={18}
@@ -429,8 +431,8 @@ export default function RelaxRoom({ params }) {
         title={
           <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
             {isModalModify
-              ? "예약 변경"
-              : dict("work.guestservices.relaxroom.reservation")}
+              ? dict("work.forms.relaxroomForm.modifyTitle")
+              : dict("work.forms.relaxroomForm.title")}
           </h2>
         }
         closeIcon={
@@ -470,7 +472,7 @@ export default function RelaxRoom({ params }) {
         title={
           <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
             <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-              예약 정보
+              {dict("work.relaxroom.reservationInfo")}
             </h2>
             <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
               Relax Room 이용 20분 전부터는 예약 수정 또는 취소가 불가능합니다.
@@ -623,7 +625,7 @@ export default function RelaxRoom({ params }) {
         centered
         title={
           <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-            Relax Room 예약 규정
+            {dict("work.relaxroom.rules")}
           </h2>
         }
         footer={null}

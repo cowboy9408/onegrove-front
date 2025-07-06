@@ -64,7 +64,7 @@ export default function ExecutiveForm({
 
         const currentCount = Number(formData?.numberVisitors || 0);
         if (currentCount > capacity) {
-          alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
+          alert(dict("work.forms.executiveForm.validation.capacityExceeded"));
           setFormData((prev) => ({ ...prev, numberVisitors: String(capacity) }));
         }
       }
@@ -174,7 +174,7 @@ export default function ExecutiveForm({
       const duration = end.diff(start, "hour");
 
       if (usertime !== null && duration > usertime) {
-        alert("잔여 무료 시간이 부족합니다. 유료 예약을 선택하거나 시간을 조정해주세요.");
+        alert(dict("work.forms.executiveForm.validation.insufficientTime"));
         return;
       }
     }
@@ -188,13 +188,13 @@ export default function ExecutiveForm({
       const status = error?.response?.status;
 
       if (status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+        if (msg === "예약할 수 없습니다.") alert(dict("work.forms.executiveForm.validation.invalidDateTime"));
+        else if (msg === "이미 등록된 예약이 있습니다.") alert(dict("work.forms.executiveForm.validation.duplicateReservation"));
       } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();
       } else {
-        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+        alert(dict("work.forms.executiveForm.validation.requiredFields"));
       }
     }
   };
@@ -224,13 +224,13 @@ export default function ExecutiveForm({
       const status = error?.response?.status;
 
       if (status === 400) {
-        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
-        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+        if (msg === "예약할 수 없습니다.") alert(dict("work.forms.executiveForm.validation.invalidDateTime"));
+        else if (msg === "이미 등록된 예약이 있습니다.") alert(dict("work.forms.executiveForm.validation.duplicateReservation"));
       } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();
       } else {
-        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+        alert(dict("work.forms.executiveForm.validation.requiredFields"));
       }
     }
   };
@@ -309,7 +309,7 @@ export default function ExecutiveForm({
               <div className="w-full flex gap-[10px] items-center">
                 {/* 시작 시간 선택 */}
                 <Select
-                  placeholder="시작 시간 선택"
+                  placeholder={dict("work.forms.executiveForm.timeSelection")}
                   value={
                     formData.resveStartTime
                       ? dayjs(formData.resveStartTime, "HH:mm:ss").format("HH:mm")
@@ -345,7 +345,7 @@ export default function ExecutiveForm({
                 ~
                 {/* 종료 시간 선택 */}
                 <Select
-                  placeholder="종료 시간 선택"
+                  placeholder={dict("work.forms.executiveForm.timeSelection")}
                   value={formData.resveEndTime ? dayjs(formData.resveEndTime, "HH:mm:ss").format("HH:mm") : undefined}
                   onChange={(val) => {
                     setFormData((prev) => ({
@@ -387,7 +387,7 @@ export default function ExecutiveForm({
               <Select
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}
-                placeholder="오피스 선택"
+                placeholder={dict("work.forms.executiveForm.roomSelection")}
                 className="w-[100px] inputselect"
                 style={{ width: '100%' }}
               >
@@ -401,7 +401,7 @@ export default function ExecutiveForm({
                   setSelectedRoom(Number(value));
                   setFormData({ ...formData, roomId: Number(value) });
                 }}
-                placeholder="회의실 선택"
+                placeholder={dict("work.forms.executiveForm.roomSelection")}
                 className="w-[120px] inputselect"
                 style={{ width: '100%' }}
               >
@@ -426,7 +426,7 @@ export default function ExecutiveForm({
                   let val = e.target.value.replace(/\D/g, "");
                   const num = Number(val);
                   if (roomCapacity && num > roomCapacity) {
-                    alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
+                    alert(dict("work.forms.executiveForm.validation.capacityExceeded"));
                     val = String(roomCapacity);
                   }
                   setFormData({ ...formData, numberVisitors: val });
@@ -439,7 +439,7 @@ export default function ExecutiveForm({
 
         <li className="w-full">
           <dl className="flex flex-col gap-[18px]">
-            <dt className="text-f16 font-medium">사용자</dt>
+            <dt className="text-f16 font-medium">{dict("work.forms.executiveForm.contactInfo")}</dt>
             <dd className="text-f14">
               <Input
                 value={formData?.realUser || ""}
@@ -487,7 +487,7 @@ export default function ExecutiveForm({
             onClick={updateSchedule}
             disabled={!isFormValid || !canModifyOrCancel}
           >
-            수정하기
+            {dict("work.forms.executiveForm.buttons.update")}
           </button>
         ) : (
           <button

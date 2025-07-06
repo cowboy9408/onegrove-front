@@ -171,7 +171,7 @@ export default function MeetingRoom({ params }) {
           });
         }, 500); // 데이터 로딩 후 스크롤 실행
       } else {
-        alert("해당 메뉴 접근 권한이 없는 계정입니다.");
+        alert(dict("work.meetingroom.accessDenied"));
         router.push("/work");
       }
     }
@@ -243,31 +243,31 @@ export default function MeetingRoom({ params }) {
                 <span className="text-28 font-bold">{userInfo?.name}</span>님
               </span>
             </div>
-            <button
-              onClick={() => {
-                setIsModalModify(false);
-                setScheduleForm({
-                  roomId: selectedRoom,
-                  companyId: userInfo.companyId ?? 119,
-                  reserver: userInfo.name,
-                  email: userInfo.email,
-                  tel: userInfo.tel,
-                  paymentType: "paid",
-                  status: "gs0101",
-                  resveDate: null,
-                  resveStartTime: null,
-                  resveEndTime: null,
-                  content: null,
-                  numberVisitors: null,
-                  note: null,
-                  realUser: null,
-                });
-                setIsModalOpen(true);
-              }}
-              className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
-            >
-              {dict("work.guestservices.meetingroom.reservation")}
-            </button>
+                          <button
+                onClick={() => {
+                  setIsModalModify(false);
+                  setScheduleForm({
+                    roomId: selectedRoom,
+                    companyId: userInfo.companyId ?? 119,
+                    reserver: userInfo.name,
+                    email: userInfo.email,
+                    tel: userInfo.tel,
+                    paymentType: "paid",
+                    status: "gs0101",
+                    resveDate: null,
+                    resveStartTime: null,
+                    resveEndTime: null,
+                    content: null,
+                    numberVisitors: null,
+                    note: null,
+                    realUser: null,
+                  });
+                  setIsModalOpen(true);
+                }}
+                className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
+              >
+                {dict("work.meetingroom.reserveButton")}
+              </button>
           </div>
 
           <div className="relative overflow-hidden bg-white">
@@ -277,7 +277,7 @@ export default function MeetingRoom({ params }) {
                   value={selectedLocation}
                   onChange={(value) => setSelectedLocation(value)}
                   label={dict("work.guestservices.meetingroom.select")}
-                  placeholder={"오피스 선택"}
+                  placeholder={dict("work.meetingroom.officeSelect")}
                   className="w-[100px] meetselect"
                   style={{ width: 95 }}
                 >
@@ -295,7 +295,7 @@ export default function MeetingRoom({ params }) {
                   value={selectedRoom ? String(selectedRoom) : ""}
                   onChange={(value) => setSelectedRoom(Number(value))}
                   label={dict("work.guestservices.meetingroom.select")}
-                  placeholder={"회의실 선택"}
+                  placeholder={dict("work.meetingroom.roomSelect")}
                   className="w-[120px] meetselect"
                   style={{ width: 180 }}
                 >
@@ -313,10 +313,10 @@ export default function MeetingRoom({ params }) {
 
               <div className="relative lg:absolute flex top-[10px] right-0 gap-[20px] items-center justify-center">
                 <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
-                  <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> 가예약
+                  <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> {dict("work.meetingroom.legend.tentative")}
                 </div>
                 <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
-                  <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> 예약 확정
+                  <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> {dict("work.meetingroom.legend.confirmed")}
                 </div>
               </div>
 
@@ -326,7 +326,7 @@ export default function MeetingRoom({ params }) {
                   setNoticeModalOpen(true);
                 }}
               >
-                Meeting Room 예약 규정
+                {dict("work.meetingroom.rules")}
                 <Image
                   src={icoNotice}
                   width={18}
@@ -345,7 +345,7 @@ export default function MeetingRoom({ params }) {
                 const selected = dayjs(dateStr).startOf("day");
                 if (selected.isSame(today)) {
                   alert(
-                    "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512",
+                    dict("work.meetingroom.sameDayReservation"),
                   );
                   return; // 모달은 열지 않음(EAST: 02-6444-7510 / WEST: 02-6444-7512)
                 }
@@ -382,8 +382,8 @@ export default function MeetingRoom({ params }) {
         title={
           <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
             {isModalModify
-              ? "예약 변경"
-              : dict("work.guestservices.meetingroom.reservation")}
+              ? dict("work.forms.executiveForm.modifyTitle")
+              : dict("work.forms.executiveForm.title")}
           </h2>
         }
         closeIcon={
@@ -437,7 +437,7 @@ export default function MeetingRoom({ params }) {
         centered
         title={
           <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-            Meeting Room 예약 규정
+            {dict("work.meetingroom.rules")}
           </h2>
         }
         footer={null}
@@ -473,10 +473,10 @@ export default function MeetingRoom({ params }) {
         title={
           <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
             <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-              예약 정보
+              {dict("work.meetingroom.reservationInfo")}
             </h2>
             <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
-              Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.
+              {dict("work.meetingroom.reservationNotice")}
             </h4>
           </div>
         }
@@ -508,13 +508,13 @@ export default function MeetingRoom({ params }) {
               <tbody>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    회의명
+                    {dict("work.meetingroom.table.meetingName")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.content}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    예약형태
+                    {dict("work.meetingroom.table.reservationType")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.paymentType}
@@ -522,14 +522,14 @@ export default function MeetingRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    Meeting Room
+                    {dict("work.meetingroom.table.meetingRoom")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.roomName}{" "}
                     {detailModalContent?.location}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    예약자
+                    {dict("work.meetingroom.table.reserver")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.realUser}{" "}
@@ -538,7 +538,7 @@ export default function MeetingRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    예약일시
+                    {dict("work.meetingroom.table.reservationDateTime")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.resveDate}{" "}
@@ -546,7 +546,7 @@ export default function MeetingRoom({ params }) {
                     {detailModalContent?.resveEndTime}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    참석인원
+                    {dict("work.meetingroom.table.attendees")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
                     {detailModalContent?.numberVisitors}
@@ -554,7 +554,7 @@ export default function MeetingRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    예약상태
+                    {dict("work.meetingroom.table.reservationStatus")}
                   </th>
                   <td
                     className={`border border-themeGrayCC w-[30%] py-[12px] px-[16px] ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
@@ -567,7 +567,7 @@ export default function MeetingRoom({ params }) {
 
             <div className="mt-[20px] bg-[#e6e2e180] p-[20px]">
               <p className="font-semibold">
-                · Meeting Room 정보 - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
+                · {dict("work.meetingroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
                 
               </p>
               <div className="flex w-full mt-[8px] gap-[20px]">
@@ -583,7 +583,7 @@ export default function MeetingRoom({ params }) {
                     </tr> */}
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        위치
+                        {dict("work.meetingroom.roomInfo.location")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         {detailRoom?.location}
@@ -591,7 +591,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        최대 수용 가능 인원
+                        {dict("work.meetingroom.roomInfo.maxCapacity")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         {detailRoom?.capacity}명
@@ -599,7 +599,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        운영 시간
+                        {dict("work.meetingroom.roomInfo.operatingHours")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         {detailRoom?.startTime} ~ {detailRoom?.endTime}{" "}
@@ -607,7 +607,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        유료 예약 시 이용 금액
+                        {dict("work.meetingroom.roomInfo.paidReservationCost")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         Meeting Room 1 - 시간 당 200,000원(Vat 별도)<br />
@@ -616,7 +616,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        무료 예약 시 차감 시간
+                        {dict("work.meetingroom.roomInfo.freeReservationDeduction")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         Meeting Room 1 - 1시간 사용 당 무료 시간 2시간 차감<br />
@@ -625,7 +625,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        취소변경 규정
+                        {dict("work.meetingroom.roomInfo.cancellationPolicy")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         무료예약 : 1 영업일전까지 무료 취소 / 이용 당일 취소 및 변경 불가<br />
@@ -634,7 +634,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        비고
+                        {dict("work.meetingroom.roomInfo.notes")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         1시간 단위로 예약 가능
@@ -667,7 +667,7 @@ export default function MeetingRoom({ params }) {
                     text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                     onClick={() => {
                       const userConfirmed = confirm(
-                        "Meeting Room을 예약 수정하시겠습니까?",
+                        dict("work.meetingroom.buttons.modifyConfirm"),
                       );
                       if (userConfirmed) {
                         setDetailModalOpen(false);
@@ -709,7 +709,7 @@ export default function MeetingRoom({ params }) {
                       }
                     }}
                   >
-                    수정 하기
+                    {dict("work.meetingroom.buttons.modify")}
                   </button>
 
                   <button
@@ -717,13 +717,13 @@ export default function MeetingRoom({ params }) {
                     text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                     onClick={() => {
                       const userConfirmed =
-                        confirm("선택한 예약을 취소하시겠습니까?");
+                        confirm(dict("work.meetingroom.buttons.cancelConfirm"));
                       if (userConfirmed) {
                         deleteSchedule();
                       }
                     }}
                   >
-                    예약 취소
+                    {dict("work.meetingroom.buttons.cancel")}
                   </button>
                 </>
               )}

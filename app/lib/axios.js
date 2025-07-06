@@ -40,19 +40,37 @@ _axios.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    
+    // 401 오류이고 아직 재시도하지 않았으며, refresh 요청이 아닌 경우에만 토큰 갱신 시도
+    if (error.response?.status === 401 && !originalRequest._retry && !originalRequest.url?.includes('/auth/refresh')) {
       originalRequest._retry = true;
+      
       try {
-        const response = await axios.post("/api/v1/auth/refresh");
+        const response = await _axios.post("/api/v1/auth/refresh");
         const newAccessToken = response.data.accessToken;
-        useAuthStore.getState().setAccessToken(newAccessToken);
-        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-        return _axios(originalRequest);
+        
+        if (newAccessToken) {
+          useAuthStore.getState().setAccessToken(newAccessToken);
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+          return _axios(originalRequest);
+        } else {
+          throw new Error('No access token received');
+        }
       } catch (refreshError) {
+        console.error('Token refresh failed:', refreshError);
         useAuthStore.getState().removeAccessToken();
+        
+        // 토큰 갱신 실패 시 로그인 페이지로 리다이렉트 (로그인 페이지가 있는 경우)
+        if (typeof window !== 'undefined') {
+          // 현재 페이지가 이미 로그인 페이지가 아닌 경우에만 리다이렉트
+          if (!window.location.pathname.includes('/login')) {
+            window.location.href = '/login';
+          }
+        }
         return Promise.reject(refreshError);
       }
     }
+    
     return Promise.reject(error);
   },
 );

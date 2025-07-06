@@ -137,9 +137,8 @@ export default function MeetingRoom({ params }) {
     console.log(user, userInfo);
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
-      const isOwner =
-        // item.companyId === userInfo.companyId &&
-        item.userId === user.id;
+      const isOwner = item.companyId === userInfo.companyId;
+      //  && item.userId === user.id;
       return {
         title: isOwner
           ? `${item.paymentType} ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
@@ -247,7 +246,7 @@ export default function MeetingRoom({ params }) {
                 <span className="text-28 font-bold">{userInfo?.name}</span>님
               </span>
             </div>
-                          <button
+              <button
                 onClick={() => {
                   setIsModalModify(false);
                   setScheduleForm({

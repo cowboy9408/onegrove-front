@@ -60,11 +60,12 @@ _axios.interceptors.response.use(
         console.error('Token refresh failed:', refreshError);
         useAuthStore.getState().removeAccessToken();
         
-        // 토큰 갱신 실패 시 로그인 페이지로 리다이렉트 (로그인 페이지가 있는 경우)
+        // 토큰 갱신 실패 시 홈페이지로 리다이렉트
+        // auth 폴더의 페이지들은 클라이언트 사이드에서 LoginModal로 처리됨
         if (typeof window !== 'undefined') {
-          // 현재 페이지가 이미 로그인 페이지가 아닌 경우에만 리다이렉트
-          if (!window.location.pathname.includes('/login')) {
-            window.location.href = '/login';
+          // 현재 페이지가 auth 폴더가 아닌 경우에만 홈페이지로 리다이렉트
+          if (!window.location.pathname.includes('/work/')) {
+            window.location.href = '/work';
           }
         }
         return Promise.reject(refreshError);

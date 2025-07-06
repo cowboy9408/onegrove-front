@@ -141,8 +141,7 @@ export default function MeetingRoom({ params }) {
     }
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
-      const isOwner = item.userId === user.id;
-      // item.companyId === userInfo.companyId &&
+      const isOwner = item.companyId === userInfo.companyId;
 
       return {
         title: isOwner

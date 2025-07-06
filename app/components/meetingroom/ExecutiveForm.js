@@ -34,6 +34,7 @@ export default function ExecutiveForm({
   const [roomCapacity, setRoomCapacity] = useState(null);
   const [isFormValid, setIsFormValid] = useState(false);
   const [canModifyOrCancel, setCanModifyOrCancel] = useState(true);
+  const [isThreeDay, setIsThreeDay] = useState(true);
 
   // 유저 남은 시간 및 최대 인원 조회
   const fetchRoomInfo = async () => {
@@ -115,6 +116,44 @@ export default function ExecutiveForm({
     if ((formData?.roomId || meetingRoom?.length > 0) && formData?.resveDate) {
       mutateTimeList();
     }
+
+    // 3일전 판단 로직 (formData.resveDate가 존재할 때만)
+    if (formData?.resveDate) {
+      // 주말과 공휴일을 제외한 3일 계산
+      const calculateBusinessDays = (startDate, days) => {
+        const HOLIDAYS = [
+          "2025-01-01",
+          "2025-03-01", 
+          "2025-05-05",
+          "2025-06-06",
+          "2025-08-15",
+          "2025-10-03",
+          "2025-10-09",
+          "2025-12-25",
+        ];
+        
+        let currentDate = dayjs(startDate);
+        let businessDaysCount = 0;
+        
+        while (businessDaysCount < days) {
+          currentDate = currentDate.add(1, "day");
+          const dayOfWeek = currentDate.day(); // 0: 일요일, 6: 토요일
+          const dateString = currentDate.format("YYYY-MM-DD");
+          
+          // 주말(토,일)이나 공휴일이 아닌 경우에만 카운트
+          if (dayOfWeek !== 0 && dayOfWeek !== 6 && !HOLIDAYS.includes(dateString)) {
+            businessDaysCount++;
+          }
+        }
+        
+        return currentDate;
+      };
+      
+      const threeBusinessDaysAgo = calculateBusinessDays(dayjs(), 3);
+      const resveDate = dayjs(formData.resveDate);
+      const isAfterThreeBusinessDaysAgo = resveDate.isAfter(threeBusinessDaysAgo);
+      setIsThreeDay(isAfterThreeBusinessDaysAgo);
+    }
   }, [formData?.roomId, formData?.resveDate, meetingRoom]);
 
 
@@ -155,8 +194,38 @@ export default function ExecutiveForm({
       const reserveDate = dayjs(resveDate);
 
       if (paymentType === "paid") {
-        // 3일 전까지 수정/취소 가능
-        setCanModifyOrCancel(now.isBefore(reserveDate.subtract(3, "day"), "day"));
+        // 주말과 공휴일을 제외한 3일 계산
+        const calculateBusinessDays = (startDate, days) => {
+          const HOLIDAYS = [
+            "2025-01-01",
+            "2025-03-01", 
+            "2025-05-05",
+            "2025-06-06",
+            "2025-08-15",
+            "2025-10-03",
+            "2025-10-09",
+            "2025-12-25",
+          ];
+          
+          let currentDate = dayjs(startDate);
+          let businessDaysCount = 0;
+          
+          while (businessDaysCount < days) {
+            currentDate = currentDate.subtract(1, "day");
+            const dayOfWeek = currentDate.day(); // 0: 일요일, 6: 토요일
+            const dateString = currentDate.format("YYYY-MM-DD");
+            
+            // 주말(토,일)이나 공휴일이 아닌 경우에만 카운트
+            if (dayOfWeek !== 0 && dayOfWeek !== 6 && !HOLIDAYS.includes(dateString)) {
+              businessDaysCount++;
+            }
+          }
+          
+          return currentDate;
+        };
+        
+        const threeBusinessDaysBefore = calculateBusinessDays(reserveDate, 3);
+        setCanModifyOrCancel(now.isBefore(threeBusinessDaysBefore, "day"));
       } else if (paymentType === "free") {
         // 당일은 수정/취소 불가
         setCanModifyOrCancel(!now.isSame(reserveDate, "day"));
@@ -289,93 +358,100 @@ export default function ExecutiveForm({
         <li className="w-full flex gap-4">
           <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.date")}</dt>
-            <dd className="flex gap-[20px] items-center">
-              <div className="w-full">
-                <DatePicker
-                  locale={dayjs.locale()}
-                  value={formData.resveDate ? dayjs(formData.resveDate) : null}
-                  onChange={(date, dateString) =>
-                    setFormData({ ...formData, resveDate: dateString })
-                  }
-                  disabledDate={(current) =>
-                    // 오늘 이전 + 한 달 뒤 이후 + 주말(0: 일, 6: 토) 비활성화
-                    current <= today.endOf("day") ||
-                    current > nextMonthEnd ||
-                    [0, 6].includes(current.day())
-                  }
-                  className="w-full"
-                />
-              </div>
-              <div className="w-full flex gap-[10px] items-center">
-                {/* 시작 시간 선택 */}
-                <Select
-                  placeholder={dict("work.forms.executiveForm.timeSelection")}
-                  value={
-                    formData.resveStartTime
-                      ? dayjs(formData.resveStartTime, "HH:mm:ss").format("HH:mm")
-                      : undefined
-                  }
-                  onChange={(val) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      resveStartTime: `${val}:00`,
-                      resveEndTime: null, // 시작 시간 변경 시 종료 시간 초기화
-                    }));
-                  }}
-                  className="w-full inputselect"
-                >
-                  {Array.from({ length: 9 }, (_, i) => {
-                    const hour = 9 + i;
-                    const formatted = `${hour.toString().padStart(2, "0")}:00`;
-                    const time = dayjs(formatted, "HH:mm");
-                    const isDisabled = isTimeDisabled(time); // ← 새 로직 반영됨
+            <dd className="flex flex-col gap-[5px]">
+              <div className="flex gap-[20px] flex-row">
+                <div className="w-full">
+                  <DatePicker
+                    locale={dayjs.locale()}
+                    value={formData.resveDate ? dayjs(formData.resveDate) : null}
+                    onChange={(date, dateString) =>
+                      setFormData({ ...formData, resveDate: dateString })
+                    }
+                    disabledDate={(current) =>
+                      // 오늘 이전 + 한 달 뒤 이후 + 주말(0: 일, 6: 토) 비활성화
+                      current <= today.endOf("day") ||
+                      current > nextMonthEnd ||
+                      [0, 6].includes(current.day())
+                    }
+                    className="w-full"
+                  />
+                </div>
+                <div className="w-full flex gap-[10px] items-center">
+                  {/* 시작 시간 선택 */}
+                  <Select
+                    placeholder={dict("work.forms.executiveForm.timeSelection")}
+                    value={
+                      formData.resveStartTime
+                        ? dayjs(formData.resveStartTime, "HH:mm:ss").format("HH:mm")
+                        : undefined
+                    }
+                    onChange={(val) => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        resveStartTime: `${val}:00`,
+                        resveEndTime: null, // 시작 시간 변경 시 종료 시간 초기화
+                      }));
+                    }}
+                    className="w-full inputselect"
+                  >
+                    {Array.from({ length: 9 }, (_, i) => {
+                      const hour = 9 + i;
+                      const formatted = `${hour.toString().padStart(2, "0")}:00`;
+                      const time = dayjs(formatted, "HH:mm");
+                      const isDisabled = isTimeDisabled(time); // ← 새 로직 반영됨
 
-                    return (
-                      <Select.Option
-                        key={formatted}
-                        value={formatted}
-                        className="inputoption"
-                        disabled={isDisabled}
-                      >
-                        {formatted}
-                      </Select.Option>
-                    );
-                  })}
-                </Select>
-                ~
-                {/* 종료 시간 선택 */}
-                <Select
-                  placeholder={dict("work.forms.executiveForm.timeSelection")}
-                  value={formData.resveEndTime ? dayjs(formData.resveEndTime, "HH:mm:ss").format("HH:mm") : undefined}
-                  onChange={(val) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      resveEndTime: `${val}:00`,
-                    }));
-                  }}
-                  className="w-full inputselect"
-                  disabled={!formData.resveStartTime}
-                >
-                  {(() => {
-                    if (!formData.resveStartTime) return null;
-
-                    const start = dayjs(formData.resveStartTime, "HH:mm:ss");
-                    const options = [];
-                    for (let i = 1; i <= 9; i++) {
-                      const next = start.add(i, "hour");
-                      if (next.hour() > 18) break;
-                      if (isTimeDisabled(start, next)) continue;
-
-                      options.push(
-                        <Select.Option key={next.format("HH:mm")} value={next.format("HH:mm")} className="inputoption" disabled={false}>
-                          {next.format("HH:mm")}
+                      return (
+                        <Select.Option
+                          key={formatted}
+                          value={formatted}
+                          className="inputoption"
+                          disabled={isDisabled}
+                        >
+                          {formatted}
                         </Select.Option>
                       );
-                    }
-                    return options;
-                  })()}
-                </Select>
+                    })}
+                  </Select>
+                  ~
+                  {/* 종료 시간 선택 */}
+                  <Select
+                    placeholder={dict("work.forms.executiveForm.timeSelection")}
+                    value={formData.resveEndTime ? dayjs(formData.resveEndTime, "HH:mm:ss").format("HH:mm") : undefined}
+                    onChange={(val) => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        resveEndTime: `${val}:00`,
+                      }));
+                    }}
+                    className="w-full inputselect"
+                    disabled={!formData.resveStartTime}
+                  >
+                    {(() => {
+                      if (!formData.resveStartTime) return null;
+
+                      const start = dayjs(formData.resveStartTime, "HH:mm:ss");
+                      const options = [];
+                      for (let i = 1; i <= 9; i++) {
+                        const next = start.add(i, "hour");
+                        if (next.hour() > 18) break;
+                        if (isTimeDisabled(start, next)) continue;
+
+                        options.push(
+                          <Select.Option key={next.format("HH:mm")} value={next.format("HH:mm")} className="inputoption" disabled={false}>
+                            {next.format("HH:mm")}
+                          </Select.Option>
+                        );
+                      }
+                      return options;
+                    })()}
+                  </Select>
+                </div>
               </div>
+              {(formData.paymentType === "paid" && !isThreeDay) && (
+                <div className="text-f14 text-[#CC0000]">
+                  유료 예약 시 오늘 기준 영업일 3일 이내 수정 및 삭제 불가하며 별도의 수수료가 발생됩니다.
+                </div>
+              )}
             </dd>
           </dl>
         </li>

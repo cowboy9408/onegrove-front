@@ -25,7 +25,7 @@ export default function InOnegrove({ data }) {
   const textbox2 = useRef();
 
   const slideArrow = data?.brandList?.length >= 3;
-  console.log(slideArrow);
+  //  console.log(slideArrow);
 
   return (
     <div

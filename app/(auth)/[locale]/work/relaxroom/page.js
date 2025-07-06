@@ -264,7 +264,7 @@ export default function RelaxRoom({ params }) {
             </div>
 
             <div
-              className="absolute flex top-[76px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0 sxm:max-w-[100px] sxm:top-[55px] sxm:leading-[1.2] xm:max-w-[140px] sm:max-w-fit xm:top-[65px] sm:top-[80px] lg:top-[60px]"
+              className="absolute flex top-[76px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0 sxm:max-w-[100px] sxm:top-[55px] sxm:leading-[1.2] xm:max-w-[140px] sm:max-w-fit xm:top-[65px] sm:top-[70px] lg:top-[60px]"
               onClick={() => setNoticeModalOpen(true)}
             >
               {dict("work.relaxroom.rules")}
@@ -479,7 +479,7 @@ export default function RelaxRoom({ params }) {
         footer={null}
         centered
         title={
-          <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
+          <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] lg:ml-[16px]">
             {isModalModify
               ? dict("work.forms.relaxroomForm.modifyTitle")
               : dict("work.forms.relaxroomForm.title")}
@@ -495,6 +495,7 @@ export default function RelaxRoom({ params }) {
           />
         }
         width={800}
+        rootClassName={"guestmodal"}
       >
         <RelaxroomForm
           isModify={isModalModify}
@@ -520,11 +521,11 @@ export default function RelaxRoom({ params }) {
         open={detailModalOpen}
         centered
         title={
-          <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+          <div className="flex flex-col gap-2.5 justify-start items-start mb-6 lg:mb-10">
+            <h2 className="text-f24 font-bold text-themeBlack lg:mt-[20px] lg:ml-[14px]">
               {dict("work.relaxroom.reservationInfo")}
             </h2>
-            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
+            <h4 className="text-themeGray82 mt-[4px] lg:ml-[14px] lg:text-f14 text-f12">
               Relax Room 이용 20분 전부터는 예약 수정 또는 취소가 불가능합니다.
             </h4>
           </div>
@@ -552,8 +553,9 @@ export default function RelaxRoom({ params }) {
         }}
       >
         {detailData && (
-          <div className="px-[14px] pb-[20px]">
-            <table className="w-full border-collapse">
+          <div className="lg:px-[14px] lg:pb-[20px]">
+            {/*pc*/}
+            <table className="w-full border-collapse lg:table hidden">
               <tbody>
                 <tr>
                   <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
@@ -597,12 +599,59 @@ export default function RelaxRoom({ params }) {
                 </tr>
               </tbody>
             </table>
-
+            {/*mo*/}
+            <table className="w-full border-collapse lg:hidden table">
+              <tbody>
+                <tr>
+                  <th className="border border-themeGrayCC w-[30%] lg:text-f16 text-f14 font-medium bg-[#e6e2e180] text-left lg:py-3 lg:px-4 px-3 py-2.5">
+                    예약자
+                  </th>
+                  <td
+                    colSpan={3}
+                    className="border border-themeGrayCC  py-[12px] px-[16px]"
+                  >
+                    {detailData.userName} ({detailData.companyName})
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[30%] lg:text-f16 text-f14 font-medium bg-[#e6e2e180] text-left lg:py-3 lg:px-4 px-3 py-2.5">
+                    Relax Room
+                  </th>
+                  <td className="border border-themeGrayCC py-[12px] px-[16px]">
+                    {detailData.roomName} {detailData.location}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[30%] lg:text-f16 text-f14 font-medium bg-[#e6e2e180] text-left lg:py-3 lg:px-4 px-3 py-2.5 break-words">
+                    Relax Room호실
+                  </th>
+                  <td className="border border-themeGrayCC  py-[12px] px-[16px]">
+                    {detailData.roomNumberName}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[30%] lg:text-f16 text-f14 font-medium bg-[#e6e2e180] text-left lg:py-3 lg:px-4 px-3 py-2.5">
+                    예약시간
+                  </th>
+                  <td className="border border-themeGrayCC py-[12px] px-[16px]">
+                    {detailData.reserveTime.slice(0, 5)} ~{" "}
+                    {detailData.reserveTime.slice(0, 3)}50
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[30%] lg:text-f16 text-f14 font-medium bg-[#e6e2e180] text-left lg:py-3 lg:px-4 px-3 py-2.5">
+                    전화번호
+                  </th>
+                  <td className="border border-themeGrayCC py-[12px] px-[16px]">
+                    {detailData.phoneNumber}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
             <div className="mt-6 text-center text-[#CC0000]">
               Relax Room 이용 시 본인 확인을 하고 있습니다. 사원증 또는 명함을
               꼭 지참해주세요.
             </div>
-
             {(() => {
               // 현재 시간과 예약 시간 비교
               const now = dayjs();
@@ -614,10 +663,10 @@ export default function RelaxRoom({ params }) {
               // 과거 시간이 아닐 때만 수정/취소 버튼 표시
               if (!isPastTime) {
                 return (
-                  <div className="mt-[40px] flex gap-[20px] justify-center">
+                  <div className="mt-2 flex gap-2 justify-center">
                     <button
-                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                      className="mt-[8px] inline-block  bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded  box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14 disabled:bg-themeWhite disabled:!text-themeGrey disabled:font-semibold"
                       onClick={() => {
                         const userConfirmed =
                           confirm("선택한 예약을 수정하시겠습니까?");
@@ -648,8 +697,8 @@ export default function RelaxRoom({ params }) {
                     </button>
 
                     <button
-                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                      className="mt-[8px] inline-block  bg-themeLGrey text-themeBlack border-none font-bold h-[30px] p-[6px_12px] border rounded  box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14 disabled:bg-themeWhite disabled:!text-themeGrey disabled:font-semibold"
                       onClick={() => {
                         const userConfirmed =
                           confirm("선택한 예약을 취소하시겠습니까?");

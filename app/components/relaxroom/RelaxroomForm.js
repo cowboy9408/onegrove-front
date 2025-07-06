@@ -213,13 +213,13 @@ export default function RelaxroomForm({
   };
 
   return (
-    <div className="guestmodal px-[16px] pb-[20px]">
-      <h4 className="text-f14 text-[#828282] mb-[40px]">
+    <div className="guestmodal lg:px-4 lg:pb-5">
+      <h4 className="text-f14 text-themeGray82 mb-6 lg:mb-10">
         Relax Room은 하루 50분 1회만 예약 가능합니다.
       </h4>
 
       <ul className="flex flex-col gap-[20px] items-start">
-        <li className="w-full flex gap-4 lg:gap-5 flex-wrap">
+        <li className="w-full flex gap-4 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
               Relax Room 선택
@@ -376,7 +376,7 @@ export default function RelaxroomForm({
           </dl>
         </li>
 
-        <li className="w-full flex gap-4 lg:gap-5 flex-wrap">
+        <li className="w-full flex gap-4 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
               {dict("work.guestservices.meetingroom.date")}

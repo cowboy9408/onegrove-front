@@ -96,14 +96,14 @@ export default function Detail() {
             </p>
           </div>
         </div>
-        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:w-[1280px] lg:px-[100px]">
+        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[100px] box-border">
           <Image
             src={currentData?.imgBodyPc}
             alt={"img pc"}
             width={1080}
             height={715}
             unoptimized
-            className="w-full hidden lg:block"
+            className="w-full hidden lg:block "
           />{" "}
           <Image
             src={currentData?.imgBodyMo}

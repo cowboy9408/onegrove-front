@@ -119,7 +119,7 @@ export default function Header() {
       setUser(null);
       // SWR 캐시 무효화하여 자동으로 데이터 재요청
       invalidateOnAuthChange();
-      if (pathname?.includes('work/') && pathname !== '/work') {
+      if (pathname?.includes("work/") && pathname !== "/work") {
         router.push(`/work`);
       }
     } catch (error) {
@@ -173,17 +173,41 @@ export default function Header() {
   }, [router, pathname]);
 
   useEffect(() => {
+    const preventScroll = (e) => {
+      e.preventDefault();
+    };
+
     if (isSearchOpen) {
-      document.body.style.overflow = "hidden";
+      // 휠, 터치, 키보드 스크롤 막기
+      document.addEventListener("wheel", preventScroll, { passive: false });
+      document.addEventListener("touchmove", preventScroll, { passive: false });
+      document.addEventListener("keydown", (e) => {
+        if (
+          [
+            "ArrowUp",
+            "ArrowDown",
+            "PageUp",
+            "PageDown",
+            "Home",
+            "End",
+            " ",
+          ].includes(e.key)
+        ) {
+          e.preventDefault();
+        }
+      });
     } else {
-      document.body.style.overflow = "";
+      document.removeEventListener("wheel", preventScroll);
+      document.removeEventListener("touchmove", preventScroll);
+      document.removeEventListener("keydown", preventScroll);
     }
 
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("wheel", preventScroll);
+      document.removeEventListener("touchmove", preventScroll);
+      document.removeEventListener("keydown", preventScroll);
     };
   }, [isSearchOpen]);
-
   useSWR("auth", fetchUser);
 
   return (
@@ -601,7 +625,7 @@ export default function Header() {
               />
             </Link>
 
-            {/* {isSearchOpen ? (
+            {isSearchOpen ? (
               <button
                 onClick={() => {
                   setIsSearchOpen(false);
@@ -635,7 +659,7 @@ export default function Header() {
                   className=""
                 />
               </button>
-            )} */}
+            )}
 
             <button className="block lg:hidden">
               <Image
@@ -732,7 +756,9 @@ export default function Header() {
           />
         </div>
       </div>
-      {isSearchOpen && <span className="dimmer"></span>}
+      {isSearchOpen && (
+        <span className="dimmer" onClick={() => setIsSearchOpen(false)}></span>
+      )}
     </header>
   );
 }

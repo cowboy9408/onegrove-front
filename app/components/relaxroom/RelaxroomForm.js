@@ -455,7 +455,7 @@ export default function RelaxroomForm({
       </ul>
 
       <div className="mt-6 text-center text-[#CC0000]">
-        원그로브 Relax Room 이용 시 신분증을 통한 본인 확인을 하고 있습니다. 신분증을 꼭 지참해주세요.
+        Relax Room 이용 시 본인 확인을 하고 있습니다. 사원증 또는 명함을 꼭 지참해주세요.
       </div>
 
       <div className="mt-6 text-center gap-[20px]">

@@ -370,6 +370,36 @@
       "myReservation": "(My Reservation)"
     },
     "forms": {
+      "meetingroomForm": {
+        "title": "Meeting Room Reservation",
+        "modifyTitle": "Reservation Modification",
+        "roomSelection": "Meeting Room Selection",
+        "dateSelection": "Date Selection",
+        "timeSelection": "Time Selection",
+        "meetingName": "Meeting Name",
+        "attendees": "Attendees",
+        "reservationType": "Reservation Type",
+        "freeReservation": "Free Reservation",
+        "paidReservation": "Paid Reservation",
+        "remainingTime": "Remaining Free Time",
+        "hours": "hours",
+        "contactInfo": "Contact Information",
+        "email": "Email",
+        "phone": "Phone Number",
+        "notes": "Notes",
+        "buttons": {
+          "save": "Reserve",
+          "update": "Update",
+          "cancel": "Cancel"
+        },
+        "validation": {
+          "insufficientTime": "Insufficient remaining free time. Please select paid reservation or adjust the time.",
+          "invalidDateTime": "Cannot reserve for the selected date and time.",
+          "duplicateReservation": "A reservation already exists.",
+          "requiredFields": "Please fill in all required fields before clicking reserve.",
+          "capacityExceeded": "The number of attendees exceeds the limit and has been adjusted to the maximum capacity."
+        }
+      },
       "executiveForm": {
         "title": "Executive Room Reservation",
         "modifyTitle": "Reservation Modification",

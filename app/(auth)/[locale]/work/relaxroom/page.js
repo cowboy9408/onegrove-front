@@ -126,6 +126,7 @@ export default function RelaxRoom({ params }) {
   useEffect(() => {
     console.log(user, userInfo);
     if (user?.roles?.includes("OFFICE_SECRETARY_ADMIN")) {
+      alert(dict("work.executiveroom.accessDenied"));
       router.push("/work");
     }
   }, [user, userInfo]);
@@ -344,14 +345,53 @@ export default function RelaxRoom({ params }) {
                         isToday && slotStartTime.isBefore(now.add(0, "minute"));
 
                       // 나의 예약 정보 확인 (roomSimple에서 해당 시간대의 예약이 있는지 확인)
-                      const myReservation = roomSimple && roomSimple.reserveTime && 
-                        roomSimple.reserveTime.startsWith(timeStr);
+                      let myReservation = false;
+                      let reservedName = null;
                       
-                      // 예약된 좌석명 표시 (나의 예약이 있을 때만)
-                      const reservedName = myReservation ? roomSimple?.roomName : null;
+                      if (roomSimple) {
+                        // roomSimple이 배열인 경우 처리
+                        const reservationData = Array.isArray(roomSimple) 
+                          ? roomSimple.find(item => item.reserveTime && 
+                              (item.reserveTime.startsWith(timeStr) || 
+                               item.reserveTime.substring(0, 5) === timeStr))
+                          : roomSimple;
+                        
+                        if (reservationData && reservationData.reserveTime) {
+                          myReservation = reservationData.reserveTime.startsWith(timeStr) || 
+                                         reservationData.reserveTime.substring(0, 5) === timeStr;
+                          
+                          if (myReservation) {
+                            reservedName = reservationData.roomName || 
+                                          reservationData.roomNumberName || 
+                                          reservationData.roomNm ||
+                                          reservationData.roomNumber;
+                          }
+                        }
+                      }
+
+                      // 디버깅을 위한 로그 (개발 환경에서만)
+                      if (process.env.NODE_ENV === 'development' && roomSimple) {
+                        console.log(`[${timeStr}] 예약 정보:`, {
+                          timeStr,
+                          roomSimple,
+                          myReservation,
+                          reservedName,
+                          reservedNameType: typeof reservedName,
+                          reservedNameLength: reservedName?.length,
+                          reservedNameTrim: reservedName?.trim(),
+                          isArray: Array.isArray(roomSimple),
+                          reserveTime: Array.isArray(roomSimple) ? roomSimple.map(item => item.reserveTime) : roomSimple?.reserveTime
+                        });
+                      }
 
                       slots.push(
                         <li key={timeStr} className={`border relative`}>
+                          {reservedName && reservedName.trim() && (
+                            <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs z-10">
+                              {reservedName} 예약 완료
+                            </div>
+                          )}
+                          
                           <div
                             className={`lg:py-10 lg:px-5 pt-7 px-3 pb-6 text-center ${(isBeforeLimit || remaining === 0) ? "opacity-20" : ""}`}
                           >
@@ -381,11 +421,6 @@ export default function RelaxRoom({ params }) {
                                   예약 정보 확인
                                 </span>
                               </div>
-                              {reservedName && (
-                                <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 text-xs">
-                                  {reservedName} 예약 완료
-                                </div>
-                              )}
                             </>
                           ) : (
                             <div

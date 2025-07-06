@@ -458,7 +458,7 @@ export default function ExecutiveForm({
 
         <li className="w-full flex gap-[20px]">
           <dl className="flex flex-col gap-[18px] w-full">
-            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.meeting")}</dt>
+            <dt className="text-f16 font-medium">Meeting Room</dt>
             <dd className="text-f14 flex gap-2">
               <Select
                 value={selectedLocation}
@@ -550,11 +550,11 @@ export default function ExecutiveForm({
         </li>
       </ul>
 
-      <div className="mt-6 text-center text-[#CC0000]">
+      {/* <div className="mt-6 text-center text-[#CC0000]">
         {formData.paymentType === "paid"
           ? "유료 예약 이용 3일 전부터 예약 수정 또는 취소가 불가능합니다."
           : "무료 예약 이용 당일에는 예약 수정 또는 취소가 불가능합니다."}
-      </div>
+      </div> */}
 
       <div className="mt-6 text-center">
         {isModify ? (

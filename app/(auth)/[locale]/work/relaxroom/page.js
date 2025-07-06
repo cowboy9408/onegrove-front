@@ -139,6 +139,15 @@ export default function RelaxRoom({ params }) {
         !user?.roll?.includes("OFFICE_SECRETARY_ADMIN")
       ) {
         setUser(claims);
+        // 로그인 후 50vh 자동 스크롤
+        setTimeout(() => {
+          const currentScrollY = window.scrollY;
+          const targetScrollY = currentScrollY + (window.innerHeight * 0.5);
+          window.scrollTo({
+            top: targetScrollY,
+            behavior: 'smooth'
+          });
+        }, 500); // 데이터 로딩 후 스크롤 실행
       } else {
         // alert("회의실 예약이 불가능한 계정입니다.");
         router.push("/work");

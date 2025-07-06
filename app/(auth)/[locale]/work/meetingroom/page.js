@@ -15,6 +15,7 @@ import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 import { Input, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
 import { parseJwt } from "@/app/lib/jwtUtils";
+import { invalidateWorkPagesSWR } from "@/app/lib/swrUtils";
 import icoClose from "@images/icon/ic_close.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
 const { Option } = Select;
@@ -124,7 +125,8 @@ export default function MeetingRoom({ params }) {
     } finally {
       mutateRoomList();
       mutateRoomDetail();
-      window.location.reload();
+      // SWR 캐시 무효화하여 자동으로 데이터 재요청
+      invalidateWorkPagesSWR();
     }
   };
 
@@ -160,6 +162,15 @@ export default function MeetingRoom({ params }) {
       const claims = parseJwt(accessToken);
       if (claims?.isReservation === "Y") {
         setUser(claims);
+        // 로그인 후 50vh 자동 스크롤
+        setTimeout(() => {
+          const currentScrollY = window.scrollY;
+          const targetScrollY = currentScrollY + (window.innerHeight * 0.5);
+          window.scrollTo({
+            top: targetScrollY,
+            behavior: 'smooth'
+          });
+        }, 500); // 데이터 로딩 후 스크롤 실행
       } else {
         // alert("회의실 예약이 불가능한 계정입니다.");
         router.push("/work");
@@ -405,7 +416,8 @@ export default function MeetingRoom({ params }) {
             setIsModalOpen(false);
             mutateRoomList();
             mutateRoomDetail();
-            window.location.reload();
+            // SWR 캐시 무효화하여 자동으로 데이터 재요청
+            invalidateWorkPagesSWR();
           }}
           logout={() => logout()}
           userInfo={userInfo}

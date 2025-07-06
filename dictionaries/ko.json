@@ -592,6 +592,36 @@
       "myReservation": "(내 예약)"
     },
     "forms": {
+      "meetingroomForm": {
+        "title": "Meeting Room 예약",
+        "modifyTitle": "예약 변경",
+        "roomSelection": "회의실 선택",
+        "dateSelection": "날짜 선택",
+        "timeSelection": "시간 선택",
+        "meetingName": "회의명",
+        "attendees": "참석인원",
+        "reservationType": "예약형태",
+        "freeReservation": "무료 예약",
+        "paidReservation": "유료 예약",
+        "remainingTime": "잔여 무료 시간",
+        "hours": "시간",
+        "contactInfo": "연락처",
+        "email": "이메일",
+        "phone": "전화번호",
+        "notes": "비고",
+        "buttons": {
+          "save": "예약하기",
+          "update": "수정하기",
+          "cancel": "취소하기"
+        },
+        "validation": {
+          "insufficientTime": "잔여 무료 시간이 부족합니다. 유료 예약을 선택하거나 시간을 조정해주세요.",
+          "invalidDateTime": "예약할 수 없는 날짜와 시간입니다.",
+          "duplicateReservation": "이미 등록된 예약이 있습니다.",
+          "requiredFields": "필수 항목을 모두 입력 후 예약하기를 눌러주세요.",
+          "capacityExceeded": "사용 인원이 초과되어, 최대 인원으로 수정되었습니다."
+        }
+      },
       "executiveForm": {
         "title": "Executive Room 예약",
         "modifyTitle": "예약 변경",

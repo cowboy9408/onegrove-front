@@ -279,13 +279,13 @@ export default function RelaxRoom({ params }) {
 
             <div className="flex justify-center items-center gap-2 lg:pt-10 pt-6 !mt-0">
               <button
-                onClick={() =>
-                  setSelectedDate((prev) =>
-                    dayjs(prev).subtract(1, "day").format("YYYY-MM-DD"),
-                  )
-                }
-                disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
-                // disabled={true}
+                // onClick={() =>
+                //   setSelectedDate((prev) =>
+                //     dayjs(prev).subtract(1, "day").format("YYYY-MM-DD"),
+                //   )
+                // }
+                // disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
+                disabled={true}
                 className="disabled:opacity-30"
               >
                 <Image
@@ -300,12 +300,12 @@ export default function RelaxRoom({ params }) {
                 {dayjs(selectedDate).format("YYYY년 MM월 DD일")}
               </span>
               <button
-                onClick={() =>
-                  setSelectedDate(
-                    dayjs(selectedDate).add(1, "day").format("YYYY-MM-DD"),
-                  )
-                }
-                // disabled={true}
+                // onClick={() =>
+                //   setSelectedDate(
+                //     dayjs(selectedDate).add(1, "day").format("YYYY-MM-DD"),
+                //   )
+                // }
+                disabled={true}
                 className="disabled:opacity-30"
               >
                 <Image

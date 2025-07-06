@@ -219,7 +219,7 @@ export default function RelaxroomForm({
       </h4>
 
       <ul className="flex flex-col gap-[20px] items-start">
-        <li className="w-full flex gap-[20px]">
+        <li className="w-full flex gap-4 lg:gap-5 flex-wrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
               Relax Room 선택
@@ -376,7 +376,7 @@ export default function RelaxroomForm({
           </dl>
         </li>
 
-        <li className="w-full flex gap-[20px]">
+        <li className="w-full flex gap-4 lg:gap-5 flex-wrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
               {dict("work.guestservices.meetingroom.date")}

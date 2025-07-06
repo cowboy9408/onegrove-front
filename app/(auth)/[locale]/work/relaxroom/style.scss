@@ -73,6 +73,9 @@
     outline: none !important;
     border-radius: none !important;
   }
+  @media (max-width: 959px) {
+    height: 32px !important;
+  }
 }
 
 .ant-select-dropdown {
@@ -122,8 +125,6 @@
     }
     .ant-select-arrow {
       width: 18px;
-      height: auto;
-      margin-top: -8px;
     }
   }
 }

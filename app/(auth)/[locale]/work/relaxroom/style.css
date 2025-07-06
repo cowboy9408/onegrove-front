@@ -3,20 +3,66 @@
   display: none !important;
 }
 
-.rbc-toolbar button:active, .rbc-toolbar button.rbc-active {
+.rbc-toolbar button:active,
+.rbc-toolbar button.rbc-active {
   box-shadow: none !important;
 }
 
-.meetselect .ant-select-selector {
+.custom-select-small.ant-select .ant-select-selector {
+  padding: 0 !important;
   border: none !important;
   outline: none !important;
-  border-radius: none !important;
+  border-radius: 0 !important;
 }
 
-.meetselect .ant-select-selector:focus {
+@media (max-width: 959px) {
+  .custom-select-small.ant-select .ant-select-selector {
+    height: 18px !important;
+  }
+}
+
+.custom-select-small.ant-select .ant-select-selector .ant-select-selection-wrap {
+  align-items: center;
+}
+
+.custom-select-small.ant-select .ant-select-selector .ant-select-selection-wrap .ant-select-selection-search {
+  width: 100%;
+  padding-inline-end: 28px !important;
+}
+
+.custom-select-small.ant-select .ant-select-selector:focus {
   border: none !important;
   outline: none !important;
-  border-radius: none !important;
+  border-radius: 0 !important;
+}
+
+.custom-select-small.ant-select .ant-select-selection-item {
+  min-width: 52px;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 600 !important;
+  padding-inline-end: 24px !important;
+}
+
+@media (max-width: 959px) {
+  .custom-select-small.ant-select .ant-select-selection-item {
+    font-size: 14px;
+  }
+}
+
+.custom-select-small.ant-select .ant-select-arrow {
+  margin-top: -12px !important;
+  right: 0;
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 959px) {
+  .custom-select-small.ant-select .ant-select-arrow {
+    margin-top: -18px !important;
+    width: auto;
+    height: auto;
+  }
 }
 
 .inputselect {
@@ -24,10 +70,9 @@
 }
 
 .inputselect .ant-select-selector {
-  border: 1px solid #E6E2E1 !important;
+  border: 1px solid #e6e2e1 !important;
   outline: none !important;
   border-radius: 4px !important;
-  padding: 5px 11px !important;
   height: 41px !important;
 }
 
@@ -39,10 +84,12 @@
 
 .meetoption .ant-select-item-option-content {
   font-size: 14px;
+  font-weight: 600;
   text-align: left;
 }
 
 .inputoption .ant-select-item-option-content {
   font-size: 14px;
+  font-weight: 600;
   text-align: left;
 }

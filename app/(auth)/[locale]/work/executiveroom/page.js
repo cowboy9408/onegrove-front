@@ -138,7 +138,7 @@ export default function MeetingRoom({ params }) {
   }, [detailId]);
 
   useEffect(() => {
-    // console.log(user, userInfo);
+    console.log(user, userInfo);
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
       const isOwner = item.companyId === userInfo.companyId;
@@ -157,7 +157,6 @@ export default function MeetingRoom({ params }) {
   }, [roomList, user, userInfo]);
 
   useEffect(() => {
-    // 인증 상태 확인 후 데이터 로딩 시작
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
@@ -176,43 +175,32 @@ export default function MeetingRoom({ params }) {
         router.push("/work");
       }
     }
-  }, [hasHydrated, accessToken, router]);
+  }, [hasHydrated, accessToken]);
 
-  // 위치 목록 로딩 및 초기 선택
   useEffect(() => {
-    if (!hasHydrated || !accessToken) return;
-    
+    if (meetingRoom && meetingRoom.length > 0 && !selectedRoom) {
+      setSelectedRoom(meetingRoom[0].id);
+    }
+  }, [meetingRoom]);
+
+  useEffect(() => {
     _axios.get("/api/v1/meeting/location-list").then((res) => {
       const data = res.data?.data || [];
       setLocationList(data);
-      if (data.length > 0) {
-        setSelectedLocation(data[0].code);
-      }
+      if (data.length > 0) setSelectedLocation(data[0].code);
     });
-  }, [hasHydrated, accessToken]);
+  }, []);
 
-  // 선택된 위치에 따른 회의실 목록 로딩
   useEffect(() => {
     if (!selectedLocation) return;
-    
     _axios
       .get(`/api/v1/meeting/room-list?isVip=Y&location=${selectedLocation}`)
       .then((res) => {
         const data = res.data?.data || [];
         setRoomListByLocation(data);
-        // 회의실 목록이 로드된 후에만 selectedRoom 설정
-        if (data.length > 0) {
-          setSelectedRoom(data[0].id);
-        }
+        if (data.length > 0) setSelectedRoom(data[0].id);
       });
   }, [selectedLocation]);
-
-  // meetingRoom SWR 데이터는 selectedRoom이 이미 설정되어 있으면 변경하지 않음
-  useEffect(() => {
-    if (meetingRoom && meetingRoom.length > 0 && !selectedRoom) {
-      setSelectedRoom(meetingRoom[0].id);
-    }
-  }, [meetingRoom, selectedRoom]);
 
   const handleEventClick = (event) => {
     if (event.isOwner) {
@@ -251,9 +239,9 @@ export default function MeetingRoom({ params }) {
         </div>
         <div className="max-w-[1240px] px-5 lg:px-0 lg:mx-auto">
           <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
-            <div className="flex flex-col lg:flex-row text-f18 font-medium items-center">
+            <div className="text-f18 font-medium">
               <span>{userInfo?.companyName}</span>
-              <span className="lg:ml-[8px] text-f28">
+              <span className="ml-[8px] text-f28">
                 <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
               </span>
             </div>
@@ -286,7 +274,7 @@ export default function MeetingRoom({ params }) {
 
           <div className="relative overflow-hidden bg-white">
             <div>
-              <div className="flex gap-[8px] absolute left-0 top-[42px] lg:top-[24px] w-full lg:w-auto justify-center lg:justify-start">
+              <div className="flex gap-[8px] relative lg:absolute left-0 top-[24px]">
                 <Select
                   value={selectedLocation}
                   onChange={(value) => setSelectedLocation(value)}
@@ -323,17 +311,17 @@ export default function MeetingRoom({ params }) {
                 </Select>
               </div>
 
-              <div className="absolute flex top-[80px] lg:top-[10px] left-0 lg:left-auto lg:right-0 gap-[16px] lg:gap-[20px] items-center justify-center">
-                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
+              <div className="relative lg:absolute flex top-[10px] right-0 gap-[20px] items-center justify-center">
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
                   <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> {dict("work.executiveroom.legend.tentative")}
                 </div>
-                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
                   <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> {dict("work.executiveroom.legend.confirmed")}
                 </div>
               </div>
 
               <div
-                className="absolute flex top-[80px] lg:top-[38px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14"
+                className="relative lg:absolute flex top-[38px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
                 onClick={() => {
                   setNoticeModalOpen(true);
                 }}
@@ -391,7 +379,7 @@ export default function MeetingRoom({ params }) {
         footer={null}
         centered
         title={
-          <h2 className="mb-[24px] lg:mb-[40px] text-f20 lg:text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
+          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
             {isModalModify
               ? dict("work.forms.executiveForm.modifyTitle")
               : dict("work.forms.executiveForm.title")}
@@ -482,11 +470,11 @@ export default function MeetingRoom({ params }) {
         open={detailModalOpen}
         centered
         title={
-          <div className="flex flex-col gap-2.5 justify-start items-start mb-[24px] lg:mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[14px]">
+          <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
+            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
               {dict("work.executiveroom.reservationInfo")}
             </h2>
-            <h4 className="text-themeGray82 mt-[4px] ml-[-4px] lg:ml-[14px]">
+            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
               {dict("work.executiveroom.reservationNotice")}
             </h4>
           </div>
@@ -514,7 +502,7 @@ export default function MeetingRoom({ params }) {
         }}
       >
         {detailModalContent && (
-          <div className="px-[-4px] lg:px-[14px] pb-[20px]">
+          <div className="px-[14px] pb-[20px]">
             <table className="w-full border-collapse">
               <tbody>
                 <tr>
@@ -581,7 +569,7 @@ export default function MeetingRoom({ params }) {
                 · {dict("work.executiveroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
                 
               </p>
-              <div className="flex w-full flex-col lg:flex-row mt-[8px] gap-[20px]">
+              <div className="flex w-full mt-[8px] gap-[20px]">
                 <table className="w-full border-collapse">
                   <tbody>
                     {/* <tr>
@@ -661,7 +649,7 @@ export default function MeetingRoom({ params }) {
                     }
                     alt="search_black"
                     priority
-                    className="w-full lg:w-[330px]"
+                    className=""
                     width={330}
                     height={222}
                   />
@@ -671,35 +659,19 @@ export default function MeetingRoom({ params }) {
 
             <div className="mt-[40px] flex gap-[20px] justify-center">
               {detailModalContent?.status !== "예약 확정" && (() => {
-                // 영업일 계산 함수
-                const getBusinessDays = (startDate, endDate) => {
-                  let count = 0;
-                  const current = dayjs(startDate);
-                  const end = dayjs(endDate);
-                  
-                  while (current.isBefore(end, 'day')) {
-                    const dayOfWeek = current.day(); // 0: 일요일, 6: 토요일
-                    if (dayOfWeek !== 0 && dayOfWeek !== 6) {
-                      count++;
-                    }
-                    current.add(1, 'day');
-                  }
-                  return count;
-                };
-                
-                // 날짜 비교 로직 추가 (영업일 기준)
+                // 날짜 비교 로직 추가
                 const today = dayjs().startOf('day');
                 const reservationDate = dayjs(detailModalContent?.resveDate).startOf('day');
-                const businessDays = getBusinessDays(today, reservationDate);
+                const daysDiff = reservationDate.diff(today, 'day');
                 
-                // 유료예약일 경우 3영업일 전까지만, 무료예약일 경우 1영업일 전까지만 버튼 표시
+                // 유료예약일 경우 3일 전까지만, 무료예약일 경우 당일이 아닌 경우에만 버튼 표시
                 const isFreeReservation = detailModalContent?.paymentType === "무료 예약";
                 const isPaidReservation = detailModalContent?.paymentType === "유료 예약";
                 
                 const canModifyOrCancel = isFreeReservation 
-                  ? businessDays >= 1  // 무료예약: 1영업일 전까지
+                  ? daysDiff > 0  // 무료예약: 당일이 아닌 경우
                   : isPaidReservation 
-                    ? businessDays >= 3  // 유료예약: 3영업일 전까지
+                    ? daysDiff >= 3  // 유료예약: 3일 전까지만
                     : false;
                 
                 return canModifyOrCancel ? (

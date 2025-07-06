@@ -159,7 +159,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                 {dataChecked?.map((datalist, index) => (
                   <div key={datalist.id}>
                     {/*pc*/}
-                    <table className="w-full table lg:hidden custom-table">
+                    <table className="w-full lg:table hidden custom-table">
                       <tbody>
                         <tr>
                           <th>방문 날짜</th>
@@ -180,7 +180,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                       </tbody>
                     </table>
                     {/*mo*/}
-                    <table className="w-full lg:table hidden custom-table">
+                    <table className="w-full table lg:hidden custom-table">
                       <tbody>
                         <tr>
                           <th>방문 날짜</th>

@@ -93,7 +93,10 @@ export default function MeetingRoom({ params }) {
       removeAccessToken();
       setUser(null);
       sessionStorage.removeItem('authPageScrolled');
-      router.push("/work");
+      // 현재 페이지가 /work가 아닌 경우에만 리다이렉트
+      if (window.location.pathname !== '/work') {
+        router.push("/work");
+      }
     } catch (error) {
       console.error(error);
     }
@@ -245,7 +248,7 @@ export default function MeetingRoom({ params }) {
                 {userInfo?.companyName}
               </span>
               <span className="text-f22 lg:text-f28 flex-auto">
-                <span className="text-28 font-bold">{userInfo?.name}</span>님
+                <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
               </span>
             </div>
                           <button

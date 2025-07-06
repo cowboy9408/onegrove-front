@@ -63,8 +63,8 @@ _axios.interceptors.response.use(
         // 토큰 갱신 실패 시 홈페이지로 리다이렉트
         // auth 폴더의 페이지들은 클라이언트 사이드에서 LoginModal로 처리됨
         if (typeof window !== 'undefined') {
-          // 현재 페이지가 auth 폴더가 아닌 경우에만 홈페이지로 리다이렉트
-          if (!window.location.pathname.includes('/work/')) {
+          // 현재 페이지가 auth 폴더가 아니고 /work가 아닌 경우에만 홈페이지로 리다이렉트
+          if (!window.location.pathname.includes('/work/') && window.location.pathname !== '/work') {
             window.location.href = '/work';
           }
         }

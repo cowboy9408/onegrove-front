@@ -12,7 +12,7 @@ import Editor from "@/app/components/common/editor/editor";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
 
-const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || null);
 
 export default function Detail() {
   const dict = useTranslations("");
@@ -54,25 +54,19 @@ export default function Detail() {
   };
 
   //en, ko 데이터 상이한 경우
-  const hasAlertedRef = useRef({});
 
   useEffect(() => {
-    const key = `${currentLocale}_${basePath}`; // 언어와 경로 조합으로 키 생성
-
-    if (
-      !isLoading &&
-      (!currentData || currentData.length === 0) &&
-      !hasAlertedRef.current[key]
-    ) {
-      hasAlertedRef.current[key] = true;
+    if (currentData === null) {
       alert(
         currentLocale === "en"
           ? "The page you are looking for does not exist."
           : "페이지가 존재하지 않습니다.",
       );
-      router.push(`/${currentLocale}/whatson`);
+      router.push("/whatson");
     }
-  }, [currentData, isLoading, currentLocale, router, basePath]);
+  }, [currentData, isLoading, currentLocale, router]);
+
+  console.log(currentData);
 
   if (error) return notFound();
   if (isLoading) return <></>;

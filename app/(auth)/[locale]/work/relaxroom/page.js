@@ -76,6 +76,7 @@ export default function RelaxRoom({ params }) {
       : null,
     fetcher,
   );
+  
 
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
@@ -123,7 +124,7 @@ export default function RelaxRoom({ params }) {
   };
 
   useEffect(() => {
-    // console.log(user, userInfo);
+    console.log(user, userInfo);
     if (user?.roles?.includes("OFFICE_SECRETARY_ADMIN")) {
       alert(dict("work.executiveroom.accessDenied"));
       router.push("/work");
@@ -159,14 +160,6 @@ export default function RelaxRoom({ params }) {
       setSelectedRoom(relaxRoom[0].id);
     }
   }, [relaxRoom, selectedRoom, user, userInfo]);
-
-  // 항상 당일로 selectedDate 고정
-  useEffect(() => {
-    const today = dayjs().format("YYYY-MM-DD");
-    if (selectedDate !== today) {
-      setSelectedDate(today);
-    }
-  }, [selectedDate]);
 
   const openDetailModal = async (time) => {
     try {
@@ -226,20 +219,12 @@ export default function RelaxRoom({ params }) {
             </div>
             <button
               onClick={() => {
-                // 07:00 이전에는 예약 불가
-                const now = dayjs();
-                const today7AM = dayjs().hour(7).minute(0).second(0);
-                if (now.isBefore(today7AM)) {
-                  alert("매일 오전 07:00부터 예약이 가능합니다.");
-                  return;
-                }
-
                 const firstRoomInfo = roomInfoList?.[0];
                 if (!firstRoomInfo) return;
                 setIsModalModify(false);
                 setScheduleForm({
                   roomInfoId: firstRoomInfo?.roomInfoId,
-                  reserveDt: dayjs().format("YYYY-MM-DD"), // 항상 당일로 설정
+                  reserveDt: selectedDate,
                   reserveTime: null,
                   tel: userInfo?.tel || "",
                   roomId: selectedRoom,
@@ -253,12 +238,13 @@ export default function RelaxRoom({ params }) {
           </div>
 
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
-            <div className="absolute flex lg:top-[48px] top-[70px]  lg:left-0">
+            <div className="absolute flex top-[45px] lg:left-0">
               <Select
                 placeholder={dict("work.relaxroom.roomSelect")}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
                 className="custom-select-small"
+                style={{ width: 240 }}
                 suffixIcon={
                   <Image
                     width={24}
@@ -292,22 +278,47 @@ export default function RelaxRoom({ params }) {
             </div>
 
             <div className="flex justify-center items-center gap-2 lg:pt-10 pt-6 !mt-0">
+              <button
+                onClick={() =>
+                  setSelectedDate((prev) =>
+                    dayjs(prev).subtract(1, "day").format("YYYY-MM-DD"),
+                  )
+                }
+                disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
+                // disabled={true}
+                className="disabled:opacity-30"
+              >
+                <Image
+                  alt="prev"
+                  width={24}
+                  height={24}
+                  className="rotate-180"
+                  src="/images/guestservices/icon-next.svg"
+                />
+              </button>
               <span className="text-f24 font-bold text-themeBlack">
-                {dayjs().format("YYYY년 MM월 DD일")}
+                {dayjs(selectedDate).format("YYYY년 MM월 DD일")}
               </span>
+              <button
+                onClick={() =>
+                  setSelectedDate(
+                    dayjs(selectedDate).add(1, "day").format("YYYY-MM-DD"),
+                  )
+                }
+                // disabled={true}
+                className="disabled:opacity-30"
+              >
+                <Image
+                  alt="next"
+                  width={24}
+                  height={24}
+                  src="/images/guestservices/icon-next.svg"
+                />
+              </button>
             </div>
 
-            {/* 07:00 이전 안내 메시지 */}
-            {/* {dayjs().isBefore(dayjs().hour(7).minute(0).second(0)) && (
-              <div className="text-center mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <p className="text-orange-600 font-medium">
-                  매일 오전 07:00부터 예약이 가능합니다.
-                </p>
-              </div>
-            )} */}
-
             {roomInfoList?.length > 0 ? (
-              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5  lg:mt-[20px]">
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5 lg:mt-[20px]">
                 {roomInfoList &&
                   relaxRoom &&
                   roomCount &&
@@ -330,13 +341,8 @@ export default function RelaxRoom({ params }) {
                       const now = dayjs();
                       const isToday =
                         selectedDate === dayjs().format("YYYY-MM-DD");
-
-                      // 매일 07:00 이전에는 예약 비활성화
-                      const today7AM = dayjs().hour(7).minute(0).second(0);
-                      const isBeforeActivation = now.isBefore(today7AM);
-
                       const isBeforeLimit =
-                        isToday && (slotStartTime.isBefore(now.add(0, "minute")) || isBeforeActivation);
+                        isToday && slotStartTime.isBefore(now.add(0, "minute"));
 
                       // 나의 예약 정보 확인 (roomSimple에서 해당 시간대의 예약이 있는지 확인)
                       let myReservation = false;
@@ -363,6 +369,21 @@ export default function RelaxRoom({ params }) {
                         }
                       }
 
+                      // 디버깅을 위한 로그 (개발 환경에서만)
+                      if (process.env.NODE_ENV === 'development' && roomSimple) {
+                        console.log(`[${timeStr}] 예약 정보:`, {
+                          timeStr,
+                          roomSimple,
+                          myReservation,
+                          reservedName,
+                          reservedNameType: typeof reservedName,
+                          reservedNameLength: reservedName?.length,
+                          reservedNameTrim: reservedName?.trim(),
+                          isArray: Array.isArray(roomSimple),
+                          reserveTime: Array.isArray(roomSimple) ? roomSimple.map(item => item.reserveTime) : roomSimple?.reserveTime
+                        });
+                      }
+
                       slots.push(
                         <li key={timeStr} className={`border relative`}>
                           {reservedName && reservedName.trim() && (
@@ -387,7 +408,7 @@ export default function RelaxRoom({ params }) {
                               <div
                                 className={`text-f12 lg:text-f14 text-themeGray66 font-medium opacity-20`}
                               >
-                                {isBeforeActivation ? "예약 시간 전" : "예약 마감"}
+                                예약 마감
                               </div>
                             </div>
                           ) : myReservation ? (
@@ -405,17 +426,9 @@ export default function RelaxRoom({ params }) {
                             <div
                               className="border-t text-center py-1 lg:py-2.5  text-f12 text-themeGray66 lg:text-f14 cursor-pointer"
                               onClick={() => {
-                                // 07:00 이전에는 예약 불가
-                                const now = dayjs();
-                                const today7AM = dayjs().hour(7).minute(0).second(0);
-                                if (now.isBefore(today7AM)) {
-                                  alert("매일 오전 07:00부터 예약이 가능합니다.");
-                                  return;
-                                }
-
                                 setScheduleForm({
                                   roomInfoId: roomInfoList[0]?.roomInfoId,
-                                  reserveDt: dayjs().format("YYYY-MM-DD"), // 항상 당일로 설정
+                                  reserveDt: selectedDate,
                                   reserveTime: timeStr,
                                   tel: userInfo?.tel || "",
                                   roomId: selectedRoom,
@@ -451,7 +464,7 @@ export default function RelaxRoom({ params }) {
         footer={null}
         centered
         title={
-          <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] lg:ml-[16px]">
+          <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
             {isModalModify
               ? dict("work.forms.relaxroomForm.modifyTitle")
               : dict("work.forms.relaxroomForm.title")}
@@ -467,14 +480,13 @@ export default function RelaxRoom({ params }) {
           />
         }
         width={800}
-        rootClassName={"guestmodal"}
       >
         <RelaxroomForm
           isModify={isModalModify}
           formData={scheduleForm}
           setFormData={setScheduleForm}
           onClose={() => {
-            setIsModalOpen(false);
+            setIsModalOpen(false)
           }}
           logout={logout}
           userInfo={userInfo}
@@ -493,11 +505,11 @@ export default function RelaxRoom({ params }) {
         open={detailModalOpen}
         centered
         title={
-          <div className="flex flex-col gap-2.5 justify-start items-start mb-6 lg:mb-10">
-            <h2 className="text-f24 font-bold text-themeBlack lg:mt-[20px] lg:ml-[14px]">
+          <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
+            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
               {dict("work.relaxroom.reservationInfo")}
             </h2>
-            <h4 className="text-themeGray82 mt-[4px] lg:ml-[14px] lg:text-f14 text-f12">
+            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
               Relax Room 이용 20분 전부터는 예약 수정 또는 취소가 불가능합니다.
             </h4>
           </div>
@@ -525,9 +537,8 @@ export default function RelaxRoom({ params }) {
         }}
       >
         {detailData && (
-          <div className="lg:px-[14px] lg:pb-[20px]">
-            {/*pc*/}
-            <table className="w-full border-collapse lg:table hidden">
+          <div className="px-[14px] pb-[20px]">
+            <table className="w-full border-collapse">
               <tbody>
                 <tr>
                   <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
@@ -584,10 +595,10 @@ export default function RelaxRoom({ params }) {
               // 과거 시간이 아닐 때만 수정/취소 버튼 표시
               if (!isPastTime) {
                 return (
-                  <div className="mt-2 flex gap-2 justify-center">
+                  <div className="mt-[40px] flex gap-[20px] justify-center">
                     <button
-                      className="mt-[8px] inline-block  bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded  box-border
-                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14 disabled:bg-themeWhite disabled:!text-themeGrey disabled:font-semibold"
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                       onClick={() => {
                         const userConfirmed =
                           confirm("선택한 예약을 수정하시겠습니까?");
@@ -613,8 +624,8 @@ export default function RelaxRoom({ params }) {
                     </button>
 
                     <button
-                      className="mt-[8px] inline-block  bg-themeLGrey text-themeBlack border-none font-bold h-[30px] p-[6px_12px] border rounded  box-border
-                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14 disabled:bg-themeWhite disabled:!text-themeGrey disabled:font-semibold"
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                       onClick={() => {
                         const userConfirmed =
                           confirm("선택한 예약을 취소하시겠습니까?");

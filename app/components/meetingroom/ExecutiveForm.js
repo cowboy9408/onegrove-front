@@ -6,12 +6,7 @@ import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import _axios from "@/app/lib/axios";
 dayjs.extend(isSameOrBefore);
-import Image from "next/image";
-import calendar from "@images/icon/icon-20-calendar.svg";
-import calendarMo from "@images/icon/icon-18-calendar.svg";
-import selectArrow from "@images/icon/icon-20-select-arrow.svg";
-import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
-import "./style.scss";
+
 const { Option } = Select;
 
 export default function ExecutiveForm({
@@ -310,10 +305,10 @@ export default function ExecutiveForm({
   };
 
   return (
-    <div className="guestmodal px-[-4px] lg:px-[16px] pb-[20px]">
-      <ul className="flex flex-col gap-[16px] lg:gap-[20px] items-start">
+    <div className="guestmodal px-[16px] pb-[20px]">
+      <ul className="flex flex-col gap-[20px] items-start">
         <li className="w-full">
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
+          <dl className="flex flex-col gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
@@ -335,14 +330,14 @@ export default function ExecutiveForm({
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}
-                className="flex flex-col lg:grid lg:grid-cols-2 gap-[8px] w-full"
+                className="grid grid-cols-2 w-full"
               />
             </dd>
           </dl>
         </li>
 
         <li className="w-full">
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
+          <dl className="flex flex-col gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.title")}</dt>
             <dd className="text-f14">
               <Input
@@ -361,10 +356,10 @@ export default function ExecutiveForm({
         </li>
 
         <li className="w-full flex gap-4">
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
+          <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.date")}</dt>
             <dd className="flex flex-col gap-[5px]">
-              <div className="flex gap-[8px] lg:gap-[20px] flex-col lg:flex-row">
+              <div className="flex gap-[20px] flex-row">
                 <div className="w-full">
                   <DatePicker
                     locale={dayjs.locale()}
@@ -378,25 +373,7 @@ export default function ExecutiveForm({
                       current > nextMonthEnd ||
                       [0, 6].includes(current.day())
                     }
-                    suffixIcon={
-                      <div>
-                        <Image
-                          src={calendar}
-                          width={20}
-                          height={20}
-                          className="lg:block hidden"
-                          alt={"icon"}
-                        />
-                        <Image
-                          src={calendarMo}
-                          width={18}
-                          height={18}
-                          className="block lg:hidden"
-                          alt={"icon"}
-                        />
-                      </div>
-                    }
-                    className="w-full lg:h-[41px] h-[34px]"
+                    className="w-full"
                   />
                 </div>
                 <div className="w-full flex gap-[10px] items-center">
@@ -415,25 +392,7 @@ export default function ExecutiveForm({
                         resveEndTime: null, // 시작 시간 변경 시 종료 시간 초기화
                       }));
                     }}
-                    className="w-full"
-                    suffixIcon={
-                      <div>
-                        <Image
-                          src={selectArrow}
-                          width={20}
-                          height={20}
-                          className="lg:block hidden"
-                          alt={"icon"}
-                        />
-                        <Image
-                          src={selectArrowMo}
-                          width={18}
-                          height={18}
-                          className="block lg:hidden"
-                          alt={"icon"}
-                        />
-                      </div>
-                    }
+                    className="w-full inputselect"
                   >
                     {Array.from({ length: 9 }, (_, i) => {
                       const hour = 9 + i;
@@ -464,25 +423,7 @@ export default function ExecutiveForm({
                         resveEndTime: `${val}:00`,
                       }));
                     }}
-                    className="w-full"
-                    suffixIcon={
-                      <div>
-                        <Image
-                          src={selectArrow}
-                          width={20}
-                          height={20}
-                          className="lg:block hidden"
-                          alt={"icon"}
-                        />
-                        <Image
-                          src={selectArrowMo}
-                          width={18}
-                          height={18}
-                          className="block lg:hidden"
-                          alt={"icon"}
-                        />
-                      </div>
-                    }
+                    className="w-full inputselect"
                     disabled={!formData.resveStartTime}
                   >
                     {(() => {
@@ -515,33 +456,15 @@ export default function ExecutiveForm({
           </dl>
         </li>
 
-        <li className="w-full flex gap-[8px] lg:gap-[20px] flex-col lg:flex-row">
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
+        <li className="w-full flex gap-[20px]">
+          <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">Meeting Room</dt>
             <dd className="text-f14 flex gap-2">
               <Select
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}
                 placeholder={dict("work.forms.executiveForm.roomSelection")}
-                className="w-full"
-                suffixIcon={
-                  <div>
-                    <Image
-                      src={selectArrow}
-                      width={20}
-                      height={20}
-                      className="lg:block hidden"
-                      alt={"icon"}
-                    />
-                    <Image
-                      src={selectArrowMo}
-                      width={18}
-                      height={18}
-                      className="block lg:hidden"
-                      alt={"icon"}
-                    />
-                  </div>
-                }
+                className="w-[100px] inputselect"
                 style={{ width: '100%' }}
               >
                 {(locationList || []).map(loc => (
@@ -555,25 +478,7 @@ export default function ExecutiveForm({
                   setFormData({ ...formData, roomId: Number(value) });
                 }}
                 placeholder={dict("work.forms.executiveForm.roomSelection")}
-                className="w-full"
-                suffixIcon={
-                  <div>
-                    <Image
-                      src={selectArrow}
-                      width={20}
-                      height={20}
-                      className="lg:block hidden"
-                      alt={"icon"}
-                    />
-                    <Image
-                      src={selectArrowMo}
-                      width={18}
-                      height={18}
-                      className="block lg:hidden"
-                      alt={"icon"}
-                    />
-                  </div>
-                }
+                className="w-[120px] inputselect"
                 style={{ width: '100%' }}
               >
                 {(roomListByLocation || []).map(room => (
@@ -583,7 +488,7 @@ export default function ExecutiveForm({
             </dd>
           </dl>
           
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
+          <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.member")}</dt>
             <dd className="text-f14">
               <Input
@@ -609,7 +514,7 @@ export default function ExecutiveForm({
         </li>
 
         <li className="w-full">
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
+          <dl className="flex flex-col gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.forms.executiveForm.realUser")}</dt>
             <dd className="text-f14">
               <Input
@@ -629,7 +534,7 @@ export default function ExecutiveForm({
         </li>
 
         <li className="w-full">
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
+          <dl className="flex flex-col gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.note")}</dt>
             <dd className="text-f14">
               <Input

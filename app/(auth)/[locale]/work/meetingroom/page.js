@@ -140,7 +140,7 @@ export default function MeetingRoom({ params }) {
   }, [detailId]);
 
   useEffect(() => {
-    console.log(user, userInfo);
+    // console.log(user, userInfo);
     if (!roomList) {
     }
     if (!roomList || !user || !userInfo) return;

@@ -149,15 +149,6 @@ export default function LifeStylePage(callback, deps) {
     }
   }, [lifeStyleCategoriesList, category]);
 
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    const sortVal = searchParams.get("order") || "";
-    const keywordVal = searchParams.get("name") || "";
-    setSort(sortVal);
-    setCategory(cateVal);
-    setKeyword(keywordVal);
-  }, [searchParams]);
-
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -168,16 +159,13 @@ export default function LifeStylePage(callback, deps) {
       }),
     );
 
-    console.log("c", category, "o", sort, "k", keyword, "sortclick");
-    router.push(
+    router.replace(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}&order=${sort}&name=${keyword}`,
       { scroll: false },
     );
   };
-
   const sortClickHandler = (val) => {
-    console.log("c", category, "o", sort, "k", keyword, "sortclick");
-    router.push(
+    router.replace(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${val}&name=${keyword}`,
       { scroll: false },
     );
@@ -185,12 +173,12 @@ export default function LifeStylePage(callback, deps) {
   //검색어
   const handleSearch = useCallback(
     debounce((val) => {
-      router.push(
+      router.replace(
         `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
         { scroll: false },
       );
-    }, 500),
-    [category, currentLocale, router, sort],
+    }, 1),
+    [currentLocale, router],
   );
 
   //검색 keyup
@@ -220,6 +208,22 @@ export default function LifeStylePage(callback, deps) {
   const handleCancel = () => {
     setIsModalOpen(false);
   };
+
+  useEffect(() => {
+    console.log("=== useEffect triggered ===");
+    console.log("History length:", window.history.length);
+    console.trace("useEffect call stack");
+
+    const cateVal = searchParams.get("category") || "";
+    const sortVal = searchParams.get("order") || "";
+    const keywordVal = searchParams.get("name") || "";
+
+    console.log("Extracted values:", { cateVal, sortVal, keywordVal });
+
+    setSort(sortVal);
+    setCategory(cateVal);
+    setKeyword(keywordVal);
+  }, [searchParams]);
   return (
     <div className="mx-auto">
       <KeyVisual data={submainData} />

@@ -39,12 +39,25 @@ export default function KeyVisual({ data }) {
         });
       } else if (data?.length === 1) {
         // 1장일 때 - 1번만 실행 (repeat 없음)
-        gsap.set(imageRefs.current, { scale: 1.1 });
+
+        imageRefs.current.forEach((ref) => {
+          if (ref) {
+            const img = ref.querySelector("img");
+            if (img) {
+              gsap.set(img, { scale: 1.25 });
+            }
+          }
+        });
+
+        //gsap.set(imageRefs.current[0], { scale: 1.1 });
         const tl = gsap.timeline({
           defaults: { ease: "power2.inOut" },
         });
 
-        tl.to(imageRefs.current[0], { scale: 1, duration: 5 });
+        tl.to(imageRefs.current[0]?.querySelector("img"), {
+          scale: 1,
+          duration: 4,
+        });
       }
 
       // Optional: scroll-triggered text animation

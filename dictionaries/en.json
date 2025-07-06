@@ -673,7 +673,7 @@
   },
   "search"  : {
     "nodata": "We couldn't find any results.\nPlease verify your spelling and spacing.",
-    "placeholder" : "검색어를 입력해주세요",
+    "placeholder" : "Please enter keywords to search",
     "all" : "All",
     "moreBtn" : "더보기"
   }

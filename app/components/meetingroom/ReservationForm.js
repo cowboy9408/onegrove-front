@@ -132,10 +132,40 @@ export default function ReservationForm({
 
     // 3일전 판단 로직 (formData.resveDate가 존재할 때만)
     if (formData?.resveDate) {
-      const threeDaysAgo = dayjs().add(3, "day");
+      // 주말과 공휴일을 제외한 3일 계산
+      const calculateBusinessDays = (startDate, days) => {
+        const HOLIDAYS = [
+          "2025-01-01",
+          "2025-03-01", 
+          "2025-05-05",
+          "2025-06-06",
+          "2025-08-15",
+          "2025-10-03",
+          "2025-10-09",
+          "2025-12-25",
+        ];
+        
+        let currentDate = dayjs(startDate);
+        let businessDaysCount = 0;
+        
+        while (businessDaysCount < days) {
+          currentDate = currentDate.add(1, "day");
+          const dayOfWeek = currentDate.day(); // 0: 일요일, 6: 토요일
+          const dateString = currentDate.format("YYYY-MM-DD");
+          
+          // 주말(토,일)이나 공휴일이 아닌 경우에만 카운트
+          if (dayOfWeek !== 0 && dayOfWeek !== 6 && !HOLIDAYS.includes(dateString)) {
+            businessDaysCount++;
+          }
+        }
+        
+        return currentDate;
+      };
+      
+      const threeBusinessDaysAgo = calculateBusinessDays(dayjs(), 3);
       const resveDate = dayjs(formData.resveDate);
-      const isAfterThreeDaysAgo = resveDate.isAfter(threeDaysAgo);
-      setIsThreeDay(isAfterThreeDaysAgo);
+      const isAfterThreeBusinessDaysAgo = resveDate.isAfter(threeBusinessDaysAgo);
+      setIsThreeDay(isAfterThreeBusinessDaysAgo);
     }
   }, [formData?.roomId, formData?.resveDate, meetingRoom]);
 
@@ -422,7 +452,7 @@ export default function ReservationForm({
                 </div>
               </div>
               {(formData.paymentType === "paid" && !isThreeDay) && (
-                <div>
+                <div className="text-f14 text-[#CC0000]">
                   유료 예약 시 오늘 기준 영업일 3일 이내 수정 및 삭제 불가하며 별도의 수수료가 발생됩니다.
                 </div>
               )}

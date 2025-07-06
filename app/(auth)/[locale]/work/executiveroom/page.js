@@ -658,73 +658,90 @@ export default function MeetingRoom({ params }) {
             </div>
 
             <div className="mt-[40px] flex gap-[20px] justify-center">
-              {detailModalContent?.status !== "예약 확정" && (
-                <>
-                  <button
-                    className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                    text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-                    onClick={() => {
-                      const userConfirmed = confirm(
-                        dict("work.executiveroom.buttons.modifyConfirm"),
-                      );
-                      if (userConfirmed) {
-                        setDetailModalOpen(false);
-                        setScheduleForm({
-                          id: detailModalContent?.id,
-                          userId: user?.id || null,
-                          roomId: selectedRoom || 1,
-                          companyId: userInfo?.companyId || null,
-                          paymentType:
-                            detailModalContent?.paymentType === "무료 예약"
-                              ? "free"
-                              : "paid",
-                          content: detailModalContent?.content || null,
-                          resveDate: detailModalContent?.resveDate || null,
-                          resveStartTime:
-                            detailModalContent?.resveStartTime?.length === 5
-                              ? detailModalContent.resveStartTime + ":00"
-                              : detailModalContent?.resveStartTime,
-                          resveEndTime:
-                            detailModalContent?.resveEndTime?.length === 5
-                              ? detailModalContent.resveEndTime + ":00"
-                              : detailModalContent?.resveEndTime,
-                          email: userInfo?.email || null,
-                          reserver: userInfo?.name || null,
-                          tel: userInfo?.tel || null,
-                          status:
-                            detailModalContent?.status === "가예약"
-                              ? "gs0101"
-                              : "gs0101",
-                          note: detailModalContent?.note || null,
-                          numberVisitors:
-                            detailModalContent?.numberVisitors || null,
-                          realUser: detailModalContent?.realUser || null,
-                        });
-                        setIsModalModify(true);
-                        setIsModalOpen(true);
-                        mutateRoomList();
-                        console.log("수정될 내용", scheduleForm);
-                      }
-                    }}
-                  >
-                    {dict("work.executiveroom.buttons.modify")}
-                  </button>
+              {detailModalContent?.status !== "예약 확정" && (() => {
+                // 날짜 비교 로직 추가
+                const today = dayjs().startOf('day');
+                const reservationDate = dayjs(detailModalContent?.resveDate).startOf('day');
+                const daysDiff = reservationDate.diff(today, 'day');
+                
+                // 유료예약일 경우 3일 전까지만, 무료예약일 경우 당일이 아닌 경우에만 버튼 표시
+                const isFreeReservation = detailModalContent?.paymentType === "무료 예약";
+                const isPaidReservation = detailModalContent?.paymentType === "유료 예약";
+                
+                const canModifyOrCancel = isFreeReservation 
+                  ? daysDiff > 0  // 무료예약: 당일이 아닌 경우
+                  : isPaidReservation 
+                    ? daysDiff >= 3  // 유료예약: 3일 전까지만
+                    : false;
+                
+                return canModifyOrCancel ? (
+                  <>
+                    <button
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                      text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                      onClick={() => {
+                        const userConfirmed = confirm(
+                          dict("work.executiveroom.buttons.modifyConfirm"),
+                        );
+                        if (userConfirmed) {
+                          setDetailModalOpen(false);
+                          setScheduleForm({
+                            id: detailModalContent?.id,
+                            userId: user?.id || null,
+                            roomId: selectedRoom || 1,
+                            companyId: userInfo?.companyId || null,
+                            paymentType:
+                              detailModalContent?.paymentType === "무료 예약"
+                                ? "free"
+                                : "paid",
+                            content: detailModalContent?.content || null,
+                            resveDate: detailModalContent?.resveDate || null,
+                            resveStartTime:
+                              detailModalContent?.resveStartTime?.length === 5
+                                ? detailModalContent.resveStartTime + ":00"
+                                : detailModalContent?.resveStartTime,
+                            resveEndTime:
+                              detailModalContent?.resveEndTime?.length === 5
+                                ? detailModalContent.resveEndTime + ":00"
+                                : detailModalContent?.resveEndTime,
+                            email: userInfo?.email || null,
+                            reserver: userInfo?.name || null,
+                            tel: userInfo?.tel || null,
+                            status:
+                              detailModalContent?.status === "가예약"
+                                ? "gs0101"
+                                : "gs0101",
+                            note: detailModalContent?.note || null,
+                            numberVisitors:
+                              detailModalContent?.numberVisitors || null,
+                            realUser: detailModalContent?.realUser || null,
+                          });
+                          setIsModalModify(true);
+                          setIsModalOpen(true);
+                          mutateRoomList();
+                          console.log("수정될 내용", scheduleForm);
+                        }
+                      }}
+                    >
+                      {dict("work.executiveroom.buttons.modify")}
+                    </button>
 
-                  <button
-                    className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                    text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-                    onClick={() => {
-                      const userConfirmed =
-                        confirm(dict("work.executiveroom.buttons.cancelConfirm"));
-                      if (userConfirmed) {
-                        deleteSchedule();
-                      }
-                    }}
-                  >
-                    {dict("work.executiveroom.buttons.cancel")}
-                  </button>
-                </>
-              )}
+                    <button
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                      text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                      onClick={() => {
+                        const userConfirmed =
+                          confirm(dict("work.executiveroom.buttons.cancelConfirm"));
+                        if (userConfirmed) {
+                          deleteSchedule();
+                        }
+                      }}
+                    >
+                      {dict("work.executiveroom.buttons.cancel")}
+                    </button>
+                  </>
+                ) : null;
+              })()}
             </div>
           </div>
         )}

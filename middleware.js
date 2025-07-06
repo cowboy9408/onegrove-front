@@ -4,6 +4,7 @@ import { routing } from './i18n/routing';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
+// auth 폴더의 페이지들은 클라이언트 사이드에서 인증 처리
 const protectedRoutes = ["/dashboard", "/profile", "/settings"];
 
 export function middleware(request) {
@@ -12,6 +13,8 @@ export function middleware(request) {
   const intlResponse = intlMiddleware(request);
   if (intlResponse) return intlResponse;
 
+  // auth 폴더의 페이지들은 클라이언트 사이드에서 LoginModal로 처리하므로
+  // 서버 사이드에서 리다이렉트하지 않음
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathname.startsWith(route)
   );
@@ -20,7 +23,8 @@ export function middleware(request) {
     const token = request.cookies.get("accessToken")?.value;
 
     if (!token) {
-      return NextResponse.redirect(new URL("/login", request.url));
+      // /login 페이지가 없으므로 홈페이지로 리다이렉트
+      return NextResponse.redirect(new URL("/", request.url));
     }
   }
 

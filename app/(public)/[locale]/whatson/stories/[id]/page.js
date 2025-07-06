@@ -111,32 +111,32 @@ export default function StoriesDetail() {
         </div>
 
         {/* 공통 : 로고 100% 이미지 상단*/}
-        <div
-          className={`w-[calc(100%+40px)] mt-[40px]  -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:mt-[60px] lg:bg-size-[100%_123px]`}
-          style={{
-            backgroundImage: isMobile
-              ? ``
-              : `url(${storiesStoriesDetail?.patternTopPc?.path})`,
-            backgroundSize: isMobile ? "100% 61px" : "100% 86px",
-          }}
-        >
-          <div className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-auto lg:h-[86px] overflow-hidden ">
-            <Image
-              src={
-                isMobile
-                  ? storiesStoriesDetail?.patternTopMo?.path
-                  : storiesStoriesDetail?.patternTopPc?.path
-              }
-              alt={"img"}
-              width={isMobile ? 360 : 1920}
-              height={isMobile ? 61 : 86}
-              unoptimized
-              className="block mx-auto w-[1920px] h-full lg:w-full lg:h-[86px]"
-            />
-            {storiesStoriesDetail?.patternTopMo?.path}{" "}
-            {storiesStoriesDetail?.patternTopPc?.path}
+        {storiesStoriesDetail?.patternTopPc?.path && (
+          <div
+            className={`w-[calc(100%+40px)] mt-[40px]  -mx-5 box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:mt-[60px] lg:bg-size-[100%_123px]`}
+            style={{
+              backgroundImage: isMobile
+                ? ``
+                : `url(${storiesStoriesDetail?.patternTopPc?.path})`,
+              backgroundSize: isMobile ? "100% 61px" : "100% 86px",
+            }}
+          >
+            <div className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-auto lg:h-[86px] overflow-hidden ">
+              <Image
+                src={
+                  isMobile
+                    ? storiesStoriesDetail?.patternTopMo?.path
+                    : storiesStoriesDetail?.patternTopPc?.path
+                }
+                alt={"img"}
+                width={isMobile ? 360 : 1920}
+                height={isMobile ? 61 : 86}
+                unoptimized
+                className="block mx-auto w-[1920px] h-full lg:w-full lg:h-[86px]"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 공통 : 스와이프 이전 영역 하단 스와이퍼 없는 경우 컨텐츠는 1개 */}
         <div className="w-full mx-auto mt-[60px] box-border max-w-[1200px] lg:mt-[80px]">
@@ -187,29 +187,31 @@ export default function StoriesDetail() {
         )}
 
         {/* 공통 : 로고 100% 이미지 하단*/}
-        <div
-          className={`mt-[60px] w-[calc(100%+40px)] -mx-5 lg:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:bg-size-[100%_123px]`}
-          style={{
-            backgroundImage: isMobile
-              ? ``
-              : `url(${storiesStoriesDetail?.patternBottomPc?.path})`,
-            backgroundSize: isMobile ? "100% 61px" : "100% 86px",
-          }}
-        >
-          <div className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-auto lg:h-[86px] overflow-hidden ">
-            <Image
-              src={
-                isMobile
-                  ? storiesStoriesDetail?.patternBottomMo?.path
-                  : storiesStoriesDetail?.patternBottomPc?.path
-              }
-              alt={"img"}
-              width={isMobile ? 360 : 1920}
-              height={isMobile ? 61 : 86}
-              className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-full lg:h-[86px]"
-            />
+        {storiesStoriesDetail?.patternBottomPc?.path && (
+          <div
+            className={`mt-[60px] w-[calc(100%+40px)] -mx-5 lg:mt-[80px] box-border bg-center bg-no-repeat bg-size-[100%_auto] lg:bg-size-[100%_123px]`}
+            style={{
+              backgroundImage: isMobile
+                ? ``
+                : `url(${storiesStoriesDetail?.patternBottomPc?.path})`,
+              backgroundSize: isMobile ? "100% 61px" : "100% 86px",
+            }}
+          >
+            <div className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-auto lg:h-[86px] overflow-hidden ">
+              <Image
+                src={
+                  isMobile
+                    ? storiesStoriesDetail?.patternBottomMo?.path
+                    : storiesStoriesDetail?.patternBottomPc?.path
+                }
+                alt={"img"}
+                width={isMobile ? 360 : 1920}
+                height={isMobile ? 61 : 86}
+                className="block mx-auto max-w-[1920px] w-full h-[61px] lg:w-full lg:h-[86px]"
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/*공통 하단 이벤트 리스트 */}

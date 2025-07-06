@@ -149,15 +149,6 @@ export default function LifeStylePage(callback, deps) {
     }
   }, [lifeStyleCategoriesList, category]);
 
-  useEffect(() => {
-    const cateVal = searchParams.get("category") || "";
-    const sortVal = searchParams.get("order") || "";
-    const keywordVal = searchParams.get("name") || "";
-    setSort(sortVal);
-    setCategory(cateVal);
-    setKeyword(keywordVal);
-  }, [searchParams]);
-
   const tabClickHandler = (item, index) => {
     setCategoryList((prevList) =>
       prevList.map((it, i) => {
@@ -168,16 +159,13 @@ export default function LifeStylePage(callback, deps) {
       }),
     );
 
-    console.log("c", category, "o", sort, "k", keyword, "sortclick");
-    router.push(
+    router.replace(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${item?.code}&order=${sort}&name=${keyword}`,
       { scroll: false },
     );
   };
-
   const sortClickHandler = (val) => {
-    console.log("c", category, "o", sort, "k", keyword, "sortclick");
-    router.push(
+    router.replace(
       `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${val}&name=${keyword}`,
       { scroll: false },
     );
@@ -185,12 +173,12 @@ export default function LifeStylePage(callback, deps) {
   //검색어
   const handleSearch = useCallback(
     debounce((val) => {
-      router.push(
+      router.replace(
         `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
         { scroll: false },
       );
-    }, 500),
-    [category, currentLocale, router, sort],
+    }, 1),
+    [currentLocale, router],
   );
 
   //검색 keyup
@@ -220,6 +208,16 @@ export default function LifeStylePage(callback, deps) {
   const handleCancel = () => {
     setIsModalOpen(false);
   };
+
+  useEffect(() => {
+    const cateVal = searchParams.get("category") || "";
+    const sortVal = searchParams.get("order") || "";
+    const keywordVal = searchParams.get("name") || "";
+
+    setSort(sortVal);
+    setCategory(cateVal);
+    setKeyword(keywordVal);
+  }, [searchParams]);
   return (
     <div className="mx-auto">
       <KeyVisual data={submainData} />
@@ -299,7 +297,7 @@ export default function LifeStylePage(callback, deps) {
               <Input
                 rootClassName={"custom-input"}
                 placeholder={dict("lifeStyle.placeholder")}
-                onPressEnter={() => console.log("onPressEnter")}
+                //onPressEnter={() => console.log("onPressEnter")}
                 value={keyword}
                 onChange={onSearchKeyUp}
                 allowClear
@@ -307,9 +305,9 @@ export default function LifeStylePage(callback, deps) {
                 suffix={
                   <span>
                     <Image
-                      onClick={() => {
-                        console.log("search");
-                      }}
+                      // onClick={() => {
+                      //   console.log("search");
+                      // }}
                       src={searchBlack}
                       alt="search_black"
                       priority

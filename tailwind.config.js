@@ -90,6 +90,7 @@ module.exports = {
     },
     screens: {
       //모바일 디자인 나온 후 추후 수정 가능
+      sxm: "280px",
       xm: "360px",
       // => @media (min-width: 280px) { ... }
       sm: "640px",

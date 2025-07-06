@@ -76,7 +76,6 @@ export default function RelaxRoom({ params }) {
       : null,
     fetcher,
   );
-  
 
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0104?lang=${currentLocale}` : null,
@@ -96,10 +95,7 @@ export default function RelaxRoom({ params }) {
   // 예약 관련 작업 후 슬롯 리스트 갱신
   const refreshSlotData = async () => {
     try {
-      await Promise.all([
-        mutateRoomCount(),
-        mutateRoomSimple()
-      ]);
+      await Promise.all([mutateRoomCount(), mutateRoomSimple()]);
     } catch (error) {
       console.error("데이터 갱신 중 오류:", error);
     }
@@ -145,7 +141,7 @@ export default function RelaxRoom({ params }) {
           const targetScrollY = currentScrollY + window.innerHeight;
           window.scrollTo({
             top: targetScrollY,
-            behavior: 'smooth'
+            behavior: "smooth",
           });
         }, 500); // 데이터 로딩 후 스크롤 실행
       } else {
@@ -238,13 +234,12 @@ export default function RelaxRoom({ params }) {
           </div>
 
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
-            <div className="absolute flex top-[45px] lg:left-0">
+            <div className="absolute flex lg:top-[48px] top-[76px]  lg:left-0">
               <Select
                 placeholder={dict("work.relaxroom.roomSelect")}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
                 className="custom-select-small"
-                style={{ width: 240 }}
                 suffixIcon={
                   <Image
                     width={24}
@@ -256,15 +251,20 @@ export default function RelaxRoom({ params }) {
                 }
               >
                 {relaxRoom?.map((room) => (
-                  <Option key={room.id} value={room.id} className="meetoption">
-                    {room.location} {room.name}
+                  <Option
+                    key={room.id}
+                    value={room.id}
+                    className="meetoption w-full"
+                    rootClassName="meetoption"
+                  >
+                    [{room.location}] {room.name}
                   </Option>
                 ))}
               </Select>
             </div>
 
             <div
-              className="absolute flex top-[55px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0"
+              className="absolute flex top-[76px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0 sxm:max-w-[100px] sxm:top-[55px] sxm:leading-[1.2] xm:max-w-[140px] sm:max-w-fit xm:top-[70px] sm:top-[80px] lg:top-[60px]"
               onClick={() => setNoticeModalOpen(true)}
             >
               {dict("work.relaxroom.rules")}
@@ -277,7 +277,7 @@ export default function RelaxRoom({ params }) {
               />
             </div>
 
-            <div className="flex justify-center items-center gap-2 lg:pt-10 pt-6 !mt-0">
+            <div className="flex justify-center items-center gap-2 lg:pt-10 lg:pb-0 pb-[34px] pt-6 !mt-0">
               <button
                 onClick={() =>
                   setSelectedDate((prev) =>
@@ -318,7 +318,7 @@ export default function RelaxRoom({ params }) {
             </div>
 
             {roomInfoList?.length > 0 ? (
-              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5 lg:mt-[20px]">
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5  lg:mt-[20px]">
                 {roomInfoList &&
                   relaxRoom &&
                   roomCount &&
@@ -347,30 +347,39 @@ export default function RelaxRoom({ params }) {
                       // 나의 예약 정보 확인 (roomSimple에서 해당 시간대의 예약이 있는지 확인)
                       let myReservation = false;
                       let reservedName = null;
-                      
+
                       if (roomSimple) {
                         // roomSimple이 배열인 경우 처리
-                        const reservationData = Array.isArray(roomSimple) 
-                          ? roomSimple.find(item => item.reserveTime && 
-                              (item.reserveTime.startsWith(timeStr) || 
-                               item.reserveTime.substring(0, 5) === timeStr))
+                        const reservationData = Array.isArray(roomSimple)
+                          ? roomSimple.find(
+                              (item) =>
+                                item.reserveTime &&
+                                (item.reserveTime.startsWith(timeStr) ||
+                                  item.reserveTime.substring(0, 5) === timeStr),
+                            )
                           : roomSimple;
-                        
+
                         if (reservationData && reservationData.reserveTime) {
-                          myReservation = reservationData.reserveTime.startsWith(timeStr) || 
-                                         reservationData.reserveTime.substring(0, 5) === timeStr;
-                          
+                          myReservation =
+                            reservationData.reserveTime.startsWith(timeStr) ||
+                            reservationData.reserveTime.substring(0, 5) ===
+                              timeStr;
+
                           if (myReservation) {
-                            reservedName = reservationData.roomName || 
-                                          reservationData.roomNumberName || 
-                                          reservationData.roomNm ||
-                                          reservationData.roomNumber;
+                            reservedName =
+                              reservationData.roomName ||
+                              reservationData.roomNumberName ||
+                              reservationData.roomNm ||
+                              reservationData.roomNumber;
                           }
                         }
                       }
 
                       // 디버깅을 위한 로그 (개발 환경에서만)
-                      if (process.env.NODE_ENV === 'development' && roomSimple) {
+                      if (
+                        process.env.NODE_ENV === "development" &&
+                        roomSimple
+                      ) {
                         console.log(`[${timeStr}] 예약 정보:`, {
                           timeStr,
                           roomSimple,
@@ -380,7 +389,9 @@ export default function RelaxRoom({ params }) {
                           reservedNameLength: reservedName?.length,
                           reservedNameTrim: reservedName?.trim(),
                           isArray: Array.isArray(roomSimple),
-                          reserveTime: Array.isArray(roomSimple) ? roomSimple.map(item => item.reserveTime) : roomSimple?.reserveTime
+                          reserveTime: Array.isArray(roomSimple)
+                            ? roomSimple.map((item) => item.reserveTime)
+                            : roomSimple?.reserveTime,
                         });
                       }
 
@@ -391,9 +402,9 @@ export default function RelaxRoom({ params }) {
                               {reservedName} 예약 완료
                             </div>
                           )}
-                          
+
                           <div
-                            className={`lg:py-10 lg:px-5 pt-7 px-3 pb-6 text-center ${(isBeforeLimit || remaining === 0) ? "opacity-20" : ""}`}
+                            className={`lg:py-10 lg:px-5 pt-7 px-3 pb-6 text-center ${isBeforeLimit || remaining === 0 ? "opacity-20" : ""}`}
                           >
                             <div className="text-f16 lg:text-f22 font-semibold">
                               {timeStr} ~ {current.add(50, "m").format("HH:mm")}
@@ -403,7 +414,8 @@ export default function RelaxRoom({ params }) {
                             </div>
                           </div>
 
-                          {((isBeforeLimit && !myReservation) || remaining === 0) ? (
+                          {(isBeforeLimit && !myReservation) ||
+                          remaining === 0 ? (
                             <div className="border-t text-center py-2">
                               <div
                                 className={`text-f12 lg:text-f14 text-themeGray66 font-medium opacity-20`}
@@ -417,7 +429,9 @@ export default function RelaxRoom({ params }) {
                                 className={`border-t text-center py-2 cursor-pointer bg-[#E6E2E1] bg-opacity-30`}
                                 onClick={() => openDetailModal(timeStr)}
                               >
-                                <span className={`underline ${isBeforeLimit ? "opacity-30" : ""}`}>
+                                <span
+                                  className={`underline ${isBeforeLimit ? "opacity-30" : ""}`}
+                                >
                                   예약 정보 확인
                                 </span>
                               </div>
@@ -486,7 +500,7 @@ export default function RelaxRoom({ params }) {
           formData={scheduleForm}
           setFormData={setScheduleForm}
           onClose={() => {
-            setIsModalOpen(false)
+            setIsModalOpen(false);
           }}
           logout={logout}
           userInfo={userInfo}
@@ -494,7 +508,7 @@ export default function RelaxRoom({ params }) {
           selectedRoom={selectedRoom}
           meetingRoom={relaxRoom}
           refreshSlotData={refreshSlotData}
-          selectedRoomInfo={relaxRoom?.find(room => room.id === selectedRoom)}
+          selectedRoomInfo={relaxRoom?.find((room) => room.id === selectedRoom)}
           reservedTimes={roomCount}
           myReservedTime={roomSimple}
         />
@@ -567,10 +581,11 @@ export default function RelaxRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                  예약시간
+                    예약시간
                   </th>
                   <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">
-                    {detailData.reserveTime.slice(0, 5)} ~ {detailData.reserveTime.slice(0, 3)}50
+                    {detailData.reserveTime.slice(0, 5)} ~{" "}
+                    {detailData.reserveTime.slice(0, 3)}50
                   </td>
                   <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
                     전화번호
@@ -583,15 +598,18 @@ export default function RelaxRoom({ params }) {
             </table>
 
             <div className="mt-6 text-center text-[#CC0000]">
-              Relax Room 이용 시 본인 확인을 하고 있습니다. 사원증 또는 명함을 꼭 지참해주세요.
+              Relax Room 이용 시 본인 확인을 하고 있습니다. 사원증 또는 명함을
+              꼭 지참해주세요.
             </div>
 
             {(() => {
               // 현재 시간과 예약 시간 비교
               const now = dayjs();
-              const reserveDateTime = dayjs(`${detailData.reserveDt} ${detailData.reserveTime}`);
+              const reserveDateTime = dayjs(
+                `${detailData.reserveDt} ${detailData.reserveTime}`,
+              );
               const isPastTime = now.isAfter(reserveDateTime);
-              
+
               // 과거 시간이 아닐 때만 수정/취소 버튼 표시
               if (!isPastTime) {
                 return (
@@ -604,11 +622,16 @@ export default function RelaxRoom({ params }) {
                           confirm("선택한 예약을 수정하시겠습니까?");
                         if (userConfirmed) {
                           // roomNumberName을 기반으로 roomInfoId 찾기
-                          const targetRoomInfo = roomInfoList?.find(info => info.roomName === detailData.roomNumberName);
-                          
+                          const targetRoomInfo = roomInfoList?.find(
+                            (info) =>
+                              info.roomName === detailData.roomNumberName,
+                          );
+
                           setIsModalModify(true);
                           setScheduleForm({
-                            roomInfoId: targetRoomInfo?.roomInfoId || detailData.roomInfoId,
+                            roomInfoId:
+                              targetRoomInfo?.roomInfoId ||
+                              detailData.roomInfoId,
                             reserveDt: detailData.reserveDt,
                             reserveTime: detailData.reserveTime.slice(0, 5), // HH:mm
                             tel: detailData.phoneNumber,
@@ -639,7 +662,7 @@ export default function RelaxRoom({ params }) {
                   </div>
                 );
               }
-              
+
               // 과거 시간인 경우 안내 메시지 표시
               return (
                 <></>

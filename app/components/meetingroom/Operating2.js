@@ -58,9 +58,9 @@ export default function Operating2() {
                 <td className="border text-center p-2">PT 가능</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">유료 서비스</td>
-                <td className="border text-center p-2">Executive PKG</td>
-                <td className="border text-center p-2">-</td>
+                <td className="border text-center p-2">제공 서비스</td>
+                <td className="border text-center p-2">이그제큐티브 전용 패키지 무료제공<br />(인원수 기준 1인당 1세트)</td>
+                <td className="border text-center p-2">스파클링워터(또는 스틸워터)<br />+ 커피(또는 차) + 다과</td>
               </tr>
             </tbody>
           </table>

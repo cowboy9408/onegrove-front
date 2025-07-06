@@ -140,7 +140,7 @@ export default function CommonCalendar({
                   {resource.paymentType}
               </span>
               <span className="inline-block text-[#fff] font-medium">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
-              <div className="text-[#fff] text-[12px]">{resource.reserver} ({resource.companyName})</div>
+              <div className="text-[#fff] text-[12px]">{resource.realUser} ({resource.companyName})</div>
             </div>
           </>
         ) : (

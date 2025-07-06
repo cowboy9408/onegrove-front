@@ -18,6 +18,8 @@ export default function ReservationForm({
   dict,
   selectedRoom,
   meetingRoom,
+  refreshSlotData,
+  selectedRoomInfo,
 }) {
   const [roomInfoList, setRoomInfoList] = useState([]);
   const [isRoomInfoDisabled, setIsRoomInfoDisabled] = useState(false);
@@ -27,18 +29,35 @@ export default function ReservationForm({
   const nextMonthEnd = today.add(1, "month").endOf("month");
 
   useEffect(() => {
-    if (selectedRoom) {
+    const roomId = selectedRoom || formData?.roomId;
+    if (roomId) {
       _axios
-        .get(`/api/v1/sleep/reserve/room-info-list?roomId=${selectedRoom}`)
+        .get(`/api/v1/sleep/reserve/room-info-list?roomId=${roomId}`)
         .then((res) => {
           const list = res.data?.data || [];
-          setRoomInfoList(list);
-          if (list.length > 0) {
-            const firstRoomInfo = list[0];
+          
+          // 성별에 따라 호실 목록 필터링
+          let filteredList = list;
+          if (selectedRoomInfo?.name) {
+            const isFemaleRoom = selectedRoomInfo.name.includes('여자');
+            const maxRooms = isFemaleRoom ? 7 : 8;
+            filteredList = list.slice(0, maxRooms);
+          }
+          
+          setRoomInfoList(filteredList);
+          if (filteredList.length > 0) {
+            // 수정 모드에서 기존 roomInfoId가 있으면 유지
+            let targetRoomInfo = filteredList.find(info => info.roomInfoId === formData?.roomInfoId);
+            
+            // roomInfoId가 없거나 찾을 수 없으면 첫 번째 호실 선택
+            if (!targetRoomInfo) {
+              targetRoomInfo = filteredList[0];
+            }
+            
             setFormData((prev) => ({
               ...prev,
-              roomId: selectedRoom,
-              roomInfoId: firstRoomInfo.roomInfoId,
+              roomId: roomId,
+              roomInfoId: targetRoomInfo.roomInfoId,
             }));
             setIsRoomInfoDisabled(false);
           } else {
@@ -46,24 +65,9 @@ export default function ReservationForm({
           }
         });
     }
-  }, [selectedRoom]);
+  }, [selectedRoom, formData?.roomId, selectedRoomInfo]);
 
-  // 수정 모드일 때 formData.roomId가 있으면 해당 roomId로 roomInfoList를 불러오기
-  useEffect(() => {
-    if (isModify && formData?.roomId && !selectedRoom) {
-      _axios
-        .get(`/api/v1/sleep/reserve/room-info-list?roomId=${formData.roomId}`)
-        .then((res) => {
-          const list = res.data?.data || [];
-          setRoomInfoList(list);
-          if (list.length > 0) {
-            setIsRoomInfoDisabled(false);
-          } else {
-            setIsRoomInfoDisabled(true);
-          }
-        });
-    }
-  }, [isModify, formData?.roomId, selectedRoom]);
+
 
   const saveSchedule = async () => {
     try {
@@ -74,6 +78,7 @@ export default function ReservationForm({
       });
       if (res.status === 200) {
         alert(res.data.message);
+        await refreshSlotData();
         onClose();
       } else {
         alert(res?.response?.data?.message || res?.data?.message || "예약이 실패되었습니다. 다시시도 해주세요.");
@@ -98,6 +103,7 @@ export default function ReservationForm({
       });
       if (res.status === 200) {
         alert(res.data.message);
+        await refreshSlotData();
         onClose();
       } else {
         alert(res?.response?.data?.message || res?.data?.message || "수정이 실패되었습니다. 다시시도 해주세요.");
@@ -117,6 +123,7 @@ export default function ReservationForm({
       const res = await _axios.get(`/api/v1/sleep/reserve/delete?id=${formData.id}`);
       if (res.status === 200) {
         alert(res.data.message);
+        await refreshSlotData();
         onClose();
       } else {
         alert(res?.response?.data?.message || res?.data?.message || "예약 취소가 실패되었습니다. 다시시도 해주세요.");
@@ -146,6 +153,42 @@ export default function ReservationForm({
                     roomId: value,
                     roomInfoId: null,
                   }));
+                  // roomId가 변경되면 호실 목록을 다시 불러옴
+                  _axios
+                    .get(`/api/v1/sleep/reserve/room-info-list?roomId=${value}`)
+                    .then((res) => {
+                      const list = res.data?.data || [];
+                      
+                      // 선택된 Relax Room 정보 찾기
+                      const selectedRoom = meetingRoom?.find(room => room.id === value);
+                      
+                      // 성별에 따라 호실 목록 필터링
+                      let filteredList = list;
+                      if (selectedRoom?.name) {
+                        const isFemaleRoom = selectedRoom.name.includes('여자');
+                        const maxRooms = isFemaleRoom ? 7 : 8;
+                        filteredList = list.slice(0, maxRooms);
+                      }
+                      
+                      setRoomInfoList(filteredList);
+                      if (filteredList.length > 0) {
+                        // 수정 모드에서 기존 roomInfoId가 있으면 유지
+                        let targetRoomInfo = filteredList.find(info => info.roomInfoId === formData?.roomInfoId);
+                        
+                        // roomInfoId가 없거나 찾을 수 없으면 첫 번째 호실 선택
+                        if (!targetRoomInfo) {
+                          targetRoomInfo = filteredList[0];
+                        }
+                        
+                        setFormData((prev) => ({
+                          ...prev,
+                          roomInfoId: targetRoomInfo.roomInfoId,
+                        }));
+                        setIsRoomInfoDisabled(false);
+                      } else {
+                        setIsRoomInfoDisabled(true);
+                      }
+                    });
                 }}
                 className="w-full inputselect"
               >
@@ -173,7 +216,7 @@ export default function ReservationForm({
                 disabled={isRoomInfoDisabled}
               >
                 {roomInfoList.map((info) => (
-                  <Option key={info.roomInfoId} value={info.roomInfoId}  className="inputoption">
+                  <Option key={info.roomInfoId} value={info.roomInfoId} className="inputoption">
                     {info.roomName}
                   </Option>
                 ))}
@@ -220,14 +263,38 @@ export default function ReservationForm({
                 }
                 className="w-full inputselect"
               >
-                {Array.from({ length: 9 }).map((_, idx) => {
-                  const time = `${(9 + idx).toString().padStart(2, "0")}:00`;
-                  return (
-                    <Option key={time} value={time} className="inputoption">
-                      {time}
-                    </Option>
-                  );
-                })}
+                {(() => {
+                  const now = dayjs();
+                  const isToday = formData.reserveDt === now.format('YYYY-MM-DD');
+                  const currentHour = now.hour();
+                  const currentMinute = now.minute();
+                  
+                  // 9시부터 17시까지의 시간 옵션 생성
+                  const timeOptions = [];
+                  for (let hour = 9; hour <= 17; hour++) {
+                    const time = `${hour.toString().padStart(2, "0")}:00`;
+                    
+                    // 오늘 날짜인 경우 현재 시간 이후만 선택 가능
+                    if (isToday) {
+                      if (hour > currentHour || (hour === currentHour && currentMinute < 50)) {
+                        timeOptions.push(
+                          <Option key={time} value={time} className="inputoption">
+                            {time}
+                          </Option>
+                        );
+                      }
+                    } else {
+                      // 오늘이 아닌 날짜는 모든 시간 선택 가능
+                      timeOptions.push(
+                        <Option key={time} value={time} className="inputoption">
+                          {time}
+                        </Option>
+                      );
+                    }
+                  }
+                  
+                  return timeOptions;
+                })()}
               </Select>
             </dd>
           </dl>

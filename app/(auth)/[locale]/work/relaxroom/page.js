@@ -63,14 +63,14 @@ export default function RelaxRoom({ params }) {
       : null,
     fetcher,
   );
-  const { data: roomCount } = useSWR(
+  const { data: roomCount, mutate: mutateRoomCount } = useSWR(
     canFetchRoomDetails
       ? `/api/v1/sleep/reserve/count?roomId=${selectedRoom}&reserveDt=${selectedDate}`
       : null,
     fetcher,
   );
 
-  const { data: roomSimple } = useSWR(
+  const { data: roomSimple, mutate: mutateRoomSimple } = useSWR(
     canFetchRoomDetails
       ? `/api/v1/sleep/reserve/simple?roomId=${selectedRoom}&reserveDt=${selectedDate}`
       : null,
@@ -90,6 +90,18 @@ export default function RelaxRoom({ params }) {
       router.push("/work");
     } catch (error) {
       console.error(error);
+    }
+  };
+
+  // 예약 관련 작업 후 슬롯 리스트 갱신
+  const refreshSlotData = async () => {
+    try {
+      await Promise.all([
+        mutateRoomCount(),
+        mutateRoomSimple()
+      ]);
+    } catch (error) {
+      console.error("데이터 갱신 중 오류:", error);
     }
   };
 
@@ -132,13 +144,13 @@ export default function RelaxRoom({ params }) {
         router.push("/work");
       }
     }
-  }, [hasHydrated, accessToken, userInfo]);
+  }, [hasHydrated, accessToken]);
 
   useEffect(() => {
     if (relaxRoom && relaxRoom.length > 0 && !selectedRoom) {
       setSelectedRoom(relaxRoom[0].id);
     }
-  }, [relaxRoom, selectedRoom]);
+  }, [relaxRoom, selectedRoom, user, userInfo]);
 
   const openDetailModal = async (time) => {
     try {
@@ -321,9 +333,12 @@ export default function RelaxRoom({ params }) {
                       const isBeforeLimit =
                         isToday && slotStartTime.isBefore(now.add(0, "minute"));
 
-                      // 예약된 호실명이 있는지 API 로 불러야 하나, simplify: first roomInfo
-                      const reservedName =
-                        isReserved && roomSimple?.roomName;
+                      // 나의 예약 정보 확인 (roomSimple에서 해당 시간대의 예약이 있는지 확인)
+                      const myReservation = roomSimple && roomSimple.reserveTime && 
+                        roomSimple.reserveTime.startsWith(timeStr);
+                      
+                      // 예약된 호실명 표시 (나의 예약이 있을 때만)
+                      const reservedName = myReservation ? roomSimple?.roomName : null;
 
                       slots.push(
                         <li key={timeStr} className={`border relative`}>
@@ -346,10 +361,10 @@ export default function RelaxRoom({ params }) {
                                 예약 마감
                               </div>
                             </div>
-                          ) : isReserved ? (
+                          ) : myReservation ? (
                             <>
                               <div
-                                className="border-t text-center py-2 cursor-pointer"
+                                className="border-t text-center py-2 cursor-pointer bg-[#E6E2E1] bg-opacity-30"
                                 onClick={() => openDetailModal(timeStr)}
                               >
                                 <span className="underline">
@@ -425,12 +440,16 @@ export default function RelaxRoom({ params }) {
           isModify={isModalModify}
           formData={scheduleForm}
           setFormData={setScheduleForm}
-          onClose={() => setIsModalOpen(false)}
+          onClose={() => {
+            setIsModalOpen(false)
+          }}
           logout={logout}
           userInfo={userInfo}
           dict={dict}
           selectedRoom={selectedRoom}
           meetingRoom={relaxRoom}
+          refreshSlotData={refreshSlotData}
+          selectedRoomInfo={relaxRoom?.find(room => room.id === selectedRoom)}
         />
       </Modal>
 
@@ -529,13 +548,17 @@ export default function RelaxRoom({ params }) {
                   const userConfirmed =
                     confirm("선택한 예약을 수정하시겠습니까?");
                   if (userConfirmed) {
+                    // roomNumberName을 기반으로 roomInfoId 찾기
+                    const targetRoomInfo = roomInfoList?.find(info => info.roomName === detailData.roomNumberName);
+                    
                     setIsModalModify(true);
                     setScheduleForm({
-                      roomInfoId: detailData.roomInfoId,
+                      roomInfoId: targetRoomInfo?.roomInfoId || detailData.roomInfoId,
                       reserveDt: detailData.reserveDt,
                       reserveTime: detailData.reserveTime.slice(0, 5), // HH:mm
                       tel: detailData.phoneNumber,
                       id: detailData.id, // optional: 수정에 필요하다면
+                      roomId: detailData.roomId || selectedRoom, // 실제 예약된 roomId를 우선 사용
                     });
                     setIsModalOpen(true);
                     setDetailModalOpen(false);

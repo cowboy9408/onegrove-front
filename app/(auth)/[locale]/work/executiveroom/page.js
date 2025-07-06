@@ -251,7 +251,7 @@ export default function MeetingRoom({ params }) {
         </div>
         <div className="max-w-[1240px] px-5 lg:px-0 lg:mx-auto">
           <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
-            <div className="flex flex-col lg:flex-row text-f18 font-medium">
+            <div className="flex flex-col lg:flex-row text-f18 font-medium items-center">
               <span>{userInfo?.companyName}</span>
               <span className="lg:ml-[8px] text-f28">
                 <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}

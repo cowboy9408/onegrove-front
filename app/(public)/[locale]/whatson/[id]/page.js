@@ -20,13 +20,11 @@ export default function Detail() {
   const currentLocale = useLocale();
   const pathname = usePathname();
   const [basePath, setBasePath] = useState("");
-  const [eventBottomList, setEventBottomList] = useState([]);
   const router = useRouter();
 
   useEffect(() => {
     if (pathname) {
       const segments = pathname.split("/").filter(Boolean);
-      console.log(segments, "e");
       setBasePath(segments[0]);
     }
   }, [pathname]);
@@ -54,14 +52,6 @@ export default function Detail() {
     img: currentData?.bannerImgPc,
     moImg: currentData?.bannerImgMo,
   };
-
-  //공통 하단 이벤트 리스트
-  useEffect(() => {
-    if (eventRandomList) {
-      console.log(eventRandomList?.data, eventRandomList);
-      setEventBottomList(eventRandomList);
-    }
-  }, [eventRandomList]);
 
   //en과 ko의 데이터가 다른 경우
   useEffect(() => {
@@ -135,7 +125,7 @@ export default function Detail() {
       </div>
       <BottomList
         path={basePath}
-        data={eventBottomList}
+        data={eventRandomList}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />

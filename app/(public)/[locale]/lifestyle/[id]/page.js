@@ -56,7 +56,7 @@ export default function Detail() {
         { name: "youtube", link: detailData?.youtube || null },
         { name: "blog", link: detailData?.blog || null },
       ].filter((item) => item.link && item.link !== "");
-      console.log(snsArr);
+      //console.log(snsArr);
 
       setCurrentData({
         brandInfo: {
@@ -71,9 +71,8 @@ export default function Detail() {
     }
   }, [detailData, id]);
 
-  if (isLoading)
-    return <div className="mt-[100px] text-center">Loading...</div>;
-  // if (error) return notFound();
+  if (isLoading) return <div className="mt-[100px] text-center"></div>;
+  if (error) return notFound();
   if (!detailData) return notFound();
 
   return (
@@ -96,6 +95,7 @@ export default function Detail() {
             width={1920}
             height={420}
             unoptimized
+            priority
             className="absolute hidden object-cover w-full -translate-x-1/2 -translate-y-1/2 xl:block top-1/2 left-1/2"
           />
           <Image
@@ -104,6 +104,7 @@ export default function Detail() {
             width={720}
             height={320}
             unoptimized
+            priority
             className="block object-cover w-full h-full xl:hidden"
           />
         </div>

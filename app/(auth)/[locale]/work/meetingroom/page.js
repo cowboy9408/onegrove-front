@@ -165,7 +165,7 @@ export default function MeetingRoom({ params }) {
         // 로그인 후 50vh 자동 스크롤
         setTimeout(() => {
           const currentScrollY = window.scrollY;
-          const targetScrollY = currentScrollY + (window.innerHeight * 0.5);
+          const targetScrollY = currentScrollY + window.innerHeight;
           window.scrollTo({
             top: targetScrollY,
             behavior: 'smooth'

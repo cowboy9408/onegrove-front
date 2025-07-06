@@ -11,7 +11,7 @@ import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 import { parseJwt } from "@/app/lib/jwtUtils";
 import { Modal, Select } from "antd";
-import ReservationForm from "@/app/components/relaxroom/ReservationForm";
+import RelaxroomForm from "@/app/components/relaxroom/RelaxroomForm";
 import Operating3 from "@/app/components/relaxroom/Operating3";
 import icoClose from "@images/icon/ic_close.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
@@ -142,7 +142,7 @@ export default function RelaxRoom({ params }) {
         // 로그인 후 50vh 자동 스크롤
         setTimeout(() => {
           const currentScrollY = window.scrollY;
-          const targetScrollY = currentScrollY + (window.innerHeight * 0.5);
+          const targetScrollY = currentScrollY + window.innerHeight;
           window.scrollTo({
             top: targetScrollY,
             behavior: 'smooth'
@@ -237,7 +237,7 @@ export default function RelaxRoom({ params }) {
           </div>
 
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
-            <div className="absolute flex top-[76px] lg:left-0">
+            <div className="absolute flex top-[55px] lg:left-0">
               <Select
                 placeholder={"수면실 선택"}
                 value={selectedRoom}
@@ -262,7 +262,7 @@ export default function RelaxRoom({ params }) {
             </div>
 
             <div
-              className="absolute flex top-[82px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:font-f14 !mt-0"
+              className="absolute flex top-[55px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0"
               onClick={() => setNoticeModalOpen(true)}
             >
               Relax Room 예약 규정
@@ -316,7 +316,7 @@ export default function RelaxRoom({ params }) {
             </div>
 
             {roomInfoList?.length > 0 ? (
-              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5 pt-[34px] lg:mt-20">
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5 lg:mt-[20px]">
                 {roomInfoList &&
                   relaxRoom &&
                   roomCount &&
@@ -346,7 +346,7 @@ export default function RelaxRoom({ params }) {
                       const myReservation = roomSimple && roomSimple.reserveTime && 
                         roomSimple.reserveTime.startsWith(timeStr);
                       
-                      // 예약된 호실명 표시 (나의 예약이 있을 때만)
+                      // 예약된 좌석명 표시 (나의 예약이 있을 때만)
                       const reservedName = myReservation ? roomSimple?.roomName : null;
 
                       slots.push(
@@ -362,7 +362,7 @@ export default function RelaxRoom({ params }) {
                             </div>
                           </div>
 
-                          {isBeforeLimit ? (
+                          {isBeforeLimit && !myReservation ? (
                             <div className="border-t text-center py-2">
                               <div
                                 className={`text-f12 lg:text-f14 text-themeGray66 font-medium opacity-20`}
@@ -373,10 +373,10 @@ export default function RelaxRoom({ params }) {
                           ) : myReservation ? (
                             <>
                               <div
-                                className="border-t text-center py-2 cursor-pointer bg-[#E6E2E1] bg-opacity-30"
+                                className={`border-t text-center py-2 cursor-pointer bg-[#E6E2E1] bg-opacity-30`}
                                 onClick={() => openDetailModal(timeStr)}
                               >
-                                <span className="underline">
+                                <span className={`underline ${isBeforeLimit ? "opacity-30" : ""}`}>
                                   예약 정보 확인
                                 </span>
                               </div>
@@ -414,7 +414,7 @@ export default function RelaxRoom({ params }) {
                   })()}
               </ul>
             ) : (
-              <div className="h-[400px] flex items-center justify-center mt-[20px] border border-[#E6E2E1]">
+              <div className="h-[400px] flex items-center justify-center mt-[40px] border border-[#E6E2E1]">
                 {"예약 가능한 Room이 없습니다."}
               </div>
             )}
@@ -445,7 +445,7 @@ export default function RelaxRoom({ params }) {
         }
         width={800}
       >
-        <ReservationForm
+        <RelaxroomForm
           isModify={isModalModify}
           formData={scheduleForm}
           setFormData={setScheduleForm}
@@ -459,6 +459,8 @@ export default function RelaxRoom({ params }) {
           meetingRoom={relaxRoom}
           refreshSlotData={refreshSlotData}
           selectedRoomInfo={relaxRoom?.find(room => room.id === selectedRoom)}
+          reservedTimes={roomCount}
+          myReservedTime={roomSimple}
         />
       </Modal>
 
@@ -521,7 +523,7 @@ export default function RelaxRoom({ params }) {
                     {detailData.roomName} {detailData.location}
                   </td>
                   <th className="border border-themeGrayCC w-[25%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
-                    Relax Room 호실
+                    Relax Room 좌석
                   </th>
                   <td className="border border-themeGrayCC w-[25%] py-[12px] px-[16px]">
                     {detailData.roomNumberName}
@@ -545,52 +547,73 @@ export default function RelaxRoom({ params }) {
             </table>
 
             <div className="mt-6 text-center text-[#CC0000]">
-              원그로브 Relax Room 이용 시 신분증을 통한 본인 확인을 하고
-              있습니다. 신분증을 꼭 지참해주세요.
+              Relax Room 이용 시 본인 확인을 하고 있습니다. 사원증 또는 명함을 꼭 지참해주세요.
             </div>
 
-            <div className="mt-[40px] flex gap-[20px] justify-center">
-              <button
-                className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                  text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-                onClick={() => {
-                  const userConfirmed =
-                    confirm("선택한 예약을 수정하시겠습니까?");
-                  if (userConfirmed) {
-                    // roomNumberName을 기반으로 roomInfoId 찾기
-                    const targetRoomInfo = roomInfoList?.find(info => info.roomName === detailData.roomNumberName);
-                    
-                    setIsModalModify(true);
-                    setScheduleForm({
-                      roomInfoId: targetRoomInfo?.roomInfoId || detailData.roomInfoId,
-                      reserveDt: detailData.reserveDt,
-                      reserveTime: detailData.reserveTime.slice(0, 5), // HH:mm
-                      tel: detailData.phoneNumber,
-                      id: detailData.id, // optional: 수정에 필요하다면
-                      roomId: detailData.roomId || selectedRoom, // 실제 예약된 roomId를 우선 사용
-                    });
-                    setIsModalOpen(true);
-                    setDetailModalOpen(false);
-                  }
-                }}
-              >
-                수정 하기
-              </button>
+            {(() => {
+              // 현재 시간과 예약 시간 비교
+              const now = dayjs();
+              const reserveDateTime = dayjs(`${detailData.reserveDt} ${detailData.reserveTime}`);
+              const isPastTime = now.isAfter(reserveDateTime);
+              
+              // 과거 시간이 아닐 때만 수정/취소 버튼 표시
+              if (!isPastTime) {
+                return (
+                  <div className="mt-[40px] flex gap-[20px] justify-center">
+                    <button
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                      onClick={() => {
+                        const userConfirmed =
+                          confirm("선택한 예약을 수정하시겠습니까?");
+                        if (userConfirmed) {
+                          // roomNumberName을 기반으로 roomInfoId 찾기
+                          const targetRoomInfo = roomInfoList?.find(info => info.roomName === detailData.roomNumberName);
+                          
+                          setIsModalModify(true);
+                          setScheduleForm({
+                            roomInfoId: targetRoomInfo?.roomInfoId || detailData.roomInfoId,
+                            reserveDt: detailData.reserveDt,
+                            reserveTime: detailData.reserveTime.slice(0, 5), // HH:mm
+                            tel: detailData.phoneNumber,
+                            id: detailData.id, // optional: 수정에 필요하다면
+                            roomId: detailData.roomId || selectedRoom, // 실제 예약된 roomId를 우선 사용
+                          });
+                          setIsModalOpen(true);
+                          setDetailModalOpen(false);
+                        }
+                      }}
+                    >
+                      수정 하기
+                    </button>
 
-              <button
-                className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                  text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-                onClick={() => {
-                  const userConfirmed =
-                    confirm("선택한 예약을 취소하시겠습니까?");
-                  if (userConfirmed) {
-                    deleteSchedule();
-                  }
-                }}
-              >
-                예약 취소
-              </button>
-            </div>
+                    <button
+                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                        text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                      onClick={() => {
+                        const userConfirmed =
+                          confirm("선택한 예약을 취소하시겠습니까?");
+                        if (userConfirmed) {
+                          deleteSchedule();
+                        }
+                      }}
+                    >
+                      예약 취소
+                    </button>
+                  </div>
+                );
+              }
+              
+              // 과거 시간인 경우 안내 메시지 표시
+              return (
+                <></>
+                // <div className="mt-[40px] text-center">
+                //   <p className="text-[#CC0000] font-medium">
+                //     이용 시간이 지난 예약은 수정하거나 취소할 수 없습니다.
+                //   </p>
+                // </div>
+              );
+            })()}
           </div>
         )}
       </Modal>

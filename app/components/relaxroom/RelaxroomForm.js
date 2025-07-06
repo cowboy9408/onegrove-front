@@ -8,7 +8,7 @@ import dayjs from "dayjs";
 
 const { Option } = Select;
 
-export default function ReservationForm({
+export default function RelaxroomForm({
   isModify,
   formData,
   setFormData,

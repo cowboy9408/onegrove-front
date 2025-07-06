@@ -175,6 +175,25 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
       const res = await _axios.post("/api/v1/visit/insert", submitData);
       if (res.status === 200) {
         alert(res.data.message);
+        
+        // 모든 입력값 초기화
+        setFormData({
+          companyId: null,
+          visitDate: null,
+          visitTime: null,
+          visitBuilding: null,
+          visitPurpose: null,
+          name: null,
+          visitNumber: null,
+          email: null,
+          tel: null,
+          agreedPrivacyPolicy: "N",
+          agreedTerms: "N",
+        });
+        
+        // 연관된 상태도 초기화
+        setOfficeList(null);
+        
         onClose();
       }
     } catch (error) {

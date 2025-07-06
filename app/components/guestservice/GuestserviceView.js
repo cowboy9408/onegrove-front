@@ -22,6 +22,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
   const [officeList, setOfficeList] = useState(null);
   const [isDataChecked, setIsDataChecked] = useState(false);
   const [dataChecked, setDataChecked] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     visitDate: null,
     name: null,
@@ -81,6 +82,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
 
   const checkSchedule = async (value) => {
     try {
+      setIsSubmitting(true);
       // API 요청 시 숫자만 전송
       const res = await _axios.get(
         `/api/v1/visit/check?visitDate=${formData?.visitDate}&name=${formData?.name}&tel=${extractNumbers(formData?.tel)}`,
@@ -108,6 +110,8 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
       } else if (error?.response?.status === 500) {
         alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
       }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 

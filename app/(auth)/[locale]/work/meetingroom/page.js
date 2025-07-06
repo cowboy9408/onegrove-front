@@ -251,7 +251,7 @@ export default function MeetingRoom({ params }) {
                 <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
               </span>
             </div>
-                          <button
+              <button
                 onClick={() => {
                   setIsModalModify(false);
                   setScheduleForm({
@@ -390,8 +390,8 @@ export default function MeetingRoom({ params }) {
         title={
           <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
             {isModalModify
-              ? dict("work.forms.executiveForm.modifyTitle")
-              : dict("work.forms.executiveForm.title")}
+              ? dict("work.forms.meetingroomForm.modifyTitle")
+              : dict("work.forms.meetingroomForm.title")}
           </h2>
         }
         closeIcon={

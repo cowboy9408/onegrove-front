@@ -458,7 +458,7 @@ export default function ExecutiveForm({
 
         <li className="w-full flex gap-[20px]">
           <dl className="flex flex-col gap-[18px] w-full">
-            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.meeting")}</dt>
+            <dt className="text-f16 font-medium">Meeting Room</dt>
             <dd className="text-f14 flex gap-2">
               <Select
                 value={selectedLocation}

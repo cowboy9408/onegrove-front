@@ -8,6 +8,8 @@ import dayjs from "dayjs";
 import Image from "next/image";
 import selectArrow from "@images/icon/icon-20-select-arrow.svg";
 import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
+import calendar from "@images/icon/icon-20-calendar.svg";
+import calendarMo from "@images/icon/icon-18-calendar.svg";
 
 const { Option } = Select;
 
@@ -218,8 +220,10 @@ export default function RelaxroomForm({
 
       <ul className="flex flex-col gap-[20px] items-start">
         <li className="w-full flex gap-[20px]">
-          <dl className="flex flex-col gap-[18px] w-full">
-            <dt className="text-f16 font-medium">Relax Room 선택</dt>
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              Relax Room 선택
+            </dt>
             <dd>
               <Select
                 value={formData?.roomId || selectedRoom}
@@ -287,6 +291,15 @@ export default function RelaxroomForm({
                       }
                     });
                 }}
+                suffixIcon={
+                  <Image
+                    width={24}
+                    height={24}
+                    alt={"icon"}
+                    src={selectArrow}
+                    className="-mt-2"
+                  />
+                }
                 className="w-full inputselect"
               >
                 {meetingRoom?.map((room) => (
@@ -298,8 +311,10 @@ export default function RelaxroomForm({
             </dd>
           </dl>
 
-          <dl className="flex flex-col gap-[18px] w-full">
-            <dt className="text-f16 font-medium">Relax Room 좌석 선택</dt>
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              Relax Room 호실 선택
+            </dt>
             <dd>
               <Select
                 value={formData.roomInfoId}
@@ -309,7 +324,16 @@ export default function RelaxroomForm({
                     roomInfoId: value,
                   }))
                 }
-                className="w-full inputselect custom-select-small"
+                suffixIcon={
+                  <Image
+                    width={24}
+                    height={24}
+                    alt={"icon"}
+                    src={selectArrow}
+                    className="-mt-2"
+                  />
+                }
+                className="w-full inputselect"
                 disabled={isRoomInfoDisabled}
               >
                 {roomInfoList.map((info) => {
@@ -353,8 +377,8 @@ export default function RelaxroomForm({
         </li>
 
         <li className="w-full flex gap-[20px]">
-          <dl className="flex flex-col gap-[18px] w-full">
-            <dt className="text-f16 font-medium">
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
               {dict("work.guestservices.meetingroom.date")}
             </dt>
             <dd>
@@ -394,18 +418,18 @@ export default function RelaxroomForm({
                 // disabledDate={(current) =>
                 //   current && current < dayjs().startOf("day")
                 // }
-                className="w-full"
+                className="w-full lg:h-[41px] h-[34px]"
                 suffixIcon={
                   <div>
                     <Image
-                      src={selectArrow}
+                      src={calendar}
                       width={20}
                       height={20}
                       className="lg:block hidden"
                       alt={"icon"}
                     />
                     <Image
-                      src={selectArrowMo}
+                      src={calendarMo}
                       width={18}
                       height={18}
                       className="block lg:hidden"
@@ -417,8 +441,8 @@ export default function RelaxroomForm({
             </dd>
           </dl>
 
-          <dl className="flex flex-col gap-[18px] w-full">
-            <dt className="text-f16 font-medium">시간 선택</dt>
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">시간 선택</dt>
             <dd>
               <Select
                 placeholder="시간 선택"
@@ -428,6 +452,15 @@ export default function RelaxroomForm({
                     ...prev,
                     reserveTime: value,
                   }))
+                }
+                suffixIcon={
+                  <Image
+                    width={24}
+                    height={24}
+                    alt={"icon"}
+                    src={selectArrow}
+                    className="-mt-2"
+                  />
                 }
                 className="w-full inputselect"
               >
@@ -539,18 +572,18 @@ export default function RelaxroomForm({
           </dl>
         </li>
 
-        <li className="w-full flex flex-col gap-[18px]">
-          <dt className="text-f16 font-medium">전화번호</dt>
-          <dd>{userInfo?.tel || "010-0000-0000"}</dd>
+        <li className="w-full flex flex-col gap-2">
+          <dt className="text-f14 lg:text-f16 font-medium">전화번호</dt>
+          <dd className="font-semibold">{userInfo?.tel || "010-0000-0000"}</dd>
         </li>
       </ul>
 
-      <div className="mt-6 text-center text-[#CC0000]">
+      <div className="mt-6 lg:mt-10 text-center text-[#CC0000]">
         Relax Room 이용 시 본인 확인을 하고 있습니다. 사원증 또는 명함을 꼭
         지참해주세요.
       </div>
 
-      <div className="mt-6 text-center gap-[20px]">
+      <div className="mt-2 text-center gap-3">
         {isModify ? (
           <>
             <button

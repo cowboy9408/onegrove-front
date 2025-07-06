@@ -234,7 +234,7 @@ export default function RelaxRoom({ params }) {
           </div>
 
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
-            <div className="absolute flex lg:top-[48px] top-[76px]  lg:left-0">
+            <div className="absolute flex lg:top-[48px] top-[70px]  lg:left-0">
               <Select
                 placeholder={dict("work.relaxroom.roomSelect")}
                 value={selectedRoom}
@@ -264,7 +264,7 @@ export default function RelaxRoom({ params }) {
             </div>
 
             <div
-              className="absolute flex top-[76px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0 sxm:max-w-[100px] sxm:top-[55px] sxm:leading-[1.2] xm:max-w-[140px] sm:max-w-fit xm:top-[70px] sm:top-[80px] lg:top-[60px]"
+              className="absolute flex top-[76px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0 sxm:max-w-[100px] sxm:top-[55px] sxm:leading-[1.2] xm:max-w-[140px] sm:max-w-fit xm:top-[65px] sm:top-[80px] lg:top-[60px]"
               onClick={() => setNoticeModalOpen(true)}
             >
               {dict("work.relaxroom.rules")}
@@ -286,17 +286,17 @@ export default function RelaxRoom({ params }) {
                 }
                 disabled={dayjs(selectedDate).isSameOrBefore(dayjs(), "day")}
                 // disabled={true}
-                className="disabled:opacity-30"
+                className="disabled:opacity-30 w-5 h-5 lg:w-6 lg:h-6"
               >
                 <Image
                   alt="prev"
                   width={24}
                   height={24}
-                  className="rotate-180"
+                  className="rotate-180  w-5 h-5 lg:w-6 lg:h-6"
                   src="/images/guestservices/icon-next.svg"
                 />
               </button>
-              <span className="text-f24 font-bold text-themeBlack">
+              <span className="text-f18 lg:text-f24 font-bold text-themeBlack">
                 {dayjs(selectedDate).format("YYYY년 MM월 DD일")}
               </span>
               <button
@@ -306,13 +306,14 @@ export default function RelaxRoom({ params }) {
                   )
                 }
                 // disabled={true}
-                className="disabled:opacity-30"
+                className="disabled:opacity-30 w-5 h-5 lg:w-6 lg:h-6"
               >
                 <Image
                   alt="next"
                   width={24}
                   height={24}
                   src="/images/guestservices/icon-next.svg"
+                  className="w-5 h-5 lg:w-6 lg:h-6"
                 />
               </button>
             </div>

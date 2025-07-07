@@ -5,7 +5,7 @@ import {createSharedPathnamesNavigation} from 'next-intl/navigation';
 export const routing = defineRouting({
   locales: ['en', 'ko'],
   defaultLocale: 'ko',
-  localePrefix: 'as-needed'
+  localePrefix: 'always'
 });
 
 // Lightweight wrappers around Next.js' navigation APIs

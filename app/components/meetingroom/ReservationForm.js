@@ -365,10 +365,10 @@ export default function ReservationForm({
         </li>
 
         <li className="w-full flex gap-4">
-          <dl className="flex flex-col gap-[18px] w-full">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.date")}</dt>
             <dd className="flex flex-col gap-[5px]">
-              <div className="flex gap-[20px] flex-row">
+              <div className="flex gap-[8px] lg:gap-[20px] flex-col lg:flex-row">
                 <div className="w-full">
                   <DatePicker
                     locale={dayjs.locale()}
@@ -521,8 +521,8 @@ export default function ReservationForm({
           </dl>
         </li>
 
-        <li className="w-full flex gap-[20px]">
-          <dl className="flex flex-col gap-[18px] w-full">
+        <li className="w-full flex gap-[8px] lg:gap-[20px] flex-col lg:flex-row">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
             <dt className="text-f16 font-medium">Meeting Room</dt>
             <dd className="text-f14 flex gap-2">
               <Select

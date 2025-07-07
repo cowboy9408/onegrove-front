@@ -371,7 +371,7 @@
     },
     "forms": {
       "meetingroomForm": {
-        "title": "Meeting Room Reservation",
+        "title": "Reservation",
         "modifyTitle": "Reservation Modification",
         "roomSelection": "Meeting Room Selection",
         "dateSelection": "Date Selection",
@@ -401,7 +401,7 @@
         }
       },
       "executiveForm": {
-        "title": "Executive Room Reservation",
+        "title": "Reservation",
         "modifyTitle": "Reservation Modification",
         "roomSelection": "Meeting Room Selection",
         "dateSelection": "Date Selection",

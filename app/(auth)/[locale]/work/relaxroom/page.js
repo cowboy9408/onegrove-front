@@ -453,7 +453,7 @@ export default function RelaxRoom({ params }) {
         footer={null}
         centered
         title={
-          <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
+          <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] ml-[16px]">
             {isModalModify
               ? dict("work.forms.relaxroomForm.modifyTitle")
               : dict("work.forms.relaxroomForm.title")}

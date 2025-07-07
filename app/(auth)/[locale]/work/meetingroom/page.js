@@ -410,7 +410,7 @@ export default function MeetingRoom({ params }) {
         footer={null}
         centered
         title={
-          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[16px]">
+          <h2 className="mb-[24px] lg:mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
             {isModalModify
               ? dict("work.forms.meetingroomForm.modifyTitle")
               : dict("work.forms.meetingroomForm.title")}

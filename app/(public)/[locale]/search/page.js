@@ -375,7 +375,11 @@ export default function Search() {
 
   if (error) {
     console.error(error, "error");
-    return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
+    return (
+      <div className="min-h-[calc(100vh-294px)] pt-[120px] lg:pt-[250px] box-border">
+        <Nodata description={dict("search.nodata")} lang={currentLocale} />
+      </div>
+    );
   }
   return (
     <div className="scroll-smooth">

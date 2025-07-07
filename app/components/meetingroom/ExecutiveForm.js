@@ -415,7 +415,7 @@ export default function ExecutiveForm({
                         resveEndTime: null, // 시작 시간 변경 시 종료 시간 초기화
                       }));
                     }}
-                    className="w-full"
+                    className="w-full !h-[32px] lg:!h-[41px]"
                     suffixIcon={
                       <div>
                         <Image
@@ -464,7 +464,7 @@ export default function ExecutiveForm({
                         resveEndTime: `${val}:00`,
                       }));
                     }}
-                    className="w-full"
+                    className="w-full !h-[32px] lg:!h-[41px]"
                     suffixIcon={
                       <div>
                         <Image
@@ -523,7 +523,7 @@ export default function ExecutiveForm({
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}
                 placeholder={dict("work.forms.executiveForm.roomSelection")}
-                className="w-full"
+                className="w-full !h-[32px] lg:!h-[41px]"
                 suffixIcon={
                   <div>
                     <Image
@@ -555,7 +555,7 @@ export default function ExecutiveForm({
                   setFormData({ ...formData, roomId: Number(value) });
                 }}
                 placeholder={dict("work.forms.executiveForm.roomSelection")}
-                className="w-full"
+                className="w-full !h-[32px] lg:!h-[41px]"
                 suffixIcon={
                   <div>
                     <Image

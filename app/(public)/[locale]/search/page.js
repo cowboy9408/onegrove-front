@@ -375,7 +375,7 @@ export default function Search() {
     // console.log(category, keyword, "필수값 체크 카테고리 키워드 ");
     if (keyword) {
       const newIndex = indices[category];
-      const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${keyword}&currentPageNo=${newIndex}`;
+      const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${encodeURIComponent(keyword)}&currentPageNo=${newIndex}`;
       setSearchKeys((prev) => ({ ...prev, [category]: newKey }));
       setIndices((prev) => ({ ...prev, [category]: prev[category] + 1 }));
     }

@@ -160,7 +160,7 @@ export default function Search() {
         });
         setViewButton((prev) => ({
           ...prev,
-          press: allSearchContent.press?.totalCount > 3,
+          press: allSearchContent.data?.press?.totalCount > 3,
         }));
       }
       // stories 섹션 처리
@@ -171,7 +171,7 @@ export default function Search() {
         });
         setViewButton((prev) => ({
           ...prev,
-          stories: allSearchContent.stories?.totalCount > 3,
+          stories: allSearchContent.data?.stories?.totalCount > 3,
         }));
       }
       //view List

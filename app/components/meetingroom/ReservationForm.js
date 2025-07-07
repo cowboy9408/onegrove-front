@@ -419,7 +419,7 @@ export default function ReservationForm({
                         resveEndTime: null, // 시작 시간 변경 시 종료 시간 초기화
                       }));
                     }}
-                    className="w-full"
+                    className="w-full !h-[32px] lg:!h-[41px]"
                     suffixIcon={
                       <div>
                         <Image
@@ -468,7 +468,7 @@ export default function ReservationForm({
                         resveEndTime: `${val}:00`,
                       }));
                     }}
-                    className="w-full"
+                    className="w-full !h-[32px] lg:!h-[41px]"
                     suffixIcon={
                       <div>
                         <Image
@@ -529,7 +529,7 @@ export default function ReservationForm({
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}
                 placeholder="오피스 선택"
-                className="w-full"
+                className="w-full !h-[32px] lg:!h-[41px]"
                 style={{ width: '100%' }}
                 suffixIcon={
                   <div>
@@ -561,7 +561,7 @@ export default function ReservationForm({
                   setFormData({ ...formData, roomId: Number(value) });
                 }}
                 placeholder="회의실 선택"
-                className="w-full"
+                className="w-full !h-[32px] lg:!h-[41px]"
                 suffixIcon={
                   <div>
                     <Image

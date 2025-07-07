@@ -10,6 +10,11 @@ const protectedRoutes = ["/dashboard", "/profile", "/settings"];
 export function middleware(request) {
   const { pathname } = request.nextUrl;
 
+  // Root URL에 접근하면 무조건 /ko로 리디렉션
+  if (pathname === '/') {
+    return NextResponse.redirect(new URL('/ko', request.url));
+  }
+
   const intlResponse = intlMiddleware(request);
   if (intlResponse) return intlResponse;
 

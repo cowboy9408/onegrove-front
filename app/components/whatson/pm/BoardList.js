@@ -13,7 +13,7 @@ export default function BoardList({ data, path }) {
             key={index}
             data-id={item?.id}
             className="flex w-full overflow-hidden border-t border-themeWhite py-4 px-2 gap-4 lg:py-5 lg:px-10 lg:gap-5 items-center"
-            href={`${path}/${item.id}`}
+            href={`/${path}/${item.id}`}
           >
             <div className="flex-[0_1_calc(100%-116px)] lg:flex-[0_1_calc(100%-248px)]  overflow-hidden">
               <div className="w-fit p-[1px_8px] lg:p-[3px_7px] bg-themeWhite box-border text-f12 text-themeGrey font-medium ">

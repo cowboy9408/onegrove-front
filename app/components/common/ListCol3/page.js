@@ -14,7 +14,7 @@ export default function ListCol3({ data, path }) {
             key={index}
             data-id={item?.id}
             className={`group relative`}
-            href={`${path}/${item.id}`}
+            href={`/${path}/${item.id}`}
           >
             {/*{item.id}*/}
             <div

@@ -123,7 +123,7 @@ export default function PressMedia() {
                 onChange={(pageNumber) => {
                   const params = new URLSearchParams(searchParams);
                   params.set("page", pageNumber.toString());
-                  router.push(`${pathname}?${params.toString()}`);
+                  router.push(`/${pathname}?${params.toString()}`);
                 }}
                 maxVisible={5}
               />

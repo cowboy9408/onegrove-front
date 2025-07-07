@@ -14,7 +14,7 @@ export default function StoriesListCol3({ data, path }) {
             key={index}
             data-id={item?.id}
             className={`w-full h-full group relative`}
-            href={`${path}/${item?.id}`}
+            href={`/${path}/${item?.id}`}
           >
             <div
               className={

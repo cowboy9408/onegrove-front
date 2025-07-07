@@ -13,7 +13,7 @@ export default function ListCol2({ data, path }) {
             key={index}
             data-id={item?.id}
             className="relative flex flex-col items-center justify-center w-full  min-h-[215px] h-full lg:max-w-[590px] lg:min-h-[396px]  py-4 px-2 gap-4 lg:p-10 lg:gap-5 group overflow-hidden box-border "
-            href={`${path}/${item.id}`}
+            href={`/whatson/stories/${item.id}`}
           >
             <div
               className={`absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex-1 w-full lg:w-[590px] lg:h-[396px] z-[1] 

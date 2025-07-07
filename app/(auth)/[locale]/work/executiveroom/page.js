@@ -156,12 +156,46 @@ export default function MeetingRoom({ params }) {
     setScheduleList(mapped);
   }, [roomList, user, userInfo]);
 
+  // 로그인 후 순차적으로 API 호출하는 함수
+  const initializeDataAfterLogin = async () => {
+    try {
+      // 1. location-list 먼저 받기
+      const locationRes = await _axios.get("/api/v1/meeting/location-list");
+      const locationData = locationRes.data?.data || [];
+      setLocationList(locationData);
+      
+      if (locationData.length > 0) {
+        const firstLocation = locationData[0].code;
+        setSelectedLocation(firstLocation);
+        
+        // 2. room-list 받기
+        const roomRes = await _axios.get(`/api/v1/meeting/room-list?isVip=Y&location=${firstLocation}`);
+        const roomData = roomRes.data?.data || [];
+        setRoomListByLocation(roomData);
+        
+        if (roomData.length > 0) {
+          const firstRoomId = roomData[0].id;
+          setSelectedRoom(firstRoomId);
+          
+          // 3. meeting 데이터 받기
+          const meetingRes = await _axios.get(`/api/v1/meeting?roomId=${firstRoomId}&isVip=Y&lang=${currentLocale}`);
+          const meetingData = meetingRes.data?.data || [];
+          // meeting 데이터는 SWR이 자동으로 처리하므로 여기서는 호출만 함
+        }
+      }
+    } catch (error) {
+      console.error("API 초기화 중 오류 발생:", error);
+    }
+  };
+
   useEffect(() => {
     if (!hasHydrated) return;
     if (accessToken) {
       const claims = parseJwt(accessToken);
       if (claims?.isReservation === "Y") {
         setUser(claims);
+        // 로그인 후 API 순차 호출
+        initializeDataAfterLogin();
         setTimeout(() => {
           const currentScrollY = window.scrollY;
           const targetScrollY = currentScrollY + window.innerHeight;
@@ -175,21 +209,13 @@ export default function MeetingRoom({ params }) {
         router.push("/work");
       }
     }
-  }, [hasHydrated, accessToken]);
+  }, [hasHydrated, accessToken, router, currentLocale]);
 
   useEffect(() => {
     if (meetingRoom && meetingRoom.length > 0 && !selectedRoom) {
       setSelectedRoom(meetingRoom[0].id);
     }
   }, [meetingRoom]);
-
-  useEffect(() => {
-    _axios.get("/api/v1/meeting/location-list").then((res) => {
-      const data = res.data?.data || [];
-      setLocationList(data);
-      if (data.length > 0) setSelectedLocation(data[0].code);
-    });
-  }, []);
 
   useEffect(() => {
     if (!selectedLocation) return;

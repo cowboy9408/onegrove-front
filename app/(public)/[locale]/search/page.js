@@ -6,7 +6,6 @@ import useSWR from "swr";
 import Image from "next/image";
 import { debounce } from "next/dist/server/utils";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { Input } from "antd";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BoardList from "@/app/components/whatson/pm/BoardList";
@@ -19,7 +18,7 @@ import icoArrowMo from "@images/icon/chevron_forward.svg";
 import searchBlack from "@images/icon/ic-search.svg";
 import LineBanner from "@/app/components/common/LineBanner/page";
 
-const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
+//const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || null);
 
 export default function Search() {
@@ -96,7 +95,7 @@ export default function Search() {
     error,
   } = useSWR(
     keyword
-      ? `/api/v1/search?lang=${currentLocale}&keyword=${keyword}&currentPageNo=1`
+      ? `/api/v1/search?lang=${currentLocale}&keyword=${encodeURIComponent(keyword)}&currentPageNo=1`
       : null,
     fetcherOnly,
   );
@@ -123,8 +122,18 @@ export default function Search() {
 
   //초기 키워드 값 (헤더에서 검색시 넘어오는 키워드)
   useEffect(() => {
-    const keywordVal = searchParams.get("keyword") || "";
-    setKeyword(keywordVal);
+    const keywordVal = searchParams.get("keyword");
+    let decodedKeyword = "";
+
+    if (keywordVal) {
+      try {
+        decodedKeyword = decodeURIComponent(keywordVal); // 디코딩
+      } catch (error) {
+        decodedKeyword = keywordVal; // 에러시 원본 사용
+      }
+    }
+
+    setKeyword(decodedKeyword);
   }, [searchParams]);
 
   //초기 컨텐츠 값
@@ -160,7 +169,7 @@ export default function Search() {
         });
         setViewButton((prev) => ({
           ...prev,
-          press: allSearchContent.press?.totalCount > 3,
+          press: allSearchContent.data?.press?.totalCount > 3,
         }));
       }
       // stories 섹션 처리
@@ -171,7 +180,7 @@ export default function Search() {
         });
         setViewButton((prev) => ({
           ...prev,
-          stories: allSearchContent.stories?.totalCount > 3,
+          stories: allSearchContent.data?.stories?.totalCount > 3,
         }));
       }
       //view List
@@ -230,12 +239,6 @@ export default function Search() {
       });
     }
   }, [allSearchContent, searchAllCategories, category, dict]);
-
-  //keyword params 감지
-  useEffect(() => {
-    const keywordVal = searchParams.get("keyword");
-    setKeyword(keywordVal);
-  }, [searchParams]);
 
   //addData brand
   useEffect(() => {
@@ -326,10 +329,15 @@ export default function Search() {
   //search
   const handleSearch = useCallback(
     debounce((val) => {
-      router.push(`?lang=${currentLocale}&keyword=${val}&currentPageNo=1`, {
-        scroll: false,
-      });
-    }, 1000), // 500ms 딜레이 적용
+      const encodedKeyword = encodeURIComponent(val);
+
+      router.push(
+        `?lang=${currentLocale}&keyword=${encodedKeyword}&currentPageNo=1`,
+        {
+          scroll: false,
+        },
+      );
+    }, 1000), // 1000ms 딜레이 적용
     [currentLocale, router],
   );
   //키업이벤트
@@ -367,7 +375,7 @@ export default function Search() {
     // console.log(category, keyword, "필수값 체크 카테고리 키워드 ");
     if (keyword) {
       const newIndex = indices[category];
-      const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${keyword}&currentPageNo=${newIndex}`;
+      const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${encodeURIComponent(keyword)}&currentPageNo=${newIndex}`;
       setSearchKeys((prev) => ({ ...prev, [category]: newKey }));
       setIndices((prev) => ({ ...prev, [category]: prev[category] + 1 }));
     }
@@ -375,7 +383,11 @@ export default function Search() {
 
   if (error) {
     console.error(error, "error");
-    return <Nodata description={dict("search.nodata")} lang={currentLocale} />;
+    return (
+      <div className="min-h-[calc(100vh-294px)] pt-[120px] lg:pt-[250px] box-border">
+        <Nodata description={dict("search.nodata")} lang={currentLocale} />
+      </div>
+    );
   }
   return (
     <div className="scroll-smooth">
@@ -408,7 +420,7 @@ export default function Search() {
         </div>
         {viewList ? (
           <div className="contents-wrap mt-6 lg:mt-[60px]">
-            <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center lg:gap-10 gap-4 ">
+            <div className="w-full px-4 py-6 bg-[#E6E2E14D] box-border flex justify-center items-center flex-wrap lg:gap-10 gap-4 ">
               {/* 카테고리 영역 */}
               {allCategories?.map(
                 (item, index) =>

@@ -239,9 +239,9 @@ export default function MeetingRoom({ params }) {
         </div>
         <div className="max-w-[1240px] px-5 lg:px-0 lg:mx-auto">
           <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
-            <div className="text-f18 font-medium">
+            <div className="flex flex-col lg:flex-row text-f18 font-medium items-start">
               <span>{userInfo?.companyName}</span>
-              <span className="ml-[8px] text-f28">
+              <span className="lg:ml-[8px] text-f28">
                 <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
               </span>
             </div>
@@ -274,7 +274,7 @@ export default function MeetingRoom({ params }) {
 
           <div className="relative overflow-hidden bg-white">
             <div>
-              <div className="flex gap-[8px] relative lg:absolute left-0 top-[24px]">
+              <div className="flex gap-[8px] absolute left-0 top-[42px] lg:top-[24px] w-full lg:w-auto justify-center lg:justify-start">
                 <Select
                   value={selectedLocation}
                   onChange={(value) => setSelectedLocation(value)}
@@ -311,17 +311,17 @@ export default function MeetingRoom({ params }) {
                 </Select>
               </div>
 
-              <div className="relative lg:absolute flex top-[10px] right-0 gap-[20px] items-center justify-center">
-                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
+              <div className="absolute flex top-[80px] lg:top-[10px] left-0 lg:left-auto lg:right-0 gap-[16px] lg:gap-[20px] items-center justify-center">
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
                   <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> {dict("work.executiveroom.legend.tentative")}
                 </div>
-                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f16">
+                <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
                   <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> {dict("work.executiveroom.legend.confirmed")}
                 </div>
               </div>
 
               <div
-                className="relative lg:absolute flex top-[38px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium"
+                className="absolute flex top-[80px] lg:top-[38px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14"
                 onClick={() => {
                   setNoticeModalOpen(true);
                 }}
@@ -506,57 +506,57 @@ export default function MeetingRoom({ params }) {
             <table className="w-full border-collapse">
               <tbody>
                 <tr>
-                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.executiveroom.table.meetingName")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.content}
                   </td>
-                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.executiveroom.table.reservationType")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.paymentType}
                   </td>
                 </tr>
                 <tr>
-                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.executiveroom.table.meetingRoom")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.roomName}{" "}
                     {detailModalContent?.location}
                   </td>
-                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.executiveroom.table.reserver")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.realUser}{" "}
                     {detailModalContent?.companyName}
                   </td>
                 </tr>
                 <tr>
-                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.executiveroom.table.reservationDateTime")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.resveDate}{" "}
                     {detailModalContent?.resveStartTime} ~{" "}
                     {detailModalContent?.resveEndTime}
                   </td>
-                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.executiveroom.table.attendees")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[12px] px-[16px]">
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.numberVisitors}
                   </td>
                 </tr>
                 <tr>
-                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[12px] px-[16px]">
+                  <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.executiveroom.table.reservationStatus")}
                   </th>
                   <td
-                    className={`border border-themeGrayCC w-[30%] py-[12px] px-[16px] ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
+                    className={`border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16 ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
                   >
                     {detailModalContent?.status}
                   </td>
@@ -569,7 +569,7 @@ export default function MeetingRoom({ params }) {
                 · {dict("work.executiveroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
                 
               </p>
-              <div className="flex w-full mt-[8px] gap-[20px]">
+              <div className="flex w-full flex-col lg:flex-row mt-[8px] gap-[20px]">
                 <table className="w-full border-collapse">
                   <tbody>
                     {/* <tr>
@@ -649,7 +649,7 @@ export default function MeetingRoom({ params }) {
                     }
                     alt="search_black"
                     priority
-                    className=""
+                    ssName="w-full lg:w-[330px]"
                     width={330}
                     height={222}
                   />
@@ -657,7 +657,7 @@ export default function MeetingRoom({ params }) {
               </div>
             </div>
 
-            <div className="mt-[40px] flex gap-[20px] justify-center">
+            <div className="mt-[24px] lg:mt-[40px] flex gap-[20px] justify-center">
               {detailModalContent?.status !== "예약 확정" && (() => {
                 // 날짜 비교 로직 추가
                 const today = dayjs().startOf('day');

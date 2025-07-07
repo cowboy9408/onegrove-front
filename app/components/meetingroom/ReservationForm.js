@@ -6,7 +6,12 @@ import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import _axios from "@/app/lib/axios";
 dayjs.extend(isSameOrBefore);
-
+import Image from "next/image";
+import calendar from "@images/icon/icon-20-calendar.svg";
+import calendarMo from "@images/icon/icon-18-calendar.svg";
+import selectArrow from "@images/icon/icon-20-select-arrow.svg";
+import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
+import "./style.scss";
 const { Option } = Select;
 
 export default function ReservationForm({
@@ -309,10 +314,10 @@ export default function ReservationForm({
   };
 
   return (
-    <div className="guestmodal px-[16px] pb-[20px]">
-      <ul className="flex flex-col gap-[20px] items-start">
+    <div className="guestmodal px-[-4px] lg:px-[16px] pb-[20px]">
+      <ul className="flex flex-col gap-[16px] lg:gap-[20px] items-start">
         <li className="w-full">
-          <dl className="flex flex-col gap-[18px]">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.type")}</dt>
             <dd className="text-f14 pb-[10px]">
               <Radio.Group
@@ -334,14 +339,14 @@ export default function ReservationForm({
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}
-                className="grid grid-cols-2 w-full"
+                className="flex flex-col lg:grid lg:grid-cols-2 gap-[8px] w-full"
               />
             </dd>
           </dl>
         </li>
 
         <li className="w-full">
-          <dl className="flex flex-col gap-[18px]">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.title")}</dt>
             <dd className="text-f14">
               <Input
@@ -377,6 +382,24 @@ export default function ReservationForm({
                       current > nextMonthEnd ||
                       [0, 6].includes(current.day())
                     }
+                    suffixIcon={
+                      <div>
+                        <Image
+                          src={calendar}
+                          width={20}
+                          height={20}
+                          className="lg:block hidden"
+                          alt={"icon"}
+                        />
+                        <Image
+                          src={calendarMo}
+                          width={18}
+                          height={18}
+                          className="block lg:hidden"
+                          alt={"icon"}
+                        />
+                      </div>
+                    }
                     className="w-full lg:h-[41px] h-[34px]"
                   />
                 </div>
@@ -396,7 +419,25 @@ export default function ReservationForm({
                         resveEndTime: null, // 시작 시간 변경 시 종료 시간 초기화
                       }));
                     }}
-                    className="w-full inputselect"
+                    className="w-full"
+                    suffixIcon={
+                      <div>
+                        <Image
+                          src={selectArrow}
+                          width={20}
+                          height={20}
+                          className="lg:block hidden"
+                          alt={"icon"}
+                        />
+                        <Image
+                          src={selectArrowMo}
+                          width={18}
+                          height={18}
+                          className="block lg:hidden"
+                          alt={"icon"}
+                        />
+                      </div>
+                    }
                   >
                     {Array.from({ length: 9 }, (_, i) => {
                       const hour = 9 + i;
@@ -427,7 +468,25 @@ export default function ReservationForm({
                         resveEndTime: `${val}:00`,
                       }));
                     }}
-                    className="w-full inputselect"
+                    className="w-full"
+                    suffixIcon={
+                      <div>
+                        <Image
+                          src={selectArrow}
+                          width={20}
+                          height={20}
+                          className="lg:block hidden"
+                          alt={"icon"}
+                        />
+                        <Image
+                          src={selectArrowMo}
+                          width={18}
+                          height={18}
+                          className="block lg:hidden"
+                          alt={"icon"}
+                        />
+                      </div>
+                    }
                     disabled={!formData.resveStartTime}
                   >
                     {(() => {
@@ -470,8 +529,26 @@ export default function ReservationForm({
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}
                 placeholder="오피스 선택"
-                className="w-[100px] inputselect"
+                className="w-full"
                 style={{ width: '100%' }}
+                suffixIcon={
+                  <div>
+                    <Image
+                      src={selectArrow}
+                      width={20}
+                      height={20}
+                      className="lg:block hidden"
+                      alt={"icon"}
+                    />
+                    <Image
+                      src={selectArrowMo}
+                      width={18}
+                      height={18}
+                      className="block lg:hidden"
+                      alt={"icon"}
+                    />
+                  </div>
+                }
               >
                 {(locationList || []).map(loc => (
                   <Option key={loc.code} value={loc.code} className="inputoption">{loc.location}</Option>
@@ -484,7 +561,25 @@ export default function ReservationForm({
                   setFormData({ ...formData, roomId: Number(value) });
                 }}
                 placeholder="회의실 선택"
-                className="w-[160px] inputselect"
+                className="w-full"
+                suffixIcon={
+                  <div>
+                    <Image
+                      src={selectArrow}
+                      width={20}
+                      height={20}
+                      className="lg:block hidden"
+                      alt={"icon"}
+                    />
+                    <Image
+                      src={selectArrowMo}
+                      width={18}
+                      height={18}
+                      className="block lg:hidden"
+                      alt={"icon"}
+                    />
+                  </div>
+                }
                 style={{ width: '100%' }}
               >
                 {(roomListByLocation || []).map(room => (
@@ -520,7 +615,7 @@ export default function ReservationForm({
         </li>
 
         <li className="w-full">
-          <dl className="flex flex-col gap-[18px]">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
             <dt className="text-f16 font-medium">사용자</dt>
             <dd className="text-f14">
               <Input
@@ -540,7 +635,7 @@ export default function ReservationForm({
         </li>
 
         <li className="w-full">
-          <dl className="flex flex-col gap-[18px]">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.note")}</dt>
             <dd className="text-f14">
               <Input

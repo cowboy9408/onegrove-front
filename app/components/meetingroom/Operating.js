@@ -65,7 +65,7 @@ export default function Operating() {
           <table className="p-2 w-full border m-2">
             <tbody>
               <tr>
-                <th colspan={2} className="border font-bold text-center p-2">구분</th><th className="border font-bold text-center p-2">내용</th>
+                <th colSpan={2} className="border font-bold text-center p-2">구분</th><th className="border font-bold text-center p-2">내용</th>
               </tr>
               <tr>
                 <td className="border text-center p-2" rowSpan={2}>무료 이용 시간 제공 기준</td><td className="border text-center p-2">1개층 전체 임차</td><td className="border text-center p-2">1개층당 6시간/개월 제공</td>
@@ -84,7 +84,7 @@ export default function Operating() {
                 <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">1시간 이용 기준 무료 이용 시간 1시간 차감</td>
               </tr>
               <tr>
-                <td className="border text-center p-2" rowSpan={2} colspan={2}>예약 변경 및 취소</td><td className="border text-center p-2">이용 1일 전까지 취소 및 변경 가능</td>
+                <td className="border text-center p-2" rowSpan={2} colSpan={2}>예약 변경 및 취소</td><td className="border text-center p-2">이용 1일 전까지 취소 및 변경 가능</td>
               </tr>
               <tr>
                 <td className="border text-center p-2">이용 당일 취소 및 변경 불가</td>
@@ -295,7 +295,7 @@ export default function Operating() {
             <td className="border text-center p-2">FAX) 02-6444-7511</td>
           </tr>
           <tr>
-            <td className="border text-center p-2">02-6444-7512</td>
+            <td className="border text-center p-2">WEST</td>
             <td className="border text-center p-2">02-6444-7515</td>
             <td className="border text-center p-2">FAX) 02-6444-7513</td>
           </tr>

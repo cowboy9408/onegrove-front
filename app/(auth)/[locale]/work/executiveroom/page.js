@@ -503,10 +503,10 @@ export default function MeetingRoom({ params }) {
         title={
           <div className="flex flex-col gap-2.5 justify-start items-start mb-[24px] lg:mb-[40px]">
             <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[14px]">
-              {dict("work.meetingroom.reservationInfo")}
+              {dict("work.executiveroom.reservationInfo")}
             </h2>
             <h4 className="text-themeGray82 mt-[4px] ml-[-4px] lg:ml-[14px]">
-              {dict("work.meetingroom.reservationNotice")}
+              {dict("work.executiveroom.reservationNotice")}
             </h4>
           </div>
         }
@@ -640,8 +640,7 @@ export default function MeetingRoom({ params }) {
                         {dict("work.meetingroom.roomInfo.paidReservationCost")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
-                        Meeting Room 1 - 시간 당 200,000원(Vat 별도)<br />
-                        Meeting Room 2 - 시간 당 100,000원(Vat 별도)
+                        Executive Room 1 - 시간 당 100,000원(VAT 별도)
                       </td>
                     </tr>
                     <tr>
@@ -649,8 +648,7 @@ export default function MeetingRoom({ params }) {
                         {dict("work.meetingroom.roomInfo.freeReservationDeduction")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
-                        Meeting Room 1 - 1시간 사용 당 무료 시간 2시간 차감<br />
-                        Meeting Room 2 - 1시간 사용 당 무료 시간 1시간 차감
+                        Executive Room 1 - 1시간 사용 당 무료 시간 1시간 차감
                       </td>
                     </tr>
                     <tr>

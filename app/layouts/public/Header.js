@@ -224,7 +224,7 @@ export default function Header() {
       <nav
         className={`relative flex justify-between mx-[20px] h-[84px] lg:mx-[40px] lg:h-[100px] pt-[22px] lg:pt-[23px] z-1 delay-0 duration-0 ${isScrollUp && "hidden"}`}
       >
-        <div className="flex items-center gap-[50px]">
+        <div className="flex items-center gap-[50px] lg:gap-9">
           <div className="relative flex h-[50px] lg:h-[77px] items-center shrink-0 duration-0 delay-0">
             <Link href="/" onClick={() => setIsActive(false)}>
               <Image
@@ -238,17 +238,19 @@ export default function Header() {
                 width={88}
                 height={44}
                 alt={"logo"}
-                className={`w-[85px] lg:w-[88px] h-auto lg:h-auto duration-0 delay-0`}
+                className={`w-[85px] lg:w-[80px] xl:w-[88px] h-auto lg:h-auto duration-0 delay-0 mxl:w-[80px]`}
               />
             </Link>
           </div>
           <ul
-            className={`fixed ${isActive ? "left-0" : "left-[-100%]"} top-[84px] w-full h-[calc(100vh_-_83px)] lg:h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 lg:relative lg:left-auto lg:top-auto lg:bg-transparent lg:duration-0 delay-0
-              lg:flex lg:flex-row leading-[120px] lg:gap-[28px] lg:items-center overflow-y-auto pb-[74px] lg:overflow-visible lg:p-0`}
+            className={`fixed top-[84px] w-full h-[calc(100vh_-_83px)] lg:h-full bg-themeBlack transition-left duration-500 ease-in-out z-50 lg:relative lg:left-auto lg:top-auto lg:bg-transparent lg:duration-0 delay-0
+              lg:flex lg:flex-row leading-[120px] lg:gap-[14px] xl:gap-[28px] lg:items-center overflow-y-auto pb-[74px] lg:overflow-visible lg:p-0
+              ${isActive ? "left-0" : "left-[-100%]"} 
+              `}
           >
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
-                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
+                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] xlg:h-[37px] text-f16 xl:text-f17 leading-[37px] lg:leading-[37px] xl:px-[10px] lg:px-[6px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
                   ${
@@ -334,7 +336,7 @@ export default function Header() {
             </li>
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
-                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
+                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 xl:text-f17 leading-[37px] lg:leading-[37px] xl:px-[10px] lg:px-[6px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
@@ -411,7 +413,7 @@ export default function Header() {
 
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
-                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
+                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 xl:text-f17 leading-[37px] lg:leading-[37px] xl:px-[10px] lg:px-[6px]
                     before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                     before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
                     ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
@@ -514,7 +516,7 @@ export default function Header() {
 
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">
               <Link
-                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 lg:text-f17 leading-[37px] lg:leading-[37px] lg:px-[10px]
+                className={`relative w-full lg:w-auto inline-block font-medium h-[37px] lg:h-[37px] text-f16 xl:text-f17 leading-[37px] lg:leading-[37px] xl:px-[10px] lg:px-[6px]
                   before:content-[''] before:block before:absolute before:left-0 before:bottom-0 before:w-0 before:h-[2px] before:bg-themeBlack before::z-1
                   before:transition-width before:duration-300 before:ease-in-out lg:hover:before:w-full
                   ${lastScrollTop >= 5 || (isActive && isMobile) || isCurrentDetail || isSearchOpen ? "text-white lg:text-themeBlack" : "text-white lg:text-white before:bg-white"}
@@ -570,32 +572,24 @@ export default function Header() {
         </div>
 
         <ul className="flex gap-[6px] lg:gap-0 items-center duration-0 delay-0">
-          {/*{user && (*/}
-          {/*  <li*/}
-          {/*    className={`font-medium hidden lg:block text-f16 underline cursor-pointer lg:mr-6 */}
-          {/*    ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}*/}
-          {/*    onClick={() => headerLogout()}*/}
-          {/*  >*/}
-          {/*    {dict("header.menu.logout")}*/}
-          {/*  </li>*/}
-          {/*)}*/}
-
-          <li
-            className={`font-medium hidden lg:block text-f16 underline cursor-pointer lg:mr-6
+          {user && (
+            <li
+              className={`font-medium hidden lg:block text-f16 underline cursor-pointer lg:mr-6 
               ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
-            onClick={() => headerLogout()}
-          >
-            {dict("header.menu.logout")}
-          </li>
-
-          <li className="hidden lg:flex lg:gap-4 ">
-            <Link
-              href="/leasing"
-              className={` round-button ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}
-              `}
+              onClick={() => headerLogout()}
             >
-              {dict("header.menu.leasing")}
-            </Link>
+              {dict("header.menu.logout")}
+            </li>
+          )}
+
+          <li className="hidden lg:flex lg:gap-3 xl:gap-4 ">
+            {/*<Link*/}
+            {/*  href="/leasing"*/}
+            {/*  className={` round-button ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}*/}
+            {/*  `}*/}
+            {/*>*/}
+            {/*  {dict("header.menu.leasing")}*/}
+            {/*</Link>*/}
             <Link
               href="/work/guestservices"
               className={`round-button ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}
@@ -605,12 +599,12 @@ export default function Header() {
             </Link>
           </li>
           <li
-            className={`font-medium text-f16 lg:text-f18 lg:ml-[15px] ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+            className={`font-medium text-f16 xl:text-f18 xl:ml-[15px]  ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
             id="switcherselect"
           >
             <LanguageSwitcher />
           </li>
-          <li className="flex gap-[16px] lg:gap-[16px] items-center">
+          <li className="flex gap-[16px] lg:gap-3 xl:gap-4 items-center">
             <Link href="/about" onClick={() => setIsActive(false)}>
               <Image
                 src={
@@ -623,8 +617,8 @@ export default function Header() {
                 width={24}
                 height={24}
                 alt={"icon place"}
-                style={{ width: "auto" }}
-                className={`w-[20px] lg:w-[24px] h-auto duration-0 delay-0`}
+                //style={{ width: "auto" }}
+                className={`w-[20px] lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
               />
             </Link>
 
@@ -639,6 +633,7 @@ export default function Header() {
                   width={24}
                   height={24}
                   alt={"icon search"}
+                  className={`w-[20px] lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
                 />
               </button>
             ) : (

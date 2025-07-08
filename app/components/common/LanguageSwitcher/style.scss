@@ -9,7 +9,6 @@
     border-color: transparent;
     //ant-select ant-select-outlined headerSwitcher min-w-fit text-center css-dev-only-do-not-override-1d4w9r2 ant-select-single
     .ant-select-selector {
-      outline: 1px solid white;
       max-width: 72px !important;
       min-width: 72px !important;
       padding: 0 5px;
@@ -42,6 +41,24 @@
     .ant-select-item {
       text-align: center;
     }
-    // ant-select-item-option ant-select-item-option-active
+  }
+
+  @media (min-width: 960px) and (max-width: 1024px) {
+    //중간사이즈 대응
+    margin-right: 0;
+    &.ant-select {
+      .ant-select-selector {
+        max-width: 60px !important;
+        min-width: 60px !important;
+        outline: 1px solid red;
+      }
+    }
+    & + .ant-select-dropdown {
+      width: 60px !important;
+      padding: 6px;
+      .ant-select-item {
+        text-align: center;
+      }
+    }
   }
 }

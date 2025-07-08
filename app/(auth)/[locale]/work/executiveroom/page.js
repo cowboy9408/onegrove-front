@@ -2,23 +2,24 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
+import { useAuthStore } from "@/app/store/auth";
+import Image from "next/image";
+import dayjs from "dayjs";
 import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
 import CommonCalendar from "@/app/components/common/Calendar/index";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import { useAuthStore } from "@/app/store/auth";
+import ExecutiveForm from "@/app/components/meetingroom/ExecutiveForm";
+import Operating2 from "@/app/components/meetingroom/Operating2";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
-import { parseJwt } from "@/app/lib/jwtUtils";
 import { Input, Modal, Select, Radio, DatePicker, TimePicker } from "antd";
+import { parseJwt } from "@/app/lib/jwtUtils";
 import { invalidateWorkPagesSWR } from "@/app/lib/swrUtils";
 import icoClose from "@images/icon/ic_close.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
-import dayjs from "dayjs";
-import ExecutiveForm from "@/app/components/meetingroom/ExecutiveForm";
-import Operating2 from "@/app/components/meetingroom/Operating2";
 const { Option } = Select;
+import selectArrow from "@images/icon/icon-24-black-arrow.svg";
 import "./style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
@@ -120,6 +121,7 @@ export default function MeetingRoom({ params }) {
         alert(res.data.message);
         setIsModalOpen(false);
         setDetailModalOpen(false);
+        mutateRoomDetail();
       } else {
         alert(error?.response?.data.message);
       }
@@ -139,10 +141,12 @@ export default function MeetingRoom({ params }) {
 
   useEffect(() => {
     // console.log(user, userInfo);
+    if (!roomList) {
+    }
     if (!roomList || !user || !userInfo) return;
     const mapped = roomList.map((item) => {
       const isOwner = item.companyId === userInfo.companyId;
-      //  && item.userId === user.id;
+
       return {
         title: isOwner
           ? `${item.paymentType} ${item.resveStartTime} ~ ${item.resveEndTime} ${item.reserver}(${item.companyName})`
@@ -205,7 +209,7 @@ export default function MeetingRoom({ params }) {
           });
         }, 500); // 데이터 로딩 후 스크롤 실행
       } else {
-        alert(dict("work.executiveroom.accessDenied"));
+        alert(dict("work.meetingroom.accessDenied"));
         router.push("/work");
       }
     }
@@ -237,10 +241,6 @@ export default function MeetingRoom({ params }) {
     }
   };
 
-  const handleDateClick = ({ start }) => {
-    console.log(start);
-  };
-
   return (
     <div>
       <KeyVisualNoApi
@@ -265,9 +265,11 @@ export default function MeetingRoom({ params }) {
         </div>
         <div className="max-w-[1240px] px-5 lg:px-0 lg:mx-auto">
           <div className="flex justify-between items-center gap-4 mb-4 border border-themeLGrey py-4 px-5 lg:py-5 lg:px-8 mt-[52px]">
-            <div className="flex flex-col lg:flex-row text-f18 font-medium items-start">
-              <span>{userInfo?.companyName}</span>
-              <span className="lg:ml-[8px] text-f28">
+            <div className="flex flex-col lg:flex-row lg:gap-2 items-start lg:items-center flex-wrap">
+              <span className="text-f14 lg:text-f18 font-medium flex-auto">
+                {userInfo?.companyName}
+              </span>
+              <span className="text-f22 lg:text-f28 flex-auto">
                 <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
               </span>
             </div>
@@ -292,9 +294,9 @@ export default function MeetingRoom({ params }) {
                   });
                   setIsModalOpen(true);
                 }}
-                className="bg-black text-white px-4 py-2 rounded"
+                className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
               >
-                {dict("work.executiveroom.reserveButton")}
+                {dict("work.meetingroom.reserveButton")}
               </button>
           </div>
 
@@ -304,7 +306,8 @@ export default function MeetingRoom({ params }) {
                 <Select
                   value={selectedLocation}
                   onChange={(value) => setSelectedLocation(value)}
-                  placeholder={dict("work.executiveroom.officeSelect")}
+                  label={dict("work.guestservices.meetingroom.select")}
+                  placeholder={dict("work.meetingroom.officeSelect")}
                   className="w-[100px] meetselect"
                   style={{ width: 95 }}
                 >
@@ -321,9 +324,10 @@ export default function MeetingRoom({ params }) {
                 <Select
                   value={selectedRoom ? String(selectedRoom) : ""}
                   onChange={(value) => setSelectedRoom(Number(value))}
-                  placeholder={dict("work.executiveroom.roomSelect")}
+                  label={dict("work.guestservices.meetingroom.select")}
+                  placeholder={dict("work.meetingroom.roomSelect")}
                   className="w-[120px] meetselect"
-                  style={{ width: 200 }}
+                  style={{ width: 220 }}
                 >
                   {roomListByLocation.map((room) => (
                     <Option
@@ -339,10 +343,10 @@ export default function MeetingRoom({ params }) {
 
               <div className="absolute flex top-[80px] lg:top-[10px] left-0 lg:left-auto lg:right-0 gap-[16px] lg:gap-[20px] items-center justify-center">
                 <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
-                  <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> {dict("work.executiveroom.legend.tentative")}
+                  <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> {dict("work.meetingroom.legend.tentative")}
                 </div>
                 <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
-                  <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> {dict("work.executiveroom.legend.confirmed")}
+                  <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> {dict("work.meetingroom.legend.confirmed")}
                 </div>
               </div>
 
@@ -362,6 +366,7 @@ export default function MeetingRoom({ params }) {
                 />
               </div>
             </div>
+
             <CommonCalendar
               events={scheduleList}
               onSelectEvent={handleEventClick}
@@ -370,9 +375,9 @@ export default function MeetingRoom({ params }) {
                 const selected = dayjs(dateStr).startOf("day");
                 if (selected.isSame(today)) {
                   alert(
-                    dict("work.executiveroom.sameDayReservation"),
+                    dict("work.meetingroom.sameDayReservation"),
                   );
-                  return; // 모달은 열지 않음
+                  return; // 모달은 열지 않음(EAST: 02-6444-7510 / WEST: 02-6444-7512)
                 }
                 // 내일 이후 예약 가능
                 setIsModalModify(false);
@@ -407,8 +412,8 @@ export default function MeetingRoom({ params }) {
         title={
           <h2 className="mb-[24px] lg:mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
             {isModalModify
-              ? dict("work.forms.executiveForm.modifyTitle")
-              : dict("work.forms.executiveForm.title")}
+              ? dict("work.forms.meetingroomForm.modifyTitle")
+              : dict("work.forms.meetingroomForm.title")}
           </h2>
         }
         closeIcon={
@@ -496,12 +501,12 @@ export default function MeetingRoom({ params }) {
         open={detailModalOpen}
         centered
         title={
-          <div className="flex flex-col gap-2.5 justify-start items-start mb-[40px]">
-            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
-              {dict("work.executiveroom.reservationInfo")}
+          <div className="flex flex-col gap-2.5 justify-start items-start mb-[24px] lg:mb-[40px]">
+            <h2 className="text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[14px]">
+              {dict("work.meetingroom.reservationInfo")}
             </h2>
-            <h4 className="text-themeGray82 mt-[4px] ml-[14px]">
-              {dict("work.executiveroom.reservationNotice")}
+            <h4 className="text-themeGray82 mt-[4px] ml-[-4px] lg:ml-[14px]">
+              {dict("work.meetingroom.reservationNotice")}
             </h4>
           </div>
         }
@@ -528,18 +533,18 @@ export default function MeetingRoom({ params }) {
         }}
       >
         {detailModalContent && (
-          <div className="px-[14px] pb-[20px]">
+          <div className="px-[-4px] lg:px-[14px] pb-[20px]">
             <table className="w-full border-collapse">
               <tbody>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.executiveroom.table.meetingName")}
+                    {dict("work.meetingroom.table.meetingName")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.content}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.executiveroom.table.reservationType")}
+                    {dict("work.meetingroom.table.reservationType")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.paymentType}
@@ -547,14 +552,14 @@ export default function MeetingRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.executiveroom.table.meetingRoom")}
+                    {dict("work.meetingroom.table.meetingRoom")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.roomName}{" "}
                     {detailModalContent?.location}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.executiveroom.table.reserver")}
+                    {dict("work.meetingroom.table.reserver")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.realUser}{" "}
@@ -563,7 +568,7 @@ export default function MeetingRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.executiveroom.table.reservationDateTime")}
+                    {dict("work.meetingroom.table.reservationDateTime")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.resveDate}{" "}
@@ -571,7 +576,7 @@ export default function MeetingRoom({ params }) {
                     {detailModalContent?.resveEndTime}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.executiveroom.table.attendees")}
+                    {dict("work.meetingroom.table.attendees")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.numberVisitors}
@@ -579,7 +584,7 @@ export default function MeetingRoom({ params }) {
                 </tr>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] text-f16 font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.executiveroom.table.reservationStatus")}
+                    {dict("work.meetingroom.table.reservationStatus")}
                   </th>
                   <td
                     className={`border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16 ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
@@ -592,7 +597,7 @@ export default function MeetingRoom({ params }) {
 
             <div className="mt-[20px] bg-[#e6e2e180] p-[20px]">
               <p className="font-semibold">
-                · {dict("work.executiveroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
+                · {dict("work.meetingroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
                 
               </p>
               <div className="flex w-full flex-col lg:flex-row mt-[8px] gap-[20px]">
@@ -608,7 +613,7 @@ export default function MeetingRoom({ params }) {
                     </tr> */}
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.executiveroom.roomInfo.location")}
+                        {dict("work.meetingroom.roomInfo.location")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         {detailRoom?.location}
@@ -616,7 +621,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.executiveroom.roomInfo.maxCapacity")}
+                        {dict("work.meetingroom.roomInfo.maxCapacity")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         {detailRoom?.capacity}명
@@ -624,7 +629,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.executiveroom.roomInfo.operatingHours")}
+                        {dict("work.meetingroom.roomInfo.operatingHours")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         {detailRoom?.startTime} ~ {detailRoom?.endTime}{" "}
@@ -632,15 +637,16 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.executiveroom.roomInfo.paidReservationCost")}
+                        {dict("work.meetingroom.roomInfo.paidReservationCost")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
-                        시간 당 {detailRoom?.hourlyCost}원 (VAT 별도)
+                        Meeting Room 1 - 시간 당 200,000원(Vat 별도)<br />
+                        Meeting Room 2 - 시간 당 100,000원(Vat 별도)
                       </td>
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.executiveroom.roomInfo.freeReservationDeduction")}
+                        {dict("work.meetingroom.roomInfo.freeReservationDeduction")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         Meeting Room 1 - 1시간 사용 당 무료 시간 2시간 차감<br />
@@ -649,7 +655,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.executiveroom.roomInfo.cancellationPolicy")}
+                        {dict("work.meetingroom.roomInfo.cancellationPolicy")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         무료예약 : 1 영업일전까지 무료 취소 / 이용 당일 취소 및 변경 불가<br />
@@ -658,7 +664,7 @@ export default function MeetingRoom({ params }) {
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.executiveroom.roomInfo.notes")}
+                        {dict("work.meetingroom.roomInfo.notes")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
                         1시간 단위로 예약 가능
@@ -675,7 +681,7 @@ export default function MeetingRoom({ params }) {
                     }
                     alt="search_black"
                     priority
-                    ssName="w-full lg:w-[330px]"
+                    className="w-full lg:w-[330px]"
                     width={330}
                     height={222}
                   />
@@ -707,7 +713,7 @@ export default function MeetingRoom({ params }) {
                       text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                       onClick={() => {
                         const userConfirmed = confirm(
-                          dict("work.executiveroom.buttons.modifyConfirm"),
+                          dict("work.meetingroom.buttons.modifyConfirm"),
                         );
                         if (userConfirmed) {
                           setDetailModalOpen(false);
@@ -749,7 +755,7 @@ export default function MeetingRoom({ params }) {
                         }
                       }}
                     >
-                      {dict("work.executiveroom.buttons.modify")}
+                      {dict("work.meetingroom.buttons.modify")}
                     </button>
 
                     <button
@@ -757,13 +763,13 @@ export default function MeetingRoom({ params }) {
                       text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
                       onClick={() => {
                         const userConfirmed =
-                          confirm(dict("work.executiveroom.buttons.cancelConfirm"));
+                          confirm(dict("work.meetingroom.buttons.cancelConfirm"));
                         if (userConfirmed) {
                           deleteSchedule();
                         }
                       }}
                     >
-                      {dict("work.executiveroom.buttons.cancel")}
+                      {dict("work.meetingroom.buttons.cancel")}
                     </button>
                   </>
                 ) : null;

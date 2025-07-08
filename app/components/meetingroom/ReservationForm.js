@@ -202,6 +202,8 @@ export default function ReservationForm({
       paymentType,
     ];
 
+    // console.log(requiredFields)
+
     // 모든 필수 항목이 true인 경우에만 버튼 활성화
     const isAllFilled = requiredFields.every((field) => field !== null && field !== "" && field !== undefined);
     setIsFormValid(isAllFilled);

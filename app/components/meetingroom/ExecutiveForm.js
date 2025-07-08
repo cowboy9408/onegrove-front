@@ -40,6 +40,8 @@ export default function ExecutiveForm({
   const [isFormValid, setIsFormValid] = useState(false);
   const [canModifyOrCancel, setCanModifyOrCancel] = useState(true);
   const [isThreeDay, setIsThreeDay] = useState(true);
+  const [initPaymentType, setInitPaymentType] = useState("paid");
+
 
   // 유저 남은 시간 및 최대 인원 조회
   const fetchRoomInfo = async () => {
@@ -54,6 +56,7 @@ export default function ExecutiveForm({
 
     const todayDate = dayjs().format("YYYY-MM-DD");
     const targetDate = formData.resveDate || todayDate;
+    
 
     const apiUrl = `/api/v1/meeting/room-info?roomId=${fallbackRoomId}&resvDate=${targetDate}`;
 
@@ -64,13 +67,15 @@ export default function ExecutiveForm({
         setUsertime(remainingTime > 0 ? remainingTime : null);
         setRoomCapacity(capacity);
 
-        if (!remainingTime || remainingTime <= 0) {
+        console.log(remainingTime < 1, formData?.paymentType === "free", isModify);
+
+        if (!(remainingTime < 1 && formData?.paymentType === "free" && isModify) && (!remainingTime || remainingTime <= 0)) {
           setFormData((prev) => ({ ...prev, paymentType: "paid" }));
         }
 
         const currentCount = Number(formData?.numberVisitors || 0);
         if (currentCount > capacity) {
-          alert(dict("work.forms.executiveForm.validation.capacityExceeded"));
+          alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
           setFormData((prev) => ({ ...prev, numberVisitors: String(capacity) }));
         }
       }
@@ -79,10 +84,18 @@ export default function ExecutiveForm({
     }
   };
 
+  
+
+  useEffect(() => {
+    setInitPaymentType(formData?.paymentType);
+  }, []);
+
+  
+
   // 예약 불가능 시간 조회
   const mutateTimeList = async () => {
     try {
-      const res = await _axios.get(`/api/v1/meeting?roomId=${formData.roomId}&isVip=N&lang=${currentLocale}`);
+      const res = await _axios.get(`/api/v1/meeting?roomId=${formData.roomId}&isVip=Y&lang=${currentLocale}`);
       if (res.data.success && res.data.data?.length) {
         const reserved = res.data.data
           .filter(item => item.resveDate === formData.resveDate)
@@ -199,38 +212,8 @@ export default function ExecutiveForm({
       const reserveDate = dayjs(resveDate);
 
       if (paymentType === "paid") {
-        // 주말과 공휴일을 제외한 3일 계산
-        const calculateBusinessDays = (startDate, days) => {
-          const HOLIDAYS = [
-            "2025-01-01",
-            "2025-03-01", 
-            "2025-05-05",
-            "2025-06-06",
-            "2025-08-15",
-            "2025-10-03",
-            "2025-10-09",
-            "2025-12-25",
-          ];
-          
-          let currentDate = dayjs(startDate);
-          let businessDaysCount = 0;
-          
-          while (businessDaysCount < days) {
-            currentDate = currentDate.subtract(1, "day");
-            const dayOfWeek = currentDate.day(); // 0: 일요일, 6: 토요일
-            const dateString = currentDate.format("YYYY-MM-DD");
-            
-            // 주말(토,일)이나 공휴일이 아닌 경우에만 카운트
-            if (dayOfWeek !== 0 && dayOfWeek !== 6 && !HOLIDAYS.includes(dateString)) {
-              businessDaysCount++;
-            }
-          }
-          
-          return currentDate;
-        };
-        
-        const threeBusinessDaysBefore = calculateBusinessDays(reserveDate, 3);
-        setCanModifyOrCancel(now.isBefore(threeBusinessDaysBefore, "day"));
+        // 3일 전까지 수정/취소 가능
+        setCanModifyOrCancel(now.isBefore(reserveDate.subtract(3, "day"), "day"));
       } else if (paymentType === "free") {
         // 당일은 수정/취소 불가
         setCanModifyOrCancel(!now.isSame(reserveDate, "day"));
@@ -248,7 +231,7 @@ export default function ExecutiveForm({
       const duration = end.diff(start, "hour");
 
       if (usertime !== null && duration > usertime) {
-        alert(dict("work.forms.executiveForm.validation.insufficientTime"));
+        alert("잔여 무료 시간이 부족합니다. 유료 예약을 선택하거나 시간을 조정해주세요.");
         return;
       }
     }
@@ -259,21 +242,39 @@ export default function ExecutiveForm({
       onClose();
     } catch (error) {
       const msg = error?.response?.data?.message;
-      const status = error?.response?.status;
+      const status = error?.status;
 
-      if (status === 400) {
-        if (msg === "예약할 수 없습니다.") alert(dict("work.forms.executiveForm.validation.invalidDateTime"));
-        else if (msg === "이미 등록된 예약이 있습니다.") alert(dict("work.forms.executiveForm.validation.duplicateReservation"));
+      if (error.status === 400) {
+        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
+        else if (msg === "이미 등록된 예약이 있습니다.") alert("이미 등록된 예약이 있습니다.");
+        else alert(msg)
       } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();
       } else {
-        alert(dict("work.forms.executiveForm.validation.requiredFields"));
+        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
       }
     }
   };
 
   const updateSchedule = async () => {
+    if (
+      !formData?.userId ||
+      !formData?.roomId ||
+      !userInfo?.companyId ||
+      !formData?.paymentType ||
+      !formData?.resveDate ||
+      !formData?.resveStartTime ||
+      !formData?.resveEndTime ||
+      !formData?.content ||
+      !formData?.numberVisitors ||
+      !formData?.realUser
+    ) {
+      alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+      return;
+    }
+    
+
     const payload = {
       id: formData?.id,
       userId: formData?.userId,
@@ -284,27 +285,30 @@ export default function ExecutiveForm({
       resveStartTime: formData?.resveStartTime,
       resveEndTime: formData?.resveEndTime,
       content: formData?.content,
-      numberVisitors: formData?.numberVisitors,
+      numberVisitors: Number(formData?.numberVisitors),
       realUser: formData?.realUser,
-      note: formData?.note,
+      note: formData?.note || "",
     };
+
+    // console.log(payload);
 
     try {
       const res = await _axios.post("/api/v1/meeting/update", payload);
       alert(res.data.message);
       onClose();
     } catch (error) {
-      const msg = error?.response?.data?.message;
-      const status = error?.response?.status;
-
+      // console.log(error?.response?.data);
+      const msg = error?.response?.data?.message || error?.response?.data?.error;
+      const status = error?.status;
       if (status === 400) {
-        if (msg === "예약할 수 없습니다.") alert(dict("work.forms.executiveForm.validation.invalidDateTime"));
-        else if (msg === "이미 등록된 예약이 있습니다.") alert(dict("work.forms.executiveForm.validation.duplicateReservation"));
+        if (msg === "예약할 수 없습니다.") alert("예약할 수 없는 날짜와 시간입니다.");
+        else if (msg === "남은 무료 예약 시간이 없습니다. 유료 예약으로 신청 바랍니다.") alert("잔여 무료 시간이 부족합니다. 유료 예약을 선택하거나 시간을 조정해주세요.");
+        else alert(msg);
       } else if ([401, 403].includes(status)) {
         alert(msg);
         logout();
       } else {
-        alert(dict("work.forms.executiveForm.validation.requiredFields"));
+        alert(msg);
       }
     }
   };
@@ -331,7 +335,7 @@ export default function ExecutiveForm({
                       dict("work.guestservices.meetingroom.type1") + (usertime
                         ? ` (${dict("work.guestservices.meetingroom.type1_time1")} : ${usertime}${dict("work.guestservices.meetingroom.type1_time2")})`
                         : ` (${dict("work.guestservices.meetingroom.type1_time1")} : 0${dict("work.guestservices.meetingroom.type1_time2")})`),
-                    disabled: !usertime
+                    disabled: (!usertime && !(initPaymentType === "free" && isModify))
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}
@@ -402,7 +406,7 @@ export default function ExecutiveForm({
                 <div className="w-full flex gap-[10px] items-center">
                   {/* 시작 시간 선택 */}
                   <Select
-                    placeholder={dict("work.forms.executiveForm.timeSelection")}
+                    placeholder="시작 시간 선택"
                     value={
                       formData.resveStartTime
                         ? dayjs(formData.resveStartTime, "HH:mm:ss").format("HH:mm")
@@ -456,7 +460,7 @@ export default function ExecutiveForm({
                   ~
                   {/* 종료 시간 선택 */}
                   <Select
-                    placeholder={dict("work.forms.executiveForm.timeSelection")}
+                    placeholder="종료 시간 선택"
                     value={formData.resveEndTime ? dayjs(formData.resveEndTime, "HH:mm:ss").format("HH:mm") : undefined}
                     onChange={(val) => {
                       setFormData((prev) => ({
@@ -511,6 +515,8 @@ export default function ExecutiveForm({
                   유료 예약 시 오늘 기준 영업일 3일 이내 수정 및 삭제 불가하며 별도의 수수료가 발생됩니다.
                 </div>
               )}
+              
+              
             </dd>
           </dl>
         </li>
@@ -522,8 +528,9 @@ export default function ExecutiveForm({
               <Select
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}
-                placeholder={dict("work.forms.executiveForm.roomSelection")}
+                placeholder="오피스 선택"
                 className="w-full !h-[32px] lg:!h-[41px]"
+                style={{ width: '100%' }}
                 suffixIcon={
                   <div>
                     <Image
@@ -542,7 +549,6 @@ export default function ExecutiveForm({
                     />
                   </div>
                 }
-                style={{ width: '100%' }}
               >
                 {(locationList || []).map(loc => (
                   <Option key={loc.code} value={loc.code} className="inputoption">{loc.location}</Option>
@@ -554,7 +560,7 @@ export default function ExecutiveForm({
                   setSelectedRoom(Number(value));
                   setFormData({ ...formData, roomId: Number(value) });
                 }}
-                placeholder={dict("work.forms.executiveForm.roomSelection")}
+                placeholder="회의실 선택"
                 className="w-full !h-[32px] lg:!h-[41px]"
                 suffixIcon={
                   <div>
@@ -582,8 +588,8 @@ export default function ExecutiveForm({
               </Select>
             </dd>
           </dl>
-          
-          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
+
+          <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.member")}</dt>
             <dd className="text-f14">
               <Input
@@ -592,12 +598,12 @@ export default function ExecutiveForm({
                 maxLength={2}
                 type="number"
                 min={1}
-                max={roomCapacity || 46}
+                max={roomCapacity || 99}
                 onChange={(e) => {
                   let val = e.target.value.replace(/\D/g, "");
                   const num = Number(val);
                   if (roomCapacity && num > roomCapacity) {
-                    alert(dict("work.forms.executiveForm.validation.capacityExceeded"));
+                    alert("사용 인원이 초과되어, 최대 인원으로 수정되었습니다.");
                     val = String(roomCapacity);
                   }
                   setFormData({ ...formData, numberVisitors: val });
@@ -610,7 +616,7 @@ export default function ExecutiveForm({
 
         <li className="w-full">
           <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
-            <dt className="text-f16 font-medium">{dict("work.forms.executiveForm.realUser")}</dt>
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.user")}</dt>
             <dd className="text-f14">
               <Input
                 value={formData?.realUser || ""}
@@ -629,7 +635,7 @@ export default function ExecutiveForm({
         </li>
 
         <li className="w-full">
-          <dl className="flex flex-col gap-[18px]">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.note")}</dt>
             <dd className="text-f14">
               <Input
@@ -658,7 +664,7 @@ export default function ExecutiveForm({
             onClick={updateSchedule}
             disabled={!isFormValid || !canModifyOrCancel}
           >
-            {dict("work.forms.executiveForm.buttons.update")}
+            수정하기
           </button>
         ) : (
           <button

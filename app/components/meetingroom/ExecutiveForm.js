@@ -179,6 +179,17 @@ export default function ExecutiveForm({
     if (formData?.roomId && formData?.resveDate) mutateTimeList();
   }, [formData?.roomId, formData?.resveDate]);
 
+  // roomListByLocation이 변경될 때 첫 번째 방을 자동으로 선택
+  useEffect(() => {
+    if (roomListByLocation && roomListByLocation.length > 0) {
+      const firstRoom = roomListByLocation[0];
+      if (!selectedRoom || !roomListByLocation.find(room => room.id === selectedRoom)) {
+        setSelectedRoom(firstRoom.id);
+        setFormData(prev => ({ ...prev, roomId: firstRoom.id }));
+      }
+    }
+  }, [roomListByLocation]);
+
   useEffect(() => {
     const {
       roomId,

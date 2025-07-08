@@ -302,7 +302,7 @@
       "buttons": {
         "modify": "Modify",
         "cancel": "Cancel Reservation",
-        "modifyConfirm": "Would you like to modify the Meeting Room reservation?",
+        "modifyConfirm": "Would you like to modify the Executive Room reservation?",
         "cancelConfirm": "Would you like to cancel the selected reservation?"
       },
       "accessDenied": "You do not have permission to access this menu."

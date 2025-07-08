@@ -10,15 +10,14 @@ import { useTranslations, useLocale } from "next-intl";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import ModalPrivacy from "@/app/components/util/ModalPrivacy";
 import ModalTerms from "@/app/components/util/ModalTerms";
+import Loading from "@/app/components/common/loading";
 import dayjs from "dayjs";
 import calendar from "@images/icon/icon-20-calendar.svg";
 import calendarMo from "@images/icon/icon-18-calendar.svg";
 import selectArrow from "@images/icon/icon-20-select-arrow.svg";
 import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
-
 import "./style.scss";
 import Image from "next/image";
-
 dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
@@ -635,9 +634,10 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           onClick={submitForm}
           disabled={!isFormValid || isSubmitting}
         >
-          {isSubmitting ? "등록 중" : "방문예약 등록"}
+          {"방문예약 등록"}
         </button>
       </div>
+      <Loading visible={isSubmitting} />
       <ModalPrivacy
         open={privacyModalOpen}
         onOk={handleOk}

@@ -29,7 +29,7 @@ export default function Operating() {
                     <td className="border text-center p-2">Meeting Room 1</td><td className="border text-center p-2">50py</td><td className="border text-center p-2">64명</td><td className="border text-center p-2">-</td>
                   </tr>
                   <tr>
-                    <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">20py</td><td className="border text-center p-2">15명</td><td className="border text-center p-2">최대 26명 이용 가능</td>
+                    <td className="border text-center p-2">Meeting Room 2</td><td className="border text-center p-2">20py</td><td className="border text-center p-2">14명</td><td className="border text-center p-2">최대 26명 이용 가능</td>
                   </tr>
                 </tbody>
               </table>
@@ -68,7 +68,7 @@ export default function Operating() {
                 <th colSpan={2} className="border font-bold text-center p-2">구분</th><th className="border font-bold text-center p-2">내용</th>
               </tr>
               <tr>
-                <td className="border text-center p-2" rowSpan={2}>무료 이용 시간 제공 기준</td><td className="border text-center p-2">1개층 전체 임차</td><td className="border text-center p-2">1개층당 6시간/개월 제공</td>
+                <td className="border text-center p-2" rowSpan={2}>무료 이용 시간 제공 기준</td><td className="border text-center p-2">1개층 전체 임차</td><td className="border text-center p-2">1개층당 8시간/개월 제공</td>
               </tr>
               <tr>
                 <td className="border text-center p-2">1개층 분할 임차<br />(전용면적 기준)</td><td className="border text-center p-2">
@@ -176,11 +176,12 @@ export default function Operating() {
       <ul>
         <li>1. 이용객은 원그로브 홈페이지(https://onegrove.kr) 또는 모바일 어플리케이션을 이용하여 미팅룸 이용을 예약할 수 있다. 단, 당일 또는 예약일로부터 1~3 영업일 이내 미팅룸 이용을 희망하는경우에는 컨시어지에 연락하여 예약을 진행한다.</li>
         <li>2. 이용객이 미팅룸을 예약하면, 컨시어지 직원은 예약 신청 내역을 확인하고 예약 신청일로부터 3영업일 이내에 이용객에게 구체적인 미팅룸 이용 견적서(이하 “미팅룸 견적서”)를 제공한다.</li>
-        <li>3. 이용객은 미팅룸 견적서를 확인하고 견적서를 수령한 날로부터 3영업일 이내에 예약 확정 의사를 컨시어지에 서면으로 표시하여야 한다. 이용객이 3영업일 이내에 예약 확정 의사를 표시하지 않은 경우, 자동으로 예약 신청은 취소된다.</li>
-        <li>4. 컨시어지 직원은 이용객이 예약 확정 의사를 표시하면 홈페이지/App 상의 예약 신청 내역을 예약 확정으로 변경하고 알림톡을 발송함으로써 예약 절차가 완료된다.</li>
-        <li>5. 이용객은 미팅룸 이용 대금을 미팅룸 이용을 완료한 이후 컨시어지에서 카드결제, 현금결제, 또는 세금계산서 발행의 방법으로 지불하여야 한다. 카드 및 현금 결제는 미팅룸 이용 당일 컨시어지 운영 시간(09:00~18:00) 중에 컨시어지에 방문하여 결제하여야 한다.<br />
-          세금계산서 발행 시 입금 기한은 해당 월의 말일까지로 하며, 입금 일자를 사전에 컨시어지에 통보하여야 한다.</li>
-        <li>6. 미팅룸 예약 변경/취소 시 수수료가 발생할 수 있으며, 수수료율은 본 규정 제16조에 따른다.</li>
+        <li>3. 이용객은 미팅룸 견적서를 확인하고 견적서를 수령한 날로부터 3영업일 이내에 예약 확정 의사를 컨시어지에 서면으로 표시하여야 한다.<br />이용객이 3영업일 이내에 예약 확정 의사를 표시하지 않은 경우, 자동으로 예약 신청은 취소된다.</li>
+        <li>4. 컨시어지 직원은 이용객이 예약 확정 의사를 표시하면 홈페이지/App 상의 예약 신청 내역을 예약 확정으로 변경하고 확정 이메일을 발송함으로써 예약 절차가 완료된다.</li>
+        <li>5. 이용객은 미팅룸 이용 대금을 미팅룸 이용을 완료한 이후 컨시어지에서 카드결제 또는 세금계산서 발행의 방법으로 지불하여야 한다.<br />
+        카드결제는 미팅룸 이용 당일 컨시어지운영 시간(09:00~18:00) 중에 컨시어지에 방문하여 결제하여야 한다.<br />
+        세금계산서 발행 시 입금 기한은 해당 월의 말일까지로 하며, 입금 일자를 사전에 컨시어지에 통보하여야 한다.</li>
+        <li>6. 미팅룸 예약 변경/취소 시 수수료가 발생할 수 있으며, 수수료율은 본 규정 제18조에 따른다.</li>
       </ul>
 
       <h4 className="mt-4 mb-2 font-bold">제 20조 [미팅룸 패키지 이용 방법]</h4>

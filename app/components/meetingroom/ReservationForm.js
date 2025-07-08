@@ -339,7 +339,7 @@ export default function ReservationForm({
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}
-                className="flex flex-col lg:grid lg:grid-cols-2 gap-[8px] w-full"
+                className="flex flex-col lg:grid lg:grid-cols-2 gap-[8px] w-full lg:items-center"
               />
             </dd>
           </dl>
@@ -616,7 +616,7 @@ export default function ReservationForm({
 
         <li className="w-full">
           <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
-            <dt className="text-f16 font-medium">사용자</dt>
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.user")}</dt>
             <dd className="text-f14">
               <Input
                 value={formData?.realUser || ""}

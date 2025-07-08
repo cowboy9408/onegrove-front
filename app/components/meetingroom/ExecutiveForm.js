@@ -335,7 +335,7 @@ export default function ExecutiveForm({
                   },
                   { value: 2, label: dict("work.guestservices.meetingroom.type2") },
                 ]}
-                className="flex flex-col lg:grid lg:grid-cols-2 gap-[8px] w-full"
+                className="flex flex-col lg:grid lg:grid-cols-2 gap-[8px] w-full lg:items-center"
               />
             </dd>
           </dl>

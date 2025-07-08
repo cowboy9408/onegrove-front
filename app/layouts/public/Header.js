@@ -61,6 +61,12 @@ export default function Header() {
     [lastScrollTop, isActive],
   );
 
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0
+    });
+  };
+
   const handleSearch = useCallback(
     debounce((val) => {
       router.push(`/search?keyword=${val}`, {
@@ -226,7 +232,10 @@ export default function Header() {
       >
         <div className="flex items-center gap-[50px] lg:gap-9">
           <div className="relative flex h-[50px] lg:h-[77px] items-center shrink-0 duration-0 delay-0">
-            <Link href="/" onClick={() => setIsActive(false)}>
+            <Link href="/" onClick={() => {
+              setIsActive(false);
+              scrollToTop();
+            }}>
               <Image
                 src={
                   ((lastScrollTop >= 5 || isCurrentDetail) &&
@@ -265,7 +274,10 @@ export default function Header() {
                   ${(currentPage === "whatson" && lastScrollTop >= 5) || (currentPage === "whatson" && isCurrentDetail) ? "lg:before:w-full before:bg-themeBlack" : ""}
                   ${currentPage === "whatson" && lastScrollTop < 5 && !isCurrentDetail ? "lg:before:w-full before:bg-white" : ""}`}
                 href="/whatson"
-                onClick={() => setIsActive(false)}
+                onClick={() => {
+                  setIsActive(false);
+                  scrollToTop();
+                }}
               >
                 {dict("header.menu.whatson")}
               </Link>
@@ -294,7 +306,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/whatson"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.event")}
                   </Link>
@@ -305,7 +320,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/whatson/stories"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.stories")}
                   </Link>
@@ -316,7 +334,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/whatson/neighborhood"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.neighborhood")}
                   </Link>
@@ -327,7 +348,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/whatson/pressmedia"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.pressmedia")}
                   </Link>
@@ -344,7 +368,10 @@ export default function Header() {
                   ${(currentPage === "lifestyle" && lastScrollTop >= 5) || (currentPage === "lifestyle" && isCurrentDetail) || isSearchOpen ? "lg:before:w-full before:bg-themeBlack" : ""}
                   ${(currentPage === "lifestyle" && lastScrollTop < 5 && !isCurrentDetail) || isSearchOpen ? "lg:before:w-full before:bg-white" : ""}`}
                 href="/lifestyle"
-                onClick={() => setIsActive(false)}
+                onClick={() => {
+                  setIsActive(false);
+                  scrollToTop();
+                }}
               >
                 {dict("header.menu.lifestyle")}
               </Link>
@@ -359,7 +386,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.lifeAll")}
                   </Link>
@@ -370,7 +400,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle?category=br0101"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.lifeShop")}
                   </Link>
@@ -381,7 +414,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle?category=br0102"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.lifeEat")}
                   </Link>
@@ -392,7 +428,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle?category=br0103"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.lifeWellness")}
                   </Link>
@@ -403,7 +442,10 @@ export default function Header() {
                   <Link
                     className={`text-left text-themeWhite lg:text-themeBlack`}
                     href="/lifestyle?category=br0104"
-                    onClick={() => setIsActive(false)}
+                    onClick={() => {
+                      setIsActive(false);
+                      scrollToTop();
+                    }}
                   >
                     {dict("header.menu.lifeCulture")}
                   </Link>
@@ -421,7 +463,10 @@ export default function Header() {
                     ${(currentPage === "work" && lastScrollTop >= 5) || (currentPage === "work" && isCurrentDetail) ? "lg:before:w-full before:bg-themeBlack" : ""}
                     ${currentPage === "work" && lastScrollTop < 5 && !isCurrentDetail ? "lg:before:w-full before:bg-white" : ""}`}
                 href="/work"
-                onClick={() => setIsActive(false)}
+                onClick={() => {
+                  setIsActive(false);
+                  scrollToTop();
+                }}
               >
                 {dict("header.menu.work")}
               </Link>
@@ -524,7 +569,10 @@ export default function Header() {
                   ${(currentPage === "about" && lastScrollTop >= 5) || (currentPage === "about" && isCurrentDetail) ? "lg:before:w-full before:bg-themeBlack" : ""}
                   ${currentPage === "about" && lastScrollTop < 5 && !isCurrentDetail ? "lg:before:w-full before:bg-white" : ""}`}
                 href="/about"
-                onClick={() => setIsActive(false)}
+                onClick={() => {
+                  setIsActive(false);
+                  scrollToTop();
+                }}
               >
                 {dict("header.menu.about")}
               </Link>

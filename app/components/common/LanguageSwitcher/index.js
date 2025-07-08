@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { Select } from 'antd';
-import { usePathname, useRouter } from '@/i18n/routing';
-import { useLocale } from 'next-intl';
+import { Select } from "antd";
+import { usePathname, useRouter } from "@/i18n/routing";
+import { useLocale } from "next-intl";
 const { Option } = Select;
 import "./style.scss";
 
@@ -19,8 +19,10 @@ export default function LanguageSwitcher() {
     <Select
       value={currentLocale}
       onChange={handleChange}
-      className="headerSwitcher min-w-[74px] text-center"
-      getPopupContainer={() => document.getElementById('switcherselect')}
+      className="headerSwitcher min-w-fit text-center"
+      getPopupContainer={() => document.getElementById("switcherselect")}
+      suffixIcon={null}
+      placement={"bottomRight"}
     >
       <Option value="ko">KR</Option>
       <Option value="en">EN</Option>

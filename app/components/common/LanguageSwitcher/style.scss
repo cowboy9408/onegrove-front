@@ -40,6 +40,8 @@
     padding: 12px;
     .ant-select-item {
       text-align: center;
+      font-size: 18px;
+      font-weight: 500;
     }
   }
 
@@ -50,7 +52,11 @@
       .ant-select-selector {
         max-width: 60px !important;
         min-width: 60px !important;
-        outline: 1px solid red;
+        > .ant-select-selection-wrap {
+          .ant-select-selection-item {
+            font-size: 16px;
+          }
+        }
       }
     }
     & + .ant-select-dropdown {
@@ -58,6 +64,20 @@
       padding: 6px;
       .ant-select-item {
         text-align: center;
+        font-size: 16px;
+      }
+    }
+  }
+  @media (max-width: 959px) {
+    .ant-select {
+      .ant-select-selector {
+        max-width: 65px;
+        min-width: 65px;
+        > .ant-select-selection-wrap {
+          .ant-select-selection-item {
+            font-size: 16px;
+          }
+        }
       }
     }
   }

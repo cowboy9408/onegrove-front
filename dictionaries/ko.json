@@ -524,7 +524,7 @@
       "buttons": {
         "modify": "수정 하기",
         "cancel": "예약 취소",
-        "modifyConfirm": "Meeting Room을 예약 수정하시겠습니까?",
+        "modifyConfirm": "Executive Room을 예약 수정하시겠습니까?",
         "cancelConfirm": "선택한 예약을 취소하시겠습니까?"
       },
       "accessDenied": "해당 메뉴 접근 권한이 없는 계정입니다."

@@ -7,6 +7,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Input, DatePicker, Select, Checkbox } from "antd";
 import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+import Loading from "@/app/components/common/loading";
 dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
@@ -359,6 +360,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
           </div>
         </>
       )}
+      <Loading visible={isSubmitting} />
     </div>
   );
 }

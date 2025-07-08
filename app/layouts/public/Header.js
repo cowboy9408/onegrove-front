@@ -569,43 +569,46 @@ export default function Header() {
           </ul>
         </div>
 
-        <ul className="flex leading-[50px] lg:leading-[60px] gap-[6px] lg:gap-[20px] items-center lg:my-[30px] duration-0 delay-0">
-          {user && (
-            <li
-              className={`font-medium hidden lg:block text-f16 underline cursor-pointer 
-              ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
-              onClick={() => headerLogout()}
-            >
-              {dict("header.menu.logout")}
-            </li>
-          )}
+        <ul className="flex gap-[6px] lg:gap-0 items-center duration-0 delay-0">
+          {/*{user && (*/}
+          {/*  <li*/}
+          {/*    className={`font-medium hidden lg:block text-f16 underline cursor-pointer lg:mr-6 */}
+          {/*    ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}*/}
+          {/*    onClick={() => headerLogout()}*/}
+          {/*  >*/}
+          {/*    {dict("header.menu.logout")}*/}
+          {/*  </li>*/}
+          {/*)}*/}
+
           <li
-            className={`font-medium text-f16 lg:text-f18 ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
-            id="switcherselect"
+            className={`font-medium hidden lg:block text-f16 underline cursor-pointer lg:mr-6
+              ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+            onClick={() => headerLogout()}
           >
-            <LanguageSwitcher />
+            {dict("header.menu.logout")}
           </li>
-          <li className="gap-[24px] items-center hidden lg:flex">
-            {/* <Link
+
+          <li className="hidden lg:flex lg:gap-4 ">
+            <Link
               href="/leasing"
-              className="
-              relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
-              before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
-              hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
-            "
+              className={` round-button ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}
+              `}
             >
               {dict("header.menu.leasing")}
-            </Link> */}
+            </Link>
             <Link
               href="/work/guestservices"
-              className={`
-                relative border rounded-[4px] py-[8px] px-[25px] ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}  font-semibold text-f16 overflow-hidden
-                before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
-                hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
+              className={`round-button ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "border-[#3C3A34] text-[#3C3A34]" : "border-white text-white"}
               `}
             >
               {dict("header.menu.amenity")}
             </Link>
+          </li>
+          <li
+            className={`font-medium text-f16 lg:text-f18 lg:ml-[15px] ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+            id="switcherselect"
+          >
+            <LanguageSwitcher />
           </li>
           <li className="flex gap-[16px] lg:gap-[16px] items-center">
             <Link href="/about" onClick={() => setIsActive(false)}>
@@ -697,22 +700,11 @@ export default function Header() {
         >
           {/* <Link
             href="/leasing"
-            className="
-            relative border border-[#3C3A34] rounded-[4px] py-[9px] px-[25px] text-[#3C3A34] font-semibold text-f16 overflow-hidden
-            before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
-            hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
-          "
+            className="round-button"
           >
             {dict("header.menu.leasing")}
           </Link> */}
-          <Link
-            href="/work/guestservices"
-            className={`
-              relative border rounded-[4px] py-[8px] px-[12px] text-center border-white text-white font-semibold text-f12 overflow-hidden w-full transition delay-500 duration-300
-              before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-[#3C3A34] before:z-[-1]
-              hover:before:bottom-0 hover:text-[#fff] before:ease-in-out before:duration-200
-            `}
-          >
+          <Link href="/work/guestservices" className="round-button">
             {dict("header.menu.amenity")}
           </Link>
         </div>

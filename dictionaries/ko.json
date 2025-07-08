@@ -501,7 +501,7 @@
       "rules": "Executive Room 예약 규정",
       "sameDayReservation": "당일 예약 문의는 컨시어지로 연락해주시기 바랍니다.\nEAST: 02-6444-7510 / WEST: 02-6444-7512",
       "reservationInfo": "예약 정보",
-      "reservationNotice": "Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.",
+      "reservationNotice": "Executive Room 예약 시 3일 내로 견적서를 보내드립니다.",
       "table": {
         "meetingName": "회의명",
         "reservationType": "예약형태",
@@ -524,7 +524,7 @@
       "buttons": {
         "modify": "수정 하기",
         "cancel": "예약 취소",
-        "modifyConfirm": "Meeting Room을 예약 수정하시겠습니까?",
+        "modifyConfirm": "Executive Room을 예약 수정하시겠습니까?",
         "cancelConfirm": "선택한 예약을 취소하시겠습니까?"
       },
       "accessDenied": "해당 메뉴 접근 권한이 없는 계정입니다."

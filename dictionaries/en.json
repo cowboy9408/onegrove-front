@@ -279,7 +279,7 @@
       "rules": "Executive Room Reservation Rules",
       "sameDayReservation": "For same-day reservations, please contact the concierge.\nEAST: 02-6444-7510 / WEST: 02-6444-7512",
       "reservationInfo": "Reservation Information",
-      "reservationNotice": "A quotation will be sent within 3 days of Meeting Room reservation.",
+      "reservationNotice": "A quotation will be sent within 3 days of Executive Room reservation.",
       "table": {
         "meetingName": "Meeting Name",
         "reservationType": "Reservation Type",
@@ -302,7 +302,7 @@
       "buttons": {
         "modify": "Modify",
         "cancel": "Cancel Reservation",
-        "modifyConfirm": "Would you like to modify the Meeting Room reservation?",
+        "modifyConfirm": "Would you like to modify the Executive Room reservation?",
         "cancelConfirm": "Would you like to cancel the selected reservation?"
       },
       "accessDenied": "You do not have permission to access this menu."

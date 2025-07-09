@@ -237,6 +237,7 @@
         "preRegistration": "Visitor Pre-Registration",
         "preRegistrationInquiry": "Visitor Pre-Registration Inquiry"
       },
+      "rules": "Visit Reservation Policy",
       "executiveroom": {
         "listTitle": "Executive Room Reservation",
         "listSubTitle": "VIP meeting room reservation service"

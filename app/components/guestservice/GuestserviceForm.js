@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Input, DatePicker, Select, Checkbox } from "antd";
+import { Input, DatePicker, Select, Checkbox, Modal } from "antd";
 import { Link } from "@/i18n/routing";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/app/store/auth";
@@ -11,11 +11,14 @@ import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import ModalPrivacy from "@/app/components/util/ModalPrivacy";
 import ModalTerms from "@/app/components/util/ModalTerms";
 import Loading from "@/app/components/common/loading";
+import Operating4 from "@/app/components/guestservice/Operating4";
 import dayjs from "dayjs";
 import calendar from "@images/icon/icon-20-calendar.svg";
 import calendarMo from "@images/icon/icon-18-calendar.svg";
 import selectArrow from "@images/icon/icon-20-select-arrow.svg";
 import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
+import icoNotice from "@images/icon/ic_notice.svg";
+import icoClose from "@images/icon/ic_close.svg";
 import "./style.scss";
 import Image from "next/image";
 dayjs.extend(isSameOrBefore);
@@ -49,6 +52,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [termsModalOpen, setTermsModalOpen] = useState(false);
+  const [noticeModalOpen, setNoticeModalOpen] = useState(false);
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -235,23 +239,38 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
   // 이메일 형식 validation을 포함한 폼 유효성 검사
   const isFormValid = formData?.visitDate && 
-                     formData?.visitTime &&
-                     formData?.name && 
-                     formData?.tel && 
-                     isValidPhoneNumber(formData?.tel) &&
-                     formData?.email && 
-                     isValidEmail(formData?.email) &&
-                     formData?.companyId &&
-                     formData?.visitBuilding &&
-                     formData?.visitPurpose &&
-                     formData?.agreedPrivacyPolicy === "Y" &&
-                     formData?.agreedTerms === "Y";
+    formData?.visitTime &&
+    formData?.name && 
+    formData?.tel && 
+    isValidPhoneNumber(formData?.tel) &&
+    formData?.email && 
+    isValidEmail(formData?.email) &&
+    formData?.companyId &&
+    formData?.visitBuilding &&
+    formData?.visitPurpose &&
+    formData?.agreedPrivacyPolicy === "Y" &&
+    formData?.agreedTerms === "Y";
 
   return (
-    <div className="guestmodal px-auto">
+    <div className="relative guestmodal px-auto">
+      
       <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
         입주사 정보
       </h4>
+
+      <div
+        className="absolute flex top-[0] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0"
+        onClick={() => setNoticeModalOpen(true)}
+      >
+        {dict("work.guestservices.rules")}
+        <Image
+          src={icoNotice}
+          width={18}
+          height={18}
+          alt="notice"
+          className="lg:w-[18px] lg:h-[18px] w-[14px] h-[14px]"
+        />
+      </div>
       <ul className="flex flex-col gap-3 lg:gap-5 items-start">
         <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
@@ -638,6 +657,29 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
         </button>
       </div>
       <Loading visible={isSubmitting} />
+      <Modal
+        closable={{ "aria-label": "" }}
+        open={noticeModalOpen}
+        centered
+        title={
+          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+            {dict("work.guestservices.rules")}
+          </h2>
+        }
+        footer={null}
+        closeIcon={
+          <Image
+            src={icoClose}
+            width={40}
+            height={40}
+            alt="close"
+            onClick={() => setNoticeModalOpen(false)}
+          />
+        }
+        width={800}
+      >
+        <Operating4 />
+      </Modal>
       <ModalPrivacy
         open={privacyModalOpen}
         onOk={handleOk}

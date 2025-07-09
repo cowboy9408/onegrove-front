@@ -83,9 +83,9 @@ export default function WhatsonPage({ params }) {
     fetcher,
   );
 
-  if (subMain) {
-    console.log("whatson subMain", subMain);
-  }
+  // if (subMain) {
+  //   console.log("whatson subMain", subMain);
+  // }
 
   const observerRef = useRef();
   const allData = eventApiList?.flatMap((page) => page?.data || []) || [];

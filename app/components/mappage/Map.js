@@ -21,11 +21,11 @@ const Map = ({ map, mapData, addMap, removeMap, setLoading }) => {
       }
 
       // 지도 데이터로부터 층별 정보를 가져옵니다.
-      const floors = mapData.dataFloor?.getFloors?.();
+      const floors = mapData.floors;
 
       // 층별 정보가 없으면 에러를 출력하고 종료합니다.
-      if (!floors) {
-        console.error("Floors 정보가 없습니다.");
+      if (!floors || floors.length === 0) {
+        console.error("Floors 정보가 없습니다:", mapData);
         return;
       }
 

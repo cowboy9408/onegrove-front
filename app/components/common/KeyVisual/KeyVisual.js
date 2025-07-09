@@ -9,6 +9,7 @@ const blurImg =
 import "./style.scss";
 
 export default function KeyVisual({ data }) {
+  console.log("kv data check", data);
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();

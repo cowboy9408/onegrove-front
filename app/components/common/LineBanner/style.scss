@@ -14,7 +14,9 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      word-break: break-word;
       .desc {
+        word-break: break-word;
       }
       .button-basic {
         margin-top: 40px;
@@ -101,6 +103,24 @@
         margin-top: 16px;
         margin-left: 0;
       }
+    }
+  }
+}
+
+[lang="ko"] {
+  .line-banner {
+    .desc,
+    .title {
+      word-break: keep-all;
+    }
+  }
+}
+
+[lang="en"] {
+  .line-banner {
+    .desc,
+    title {
+      word-break: break-word;
     }
   }
 }

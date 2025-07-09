@@ -55,21 +55,11 @@ export default function PressMedia() {
     fetcher,
   );
 
-  //sub main
-  const { data: subMain } = useSWR(
-    `/api/v1/event-promotion/sub?lang=${currentLocale}`,
-    fetcher,
-  );
-
   //공통 하단 배너
   const { data: banner } = useSWR(
     currentLocale ? `/api/v1/banner/detail/bn0102?lang=${currentLocale}` : null,
     fetcherOnly,
   );
-
-  useEffect(() => {
-    console.log(pressList);
-  }, [pressList]);
 
   useEffect(() => {
     const currentPage = searchParams.get("page") || 1;

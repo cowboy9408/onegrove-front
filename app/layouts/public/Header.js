@@ -501,11 +501,11 @@ export default function Header() {
                   className={`text-left text-[14px] font-medium p-[10px] pl-[16px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
                 >
                   <Link
-                    className={`text-left text-themeWhite lg:text-themeBlack flex `}
+                    className={`text-left text-themeWhite lg:text-themeBlack flex`}
                     href="/work/guestservices"
                     onClick={() => setIsActive(false)}
                   >
-                    <span className="h-full ">- &nbsp;</span>
+                    <span className="h-full">-&nbsp;</span>
                     {dict("header.menu.resister")}
                   </Link>
                 </li>
@@ -517,7 +517,7 @@ export default function Header() {
                     href="/work/meetingroom"
                     onClick={() => setIsActive(false)}
                   >
-                    <span className="h-full ">- &nbsp;</span>
+                    <span className="h-full ">-&nbsp;&nbsp;</span>
                     {dict("header.menu.cabinet")}
                   </Link>
                 </li>
@@ -529,7 +529,7 @@ export default function Header() {
                     href="/work/relaxroom"
                     onClick={() => setIsActive(false)}
                   >
-                    <span className="h-full ">- &nbsp;</span>
+                    <span className="h-full ">-&nbsp;&nbsp;</span>
                     {dict("header.menu.sleepingroom")}
                   </Link>
                 </li>
@@ -541,7 +541,7 @@ export default function Header() {
                     href="/work/executiveroom"
                     onClick={() => setIsActive(false)}
                   >
-                    <span className="h-full ">- &nbsp;</span>
+                    <span className="h-full ">-&nbsp;&nbsp;</span>
                     {dict("header.menu.vipresister")}
                   </Link>
                 </li>

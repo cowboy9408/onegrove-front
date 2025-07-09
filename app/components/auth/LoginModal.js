@@ -38,21 +38,22 @@ export function LoginModal({ open, onClose, onSuccess }) {
     data.append("username", username);
     data.append("password", password);
 
-    const locale = getCookie('NEXT_LOCALE');
+    const locale = getCookie("NEXT_LOCALE");
     try {
       const res = await _axios.post("/api/v1/auth/login", data, {
-        headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Locale": locale},
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "X-Locale": locale,
+        },
       });
 
       if (res.status === 200) {
         setAccessToken(res.data.accessToken);
-        
+
         // 필요한 필드만 저장 (accessToken 제외)
-        const {
-          accessToken, warningLogin, isInit, ...restUserInfo
-        } = res.data;
+        const { accessToken, warningLogin, isInit, ...restUserInfo } = res.data;
         setUserInfo(restUserInfo);
-        
+
         setUsername("");
         setPassword("");
         setErrorMessage("");
@@ -65,7 +66,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
         onSuccess?.({ warningLogin, isInit });
 
         // 로그인 성공 시 스크롤 플래그 초기화
-        sessionStorage.removeItem('authPageScrolled');
+        sessionStorage.removeItem("authPageScrolled");
 
         // SWR 캐시 무효화하여 자동으로 데이터 재요청
         invalidateOnAuthChange();
@@ -106,7 +107,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
             onClick={() => {
               onClose();
               // 현재 페이지가 /work가 아닌 경우에만 리다이렉트
-              if (window.location.pathname !== '/work') {
+              if (window.location.pathname !== "/work") {
                 router.push("/work");
               }
             }}
@@ -114,11 +115,11 @@ export function LoginModal({ open, onClose, onSuccess }) {
         }
         width={{
           xs: "90%",
-          sm: "80%",
+          sm: "70%",
           md: "70%",
           lg: "800px",
-          xl: "50%",
-          xxl: "40%",
+          xl: "800px",
+          xxl: "800px",
         }}
       >
         <form
@@ -135,6 +136,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
             className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
           />
           <Input.Password
+            rootClassName="border-themeLGrey"
             className="p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (

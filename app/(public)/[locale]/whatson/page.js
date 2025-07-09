@@ -78,13 +78,13 @@ export default function WhatsonPage({ params }) {
   );
 
   //sub main
-  const { data: subMain } = useSWR(
+  const { data: subMain, loading } = useSWR(
     `/api/v1/event-promotion/sub?lang=${currentLocale}`,
     fetcher,
   );
 
   // if (subMain) {
-  //   console.log("subMain", subMain);
+  //   console.log("whatson subMain", subMain);
   // }
 
   const observerRef = useRef();

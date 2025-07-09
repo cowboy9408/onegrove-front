@@ -51,18 +51,6 @@ export default function PressMedia() {
     fetcher,
   );
 
-  //sub main
-  const { data: subMain } = useSWR(
-    `/api/v1/event-promotion/sub?lang=${currentLocale}`,
-    fetcher,
-  );
-
-  useEffect(() => {
-    if (subMain) {
-      console.log("subMain", subMain);
-    }
-  }, [subMain]);
-
   //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=2`,

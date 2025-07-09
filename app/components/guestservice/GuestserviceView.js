@@ -8,6 +8,12 @@ import { Input, DatePicker, Select, Checkbox } from "antd";
 import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import Loading from "@/app/components/common/loading";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+import SwiperCore from "swiper";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
@@ -17,12 +23,14 @@ import calendar from "@images/icon/icon-20-calendar.svg";
 import calendarMo from "@images/icon/icon-18-calendar.svg";
 
 export default function GuestserviceView({ onClose, userInfo, dict }) {
+  SwiperCore.use([Navigation, Pagination]);
   const today = dayjs();
   const currentLocale = useLocale();
   const nextMonthEnd = today.add(1, "month").endOf("month");
   const [officeList, setOfficeList] = useState(null);
   const [isDataChecked, setIsDataChecked] = useState(false);
   const [dataChecked, setDataChecked] = useState(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     visitDate: null,
@@ -146,8 +154,21 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                      formData?.tel && 
                      isValidPhoneNumber(formData?.tel);
 
+  const resetForm = () => {
+    setFormData({
+      visitDate: null,
+      name: null,
+      tel: null,
+    });
+    setIsDataChecked(false);
+    setActiveSlideIndex(0);
+  };
+
+  // 현재 활성화된 슬라이드의 데이터
+  const activeData = dataChecked?.[activeSlideIndex];
+
   return (
-    <div className="guestmodal px-auto">
+    <div className="guestmodal px-auto overflow-hidden">
       {isDataChecked ? (
         <>
           <div>
@@ -157,26 +178,123 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
 
             {dataChecked?.length > 0 ? (
               <div>
-                {dataChecked?.map((datalist, index) => (
-                  <div key={datalist.id}>
+                {/* 여러 개의 결과가 있을 때 swiper 사용 */}
+                {dataChecked.length > 1 ? (
+                  <>
+                    <Swiper
+                      slidesPerView={1}
+                      spaceBetween={20}
+                      navigation={false}
+                      pagination={false}
+                      onSlideChange={(swiper) => setActiveSlideIndex(swiper.activeIndex)}
+                      className="visit-result-swiper"
+                    >
+                      {dataChecked.map((datalist, index) => (
+                        <SwiperSlide key={datalist.id}>
+                          {/*pc*/}
+                          <table className="w-full lg:table hidden custom-table">
+                            <tbody>
+                              <tr>
+                                <th>방문 날짜</th>
+                                <td>{datalist?.visitDate}</td>
+                                <th>방문 시간</th>
+                                <td>{datalist?.visitTime}</td>
+                              </tr>
+                              <tr>
+                                <th>방문 입주사</th>
+                                <td>{datalist?.companyName}</td>
+                                <th>방문 동</th>
+                                <td>{datalist?.visitBuilding}</td>
+                              </tr>
+                              <tr>
+                                <th>방문 목적</th>
+                                <td colSpan={3}>{datalist?.visitPurpose}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          {/*mo*/}
+                          <table className="w-full table lg:hidden custom-table">
+                            <tbody>
+                              <tr>
+                                <th>방문 날짜</th>
+                                <td>{datalist?.visitDate}</td>
+                              </tr>
+                              <tr>
+                                <th>방문 시간</th>
+                                <td>{datalist?.visitTime}</td>
+                              </tr>
+                              <tr>
+                                <th>방문 입주사</th>
+                                <td>{datalist?.companyName}</td>
+                              </tr>
+                              <tr>
+                                <th>방문 동</th>
+                                <td>{datalist?.visitBuilding}</td>
+                              </tr>
+                              <tr>
+                                <th>방문 목적</th>
+                                <td colSpan={3}>{datalist?.visitPurpose}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </SwiperSlide>
+                      ))}
+                    </Swiper>
+                    
+                    {/* 커스텀 페이징 컨트롤 */}
+                    <div className="flex items-center justify-center mt-4 gap-4">
+                      <button
+                        onClick={() => {
+                          const swiper = document.querySelector('.visit-result-swiper').swiper;
+                          swiper.slidePrev();
+                        }}
+                        disabled={activeSlideIndex === 0}
+                        className={`text-lg font-bold transition-opacity ${
+                          activeSlideIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'opacity-100 hover:opacity-70'
+                        }`}
+                      >
+                        &#8249;
+                      </button>
+                      
+                      <span className="text-sm text-gray-500 min-w-[50px] text-center">
+                        {activeSlideIndex + 1} / {dataChecked.length}
+                      </span>
+                      
+                      <button
+                        onClick={() => {
+                          const swiper = document.querySelector('.visit-result-swiper').swiper;
+                          swiper.slideNext();
+                        }}
+                        disabled={activeSlideIndex === dataChecked.length - 1}
+                        className={`text-lg font-bold transition-opacity ${
+                          activeSlideIndex === dataChecked.length - 1 ? 'opacity-30 cursor-not-allowed' : 'opacity-100 hover:opacity-70'
+                        }`}
+                      >
+                        &#8250;
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  /* 단일 결과일 때는 기존 방식 */
+                  <div>
                     {/*pc*/}
                     <table className="w-full lg:table hidden custom-table">
                       <tbody>
                         <tr>
                           <th>방문 날짜</th>
-                          <td>{datalist?.visitDate}</td>
+                          <td>{dataChecked[0]?.visitDate}</td>
                           <th>방문 시간</th>
-                          <td>{datalist?.visitTime}</td>
+                          <td>{dataChecked[0]?.visitTime}</td>
                         </tr>
                         <tr>
                           <th>방문 입주사</th>
-                          <td>{datalist?.companyName}</td>
+                          <td>{dataChecked[0]?.companyName}</td>
                           <th>방문 동</th>
-                          <td>{datalist?.visitBuilding}</td>
+                          <td>{dataChecked[0]?.visitBuilding}</td>
                         </tr>
                         <tr>
                           <th>방문 목적</th>
-                          <td colSpan={3}>{datalist?.visitPurpose}</td>
+                          <td colSpan={3}>{dataChecked[0]?.visitPurpose}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -185,50 +303,44 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                       <tbody>
                         <tr>
                           <th>방문 날짜</th>
-                          <td>{datalist?.visitDate}</td>
+                          <td>{dataChecked[0]?.visitDate}</td>
                         </tr>
                         <tr>
                           <th>방문 시간</th>
-                          <td>{datalist?.visitTime}</td>
+                          <td>{dataChecked[0]?.visitTime}</td>
                         </tr>
                         <tr>
                           <th>방문 입주사</th>
-                          <td>{datalist?.companyName}</td>
+                          <td>{dataChecked[0]?.companyName}</td>
                         </tr>
                         <tr>
                           <th>방문 동</th>
-                          <td>{datalist?.visitBuilding}</td>
+                          <td>{dataChecked[0]?.visitBuilding}</td>
                         </tr>
                         <tr>
                           <th>방문 목적</th>
-                          <td colSpan={3}>{datalist?.visitPurpose}</td>
+                          <td colSpan={3}>{dataChecked[0]?.visitPurpose}</td>
                         </tr>
                       </tbody>
                     </table>
-
-                    <div className="mt-[60px] text-center gap-5 mb-[120px]">
-                      <button
-                        className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
-                        onClick={() => {
-                          setFormData({
-                            visitDate: null,
-                            name: null,
-                            tel: null,
-                          });
-                          setIsDataChecked(null);
-                        }}
-                      >
-                        확인
-                      </button>
-                      <button
-                        className="bg-themeLGrey text-themeBlack px-4 py-2 rounded"
-                        onClick={() => cancelSchedule(datalist?.id)}
-                      >
-                        예약 취소
-                      </button>
-                    </div>
                   </div>
-                ))}
+                )}
+
+                {/* 하단 버튼들 - 현재 활성화된 슬라이드의 데이터와 연계 */}
+                <div className="mt-[60px] text-center gap-5 mb-[120px]">
+                  <button
+                    className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
+                    onClick={resetForm}
+                  >
+                    확인
+                  </button>
+                  <button
+                    className="bg-themeLGrey text-themeBlack px-4 py-2 rounded"
+                    onClick={() => cancelSchedule(activeData?.id)}
+                  >
+                    예약 취소
+                  </button>
+                </div>
               </div>
             ) : (
               <>
@@ -239,14 +351,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                 <div className="mt-[60px] text-center gap-5">
                   <button
                     className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
-                    onClick={() => {
-                      setFormData({
-                        visitDate: null,
-                        name: null,
-                        tel: null,
-                      });
-                      setIsDataChecked(null);
-                    }}
+                    onClick={resetForm}
                   >
                     확인
                   </button>

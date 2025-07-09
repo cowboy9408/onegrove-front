@@ -459,6 +459,7 @@
         "preRegistration": "방문자 사전 등록",
         "preRegistrationInquiry": "방문자 사전 등록 조회"
       },
+      "rules": "방문 예약 규정",
       "executiveroom": {
         "listTitle": "Executive Room 예약",
         "listSubTitle": "VIP 회의실 예약 서비스"

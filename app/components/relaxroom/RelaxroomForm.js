@@ -273,11 +273,12 @@ export default function RelaxroomForm({
                       reserved.roomInfoId === info.roomInfoId
                     );
                     
-                    // 내 예약이면서 수정 모드가 아닌 경우는 disable
+                    // 내 예약인지 확인
                     const isMyReservation = myReservedTime?.roomInfoId === info.roomInfoId && 
                       myReservedTime?.reserveTime.startsWith(isTimeSelected);
                     
-                    if (isReservedAtTime && !isMyReservation) {
+                    // 예약이 있고, 내 예약이 아니거나 (내 예약이지만 수정 모드가 아닌 경우) disable
+                    if (isReservedAtTime && (!isMyReservation || !isModify)) {
                       isDisabled = true;
                     }
                   }
@@ -363,76 +364,52 @@ export default function RelaxroomForm({
                   for (let hour = 9; hour <= 17; hour++) {
                     const time = `${hour.toString().padStart(2, "0")}:00`;
                     
-                    // 호실이 선택되었을 때 해당 호실에서 예약된 시간인지 확인
-                    const isRoomSelected = formData?.roomInfoId;
                     let isDisabled = false;
-                    
-                    if (isRoomSelected) {
-                      // 선택된 호실에서 해당 시간에 예약이 있는지 확인
-                      const isReservedInRoom = reservedRoomInfos.some(reserved => 
-                        reserved.reserveTime.startsWith(time) && 
-                        reserved.roomInfoId === isRoomSelected
-                      );
-                      
-                      // 내 예약이면서 수정 모드가 아닌 경우는 disable
-                      const isMyReservation = myReservedTime?.roomInfoId === isRoomSelected && 
-                        myReservedTime?.reserveTime.startsWith(time);
-                      
-                      if (isReservedInRoom && !isMyReservation) {
-                        isDisabled = true;
-                      }
-                    } else {
-                      // 호실이 선택되지 않은 경우 기존 로직 사용
-                      const isReserved = reservedTimes?.some(reserved => 
-                        reserved.reserveTime.startsWith(time)
-                      );
-                      
-                      const isMyReserved = myReservedTime?.reserveTime && 
-                        myReservedTime.reserveTime.startsWith(time);
-                      
-                      if (isReserved && !isMyReserved) {
-                        isDisabled = true;
-                      }
-                    }
+                    let displayText = time;
                     
                     // 오늘 날짜인 경우 현재 시간 이후로만 선택 가능
-                    if (isToday) {
-                      // 현재 시간 이후만 선택 가능하도록 수정
-                      if (hour <= currentHour) {
-                        isDisabled = true;
-                      }
-                    }
-                    
-                    // 내 예약이지만 수정 모드가 아닌 경우 disabled
-                    const isMyReserved = myReservedTime?.reserveTime && 
-                      myReservedTime.reserveTime.startsWith(time);
-                    if (isMyReserved && !isModify) {
+                    if (isToday && hour <= currentHour) {
                       isDisabled = true;
                     }
                     
-                    // 내 예약이면서 수정 모드인 경우에도 현재 시간 체크 적용
-                    if (isMyReserved && isModify) {
-                      // 수정 모드에서도 현재 시간 이후만 선택 가능
-                      let myReservationDisabled = false;
-                      if (isToday && hour <= currentHour) {
-                        myReservationDisabled = true;
+                    // 내 예약인지 확인
+                    const isMyReservation = myReservedTime?.reserveTime && 
+                      myReservedTime.reserveTime.startsWith(time);
+                    
+                    if (isMyReservation) {
+                      displayText = `${time} ${dict("work.relaxroom.myReservation")}`;
+                      // 수정 모드가 아니면 내 예약도 disable
+                      if (!isModify) {
+                        isDisabled = true;
                       }
+                    } else {
+                      // 내 예약이 아닌 경우 다른 예약 여부 확인
+                      const isRoomSelected = formData?.roomInfoId;
                       
-                      timeOptions.push(
-                        <Option 
-                          key={time} 
-                          value={time} 
-                          className="inputoption"
-                          disabled={myReservationDisabled}
-                        >
-                          {time} {dict("work.relaxroom.myReservation")}
-                          {myReservationDisabled}
-                        </Option>
-                      );
-                      continue; // 다음 반복으로 넘어감
+                      if (isRoomSelected) {
+                        // 선택된 호실에서 해당 시간에 예약이 있는지 확인
+                        const isReservedInRoom = reservedRoomInfos.some(reserved => 
+                          reserved.reserveTime.startsWith(time) && 
+                          reserved.roomInfoId === isRoomSelected
+                        );
+                        
+                        if (isReservedInRoom) {
+                          isDisabled = true;
+                          displayText = `${time}`;
+                        }
+                      } else {
+                        // 호실이 선택되지 않은 경우 전체 예약 확인
+                        const isReserved = reservedTimes?.some(reserved => 
+                          reserved.reserveTime.startsWith(time)
+                        );
+                        
+                        if (isReserved) {
+                          isDisabled = true;
+                          displayText = `${time}`;
+                        }
+                      }
                     }
                     
-                    // 시간 옵션 생성
                     timeOptions.push(
                       <Option 
                         key={time} 
@@ -440,8 +417,7 @@ export default function RelaxroomForm({
                         className="inputoption"
                         disabled={isDisabled}
                       >
-                        {time}
-                        {isDisabled && (isToday && hour <= currentHour ? "" : " (예약됨)")}
+                        {displayText}
                       </Option>
                     );
                   }

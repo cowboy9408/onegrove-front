@@ -99,6 +99,7 @@ module.exports = {
       // => @media (min-width: 768px) { ... }
       lg: "960px",
       // => @media (min-width: 1024px) { ... }
+      xlg: "1024px", // header 대응
       xl: "1280px",
       // => @media (min-width: 1280px) { ... }
       "2xl": "1440px",

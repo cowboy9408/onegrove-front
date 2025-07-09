@@ -50,25 +50,33 @@ function MapPage() {
         parent.appendChild(mapContainer);
 
         const mapData = await getMapData();
-        if (!mapData) return;
+        if (!mapData) {
+          console.error("맵 데이터를 가져올 수 없습니다.");
+          return;
+        }
 
-        // const mapOption = {}; // 필요한 옵션 설정 가능
+        // 데이터 유효성 검사
+        if (!mapData.floors || mapData.floors.length === 0) {
+          console.error("플로어 데이터가 없습니다.");
+          return;
+        }
 
-        const mapOption = Object.assign({
-            camera: "2d", //change camera option  when rendering a map (default : "3d")
-            // floor: "FL-vf3q07spbmsw8132", //change floor when rendering a map
-            // language: "ko", // change language when rendering a map
-            // showPoi: false,
-            // spriteEnable: false,
-            // spriteKeepRotation: true,
+        // 기본 floor 설정 (첫 번째 floor 사용)
+        const defaultFloor = mapData.floors[0].id;
+
+        // 최소한의 안전한 옵션으로 설정
+        const mapOption = {
+            camera: "2d",
+            floor: defaultFloor,
+            language: "ko",
+            showPoi: true,
             controlOption: {
-              // zoom: 12,
-              // tilt: 0,
-              // pan: { x: 2000, y: 100 },
-              // rotate: 0
+              zoom: 10
             }
-            // controlRangeOption은 지원되지 않는 옵션이므로 제거
-        });
+        };
+
+        console.log("맵 옵션:", mapOption);
+        console.log("맵 데이터:", mapData);
 
         const newMap = await dabeeoMaps.showMap(
           mapContainer,

@@ -395,9 +395,10 @@ export default function RelaxroomForm({
                       }
                     }
                     
-                    // 오늘 날짜인 경우 현재 시간 이전은 disabled
+                    // 오늘 날짜인 경우 현재 시간 이후로만 선택 가능
                     if (isToday) {
-                      if (hour < currentHour || (hour === currentHour && currentMinute >= 50)) {
+                      // 현재 시간 이후만 선택 가능하도록 수정
+                      if (hour <= currentHour) {
                         isDisabled = true;
                       }
                     }
@@ -409,36 +410,40 @@ export default function RelaxroomForm({
                       isDisabled = true;
                     }
                     
-                    // 내 예약이면서 수정 모드인 경우 선택된 상태로 표시
+                    // 내 예약이면서 수정 모드인 경우에도 현재 시간 체크 적용
                     if (isMyReserved && isModify) {
+                      // 수정 모드에서도 현재 시간 이후만 선택 가능
+                      let myReservationDisabled = false;
+                      if (isToday && hour <= currentHour) {
+                        myReservationDisabled = true;
+                      }
+                      
                       timeOptions.push(
                         <Option 
                           key={time} 
                           value={time} 
                           className="inputoption"
-                          disabled={false}
+                          disabled={myReservationDisabled}
                         >
                           {time} {dict("work.relaxroom.myReservation")}
+                          {myReservationDisabled}
                         </Option>
                       );
                       continue; // 다음 반복으로 넘어감
                     }
                     
-                    // 시간 옵션 생성 (내 예약이면서 수정 모드가 아닌 경우는 제외)
-                    if ((!isToday || hour > currentHour || (hour === currentHour && currentMinute < 50)) && 
-                        !(isMyReserved && !isModify)) {
-                      timeOptions.push(
-                        <Option 
-                          key={time} 
-                          value={time} 
-                          className="inputoption"
-                          disabled={isDisabled}
-                        >
-                          {time}
-                          {isDisabled && " (예약됨)"}
-                        </Option>
-                      );
-                    }
+                    // 시간 옵션 생성
+                    timeOptions.push(
+                      <Option 
+                        key={time} 
+                        value={time} 
+                        className="inputoption"
+                        disabled={isDisabled}
+                      >
+                        {time}
+                        {isDisabled && (isToday && hour <= currentHour ? "" : " (예약됨)")}
+                      </Option>
+                    );
                   }
                   
                   return timeOptions;

@@ -55,32 +55,19 @@ function MapPage() {
         // const mapOption = {}; // 필요한 옵션 설정 가능
 
         const mapOption = Object.assign({
-            camera: "3d", //change camera option  when rendering a map (default : "3d")
+            camera: "2d", //change camera option  when rendering a map (default : "3d")
             // floor: "FL-vf3q07spbmsw8132", //change floor when rendering a map
             // language: "ko", // change language when rendering a map
             // showPoi: false,
             // spriteEnable: false,
             // spriteKeepRotation: true,
             controlOption: {
-              zoom: 12,
+              // zoom: 12,
               // tilt: 0,
               // pan: { x: 2000, y: 100 },
               // rotate: 0
-            },
-            controlRangeOption: {
-              zoom : {
-                min: 2, 
-                max: 20
-              },  
-              rotate : {
-                min: -100, 
-                max: 100
-              }, 
-              tilt : {
-                min: -60, 
-                max: 60
-              }, 
             }
+            // controlRangeOption은 지원되지 않는 옵션이므로 제거
         });
 
         const newMap = await dabeeoMaps.showMap(

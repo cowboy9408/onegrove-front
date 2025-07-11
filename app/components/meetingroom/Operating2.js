@@ -119,8 +119,8 @@ export default function Operating2() {
             <td className="border text-center p-2">FAX) 02-6444-7511</td>
           </tr>
           <tr>
-            <td className="border text-center p-2">EAST</td>
-            <td className="border text-center p-2">02-6444-7515</td>
+            <td className="border text-center p-2">WEST</td>
+            <td className="border text-center p-2">02-6444-7512</td>
             <td className="border text-center p-2">FAX) 02-6444-7513</td>
           </tr>
           <tr>

@@ -44,8 +44,8 @@ export default function ReservationForm({
 
 
   // 유저 남은 시간 및 최대 인원 조회
-  const fetchRoomInfo = async () => {
-    const fallbackRoomId = formData?.roomId || meetingRoom?.[0]?.id;
+  const fetchRoomInfo = async (roomId = null, resveDate = null) => {
+    const fallbackRoomId = roomId || formData?.roomId || meetingRoom?.[0]?.id;
 
     if (!fallbackRoomId) return;
 
@@ -55,7 +55,7 @@ export default function ReservationForm({
     }
 
     const todayDate = dayjs().format("YYYY-MM-DD");
-    const targetDate = formData.resveDate || todayDate;
+    const targetDate = resveDate || formData.resveDate || todayDate;
     
 
     const apiUrl = `/api/v1/meeting/room-info?roomId=${fallbackRoomId}&resvDate=${targetDate}`;
@@ -93,18 +93,25 @@ export default function ReservationForm({
   
 
   // 예약 불가능 시간 조회
-  const mutateTimeList = async () => {
+  const mutateTimeList = async (roomId = null, resveDate = null) => {
+    const targetRoomId = roomId || formData?.roomId;
+    const targetDate = resveDate || formData?.resveDate;
+    
+    if (!targetRoomId || !targetDate) return;
+    
     try {
-      const res = await _axios.get(`/api/v1/meeting?roomId=${formData.roomId}&isVip=N&lang=${currentLocale}`);
+      const res = await _axios.get(`/api/v1/meeting?roomId=${targetRoomId}&isVip=N&lang=${currentLocale}`);
       if (res.data.success && res.data.data?.length) {
         const reserved = res.data.data
-          .filter(item => item.resveDate === formData.resveDate)
+          .filter(item => item.resveDate === targetDate)
           .map(item => ({
             id: item.id,
             start: dayjs(item.resveStartTime, "HH:mm"),
             end: dayjs(item.resveEndTime, "HH:mm"),
           }));
         setDisabledTimes(reserved);
+      } else {
+        setDisabledTimes([]);
       }
     } catch (err) {
       console.error(err);
@@ -186,9 +193,25 @@ export default function ReservationForm({
       if (!selectedRoom || !roomListByLocation.find(room => room.id === selectedRoom)) {
         setSelectedRoom(firstRoom.id);
         setFormData(prev => ({ ...prev, roomId: firstRoom.id }));
+        
+        // 새로운 방이 선택되면 예약된 시간 조회 및 방 정보 조회
+        if (formData?.resveDate) {
+          mutateTimeList(firstRoom.id, formData.resveDate);
+        }
+        fetchRoomInfo(firstRoom.id, formData?.resveDate);
       }
     }
   }, [roomListByLocation]);
+  
+  // selectedRoom이 변경될 때 예약된 시간 조회 및 방 정보 조회
+  useEffect(() => {
+    if (selectedRoom) {
+      fetchRoomInfo(selectedRoom, formData?.resveDate);
+      if (formData?.resveDate) {
+        mutateTimeList(selectedRoom, formData.resveDate);
+      }
+    }
+  }, [selectedRoom, formData?.resveDate]);
 
   useEffect(() => {
     const {
@@ -386,9 +409,15 @@ export default function ReservationForm({
                   <DatePicker
                     locale={dayjs.locale()}
                     value={formData.resveDate ? dayjs(formData.resveDate) : null}
-                    onChange={(date, dateString) =>
-                      setFormData({ ...formData, resveDate: dateString })
-                    }
+                    onChange={(date, dateString) => {
+                      setFormData({ ...formData, resveDate: dateString, resveStartTime: null, resveEndTime: null });
+                      
+                      // 예약일이 변경되면 예약된 시간 조회 및 방 정보 조회
+                      if (selectedRoom && dateString) {
+                        fetchRoomInfo(selectedRoom, dateString);
+                        mutateTimeList(selectedRoom, dateString);
+                      }
+                    }}
                     disabledDate={(current) =>
                       // 오늘 이전 + 한 달 뒤 이후 + 주말(0: 일, 6: 토) 비활성화
                       current <= today.endOf("day") ||
@@ -570,8 +599,15 @@ export default function ReservationForm({
               <Select
                 value={selectedRoom ? String(selectedRoom) : ""}
                 onChange={value => {
-                  setSelectedRoom(Number(value));
-                  setFormData({ ...formData, roomId: Number(value) });
+                  const newRoomId = Number(value);
+                  setSelectedRoom(newRoomId);
+                  setFormData({ ...formData, roomId: newRoomId });
+                  
+                  // 방이 변경되면 예약된 시간 조회 및 방 정보 조회
+                  fetchRoomInfo(newRoomId, formData?.resveDate);
+                  if (formData?.resveDate) {
+                    mutateTimeList(newRoomId, formData.resveDate);
+                  }
                 }}
                 placeholder="회의실 선택"
                 className="w-full !h-[32px] lg:!h-[41px]"

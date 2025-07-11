@@ -138,12 +138,12 @@ export default function Header() {
     }
   };
 
-  // useEffect(() => {
-  //   window.addEventListener("scroll", headerScrollUpDown);
-  //   return () => {
-  //     window.removeEventListener("scroll", headerScrollUpDown);
-  //   };
-  // }, [headerScrollUpDown]);
+  useEffect(() => {
+    window.addEventListener("scroll", headerScrollUpDown);
+    return () => {
+      window.removeEventListener("scroll", headerScrollUpDown);
+    };
+  }, [headerScrollUpDown]);
 
   // visual 없이 header가 바로 보여야할 pathList
   const DetailPathList = [

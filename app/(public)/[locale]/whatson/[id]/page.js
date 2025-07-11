@@ -21,6 +21,7 @@ export default function Detail() {
   const pathname = usePathname();
   const [basePath, setBasePath] = useState("");
   const router = useRouter();
+  const [bannerData, setBannerData] = useState({});
 
   //detail
   const {
@@ -38,13 +39,17 @@ export default function Detail() {
     fetcher,
   );
 
-  const bannerData = {
-    title: currentData?.brandName,
-    desc: currentData?.brandDescription,
-    url: currentData?.brandMasterId,
-    img: currentData?.bannerImgPc,
-    moImg: currentData?.bannerImgMo,
-  };
+  useEffect(() => {
+    if (currentData !== null) {
+      setBannerData({
+        title: currentData?.brandName,
+        desc: currentData?.brandDescription,
+        url: currentData?.brandMasterId,
+        img: currentData?.bannerImgPc,
+        moImg: currentData?.bannerImgMo,
+      });
+    }
+  }, [currentData]);
 
   //en, ko 데이터 상이한 경우
 

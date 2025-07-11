@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useRef, useState, useEffect } from "react";
 
-// 클라이언트 전용 지도 인스턴스 초기화
+// Maps 인스턴스를 클라이언트에서만 생성
 let dabeeoMaps = null;
 if (typeof window !== "undefined") {
   const { Maps } = require("dabeeomaps");
@@ -16,7 +16,6 @@ function MapPage() {
   const mapDataRef = useRef(null);
   const mapRef = useRef(null);
   const isMapAdding = useRef(false);
-  const panCheckIntervalRef = useRef(null);
   const [loading, setLoading] = useState(false);
 
   const getMapData = useCallback(async () => {
@@ -30,13 +29,16 @@ function MapPage() {
     return mapDataRef.current;
   }, []);
 
+  // 지도를 생성하고 화면에 추가하는 함수입니다.
   const addMap = useCallback(
     async (parent) => {
       if (isMapAdding.current || mapRef.current) {
         return mapRef.current;
       }
 
+      // 에러 발생에 대비하여 try...catch...finally 구문을 사용합니다.
       try {
+        // 잠금을 활성화하여 다른 호출이 들어오지 못하게 막습니다.
         isMapAdding.current = true;
         setLoading(true);
 
@@ -51,25 +53,88 @@ function MapPage() {
         parent.appendChild(mapContainer);
 
         const mapData = await getMapData();
-        if (!mapData) return;
+        if (!mapData) {
+          console.error("맵 데이터를 가져올 수 없습니다.");
+          return;
+        }
 
-        // const mapOption = {}; // 필요한 옵션 설정 가능
+        // mapData 구조 확인을 위한 상세 로그
+        console.log("전체 mapData 구조:", mapData);
+        console.log("mapData.floors:", mapData.floors);
+        console.log("mapData.dataFloor:", mapData.dataFloor);
 
-        const mapOption = Object.assign({
-            camera: "2d", //change camera option  when rendering a map (default : "3d")
-            // floor: "FL-vf3q07spbmsw8132", //change floor when rendering a map
-            // language: "ko", // change language when rendering a map
-            // showPoi: false,
-            // spriteEnable: false,
-            // spriteKeepRotation: true,
-            controlOption: {
-              // zoom: 12,
-              // tilt: 0,
-              // pan: { x: 2000, y: 100 },
-              // rotate: 0
-            }
-            // controlRangeOption은 지원되지 않는 옵션이므로 제거
-        });
+        // 다양한 방법으로 floors 데이터 접근 시도
+        let floors = null;
+        let defaultFloor = null;
+
+        // 방법 1: mapData.floors 직접 접근
+        if (mapData.floors && mapData.floors.length > 0) {
+          floors = mapData.floors;
+          defaultFloor = floors[0].id;
+          console.log("방법 1 성공: mapData.floors 사용");
+        }
+        // 방법 2: dataFloor.getFloors() 메서드 사용
+        else if (
+          mapData.dataFloor &&
+          typeof mapData.dataFloor.getFloors === "function"
+        ) {
+          floors = mapData.dataFloor.getFloors();
+          if (floors && floors.length > 0) {
+            defaultFloor = floors[0].id;
+            console.log("방법 2 성공: dataFloor.getFloors() 사용");
+          }
+        }
+        // 방법 3: dataFloor 직접 접근
+        else if (mapData.dataFloor && mapData.dataFloor.floors) {
+          floors = mapData.dataFloor.floors;
+          if (floors && floors.length > 0) {
+            defaultFloor = floors[0].id;
+            console.log("방법 3 성공: dataFloor.floors 사용");
+          }
+        }
+        // 방법 4: 기타 가능한 구조들
+        else if (mapData.buildingData && mapData.buildingData.floors) {
+          floors = mapData.buildingData.floors;
+          if (floors && floors.length > 0) {
+            defaultFloor = floors[0].id;
+            console.log("방법 4 성공: buildingData.floors 사용");
+          }
+        }
+
+        // 모든 방법이 실패한 경우
+        if (!floors || !defaultFloor) {
+          console.error(
+            "플로어 데이터를 찾을 수 없습니다. mapData 구조:",
+            Object.keys(mapData)
+          );
+          // 기본 floor를 임시로 설정하여 지도라도 표시되도록 시도
+          defaultFloor = "default-floor";
+        }
+
+        // DabeeMap API에서 지원하는 기본 옵션만 설정
+        /**
+         * @reference https://api-doc.dabeeomaps.com/interfaces/model_IMapOption.IMapOptions.html
+         */
+        const mapOption = {
+          camera: "2d",
+          language: "ko",
+          showPoi: true,
+          graphicLibrary: "2d", // 이 코드를 추가한 후에도 서버에서 에러가 나는지 확인 필요
+          controlOption: {
+            zoom: 18, // 권장하는 zoom level 입니다
+          },
+        };
+
+        // floor가 정상적으로 찾아진 경우에만 추가
+        if (defaultFloor && defaultFloor !== "default-floor") {
+          mapOption.floor = defaultFloor;
+          console.log("Floor 설정됨:", defaultFloor);
+        } else {
+          console.log("Floor 설정 없이 지도 로드 시도");
+        }
+
+        console.log("맵 옵션:", mapOption);
+        console.log("맵 데이터:", mapData);
 
         const newMap = await dabeeoMaps.showMap(
           mapContainer,
@@ -77,94 +142,78 @@ function MapPage() {
           mapData
         );
 
-        // 지도 로드 후 줌/이동 제한 적용
+        // 지도 로드 후 추가 제어 설정
         if (newMap && newMap.context) {
-          const minZoom = 5;
-          const maxZoom = 18;
-          
-          // 마우스 휠 이벤트로 줌 제한
-          mapContainer.addEventListener('wheel', (e) => {
-            if (typeof newMap.context.getZoom === 'function' && typeof newMap.context.setZoom === 'function') {
-              setTimeout(() => {
-                const currentZoom = newMap.context.getZoom();
-                
-                if (currentZoom < minZoom) {
-                  newMap.context.setZoom(minZoom);
-                }
-                if (currentZoom > maxZoom) {
-                  newMap.context.setZoom(maxZoom);
-                }
-              }, 50);
-            }
-          });
-
-          // 터치 제스처 이벤트로 줌 제한 (모바일)
-          mapContainer.addEventListener('touchend', () => {
-            if (typeof newMap.context.getZoom === 'function' && typeof newMap.context.setZoom === 'function') {
-              setTimeout(() => {
-                const currentZoom = newMap.context.getZoom();
-                
-                if (currentZoom < minZoom) {
-                  newMap.context.setZoom(minZoom);
-                }
-                if (currentZoom > maxZoom) {
-                  newMap.context.setZoom(maxZoom);
-                }
-              }, 100);
-            }
-          });
-
-          // 이동 범위 제한을 위한 주기적 체크
-          if (panCheckIntervalRef.current) {
-            clearInterval(panCheckIntervalRef.current);
+          // 줌 레벨 제한 설정 (API 메서드가 있는 경우)
+          try {
+            /**
+             * @reference https://api-doc.dabeeomaps.com/classes/mapContext_Control.Control.html#setOption
+             */
+            newMap.control.setOption({
+              controlRangeOption: {
+                zoom: {
+                  min: 16,
+                  max: 22,
+                },
+              },
+            });
+          } catch (error) {
+            console.log("추가 제어 설정 중 오류 (무시됨):", error);
           }
-          
-          panCheckIntervalRef.current = setInterval(() => {
-            if (!mapRef.current) {
-              clearInterval(panCheckIntervalRef.current);
-              panCheckIntervalRef.current = null;
-              return;
-            }
-
-            if (typeof newMap.context.getPan === 'function' && typeof newMap.context.setPan === 'function') {
-              const currentPan = newMap.context.getPan();
-              const containerRect = mapContainer.getBoundingClientRect();
-              
-              // 이동 범위 제한 (컨테이너 크기의 30% 내에서만 이동 가능)
-              const maxPanX = containerRect.width * 0.3;
-              const maxPanY = containerRect.height * 0.3;
-              
-              let needsUpdate = false;
-              let newPan = { ...currentPan };
-              
-              if (currentPan.x < -maxPanX) {
-                newPan.x = -maxPanX;
-                needsUpdate = true;
-              }
-              if (currentPan.x > maxPanX) {
-                newPan.x = maxPanX;
-                needsUpdate = true;
-              }
-              if (currentPan.y < -maxPanY) {
-                newPan.y = -maxPanY;
-                needsUpdate = true;
-              }
-              if (currentPan.y > maxPanY) {
-                newPan.y = maxPanY;
-                needsUpdate = true;
-              }
-              
-              if (needsUpdate) {
-                newMap.context.setPan(newPan);
-              }
-            }
-          }, 200);
-
-          console.log("줌 레벨 제한 (5-18) 및 이동 범위 제한 적용됨");
         }
 
+        /**
+         * zoomlevel 제한 설정은 newMap.control.setOption을 통해 설정할 수 있습니다.
+         * @reference https://api-doc.dabeeomaps.com/classes/mapContext_Control.Control.html#setOption
+         *
+         * 그 외 별도 이벤트를 등록하고자 한다면 아래 문서를 참조해주세요
+         * @reference https://api-sample.dabeeomaps.com/events
+         *
+         */
+        // // 지도 이벤트 리스너 추가로 직접 제어
+        // if (newMap && newMap.context) {
+        //   let currentZoom = 10;
+
+        //   // 줌 이벤트 리스너
+        //   if (typeof newMap.context.on === "function") {
+        //     newMap.context.on("zoom", (event) => {
+        //       const zoom = event.zoom || currentZoom;
+
+        //       // 줌 레벨 제한
+        //       if (zoom < 5) {
+        //         newMap.context.setZoom(5);
+        //         return false;
+        //       }
+        //       if (zoom > 18) {
+        //         newMap.context.setZoom(18);
+        //         return false;
+        //       }
+
+        //       currentZoom = zoom;
+        //     });
+
+        // 지도의 pan 영역은 자동적으로 object 범위에 맞게 제한되므로 따로 설정하지 않으셔도 됩니다.
+        // // Pan 이벤트 리스너 (이동 범위 제한)
+        // newMap.context.on("pan", (event) => {
+        //   // 맵 컨테이너 크기 기준으로 범위 제한
+        //   const containerRect = mapContainer.getBoundingClientRect();
+        //   const mapBounds = {
+        //     left: -containerRect.width * 0.3,
+        //     right: containerRect.width * 0.3,
+        //     top: -containerRect.height * 0.3,
+        //     bottom: containerRect.height * 0.3,
+        //   };
+
+        //   if (event.x < mapBounds.left) event.x = mapBounds.left;
+        //   if (event.x > mapBounds.right) event.x = mapBounds.right;
+        //   if (event.y < mapBounds.top) event.y = mapBounds.top;
+        //   if (event.y > mapBounds.bottom) event.y = mapBounds.bottom;
+        // });
+        // }
+        // }
+
         mapRef.current = newMap;
-        console.log("map load");
+        console.log("map load with controls");
         return newMap;
       } catch (error) {
         console.error("맵을 추가하는 중 에러 발생:", error);
@@ -173,49 +222,34 @@ function MapPage() {
         setLoading(false);
       }
     },
-    [getMapData]
+    [getMapData] // getMapData 함수가 변경될 때만 이 함수를 재생성합니다.
   );
 
   const removeMap = useCallback(() => {
     const map = mapRef.current;
     if (!map) return;
 
-    // interval 정리
-    if (panCheckIntervalRef.current) {
-      clearInterval(panCheckIntervalRef.current);
-      panCheckIntervalRef.current = null;
-    }
-
-    // 추가된 이벤트 리스너들 정리
-    const mapContainer = document.querySelector(".map");
-    if (mapContainer) {
-      // 복제된 노드로 교체하여 모든 이벤트 리스너 제거
-      const newMapContainer = mapContainer.cloneNode(true);
-      mapContainer.parentNode?.replaceChild(newMapContainer, mapContainer);
-    }
-
     map.context.cleanup();
     document.querySelector(".map")?.remove();
     mapRef.current = null;
-    
-    console.log("지도 및 이벤트 리스너 정리 완료");
   }, []);
 
+  // 지도는 cantainer 크기에 맞게 렌더링 되어 따로 observer 등록을 하지 않으셔도 됩니다.
   // DOM 렌더 후 크기 측정 가능할 때 addMap 실행
-  useEffect(() => {
-    const parent = document.querySelector(".map-page");
-    if (!parent) return;
+  // useEffect(() => {
+  //   const parent = document.querySelector(".map-page");
+  //   if (!parent) return;
 
-    const observer = new ResizeObserver(() => {
-      addMap(parent);
-    });
+  //   const observer = new ResizeObserver(() => {
+  //     addMap(parent);
+  //   });
 
-    observer.observe(parent);
-    return () => observer.disconnect();
-  }, [addMap]);
+  //   observer.observe(parent);
+  //   return () => observer.disconnect();
+  // }, [addMap]);
 
   return (
-    <div className="map-page relative h-[calc(100vh-340px)]">
+    <div className="map-page relative h-[calc(100vh-340px)] overflow-hidden">
       {loading && <div>지도 로딩 중...</div>}
 
       <MapComponent

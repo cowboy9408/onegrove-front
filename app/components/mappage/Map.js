@@ -20,12 +20,39 @@ const Map = ({ map, mapData, addMap, removeMap, setLoading }) => {
         return;
       }
 
-      // 지도 데이터로부터 층별 정보를 가져옵니다.
-      const floors = mapData.dataFloor?.getFloors?.();
+      // 지도 데이터로부터 층별 정보를 가져옵니다 (다양한 방법 시도)
+      let floors = null;
 
-      // 층별 정보가 없으면 에러를 출력하고 종료합니다.
-      if (!floors) {
-        console.error("Floors 정보가 없습니다.");
+      // 방법 1: mapData.floors 직접 접근
+      if (mapData.floors && mapData.floors.length > 0) {
+        floors = mapData.floors;
+        console.log("Map.js - 방법 1 성공: mapData.floors 사용");
+      }
+      // 방법 2: dataFloor.getFloors() 메서드 사용
+      else if (
+        mapData.dataFloor &&
+        typeof mapData.dataFloor.getFloors === "function"
+      ) {
+        floors = mapData.dataFloor.getFloors();
+        if (floors && floors.length > 0) {
+          console.log("Map.js - 방법 2 성공: dataFloor.getFloors() 사용");
+        }
+      }
+      // 방법 3: dataFloor 직접 접근
+      else if (mapData.dataFloor && mapData.dataFloor.floors) {
+        floors = mapData.dataFloor.floors;
+        if (floors && floors.length > 0) {
+          console.log("Map.js - 방법 3 성공: dataFloor.floors 사용");
+        }
+      }
+
+      // 층별 정보가 없으면 플로어 리스트를 숨기고 종료합니다.
+      if (!floors || floors.length === 0) {
+        console.log("Map.js - Floors 정보가 없어서 플로어 리스트를 숨깁니다.");
+        const floorList = document.getElementById("floorList");
+        if (floorList) {
+          floorList.style.display = "none";
+        }
         return;
       }
 

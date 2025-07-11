@@ -203,7 +203,7 @@ export default function Operating() {
                 <td className="border text-center p-2">1,000</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">아메리카노</td>
+                <td className="border text-center p-2">아메리카노&생수</td>
                 <td className="border text-center p-2">4,500</td>
               </tr>
               <tr>

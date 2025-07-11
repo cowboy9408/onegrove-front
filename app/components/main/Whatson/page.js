@@ -27,7 +27,6 @@ export default function WhatsOn({ data, listdata }) {
 
   useEffect(() => {
     if (listdata && listdata.length > 0) {
-      //2개씩 1개의 스와이퍼로
       let newList = [];
       for (let i = 0; i < listdata.length; i += 2) {
         newList.push(listdata?.slice(i, i + 2));
@@ -96,12 +95,16 @@ export default function WhatsOn({ data, listdata }) {
                   //   rows: 5,
                   // }}
                   navigation={false}
-                  autoplay={{
-                    delay: 3500,
-                    disableOnInteraction: true,
-                  }}
-                  onSlideChange={(e) => setActiveIndex(e.activeIndex)}
-                  modules={[Grid, EffectCreative, Autoplay]} // 필요한 모듈만 포함
+                  autoplay={
+                    swiperList.length > 1
+                      ? {
+                          delay: 3600,
+                          disableOnInteraction: false,
+                          pauseOnMouseEnter: true,
+                        }
+                      : false
+                  }
+                  modules={[Grid, EffectCreative, Autoplay]}
                   creativeEffect={{
                     prev: {
                       origin: "left center",
@@ -117,70 +120,69 @@ export default function WhatsOn({ data, listdata }) {
                   breakpoints={{
                     1280: {
                       slidesPerView: 1,
-                      grid: {
-                        rows: 2,
-                      },
                     },
                   }}
                   className="max-h-fit"
                 >
                   {swiperList.map((slides, index) => (
-                    <SwiperSlide key={`slide-${index}`}>
-                      {slides.map((sl, i) => (
-                        <div key={`${sl.contentId}-${i}`}>
-                          <Link
-                            href={`/whatson/${
-                              sl?.contentCategoryCode === "ma0102"
-                                ? "stories/"
-                                : sl?.contentCategoryCode === "ma0103"
-                                  ? "pressmedia/"
-                                  : ""
-                            }${sl.contentId}`}
-                          >
-                            <div className="imagebox overflow-hidden max-h-[125px] sm:max-h-[250px]">
-                              <Image
-                                src={sl?.file?.path}
-                                width={701}
-                                height={274}
-                                alt={sl?.contentTitle}
-                                className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] object-cover lg:h-[184px]"
-                              />
-                            </div>
-                            <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
-                              {sl?.contentCategoryCode === "ma0101"
-                                ? "Event & Promotion"
-                                : sl?.contentCategoryCode === "ma0102"
-                                  ? "Stories of One Grove"
+                    <SwiperSlide key={`slide-${index}`} className="bg-white">
+                      <div className="flex flex-col lg:gap-9">
+                        {slides.map((sl, i) => (
+                          <div key={`${sl.contentId}-${i}`}>
+                            <Link
+                              href={`/whatson/${
+                                sl?.contentCategoryCode === "ma0102"
+                                  ? "stories/"
                                   : sl?.contentCategoryCode === "ma0103"
-                                    ? "Press & Media"
-                                    : ""}
-                            </div>
-                            <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
-                              {sl.contentTitle || ""}
-                            </div>
-                            {sl?.contentCategoryCode === "ma0101" && (
-                              <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
-                                {sl.startDt.slice(0, 10)} ~
-                                {sl.endDt ? (
-                                  <>{sl.endDt.slice(0, 10)}</>
-                                ) : (
-                                  <></>
-                                )}
+                                    ? "pressmedia/"
+                                    : ""
+                              }${sl.contentId}`}
+                            >
+                              <div className="imagebox overflow-hidden max-h-[125px] sm:max-h-[250px]">
+                                <Image
+                                  src={sl?.file?.path}
+                                  width={701}
+                                  height={274}
+                                  alt={sl?.contentTitle}
+                                  className="w-full h-auto scale-100 hover:scale-[115%] transition-all duration-500 ease-out max-h-[125px] sm:max-h-[250px] object-cover lg:h-[184px]"
+                                />
                               </div>
-                            )}
-                            {sl?.contentCategoryCode === "ma0102" && (
-                              <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
-                                {sl.description}
+                              <div className="inline-block mt-[20px] xl:mt-[20px] bg-[#E6E2E1] text-themeGrey text-f12 xl:text-f12 font-medium py-[2px] px-[6px] xl:py-[3px] xl:px-[7px]">
+                                {sl?.contentCategoryCode === "ma0101"
+                                  ? "Event & Promotion"
+                                  : sl?.contentCategoryCode === "ma0102"
+                                    ? "Stories of One Grove"
+                                    : sl?.contentCategoryCode === "ma0103"
+                                      ? "Press & Media"
+                                      : ""}
                               </div>
-                            )}
-                            {sl?.contentCategoryCode === "ma0103" && (
-                              <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
-                                {sl.publishDt}
+                              <div className="mt-[8px] text-themeBlack font-semibold text-f18 xl:text-f20 leading-[150%] line-clamp-2 break-keep">
+                                {sl.contentTitle || ""}
                               </div>
-                            )}
-                          </Link>
-                        </div>
-                      ))}
+                              {sl?.contentCategoryCode === "ma0101" && (
+                                <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                                  {sl.startDt.slice(0, 10)} ~
+                                  {sl.endDt ? (
+                                    <>{sl.endDt.slice(0, 10)}</>
+                                  ) : (
+                                    <></>
+                                  )}
+                                </div>
+                              )}
+                              {sl?.contentCategoryCode === "ma0102" && (
+                                <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                                  {sl.description}
+                                </div>
+                              )}
+                              {sl?.contentCategoryCode === "ma0103" && (
+                                <div className="mt-[2px] text-themeGray82 text-f14 xl:text-f16 leading-[150%] line-clamp-2 break-keep">
+                                  {sl.publishDt}
+                                </div>
+                              )}
+                            </Link>
+                          </div>
+                        ))}
+                      </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>

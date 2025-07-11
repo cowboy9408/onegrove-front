@@ -95,16 +95,16 @@ export function Pw30DaysChangeModal({ open, onClose, onSuccess }) {
         }
         width={{
           xs: "90%",
-          sm: "80%",
+          sm: "70%",
           md: "70%",
           lg: "800px",
-          xl: "50%",
-          xxl: "40%",
+          xl: "800px",
+          xxl: "800px",
         }}
       >
         <div className="flex flex-col gap-2 lg:gap-3 max-w-[400px] w-full mx-auto">
           <Input.Password
-            className="p-2.5 text-f14 rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+            className="p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
               <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
@@ -113,7 +113,7 @@ export function Pw30DaysChangeModal({ open, onClose, onSuccess }) {
             onChange={(e) => setPassword(e.target.value)}
           />
           <Input.Password
-            className="lg:mt-4 p-2.5 text-f14 rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+            className="lg:mt-4 p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
               <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
@@ -125,7 +125,7 @@ export function Pw30DaysChangeModal({ open, onClose, onSuccess }) {
             {dict("common.login.pwChangeRule")}
           </p>
           <Input.Password
-            className="lg:mt-4 p-2.5 text-f14 rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+            className="lg:mt-4 p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
               <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
@@ -144,13 +144,13 @@ export function Pw30DaysChangeModal({ open, onClose, onSuccess }) {
             <button
               onClick={handleChangePassword}
               disabled={disabled}
-              className="lg:max-w-[400px] w-full lg:h-10 h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden disabled:!bg-themewhite disabled:!text-themeGrey"
+              className="lg:max-w-[400px] w-full lg:h-10 h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden disabled:!bg-themewhite disabled:!text-themeGrey disabled:!text-opacity-50"
             >
               {dict("common.login.pwChangeBtnS")}
             </button>
           </div>
           <p
-            className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-4 mx-auto text-center font-f14 text-themeRed`}
+            className={`${errorMessage === "" ? "hidden" : "block h-min"}  lg:pt-1 mx-auto text-center font-f14 text-themeRed`}
           >
             {errorMessage}
           </p>

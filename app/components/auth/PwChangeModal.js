@@ -86,11 +86,11 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
         }
         width={{
           xs: "90%",
-          sm: "80%",
+          sm: "70%",
           md: "70%",
           lg: "800px",
-          xl: "50%",
-          xxl: "40%",
+          xl: "800px",
+          xxl: "800px",
         }}
       >
         <div className="flex flex-col gap-2 lg:gap-3 max-w-[400px] w-full mx-auto">
@@ -104,10 +104,11 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
             onChange={(e) => setPassword(e.target.value)}
           />
           <Input.Password
-            className="p-2 lg:mt-4 lg:p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
+            rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px]"
+            className="flex-1 lg:mt-4 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
-              <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
+              <Image src={visible ? eyeOff : eyeOn} alt="ico" />
             )}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
@@ -116,10 +117,11 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
             {dict("common.login.pwChangeRule")}
           </p>
           <Input.Password
-            className="p-2 lg:mt-4 lg:p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
+            rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px]"
+            className="flex-1 lg:mt-4 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
-              <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
+              <Image src={visible ? eyeOff : eyeOn} alt="ico" />
             )}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -132,7 +134,7 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
             {dict("common.login.pwChangeBtn")}
           </button>
           <p
-            className={`${errorMessage === "" ? "hidden" : "block h-min"} pt-3 lg:pt-4 mx-auto text-center font-f14 text-themeRed`}
+            className={`${errorMessage === "" ? "hidden" : "block h-min"} pt-3 lg:pt-4 mx-auto text-center text-f12 lg:text-f14 text-themeRed`}
           >
             {errorMessage}
           </p>

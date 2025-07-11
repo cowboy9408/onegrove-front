@@ -126,7 +126,7 @@ export default function WhatsOn({ data, listdata }) {
                 >
                   {swiperList.map((slides, index) => (
                     <SwiperSlide key={`slide-${index}`} className="bg-white">
-                      <div className="flex flex-col lg:gap-9">
+                      <div className="flex flex-col lg:gap-9 gap-8">
                         {slides.map((sl, i) => (
                           <div key={`${sl.contentId}-${i}`}>
                             <Link

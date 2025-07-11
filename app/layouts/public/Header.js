@@ -63,7 +63,7 @@ export default function Header() {
 
   const scrollToTop = () => {
     window.scrollTo({
-      top: 0
+      top: 0,
     });
   };
 
@@ -232,10 +232,13 @@ export default function Header() {
       >
         <div className="flex items-center gap-[50px] lg:gap-9">
           <div className="relative flex h-[50px] lg:h-[77px] items-center shrink-0 duration-0 delay-0">
-            <Link href="/" onClick={() => {
-              setIsActive(false);
-              scrollToTop();
-            }}>
+            <Link
+              href="/"
+              onClick={() => {
+                setIsActive(false);
+                scrollToTop();
+              }}
+            >
               <Image
                 src={
                   ((lastScrollTop >= 5 || isCurrentDetail) &&
@@ -609,7 +612,7 @@ export default function Header() {
             {user && (
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
                 <button
-                  className={`font-medium text-f14 underline cursor-pointer text-white fill-white`}
+                  className={`font-medium text-f14 underline cursor-pointer text-themeLGrey fill-white`}
                   onClick={() => headerLogout()}
                 >
                   {dict("header.menu.logout")}
@@ -619,10 +622,10 @@ export default function Header() {
           </ul>
         </div>
 
-        <ul className="flex gap-[6px] lg:gap-0 items-center duration-0 delay-0">
+        <ul className="flex lg:gap-0 items-center duration-0 delay-0">
           {user && (
             <li
-              className={`font-medium hidden lg:block text-f16 underline cursor-pointer lg:mr-6 
+              className={`font-medium hidden lg:block lg:text-f12 xl:text-f16 underline cursor-pointer lg:mr-6 xl:mr-8
               ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
               onClick={() => headerLogout()}
             >
@@ -647,7 +650,7 @@ export default function Header() {
             </Link>
           </li>
           <li
-            className={`font-medium text-f16 xl:text-f18 xl:ml-[15px]  ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+            className={`relative font-medium text-f16 xl:text-f18 xl:ml-5 ml-5 ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
             id="switcherselect"
           >
             <LanguageSwitcher />
@@ -666,7 +669,7 @@ export default function Header() {
                 height={24}
                 alt={"icon place"}
                 //style={{ width: "auto" }}
-                className={`w-[20px] lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
+                className={`w-5 lg:w-[22px] xl:w-[24px] duration-0 delay-0`}
               />
             </Link>
 
@@ -681,7 +684,7 @@ export default function Header() {
                   width={24}
                   height={24}
                   alt={"icon search"}
-                  className={`w-[20px] lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
+                  className={`w-5 lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
                 />
               </button>
             ) : (
@@ -702,7 +705,7 @@ export default function Header() {
                   width={24}
                   height={24}
                   alt={"icon search"}
-                  className=""
+                  className={`w-5 lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
                 />
               </button>
             )}
@@ -720,7 +723,7 @@ export default function Header() {
                 width={24}
                 height={24}
                 alt={"icon place"}
-                className={isActive ? "hidden" : "block"}
+                className={`${isActive ? "hidden" : "block"} w-5 lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
                 onClick={() => {
                   setIsActive(true);
                   setIsSearchOpen(false);
@@ -731,7 +734,7 @@ export default function Header() {
                 width={24}
                 height={24}
                 alt={"icon place"}
-                className={isActive ? "block" : "hidden"}
+                className={`${isActive ? "block" : "hidden"} w-5 lg:w-[22px] xl:w-[24px] h-auto duration-0 delay-0`}
                 onClick={() => setIsActive(false)}
               />
             </button>

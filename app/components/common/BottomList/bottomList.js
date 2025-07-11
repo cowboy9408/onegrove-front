@@ -6,6 +6,7 @@ export default function BottomList({ data, title, subtitle, path }) {
   if (!data || data.length === 0) {
     return <></>;
   }
+  console.log(path);
   // console.log(data);
   // if (data?.length < 1) {
   //   return <></>;

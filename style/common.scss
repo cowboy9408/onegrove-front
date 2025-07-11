@@ -337,12 +337,37 @@ h3 {
 //login modal
 .login-modal {
   box-sizing: border-box;
+  .ant-modal-header {
+    margin-bottom: 40px;
+  }
   .ant-modal-content {
     padding: 40px 40px 80px;
+    border-radius: 0;
   }
   .ant-modal-close {
+    top: 40px;
+    right: 40px;
     width: 40px;
     height: 40px;
+  }
+  @media (max-width: 959px) {
+    .ant-modal-header {
+      margin-bottom: 24px;
+    }
+    .ant-modal-content {
+      padding: 40px 24px 40px;
+      border-radius: 0;
+    }
+    .ant-modal-close {
+      width: 24px;
+      height: 24px;
+      top: 16px;
+      right: 16px;
+    }
+    .ant-input-suffix {
+      width: 18px;
+      height: 18px;
+    }
   }
 }
 
@@ -355,9 +380,8 @@ h3 {
     &:before {
       content: "";
       position: absolute;
-      top: 50%;
+      top: 7px;
       left: 0;
-      transform: translateY(-50%);
       align-items: center;
       width: 3px;
       height: 3px;
@@ -372,7 +396,7 @@ h3 {
 .ant-input-outlined:hover,
 .ant-input-outlined:focus,
 .ant-input-outlined:focus-within {
-  border-color: var(--themeLGrey) !important;
+  border-color: var(--themeWhite) !important;
   box-shadow: none !important;
   outline: 0 !important;
   background-color: #ffffff !important;

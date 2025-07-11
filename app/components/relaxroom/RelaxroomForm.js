@@ -2,8 +2,7 @@
 import React, { useState, useEffect } from "react";
 import _axios from "@/app/lib/axios";
 import { useLocale } from "next-intl";
-import { Input, DatePicker, Select } from "antd";
-import moment from 'moment';
+import { Input, Select } from "antd";
 import dayjs from "dayjs";
 
 const { Option } = Select;
@@ -30,6 +29,16 @@ export default function RelaxroomForm({
 
   const today = dayjs();
   const nextMonthEnd = today.add(1, "month").endOf("month");
+
+  // 현재 날짜로 초기화
+  useEffect(() => {
+    if (!formData.reserveDt) {
+      setFormData((prev) => ({
+        ...prev,
+        reserveDt: today.format('YYYY-MM-DD'),
+      }));
+    }
+  }, []);
 
   useEffect(() => {
     const roomId = formData?.roomId || selectedRoom;
@@ -304,37 +313,10 @@ export default function RelaxroomForm({
           <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.date")}</dt>
             <dd>
-              <DatePicker
-                value={formData.reserveDt ? dayjs(formData.reserveDt) : null}
-                onChange={(date, dateString) => {
-                  setFormData((prev) => ({
-                    ...prev,
-                    reserveDt: dateString,
-                  }));
-                  
-                  // 날짜가 변경되면 예약 정보를 다시 가져오기
-                  const roomId = formData?.roomId || selectedRoom;
-                  if (roomId && dateString) {
-                    _axios
-                      .get(`/api/v1/sleep/reserve/count?roomId=${roomId}&reserveDt=${dateString}`)
-                      .then((countRes) => {
-                        const reservedData = countRes.data?.data || [];
-                        setReservedRoomInfos(reservedData);
-                      })
-                      .catch((error) => {
-                        console.error('예약 정보 가져오기 실패:', error);
-                        setReservedRoomInfos([]);
-                      });
-                  }
-                }}
-                disabledDate={(current)  => {
-                  return current && (current < moment().startOf('day') || current > moment().endOf('day'));
-                }}
-                allowClear={false}
-                // disabledDate={(current) =>
-                //   current && current < dayjs().startOf("day")
-                // }
-                className="w-full"
+              <Input
+                value={dayjs().format('YYYY-MM-DD')}
+                readOnly
+                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
               />
             </dd>
           </dl>

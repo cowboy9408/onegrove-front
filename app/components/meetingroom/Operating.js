@@ -12,9 +12,9 @@ export default function Operating() {
           <ul className="p-2">
             <li>① Meeting Room 위치<br />
               <Image
-                src={'/images/guestservices/img_guide.png'}
-                width={500}
-                height={333}
+                src={'/images/guestservices/img_guide3.png'}
+                width={444}
+                height={357}
                 alt="운영기준"
                 className="max-w-full h-auto my-3 mx-auto"
               />
@@ -203,25 +203,25 @@ export default function Operating() {
                 <td className="border text-center p-2">1,000</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">아메리카노</td>
+                <td className="border text-center p-2">아메리카노&생수</td>
                 <td className="border text-center p-2">4,500</td>
               </tr>
               <tr>
-                <td className="border text-center p-2" rowSpan={2}>Meeting Room PKG#1<br />(베이직 PKG)</td>
-                <td className="border text-center p-2">초코머핀&아메리카노</td>
+                <td className="border text-center p-2" rowSpan={2}>Meeting Room PKG#2<br />(베이직 PKG)</td>
+                <td className="border text-center p-2">초코머핀&아메리카노&생수</td>
                 <td className="border text-center p-2">8,000</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">초코머핀&TEA</td>
+                <td className="border text-center p-2">초코머핀&TEA&생수</td>
                 <td className="border text-center p-2">10,000</td>
               </tr>
               <tr>
-                <td className="border text-center p-2" rowSpan={2}>Meeting Room PKG#1<br />(베이직 PKG)</td>
-                <td className="border text-center p-2">휘낭시에&아메리카노</td>
+                <td className="border text-center p-2" rowSpan={2}>Meeting Room PKG#3<br />(베이직 PKG)</td>
+                <td className="border text-center p-2">휘낭시에&아메리카노&생수</td>
                 <td className="border text-center p-2">8,000</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">휘낭시에&TEA</td>
+                <td className="border text-center p-2">휘낭시에&TEA&생수</td>
                 <td className="border text-center p-2">10,000</td>
               </tr>
             </tbody>
@@ -229,8 +229,35 @@ export default function Operating() {
           <p className="text-left px-2 pb-2">* EAST의 경우 ‘1837 블랙퍼스트’를, WEST는 ‘이터널썸머티’를 제공함</p>
 
         </li>
-        <li>2. 미팅룸 패키지 이용 시 최소 발주 수량은 10세트이며, 30세트 이상 발주 시에는 미팅룸 이용 5영업일 전까지 컨시어지에 신청하여야 한다.</li>
-        <li>3. 미팅룸 패키지 이용 변경/취소에 대한 취소 수수료는 다음과 같다. 취소 수수료 결제 방식은 본 규정 제17조 제5항을 준용한다.</li>
+        <li>2. 미팅룸 패키지 이용 시 최소 발주 수량은 10세트이며, 5영업일 전까지 컨시어지에 신청하여야 한다.</li>
+        <li>3. 미팅룸 패키지 이용 변경/취소에 대한 취소 수수료는 다음과 같다.<br />
+          <p className="text-right pt-2 px-2">[단위 : 원, VAT 포함]</p>
+          <table className="p-2 w-full border m-2">
+            <tbody>
+              <tr>
+                <th className="border font-bold text-center p-2" colSpan={2}>구분</th>
+                <th className="border font-bold text-center p-2">취소 수수료</th>
+              </tr>
+              <tr>
+                <td className="border text-center p-2" rowSpan={3}>미팅룸 패키지<br />취소 수수료</td>
+                <td className="border text-center p-2">3일 이전 변경/취소 시</td>
+                <td className="border text-center p-2">미팅룸 패키지 이용 금액의 0%</td>
+              </tr>
+              <tr>
+                <td className="border text-center p-2">3일 이내 변경/취소 시</td>
+                <td className="border text-center p-2">미팅룸 패키지 이용 금액의 30%</td>
+              </tr>
+              <tr>
+                <td className="border text-center p-2">당일 변경/취소 시</td>
+                <td className="border text-center p-2">미팅룸 패키지 이용 금액의 100%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="text-left px-2 pb-2">* 영업일 기준</p>
+        
+        
+        
+        </li>
       </ul>
 
       <h4 className="mt-4 mb-2 font-bold">제 21조 [미팅룸 이용 유의 사항]</h4>
@@ -238,10 +265,7 @@ export default function Operating() {
       <ul>
         <li>1. 미팅룸 예약은 당월부터 최대 익월까지 가능하다. 명확히 하면, 해당월의 초일부터 2개월까지 미팅룸 예약을 신청할 수 있다.</li>
         <li>2. 미팅룸은 이용 15분 전 오픈 되며, 이용객은 이 때 입장하여 미팅룸 이용을 위한 준비를 할 수 있다.</li>
-        <li>3. 이용객은 미팅룸 이용 후 종료 15분 후까지 미팅룸 정리를 마치고 퇴실하여야 한다. 종료 15분을 초과하여 퇴실하는 경우 1시간 사용 요금을 추가로 부담하여야 한다.<br />
-          이용시간은 예약 시작 시간부터 이용 후 결제시간까지로 한다.<br />
-          명확히 하면, 종료 15분 전에 퇴실하였더라도 15분을 초과한 이후 결제한다면 1시간 사용 요금을 부담한다.<br />
-          단, 컨시어지의 사정으로 결제가 지연된 경우에는 그러하지 아니한다.</li>
+        <li>3. 이용객은 미팅룸 이용 후 종료 15분 후까지 미팅룸 정리를 마치고 퇴실하여야 한다.<br />종료 15분을 초과하여 퇴실하는 경우 1시간 사용 요금을 추가로 부담하여야 한다.</li>
         <li>4. 미팅룸 이용 시간은 실제 사용 여부와 관계없이 이용 시작 시간부터 차감되며, 이용객은 실제 사용 시간을 사유로 사용 시간 연장을 요청할 수 없다.</li>
         <li>5. 이용객은 미팅룸 이용 시에 외부 장비를 사용하는 경우, 예약 확정 전에 해당 내용을 통지하여야 하며, 관리자와 협의 후 외부 장비를 설치 및 철거하여야 한다.</li>
         <li>6. 임차인이 미팅룸 이용을 위하여 반입하는 물품은 임차인의 책임과 비용으로 반입·반출하여야 한다. 미팅룸 이용간 발생한 쓰레기 및 폐기물 역시 임차인의 책임과 비용으로 이를 처리하여야 한다.</li>
@@ -297,7 +321,7 @@ export default function Operating() {
           </tr>
           <tr>
             <td className="border text-center p-2">WEST</td>
-            <td className="border text-center p-2">02-6444-7515</td>
+            <td className="border text-center p-2">02-6444-7512</td>
             <td className="border text-center p-2">FAX) 02-6444-7513</td>
           </tr>
           <tr>

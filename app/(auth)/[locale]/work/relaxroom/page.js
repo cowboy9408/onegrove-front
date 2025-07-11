@@ -310,20 +310,48 @@ export default function RelaxRoom({ params }) {
 
             {roomInfoList?.length > 0 ? (
               <ul className="grid grid-cols-2 lg:grid-cols-3 gap-5 lg:mt-[20px]">
-                {roomInfoList &&
-                  relaxRoom &&
-                  roomCount &&
-                  (() => {
+                {(() => {
+                  // 각 조건 체크 및 디버깅
+                  if (!roomInfoList) {
+                    return <div className="col-span-full text-center py-8">룸 정보 목록을 불러오는 중...</div>;
+                  }
+                  
+                  if (!relaxRoom) {
+                    return <div className="col-span-full text-center py-8">룸 목록을 불러오는 중...</div>;
+                  }
+                  
+                  if (!Array.isArray(roomCount)) {
+                    return <div className="col-span-full text-center py-8">예약 현황을 불러오는 중...</div>;
+                  }
+
+                  // 모든 조건이 충족된 경우 슬롯 생성 진행
                     const room = relaxRoom.find((r) => r.id === selectedRoom);
-                    const start = dayjs(room.startTime, "HH:mm:ss");
-                    const end = dayjs(room.endTime, "HH:mm:ss");
+                    
+                    // room이 없는 경우 에러 방지
+                    if (!room || !room.startTime || !room.endTime) {
+                      return <div className="col-span-full text-center py-8">룸 정보를 찾을 수 없습니다.</div>;
+                    }
+                    
+                    const start = dayjs(`${selectedDate} ${room.startTime}`);
+                    const end = dayjs(`${selectedDate} ${room.endTime}`);
+                    
+                    // 시간 파싱 검증
+                    if (!start.isValid() || !end.isValid()) {
+                      return <div className="col-span-full text-center py-8">시간 형식이 올바르지 않습니다.</div>;
+                    }
+                    
                     const slots = [];
 
-                    let current = start;
-                    while (current.add(50, "minute").isSameOrBefore(end)) {
+                    let current = start.clone(); // clone으로 복사본 생성
+                    let slotCount = 0;
+                    
+                    // while 루프 조건 개선
+                    while (current.clone().add(50, "minute").isSameOrBefore(end)) {
+                      slotCount++;
                       const timeStr = current.format("HH:mm");
+                      
                       const cntObj = roomCount.find((c) =>
-                        c.reserveTime.startsWith(timeStr),
+                        c.reserveTime && c.reserveTime.startsWith(timeStr),
                       ) || { reserveCount: 0 };
                       const remaining = room.roomCount - cntObj.reserveCount;
                       const isReserved = cntObj.reserveCount > 0;
@@ -432,11 +460,23 @@ export default function RelaxRoom({ params }) {
                         </li>,
                       );
 
-                      current = current.add(1, "hour");
+                      current = current.add(1, "hour"); // clone 방식으로 변경
+                    }
+
+                    // 슬롯이 생성되지 않은 경우 처리
+                    if (slots.length === 0) {
+                      return (
+                        <div className="col-span-full text-center py-8">
+                          <p>해당 시간대에 예약 가능한 슬롯이 없습니다.</p>
+                          <p className="text-sm text-gray-500 mt-2">
+                            운영시간: {room.startTime} ~ {room.endTime}
+                          </p>
+                        </div>
+                      );
                     }
 
                     return slots;
-                  })()}
+                })()}
               </ul>
             ) : (
               <div className="h-[400px] flex items-center justify-center mt-[40px] border border-[#E6E2E1]">

@@ -230,21 +230,57 @@
     },
     "guestservices": {
       "title": "Guest Services",
-      "subtitle": "One Grove Tenant-Only Services",
+      "subtitle": "Conveniently use visitor services and various reservations in one place.",
       "visitor": {
-        "listTitle": "Visitor Pre-Registration",
-        "listSubTitle": "Visitor pre-registration and inquiry service",
+        "title": "Visitor Pre-Registration Service",
         "preRegistration": "Visitor Pre-Registration",
-        "preRegistrationInquiry": "Visitor Pre-Registration Inquiry"
+        "preRegistrationInquiry": "Visitor Pre-Registration Inquiry",
+        "checkRegistration": "Visitor Registration Check",
+        "listTitle": "Visitor Pre-Registration",
+        "listSubTitle": "Pre-register for your visit to One Grove for convenient entry.",
+        "tenantInfo": "Tenant Information",
+        "visitDate": "Visit Date",
+        "visitDatePlaceholder": "Please select a date.",
+        "visitTime": "Visit Time",
+        "visitTimePlaceholder": "Please select a visit time.",
+        "visitBuilding": "Visit Building",
+        "visitBuildingPlaceholder": "Please select a building.",
+        "visitTenant": "Visit Tenant",
+        "visitTenantPlaceholder": "Please select a tenant.",
+        "visitTenantSelectFirst": "Please select a building first.",
+        "visitPurpose": "Visit Purpose",
+        "visitPurposePlaceholder": "Please enter the purpose of your visit.",
+        "visitorInfo": "Visitor Information",
+        "visitorName": "Visitor Name",
+        "visitorNamePlaceholder": "Please enter the visitor's name.",
+        "visitorCount": "Number of Visitors",
+        "visitorCountPlaceholder": "Please enter the number of visitors.",
+        "visitorEmail": "Visitor Email",
+        "visitorEmailPlaceholder": "Please enter the visitor's email.",
+        "visitorPhone": "Visitor Phone",
+        "visitorPhonePlaceholder": "e.g., 01012345678 format",
+        "visitorPhoneNotice": "SMS notifications will be sent to the phone number entered, so accurate entry is required.",
+        "consentTitle": "Required Consent for Visitor Pre-Registration",
+        "privacyConsent": "I agree to the privacy policy.",
+        "termsConsent": "I agree to the terms of use.",
+        "registerButton": "Register Visit Reservation",
+        "emailError": "Please enter a valid email format.",
+        "phoneError": "Please enter a valid phone number format (minimum 10 digits, starting with 0).",
+        "checkTitle": "Visitor Information",
+        "visitDetails": "Visit Registration Details",
+        "checkButton": "Check Visit Reservation",
+        "confirmButton": "Confirm",
+        "cancelButton": "Cancel Reservation",
+        "noDataMessage": "No registered visit information found."
       },
-      "rules": "Visit Reservation Policy",
+      "rules": "Usage Guide",
       "executiveroom": {
         "listTitle": "Executive Room Reservation",
-        "listSubTitle": "VIP meeting room reservation service"
+        "listSubTitle": "Reserve luxurious executive rooms and conduct important meetings."
       },
       "meetingroom": {
         "listTitle": "Meeting Room Reservation",
-        "listSubTitle": "General meeting room reservation service",
+        "listSubTitle": "Reserve One Grove's premium meeting rooms and use them conveniently.",
         "reservation": "Meeting Room Reservation",
         "type": "Reservation Type",
         "type1": "Free Reservation",
@@ -266,7 +302,7 @@
       },
       "relaxroom": {
         "listTitle": "Relax Room Reservation",
-        "listSubTitle": "Sleep room reservation service"
+        "listSubTitle": "Reserve a comfortable rest room for relaxation and recharge."
       }
     },
     "executiveroom": {
@@ -706,8 +742,8 @@
   },
   "search"  : {
     "nodata": "We couldn't find any results.\nPlease verify your spelling and spacing.",
-    "placeholder" : "Please enter keywords to search",
+        "placeholder" : "Please enter keywords to search",
     "all" : "All",
-    "moreBtn" : "더보기"
+    "moreBtn" : "More"
   }
 }

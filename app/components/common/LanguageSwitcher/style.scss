@@ -69,15 +69,27 @@
     }
   }
   @media (max-width: 959px) {
-    .ant-select {
+    margin-right: 0;
+    outline: 1px solid red;
+    &.ant-select {
       .ant-select-selector {
-        max-width: 65px;
-        min-width: 65px;
+        max-width: 53px !important;
+        min-width: 53px !important;
         > .ant-select-selection-wrap {
           .ant-select-selection-item {
             font-size: 16px;
           }
         }
+      }
+    }
+    & + .ant-select-dropdown {
+      width: 65px !important;
+      padding: 6px;
+      position: absolute;
+      inset: 29px -6px auto auto !important;
+      .ant-select-item {
+        text-align: center;
+        font-size: 16px;
       }
     }
   }

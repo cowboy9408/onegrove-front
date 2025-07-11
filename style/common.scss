@@ -350,6 +350,25 @@ h3 {
     width: 40px;
     height: 40px;
   }
+  @media (max-width: 959px) {
+    .ant-modal-header {
+      margin-bottom: 24px;
+    }
+    .ant-modal-content {
+      padding: 40px 24px 40px;
+      border-radius: 0;
+    }
+    .ant-modal-close {
+      width: 24px;
+      height: 24px;
+      top: 16px;
+      right: 16px;
+    }
+    .ant-input-suffix {
+      width: 18px;
+      height: 18px;
+    }
+  }
 }
 
 .bullet-list {

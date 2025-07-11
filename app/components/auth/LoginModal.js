@@ -133,11 +133,11 @@ export function LoginModal({ open, onClose, onSuccess }) {
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="p-2.5 rounded border border-themeWhite placeholder-themeLGrey  text-themeblack box-border flex-1"
+            className=" flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey  text-themeblack box-border "
           />
           <Input.Password
-            rootClassName="border-themeWhite"
-            className="p-2.5 text-f14  rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
+            rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px]"
+            className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
               <Image src={visible ? eyeOff : eyeOn} alt="ico" />
@@ -154,7 +154,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
           </button>
 
           <p
-            className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-1 mx-auto text-center font-f14 text-themeRed`}
+            className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-1 mx-auto text-center text-f12 lg:text-f14 text-themeRed`}
           >
             {errorMessage}
           </p>

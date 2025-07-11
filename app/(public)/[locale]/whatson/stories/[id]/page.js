@@ -61,11 +61,16 @@ export default function StoriesDetail() {
   );
 
   useEffect(() => {
-    if (currentLocale === "en") {
-      setPath(pathname.replace(/\/en(\/|$)/g, "/").replace(/\/[^/]+$/, ""));
-    } else {
-      setPath(pathname.replace(/\/[^/]+$/, ""));
-    }
+    console.log(pathname, "pathname");
+    console.log(
+      pathname.replace(/^\/[^/]+/, "").replace(/\/[^/]+$/, ""),
+      "replace",
+    );
+    setPath(
+      pathname
+        ? pathname.replace(/^\/[^/]+/, "").replace(/\/[^/]+$/, "")
+        : "whatson/stories/",
+    );
   }, [pathname, currentLocale]);
 
   useEffect(() => {

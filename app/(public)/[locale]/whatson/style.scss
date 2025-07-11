@@ -80,9 +80,12 @@
 //에디터 붙는 페이지
 .detail-wrap {
   min-height: 100vh;
+  overflow: hidden;
   .whatson-detail {
+    height: max-content;
     max-width: 100%;
     width: 100%;
+    //
     //event detail
     margin-top: 0;
     .editor {

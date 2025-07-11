@@ -74,7 +74,7 @@ export default function StoriesDetail() {
   }, [pathname, currentLocale]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1280px)");
+    const mediaQuery = window.matchMedia("(max-width: 960px)");
     setIsMobile(mediaQuery.matches);
     const handleResize = () => {
       setIsMobile(mediaQuery.matches);
@@ -159,7 +159,7 @@ export default function StoriesDetail() {
               navigation={true}
               speed={600}
               breakpoints={{
-                1280: {
+                959: {
                   spaceBetween: 30,
                 },
               }}

@@ -22,13 +22,6 @@ export default function Detail() {
   const [basePath, setBasePath] = useState("");
   const router = useRouter();
 
-  useEffect(() => {
-    if (pathname) {
-      const segments = pathname.split("/").filter(Boolean);
-      setBasePath(segments[0]);
-    }
-  }, [pathname]);
-
   //detail
   const {
     data: currentData,
@@ -40,7 +33,7 @@ export default function Detail() {
   );
 
   //공통 하단 이벤트 리스트 api
-  const { data: eventRandomList } = useSWR(
+  const { data: eventRandomList, loading } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
   );
@@ -64,17 +57,23 @@ export default function Detail() {
       );
       router.push("/whatson");
     }
-  }, [currentData, isLoading, currentLocale, router]);
+  }, [currentData, currentLocale, router]);
 
-  console.log(currentData);
+  useEffect(() => {
+    if (pathname) {
+      const segments = pathname.split("/").filter(Boolean);
+      setBasePath(segments[0]);
+    }
+  }, [pathname]);
 
-  if (error) return notFound();
-  if (isLoading) return <></>;
   if (currentData === null || currentData?.length === 0) return null;
+  if (error) return notFound();
+  if (isLoading || loading) return <>loading</>;
+
   return (
     <div className="detail-wrap">
       <div className="whatson-detail detail-wrap box-border">
-        <div className="h-full relative lg:w-full lg:max-h-[540px]">
+        <div className="h-full relative lg:w-full ">
           <div className=" w-full box-border text-center">
             <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep lg:text-f44">
               {currentData?.title}
@@ -87,7 +86,7 @@ export default function Detail() {
             </p>
           </div>
         </div>
-        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[100px] box-border">
+        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[100px]">
           <Image
             src={currentData?.imgBodyPc}
             alt={"img pc"}

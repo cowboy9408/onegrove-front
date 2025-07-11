@@ -2,15 +2,15 @@
   overflow: hidden;
   height: 25px;
   background: transparent !important;
-  margin-right: -3px;
+
   &.ant-select {
     font-size: inherit;
     color: inherit;
     border-color: transparent;
     //ant-select ant-select-outlined headerSwitcher min-w-fit text-center css-dev-only-do-not-override-1d4w9r2 ant-select-single
     .ant-select-selector {
-      max-width: 72px !important;
-      min-width: 72px !important;
+      max-width: 66px !important;
+      min-width: 66px !important;
       padding: 0 5px;
       font-size: inherit;
       color: inherit;
@@ -21,10 +21,11 @@
       border-radius: 0;
       > .ant-select-selection-wrap {
         .ant-select-selection-item {
-          font-size: inherit;
           color: inherit;
           white-space: nowrap;
           line-height: 25px;
+          font-size: 18px;
+          font-weight: 500;
         }
       }
       .ant-select-selection-search-input {
@@ -38,6 +39,7 @@
   & + .ant-select-dropdown {
     width: 72px !important;
     padding: 12px;
+    inset: 29px -3px auto auto !important;
     .ant-select-item {
       text-align: center;
       font-size: 18px;
@@ -69,15 +71,26 @@
     }
   }
   @media (max-width: 959px) {
-    .ant-select {
+    margin-right: 0;
+    &.ant-select {
       .ant-select-selector {
-        max-width: 65px;
-        min-width: 65px;
+        max-width: 53px !important;
+        min-width: 53px !important;
         > .ant-select-selection-wrap {
           .ant-select-selection-item {
             font-size: 16px;
           }
         }
+      }
+    }
+    & + .ant-select-dropdown {
+      width: 65px !important;
+      padding: 6px;
+      position: absolute;
+      inset: 29px -6px auto auto !important;
+      .ant-select-item {
+        text-align: center;
+        font-size: 16px;
       }
     }
   }

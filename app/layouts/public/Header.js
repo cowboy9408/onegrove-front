@@ -625,7 +625,7 @@ export default function Header() {
         <ul className="flex lg:gap-0 items-center duration-0 delay-0">
           {user && (
             <li
-              className={`font-medium hidden lg:block text-f16 underline cursor-pointer lg:mr-6 
+              className={`font-medium hidden lg:block lg:text-f12 xl:text-f16 underline cursor-pointer lg:mr-6 xl:mr-8
               ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
               onClick={() => headerLogout()}
             >
@@ -650,7 +650,7 @@ export default function Header() {
             </Link>
           </li>
           <li
-            className={`relative font-medium text-f16 xl:text-f18 xl:ml-[15px]  ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
+            className={`relative font-medium text-f16 xl:text-f18 xl:ml-5 ml-5 ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
             id="switcherselect"
           >
             <LanguageSwitcher />

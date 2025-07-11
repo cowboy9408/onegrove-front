@@ -95,7 +95,7 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
       >
         <div className="flex flex-col gap-2 lg:gap-3 max-w-[400px] w-full mx-auto">
           <Input.Password
-            className="p-2 lg:p-2.5 text-f14 rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+            className="p-2 lg:p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
               <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
@@ -104,7 +104,7 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
             onChange={(e) => setPassword(e.target.value)}
           />
           <Input.Password
-            className="p-2 lg:mt-4 lg:p-2.5 text-f14 rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+            className="p-2 lg:mt-4 lg:p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
               <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
@@ -116,7 +116,7 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
             {dict("common.login.pwChangeRule")}
           </p>
           <Input.Password
-            className="p-2 lg:mt-4 lg:p-2.5 text-f14 rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+            className="p-2 lg:mt-4 lg:p-2.5 text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
               <Image src={visible ? eyeOn : eyeOff} alt={"ico"} />
@@ -127,7 +127,7 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
           <button
             onClick={handleChangePassword}
             disabled={disabled}
-            className="lg:max-w-[400px] w-full lg:h-10 h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden disabled:bg-themeWhite disabled:!text-themeGrey"
+            className="lg:max-w-[400px] w-full lg:h-10 h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden disabled:bg-themeWhite disabled:!text-themeGrey disabled:!text-opacity-50"
           >
             {dict("common.login.pwChangeBtn")}
           </button>

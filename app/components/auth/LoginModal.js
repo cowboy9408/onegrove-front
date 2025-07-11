@@ -133,14 +133,14 @@ export function LoginModal({ open, onClose, onSuccess }) {
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="p-2.5 rounded border border-themeLGrey placeholder-themeLGrey  text-themeblack box-border flex-1"
+            className="p-2.5 rounded border border-themeWhite placeholder-themeLGrey  text-themeblack box-border flex-1"
           />
           <Input.Password
-            rootClassName="border-themeLGrey"
-            className="p-2.5 text-f14  rounded border border-themeLGrey placeholder-themeLGrey box-border flex-1"
+            rootClassName="border-themeWhite"
+            className="p-2.5 text-f14  rounded border border-themeWhite placeholder-themeLGrey box-border flex-1"
             placeholder={dict("common.login.pwPlaceholder")}
             iconRender={(visible) => (
-              <Image src={visible ? eyeOn : eyeOff} alt="ico" />
+              <Image src={visible ? eyeOff : eyeOn} alt="ico" />
             )}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -148,13 +148,13 @@ export function LoginModal({ open, onClose, onSuccess }) {
           <button
             disabled={disabled}
             // onClick={handleLogin}
-            className="lg:max-w-[400px] w-full lg:h-10  h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:bg-themeWhite disabled:!text-themeGrey"
+            className="lg:max-w-[400px] w-full lg:h-10  h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:bg-themeWhite disabled:!text-themeGrey disabled:!text-opacity-50"
           >
             {dict("common.login.button")}
           </button>
 
           <p
-            className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-4 mx-auto text-center font-f14 text-themeRed`}
+            className={`${errorMessage === "" ? "hidden" : "block h-min"} lg:pt-1 mx-auto text-center font-f14 text-themeRed`}
           >
             {errorMessage}
           </p>

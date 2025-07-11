@@ -173,7 +173,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
         <>
           <div>
             <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
-              방문 등록 내용
+              {dict("work.guestservices.visitor.visitDetails")}
             </h4>
 
             {dataChecked?.length > 0 ? (
@@ -195,19 +195,19 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                           <table className="w-full lg:table hidden custom-table">
                             <tbody>
                               <tr>
-                                <th>방문 날짜</th>
+                                <th>{dict("work.guestservices.visitor.visitDate")}</th>
                                 <td>{datalist?.visitDate}</td>
-                                <th>방문 시간</th>
+                                <th>{dict("work.guestservices.visitor.visitTime")}</th>
                                 <td>{datalist?.visitTime}</td>
                               </tr>
                               <tr>
-                                <th>방문 입주사</th>
+                                <th>{dict("work.guestservices.visitor.visitTenant")}</th>
                                 <td>{datalist?.companyName}</td>
-                                <th>방문 동</th>
+                                <th>{dict("work.guestservices.visitor.visitBuilding")}</th>
                                 <td>{datalist?.visitBuilding}</td>
                               </tr>
                               <tr>
-                                <th>방문 목적</th>
+                                <th>{dict("work.guestservices.visitor.visitPurpose")}</th>
                                 <td colSpan={3}>{datalist?.visitPurpose}</td>
                               </tr>
                             </tbody>
@@ -216,23 +216,23 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                           <table className="w-full table lg:hidden custom-table">
                             <tbody>
                               <tr>
-                                <th>방문 날짜</th>
+                                <th>{dict("work.guestservices.visitor.visitDate")}</th>
                                 <td>{datalist?.visitDate}</td>
                               </tr>
                               <tr>
-                                <th>방문 시간</th>
+                                <th>{dict("work.guestservices.visitor.visitTime")}</th>
                                 <td>{datalist?.visitTime}</td>
                               </tr>
                               <tr>
-                                <th>방문 입주사</th>
+                                <th>{dict("work.guestservices.visitor.visitTenant")}</th>
                                 <td>{datalist?.companyName}</td>
                               </tr>
                               <tr>
-                                <th>방문 동</th>
+                                <th>{dict("work.guestservices.visitor.visitBuilding")}</th>
                                 <td>{datalist?.visitBuilding}</td>
                               </tr>
                               <tr>
-                                <th>방문 목적</th>
+                                <th>{dict("work.guestservices.visitor.visitPurpose")}</th>
                                 <td colSpan={3}>{datalist?.visitPurpose}</td>
                               </tr>
                             </tbody>
@@ -281,19 +281,19 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                     <table className="w-full lg:table hidden custom-table">
                       <tbody>
                         <tr>
-                          <th>방문 날짜</th>
+                          <th>{dict("work.guestservices.visitor.visitDate")}</th>
                           <td>{dataChecked[0]?.visitDate}</td>
-                          <th>방문 시간</th>
+                          <th>{dict("work.guestservices.visitor.visitTime")}</th>
                           <td>{dataChecked[0]?.visitTime}</td>
                         </tr>
                         <tr>
-                          <th>방문 입주사</th>
+                          <th>{dict("work.guestservices.visitor.visitTenant")}</th>
                           <td>{dataChecked[0]?.companyName}</td>
-                          <th>방문 동</th>
+                          <th>{dict("work.guestservices.visitor.visitBuilding")}</th>
                           <td>{dataChecked[0]?.visitBuilding}</td>
                         </tr>
                         <tr>
-                          <th>방문 목적</th>
+                          <th>{dict("work.guestservices.visitor.visitPurpose")}</th>
                           <td colSpan={3}>{dataChecked[0]?.visitPurpose}</td>
                         </tr>
                       </tbody>
@@ -302,23 +302,23 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                     <table className="w-full table lg:hidden custom-table">
                       <tbody>
                         <tr>
-                          <th>방문 날짜</th>
+                          <th>{dict("work.guestservices.visitor.visitDate")}</th>
                           <td>{dataChecked[0]?.visitDate}</td>
                         </tr>
                         <tr>
-                          <th>방문 시간</th>
+                          <th>{dict("work.guestservices.visitor.visitTime")}</th>
                           <td>{dataChecked[0]?.visitTime}</td>
                         </tr>
                         <tr>
-                          <th>방문 입주사</th>
+                          <th>{dict("work.guestservices.visitor.visitTenant")}</th>
                           <td>{dataChecked[0]?.companyName}</td>
                         </tr>
                         <tr>
-                          <th>방문 동</th>
+                          <th>{dict("work.guestservices.visitor.visitBuilding")}</th>
                           <td>{dataChecked[0]?.visitBuilding}</td>
                         </tr>
                         <tr>
-                          <th>방문 목적</th>
+                          <th>{dict("work.guestservices.visitor.visitPurpose")}</th>
                           <td colSpan={3}>{dataChecked[0]?.visitPurpose}</td>
                         </tr>
                       </tbody>
@@ -332,20 +332,20 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                     className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
                     onClick={resetForm}
                   >
-                    확인
+                    {dict("work.guestservices.visitor.confirmButton")}
                   </button>
                   <button
                     className="bg-themeLGrey text-themeBlack px-4 py-2 rounded"
                     onClick={() => cancelSchedule(activeData?.id)}
                   >
-                    예약 취소
+                    {dict("work.guestservices.visitor.cancelButton")}
                   </button>
                 </div>
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-center text-f16 h-[400px]">
-                  등록된 방문 내용이 없습니다.
+                  {dict("work.guestservices.visitor.noDataMessage")}
                 </div>
 
                 <div className="mt-[60px] text-center gap-5">
@@ -353,7 +353,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                     className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2"
                     onClick={resetForm}
                   >
-                    확인
+                    {dict("work.guestservices.visitor.confirmButton")}
                   </button>
                 </div>
               </>
@@ -363,17 +363,17 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
       ) : (
         <>
           <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
-            방문자 정보
+            {dict("work.guestservices.visitor.checkTitle")}
           </h4>
           <ul className="flex flex-col gap-5 items-start">
             <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
               <dl className="flex flex-col gap-2 w-full">
-                <dt className="text-f14 lg:text-f16 font-medium">방문 날짜</dt>
+                <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitDate")}</dt>
                 <dd className="flex gap-5 items-center">
                   <div className="w-full">
                     <DatePicker
                       locale={dayjs.locale()}
-                      placeholder={"날짜를 선택해 주세요"}
+                      placeholder={dict("work.guestservices.visitor.visitDatePlaceholder")}
                       value={
                         formData?.visitDate ? dayjs(formData?.visitDate) : null
                       }
@@ -405,10 +405,10 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
               </dl>
 
               <dl className="flex flex-col gap-2 w-full">
-                <dt className="text-f14 lg:text-f16 font-medium">방문자명</dt>
+                <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitorName")}</dt>
                 <dd className="">
                   <Input
-                    placeholder={"방문자명을 입력해 주세요."}
+                    placeholder={dict("work.guestservices.visitor.visitorNamePlaceholder")}
                     value={formData?.name || ""}
                     onChange={(e) =>
                       setFormData({
@@ -424,11 +424,11 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
 
               <dl className="flex flex-col gap-2 w-full">
                 <dt className="text-f14 lg:text-f16 font-medium">
-                  방문자 연락처
+                  {dict("work.guestservices.visitor.visitorPhone")}
                 </dt>
                 <dd className="">
                   <Input
-                    placeholder={"ex) 01012345678 형식으로 입력해 주세요."}
+                    placeholder={dict("work.guestservices.visitor.visitorPhonePlaceholder")}
                     value={formData?.tel ? formatPhoneNumber(formData.tel) : ""}
                     maxLength={13}
                     onChange={(e) => {
@@ -446,7 +446,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                   />
                   {formData?.tel && !isValidPhoneNumber(formData?.tel) && (
                     <p className="text-red-500 text-xs mt-1">
-                      올바른 전화번호 형식을 입력해 주세요. (최소 10자리, 0으로 시작)
+                      {dict("work.guestservices.visitor.phoneError")}
                     </p>
                   )}
                 </dd>
@@ -460,7 +460,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
               onClick={checkSchedule}
               disabled={!isFormValid}
             >
-              방문예약 확인
+              {dict("work.guestservices.visitor.checkButton")}
             </button>
           </div>
         </>

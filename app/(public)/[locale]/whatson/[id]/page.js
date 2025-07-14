@@ -3,7 +3,7 @@
 import { useParams, usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
@@ -71,6 +71,8 @@ export default function Detail() {
       setBasePath(segments[0]);
     }
   }, [pathname]);
+
+  useLayoutEffect(() => {}, []);
 
   if (currentData === null || currentData?.length === 0) return null;
   if (error) return notFound();

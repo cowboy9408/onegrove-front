@@ -1,11 +1,19 @@
-//추후 변경 예정
-import React from "react";
+"use client";
+
+import React, {
+  useEffect,
+  useRef,
+  useState
+} from "react";
 import Image from "next/image";
 import insta from "@images/icon/ic-40-sns-instagram.svg";
 import facebook from "@images/icon/ic-40-sns-facebook.svg";
 import youtube from "@images/icon/ic-40-sns-youtube.svg";
 import x from "@images/icon/ic-40-sns-x.svg";
 import blog from "@images/icon/ic-40-sns-blog.svg";
+import location from "@images/icon/icon_location.svg";
+import MapPage from "@/app/components/mappage/page";
+import { Modal } from "antd";
 
 const snsIcon = {
   instagram: insta,
@@ -15,7 +23,46 @@ const snsIcon = {
   blog: blog,
 };
 
-export default function BrandInfo({ data }) {
+export default function BrandInfo({ data, detailData }) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [mapSettings, setMapSettings] = useState({
+    initialFloor: null,
+    targetLocation: null
+  });
+
+  // 주소를 파싱하여 지점명과 층 정보 추출
+  const parseAddress = (address) => {
+    if (!address) return { locationName: null, floorInfo: null };
+    
+    const parts = address.trim().split(' ');
+    if (parts.length < 2) return { locationName: null, floorInfo: null };
+    
+    // detailData?.name이 있으면 우선 사용, 없으면 기존 방식 사용
+    const locationName = detailData?.name ? detailData.name.trim() : parts[0];
+    const floorInfo = parts[1];    // 두 번째 단어 (층 정보)
+    
+    return { locationName, floorInfo };
+  };
+
+  const showModal = () => {
+    const { locationName, floorInfo } = parseAddress(data?.address);
+    
+    setMapSettings({
+      initialFloor: floorInfo,
+      targetLocation: locationName
+    });
+    
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
+
   //console.log(data);
   return (
     <div className="mt-[40px] px-5 box-border text-center xl:mt-[100px]">
@@ -33,6 +80,17 @@ export default function BrandInfo({ data }) {
       {data?.address && (
         <address className="mt-1 text-f14 xl:text-f16 text-themeGray66 not-italic xl:mt-2  ">
           {data?.address}
+          <Image
+            src={location}
+            alt={data?.address}
+            width={16}
+            height={16}
+            className="relative mt-[-2px] w-[16px] xl:w-[16px] inline-block ml-2 align-middle cursor-pointer"
+            onClick={(e) => {
+              e.preventDefault();
+              showModal();
+            }}
+          />
         </address>
       )}
 
@@ -66,6 +124,28 @@ export default function BrandInfo({ data }) {
           )}
         </div>
       )}
+
+      <Modal
+        closable={{ "aria-label": "Custom Close Button" }}
+        open={isModalOpen}
+        onOk={handleOk}
+        onCancel={handleCancel}
+        centered
+        width={{
+          xs: "90%",
+          sm: "90%",
+          md: "90%",
+          lg: "90%",
+          xl: "90%",
+          xxl: "90%",
+        }}
+        footer=""
+      >
+        <MapPage 
+          initialFloor={mapSettings.initialFloor}
+          targetLocation={mapSettings.targetLocation}
+        />
+      </Modal>
     </div>
   );
 }

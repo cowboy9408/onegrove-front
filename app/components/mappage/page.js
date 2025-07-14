@@ -12,11 +12,19 @@ if (typeof window !== "undefined") {
 
 const MapComponent = dynamic(() => import("./Map"), { ssr: false });
 
-function MapPage() {
+function MapPage({ 
+  initialFloor = null,
+  targetLocation = null,
+  showLocationInfo = true,
+  enableFloorSwitcher = true,
+  onMapClick = null,
+  mapOptions = {} 
+}) {
   const mapDataRef = useRef(null);
   const mapRef = useRef(null);
   const isMapAdding = useRef(false);
   const [loading, setLoading] = useState(false);
+  const [matchedFloorId, setMatchedFloorId] = useState(null);
 
   const getMapData = useCallback(async () => {
     if (mapDataRef.current) return mapDataRef.current;
@@ -60,8 +68,8 @@ function MapPage() {
 
         // mapData 구조 확인을 위한 상세 로그
         console.log("전체 mapData 구조:", mapData);
-        console.log("mapData.floors:", mapData.floors);
-        console.log("mapData.dataFloor:", mapData.dataFloor);
+        // console.log("mapData.floors:", mapData.floors);
+        // console.log("mapData.dataFloor:", mapData.dataFloor);
 
         // 다양한 방법으로 floors 데이터 접근 시도
         let floors = null;
@@ -121,17 +129,93 @@ function MapPage() {
           showPoi: true,
           graphicLibrary: "2d", // 이 코드를 추가한 후에도 서버에서 에러가 나는지 확인 필요
           controlOption: {
-            zoom: 18, // 권장하는 zoom level 입니다
+            zoom: 20, // 권장하는 zoom level 입니다
           },
         };
 
+        // 층 정보 매칭 로직
+        let targetFloor = defaultFloor;
+        if (initialFloor && floors) {
+          // 텍스트 정규화 함수
+          const normalizeFloorText = (text) => {
+            return text.trim().toLowerCase().replace(/[^\w가-힣]/g, '');
+          };
+          
+          const normalizedInput = normalizeFloorText(initialFloor);
+          
+          // 매칭 후보들을 점수와 함께 수집
+          const candidates = floors.map(floor => {
+            const koName = floor.name.find(n => n.lang === "ko");
+            if (!koName) return null;
+            
+            const normalizedFloorName = normalizeFloorText(koName.text);
+            let score = 0;
+            let matchType = '';
+            
+            // 1. 완전 일치 (최고 점수)
+            if (normalizedFloorName === normalizedInput) {
+              score = 100;
+              matchType = '완전일치';
+            }
+            // 2. 시작/끝 일치 (높은 점수)
+            else if (normalizedFloorName.startsWith(normalizedInput) || normalizedFloorName.endsWith(normalizedInput)) {
+              score = 80;
+              matchType = '시작/끝일치';
+            }
+            else if (normalizedInput.startsWith(normalizedFloorName) || normalizedInput.endsWith(normalizedFloorName)) {
+              score = 75;
+              matchType = '입력시작/끝일치';
+            }
+            // 3. 포함 관계 (더 긴 매칭이 높은 점수)
+            else if (normalizedFloorName.includes(normalizedInput)) {
+              score = 60 + normalizedInput.length;
+              matchType = '포함관계(층→입력)';
+            }
+            else if (normalizedInput.includes(normalizedFloorName)) {
+              score = 50 + normalizedFloorName.length;
+              matchType = '포함관계(입력→층)';
+            }
+            
+            return score > 0 ? {
+              floor,
+              score,
+              matchType,
+              floorName: koName.text,
+              normalizedFloorName,
+              normalizedInput
+            } : null;
+          }).filter(Boolean);
+          
+          // 점수 순으로 정렬 (높은 점수가 먼저)
+          candidates.sort((a, b) => b.score - a.score);
+          
+          // console.log("층 매칭 후보들:", candidates.map(c => ({
+          //   name: c.floorName,
+          //   score: c.score,
+          //   matchType: c.matchType
+          // })));
+          
+          if (candidates.length > 0) {
+            const bestMatch = candidates[0];
+            targetFloor = bestMatch.floor.id;
+            setMatchedFloorId(bestMatch.floor.id);
+            // console.log("층 정보 매칭 성공:", initialFloor, "->", bestMatch.floor.id, 
+            //            `(${bestMatch.floorName}, 점수: ${bestMatch.score}, 타입: ${bestMatch.matchType})`);
+          } else {
+            console.log("층 정보 매칭 실패, 기본 층 사용:", initialFloor);
+          }
+        }
+
         // floor가 정상적으로 찾아진 경우에만 추가
-        if (defaultFloor && defaultFloor !== "default-floor") {
-          mapOption.floor = defaultFloor;
-          console.log("Floor 설정됨:", defaultFloor);
+        if (targetFloor && targetFloor !== "default-floor") {
+          mapOption.floor = targetFloor;
+          // console.log("Floor 설정됨:", targetFloor);
         } else {
           console.log("Floor 설정 없이 지도 로드 시도");
         }
+
+        // 사용자 정의 mapOptions 병합
+        Object.assign(mapOption, mapOptions);
 
         console.log("맵 옵션:", mapOption);
         console.log("맵 데이터:", mapData);
@@ -213,7 +297,7 @@ function MapPage() {
         // }
 
         mapRef.current = newMap;
-        console.log("map load with controls");
+        // console.log("map load with controls");
         return newMap;
       } catch (error) {
         console.error("맵을 추가하는 중 에러 발생:", error);
@@ -258,6 +342,11 @@ function MapPage() {
         addMap={addMap}
         removeMap={removeMap}
         setLoading={setLoading}
+        showLocationInfo={showLocationInfo}
+        enableFloorSwitcher={enableFloorSwitcher}
+        onMapClick={onMapClick}
+        targetLocation={targetLocation}
+        matchedFloorId={matchedFloorId}
       />
     </div>
   );

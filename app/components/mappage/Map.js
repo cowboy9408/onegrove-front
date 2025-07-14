@@ -1,7 +1,28 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import styles from "./Map.module.css";
 
-const Map = ({ map, mapData, addMap, removeMap, setLoading }) => {
+const Map = ({ 
+  map, 
+  mapData, 
+  addMap, 
+  removeMap, 
+  setLoading, 
+  showLocationInfo = true,
+  enableFloorSwitcher = true,
+  onMapClick = null,
+  targetLocation = null,
+  matchedFloorId = null
+}) => {
+  const [modalInfo, setModalInfo] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+  const [currentFloor, setCurrentFloor] = useState(null);
+
+  // 모달 닫기 함수
+  const closeModal = () => {
+    setShowModal(false);
+    setModalInfo(null);
+  };
+
   useEffect(() => {
     // 클로저를 활용한 취소 플래그입니다. 비동기 작업 도중 컴포넌트가 언마운트될 경우,
     // 후속 작업(예: 상태 업데이트)을 중단하여 메모리 누수를 방지합니다.
@@ -46,9 +67,76 @@ const Map = ({ map, mapData, addMap, removeMap, setLoading }) => {
         }
       }
 
-      // 층별 정보가 없으면 플로어 리스트를 숨기고 종료합니다.
-      if (!floors || floors.length === 0) {
-        console.log("Map.js - Floors 정보가 없어서 플로어 리스트를 숨깁니다.");
+      // 지도 클릭 이벤트 처리 함수
+      const handleMapClick = (event) => {
+        console.log("지도 클릭 이벤트 발생:", event);
+        
+        // event 객체에서 클릭 위치와 관련 정보 추출
+        const clickInfo = {
+          x: event.x || event.clientX || 0,
+          y: event.y || event.clientY || 0,
+          worldX: event.worldX || event.x || 0,
+          worldY: event.worldY || event.y || 0,
+          floor: event.floor || (dabeeoMap.context.getCurrentFloor ? dabeeoMap.context.getCurrentFloor() : null),
+          timestamp: new Date().toLocaleString()
+        };
+
+        // 현재 층 정보 가져오기
+        let currentFloor = null;
+        if (floors && floors.length > 0) {
+          currentFloor = floors.find(f => f.id === clickInfo.floor) || floors[0];
+        }
+
+        // 모달에 표시할 정보 설정
+        const modalData = {
+          floorInfo: currentFloor ? {
+            id: currentFloor.id,
+            name: currentFloor.name.find(n => n.lang === "ko")?.text || currentFloor.name[0]?.text || "알 수 없음",
+            level: currentFloor.level || "정보 없음"
+          } : {
+            id: "알 수 없음",
+            name: "알 수 없음",
+            level: "정보 없음"
+          },
+          positionInfo: {
+            screenX: clickInfo.x,
+            screenY: clickInfo.y,
+            worldX: clickInfo.worldX,
+            worldY: clickInfo.worldY,
+            timestamp: clickInfo.timestamp
+          }
+        };
+
+        // 사용자 정의 onMapClick 콜백 호출
+        if (onMapClick) {
+          onMapClick(modalData);
+        }
+
+        // showLocationInfo가 true인 경우에만 모달 표시
+        if (showLocationInfo) {
+          setModalInfo(modalData);
+          setShowModal(true);
+        }
+      };
+
+      // 지도 객체에 클릭 이벤트 리스너 추가
+      if (dabeeoMap && dabeeoMap.context) {
+        try {
+          // dabeeomaps API의 클릭 이벤트 등록
+          if (typeof dabeeoMap.context.on === "function") {
+            dabeeoMap.context.on("click", handleMapClick);
+            console.log("지도 클릭 이벤트 리스너 등록 완료");
+          } else {
+            console.log("dabeeoMap.context.on 함수를 찾을 수 없습니다.");
+          }
+        } catch (error) {
+          console.error("클릭 이벤트 리스너 등록 중 오류:", error);
+        }
+      }
+
+      // 층별 정보가 없거나 enableFloorSwitcher가 false인 경우 플로어 리스트를 숨깁니다.
+      if (!floors || floors.length === 0 || !enableFloorSwitcher) {
+        console.log("Map.js - Floors 정보가 없거나 플로어 스위처가 비활성화되어 플로어 리스트를 숨깁니다.");
         const floorList = document.getElementById("floorList");
         if (floorList) {
           floorList.style.display = "none";
@@ -62,31 +150,258 @@ const Map = ({ map, mapData, addMap, removeMap, setLoading }) => {
       // 목록을 새로 그리기 전에 기존 내용을 모두 지웁니다.
       floorList.innerHTML = "";
 
-      // 각 층에 대한 UI 요소를 생성합니다.
-      floors.forEach((floor) => {
-        // 반복문 실행 중 언마운트가 발생하면 작업을 중단합니다.
-        if (isCancelled) return;
+              // 현재 활성화된 층 설정 (매칭된 층 ID 우선, 그 다음 현재 층, 마지막으로 첫 번째 층)
+        const currentActiveFloor = matchedFloorId || 
+          (dabeeoMap.context.getCurrentFloor ? dabeeoMap.context.getCurrentFloor() : null) || 
+          floors[0]?.id;
+        
+        // console.log("탭 활성화 대상 층:", currentActiveFloor, "매칭된 층:", matchedFloorId);
+        setCurrentFloor(currentActiveFloor);
 
-        // 층 이름 중 한국어(ko) 이름을 찾습니다.
-        const koName = floor.name.find((n) => n.lang === "ko");
-        if (!koName) return; // 한국어 이름이 없으면 해당 층은 건너뜁니다.
+        // 각 층에 대한 UI 요소를 생성합니다.
+        floors.forEach((floor) => {
+          // 반복문 실행 중 언마운트가 발생하면 작업을 중단합니다.
+          if (isCancelled) return;
 
-        // 층 이름을 표시할 div 요소를 생성합니다.
-        const item = document.createElement("div");
-        item.classList.add(styles.floorItem); // CSS 모듈의 스타일을 적용합니다.
-        item.innerText = koName.text;
+          // 층 이름 중 한국어(ko) 이름을 찾습니다.
+          const koName = floor.name.find((n) => n.lang === "ko");
+          if (!koName) return; // 한국어 이름이 없으면 해당 층은 건너뜁니다.
+
+          // 층 이름을 표시할 div 요소를 생성합니다.
+          const item = document.createElement("div");
+          item.classList.add(styles.floorItem); // CSS 모듈의 스타일을 적용합니다.
+          item.setAttribute('data-floor-id', floor.id); // 층 ID를 데이터 속성으로 저장
+          
+          // 현재 활성화된 층인지 확인하여 활성화 클래스 추가
+          if (floor.id === currentActiveFloor) {
+            item.classList.add(styles.floorItemActive);
+            // console.log("탭 활성화 적용:", floor.id, koName.text);
+          }
+          
+          item.innerText = koName.text;
 
         // 각 층 아이템에 클릭 이벤트를 추가합니다.
         item.addEventListener("click", async () => {
           // 클릭 시 로딩 상태를 활성화하고, 지도 라이브러리의 층 변경 함수를 호출합니다.
           setLoading(true);
           await dabeeoMap.context.changeFloor(floor.id);
+          
+          // 탭 활성화 상태 업데이트 (클릭 시점에서는 아직 updateActiveTab 함수가 정의되지 않았으므로 직접 처리)
+          const allFloorItems = floorList.querySelectorAll(`.${styles.floorItem}`);
+          allFloorItems.forEach(floorItem => {
+            floorItem.classList.remove(styles.floorItemActive);
+          });
+          item.classList.add(styles.floorItemActive);
+          setCurrentFloor(floor.id);
+          
           setLoading(false);
         });
 
         // 생성된 층 아이템을 층 목록에 추가합니다.
         floorList.appendChild(item);
       });
+
+      // 탭 활성화 상태를 업데이트하는 함수
+      const updateActiveTab = (activeFloorId) => {
+        const allFloorItems = floorList.querySelectorAll(`.${styles.floorItem}`);
+        let foundAndActivated = false;
+        
+        // console.log("updateActiveTab 호출됨 - 활성화할 층:", activeFloorId);
+        // console.log("사용 가능한 층 탭들:", Array.from(allFloorItems).map(item => ({
+        //   id: item.getAttribute('data-floor-id'),
+        //   text: item.innerText
+        // })));
+        
+        allFloorItems.forEach(floorItem => {
+          floorItem.classList.remove(styles.floorItemActive);
+          if (floorItem.getAttribute('data-floor-id') === activeFloorId) {
+            floorItem.classList.add(styles.floorItemActive);
+            foundAndActivated = true;
+            // console.log("탭 활성화 완료:", activeFloorId, floorItem.innerText);
+          }
+        });
+        
+        if (!foundAndActivated) {
+          console.log("탭 활성화 실패 - 해당 층 ID를 가진 탭을 찾을 수 없음:", activeFloorId);
+        }
+        
+        setCurrentFloor(activeFloorId);
+      };
+
+      // 지도 로드 완료 후 현재 층 확인 및 탭 활성화
+      setTimeout(() => {
+        // 매칭된 층 ID가 있으면 우선 사용, 없으면 지도에서 현재 층 확인
+        const targetFloorForTab = matchedFloorId || 
+          (dabeeoMap.context.getCurrentFloor ? dabeeoMap.context.getCurrentFloor() : null) || 
+          currentActiveFloor;
+        
+        if (targetFloorForTab) {
+          updateActiveTab(targetFloorForTab);
+          // console.log("지도 로드 완료 후 현재 층 탭 활성화:", targetFloorForTab, "매칭된 층:", matchedFloorId);
+        }
+      }, 1000); // 1초로 증가하여 지도 로드 완료 후 충분한 시간 확보
+      
+      // 매칭된 층이 있는 경우 추가 확인을 위한 재시도
+      if (matchedFloorId) {
+        setTimeout(() => {
+          updateActiveTab(matchedFloorId);
+          // console.log("매칭된 층 탭 활성화 재시도:", matchedFloorId);
+        }, 2000);
+      }
+
+      // 층 변경 이벤트 리스너 추가
+      if (dabeeoMap && dabeeoMap.context && typeof dabeeoMap.context.on === "function") {
+        try {
+          dabeeoMap.context.on("floor-changed", (event) => {
+            const newFloorId = event.floor || event.floorId;
+            if (newFloorId) {
+              updateActiveTab(newFloorId);
+              console.log("층 변경 이벤트 감지, 탭 활성화:", newFloorId);
+            }
+          });
+          
+          // 다른 가능한 이벤트 이름들 시도
+          dabeeoMap.context.on("floorChanged", (event) => {
+            const newFloorId = event.floor || event.floorId;
+            if (newFloorId) {
+              updateActiveTab(newFloorId);
+              console.log("층 변경 이벤트 감지 (floorChanged), 탭 활성화:", newFloorId);
+            }
+          });
+          
+          dabeeoMap.context.on("changeFloor", (event) => {
+            const newFloorId = event.floor || event.floorId;
+            if (newFloorId) {
+              updateActiveTab(newFloorId);
+              console.log("층 변경 이벤트 감지 (changeFloor), 탭 활성화:", newFloorId);
+            }
+          });
+          
+        } catch (error) {
+          console.log("층 변경 이벤트 리스너 등록 중 오류 (무시됨):", error);
+        }
+      }
+
+      // 추가적인 층 상태 확인을 위한 주기적 체크
+      // const floorCheckInterval = setInterval(() => {
+      //   if (dabeeoMap && dabeeoMap.context && dabeeoMap.context.getCurrentFloor) {
+      //     const currentFloorFromMap = dabeeoMap.context.getCurrentFloor();
+          
+      //     // 매칭된 층이 있는 경우 그것을 우선 사용
+      //     const expectedFloor = matchedFloorId || currentFloorFromMap;
+          
+      //     if (expectedFloor && expectedFloor !== currentFloor) {
+      //       updateActiveTab(expectedFloor);
+      //       // console.log("주기적 체크에서 층 변경 감지:", expectedFloor, "현재 층:", currentFloor, "매칭된 층:", matchedFloorId);
+      //     }
+      //   }
+      // }, 1000);
+
+      // 컴포넌트 언마운트 시 인터벌 정리
+      // setTimeout(() => {
+      //   if (floorCheckInterval) {
+      //     clearInterval(floorCheckInterval);
+      //   }
+      // }, 10000); // 10초 후 주기적 체크 중단
+
+      // 지점명 기반 위치 이동 처리
+      if (targetLocation && dabeeoMap && dabeeoMap.context) {
+        try {
+          // POI 데이터에서 지점명과 일치하는 위치 찾기
+          const findPOIByLocation = async () => {
+            // mapData에서 POI 데이터 추출
+            let pois = [];
+            
+            // 다양한 방법으로 POI 데이터 접근 시도
+            if (mapData.pois) {
+              pois = mapData.pois;
+            } else if (mapData.dataPoi && typeof mapData.dataPoi.getPois === "function") {
+              pois = mapData.dataPoi.getPois();
+            } else if (mapData.dataPoi && mapData.dataPoi.pois) {
+              pois = mapData.dataPoi.pois;
+            }
+
+            console.log("POI 데이터:", pois);
+
+            // 지점명과 일치하는 POI 찾기 (trim과 includes를 사용한 정교한 비교)
+            const matchedPOI = pois.find(poi => {
+              if (poi.name) {
+                const koName = poi.name.find(n => n.lang === "ko");
+                if (koName) {
+                  // 텍스트 정규화 함수
+                  const normalizeText = (text) => {
+                    return text.trim()
+                      .toLowerCase()
+                      .replace(/[^\w\s가-힣]/g, '') // 특수문자 제거
+                      .replace(/\s+/g, ' ') // 연속된 공백을 하나로
+                      .trim();
+                  };
+                  
+                  const poiName = normalizeText(koName.text);
+                  const targetName = normalizeText(targetLocation);
+                  
+                  // 1. 완전 일치 확인
+                  if (poiName === targetName) {
+                    console.log("POI 완전 일치:", koName.text, "←→", targetLocation);
+                    return true;
+                  }
+                  
+                  // 2. 양방향 포함 관계 확인
+                  const includesMatch = poiName.includes(targetName) || targetName.includes(poiName);
+                  
+                  // 3. 단어 단위 비교 (공백으로 분리)
+                  const poiWords = poiName.split(' ').filter(word => word.length > 0);
+                  const targetWords = targetName.split(' ').filter(word => word.length > 0);
+                  
+                  const wordMatch = poiWords.some(poiWord => 
+                    targetWords.some(targetWord => 
+                      poiWord.includes(targetWord) || targetWord.includes(poiWord)
+                    )
+                  );
+                  
+                  const isMatch = includesMatch || wordMatch;
+                  
+                  console.log("POI 이름 비교:", {
+                    originalPoi: koName.text,
+                    originalTarget: targetLocation,
+                    normalizedPoi: poiName,
+                    normalizedTarget: targetName,
+                    includesMatch: includesMatch,
+                    wordMatch: wordMatch,
+                    isMatch: isMatch
+                  });
+                  
+                  return isMatch;
+                }
+              }
+              return false;
+            });
+
+            if (matchedPOI) {
+              console.log("지점명 매칭 성공:", targetLocation, "->", matchedPOI);
+              
+              // POI 위치로 이동
+              if (dabeeoMap.context.moveToPosition) {
+                await dabeeoMap.context.moveToPosition(matchedPOI.position);
+              } else if (dabeeoMap.context.setCenter) {
+                await dabeeoMap.context.setCenter(matchedPOI.position);
+              }
+              
+              // POI 하이라이트 (가능한 경우)
+              if (dabeeoMap.context.highlightPoi) {
+                dabeeoMap.context.highlightPoi(matchedPOI.id);
+              }
+            } else {
+              console.log("지점명 매칭 실패:", targetLocation);
+            }
+          };
+
+          // 지도 로드 완료 후 POI 위치 이동
+          setTimeout(findPOIByLocation, 1000);
+        } catch (error) {
+          console.error("지점명 기반 위치 이동 중 오류:", error);
+        }
+      }
     };
 
     // 컴포넌트가 마운트되거나 의존성이 변경되었을 때 지도 로드 함수를 실행합니다.
@@ -100,12 +415,40 @@ const Map = ({ map, mapData, addMap, removeMap, setLoading }) => {
       // 부모로부터 받은 removeMap 함수를 호출하여 지도 관련 리소스를 정리합니다.
       removeMap();
     };
-  }, [addMap, removeMap, map, mapData, setLoading]); // 의존성 배열
+  }, [addMap, removeMap, map, mapData, setLoading, targetLocation, matchedFloorId]); // 의존성 배열
 
   return (
     <div className={styles.map} id="viewer">
       {/* 층 목록이 동적으로 채워질 컨테이너 */}
       <div className={styles.floorList} id="floorList" />
+      
+      {/* 클릭 정보 모달 */}
+      {showModal && modalInfo && (
+        <div className={styles.modal} onClick={closeModal}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3>클릭 위치 정보</h3>
+              <button className={styles.closeButton} onClick={closeModal}>×</button>
+            </div>
+            <div className={styles.modalBody}>
+              {modalInfo.floorInfo && (
+                <div className={styles.infoSection}>
+                  <h4>층 정보</h4>
+                  <p><strong>층 이름:</strong> {modalInfo.floorInfo.name}</p>
+                  <p><strong>층 ID:</strong> {modalInfo.floorInfo.id}</p>
+                  <p><strong>층 레벨:</strong> {modalInfo.floorInfo.level}</p>
+                </div>
+              )}
+              <div className={styles.infoSection}>
+                <h4>위치 정보</h4>
+                <p><strong>화면 좌표:</strong> X: {modalInfo.positionInfo.screenX}, Y: {modalInfo.positionInfo.screenY}</p>
+                <p><strong>월드 좌표:</strong> X: {modalInfo.positionInfo.worldX}, Y: {modalInfo.positionInfo.worldY}</p>
+                <p><strong>클릭 시간:</strong> {modalInfo.positionInfo.timestamp}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

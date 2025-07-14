@@ -114,7 +114,7 @@ export default function Detail() {
 
         <GridList data={detailData} lang={currentLocale} />
 
-        <BrandInfo data={currentData?.brandInfo} />
+        <BrandInfo data={currentData?.brandInfo} detailData={detailData} />
       </div>
       <BottomList
         data={eventRandomList}

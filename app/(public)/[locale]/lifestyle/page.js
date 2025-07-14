@@ -380,6 +380,7 @@ export default function LifeStylePage(callback, deps) {
         </div>
 
         <BottomList
+          maxLength={2}
           data={Array.isArray(eventRandomList) ? eventRandomList : []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}

@@ -2,7 +2,7 @@ import Image from "next/image";
 import "./style.scss";
 import { Link } from "@/i18n/routing";
 
-export default function BottomList({ data, title, subtitle, path }) {
+export default function BottomList({ data, title, subtitle, path, maxLength }) {
   if (!data || data.length === 0) {
     return <></>;
   }
@@ -32,9 +32,9 @@ export default function BottomList({ data, title, subtitle, path }) {
       )}
       <div
         className={`grid grid-cols 1  ${
-          data?.length === 2
+          maxLength === 2
             ? "lg:grid-cols-2 !gap-[32px]"
-            : data?.length === 3
+            : maxLength === 3
               ? "lg:grid-cols-3"
               : "lg:grid-cols-3"
         } mx-auto gap-[50px] mt-[40px] box-border lg:mt-[56px]  lg:gap-[20px]   `}
@@ -56,11 +56,11 @@ export default function BottomList({ data, title, subtitle, path }) {
           >
             <div
               className={`${
-                data?.length === 2
+                maxLength === 2
                   ? "aspect-[590/396]  lg:max-w-[846px]  lg:max-h-[640px]"
-                  : data?.length === 3
+                  : maxLength === 3
                     ? "aspect-[387/260] lg:max-w-[555px]  lg:max-h-[372px]"
-                    : "lg:grid-cols-3"
+                    : "aspect-[387/260] lg:max-w-[555px]  lg:max-h-[372px]"
               }
                 relative w-full h-fit overflow-hidden`}
             >

@@ -225,6 +225,7 @@ export default function StoriesDetail() {
         data={storiesRandomList}
         title={dict(`whatsOnSubMain.stories.detail.bottomList.title`)}
         subtitle={dict(`whatsOnSubMain.stories.detail.bottomList.subTitle`)}
+        maxLength={3}
       />
 
       <div className="mt-[60px] xl:mt-[120px]">

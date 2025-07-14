@@ -116,6 +116,7 @@ export default function PressMedia() {
 
           {eventRandomList?.length > 1 ? (
             <BottomList
+              maxLength={2}
               data={eventRandomList || []}
               title={dict(`bottomList.listData.listTitle`)}
               subtitle={dict(`bottomList.listData.listSubTitle`)}

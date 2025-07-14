@@ -8,7 +8,6 @@ export default function StoriesListCol3({ data, path }) {
     >
       {data?.map((item, index) => {
         // 임시 이미지
-        const imgUrl = `${item?.thumbImg?.path}`;
         return (
           <Link
             key={index}
@@ -22,7 +21,7 @@ export default function StoriesListCol3({ data, path }) {
               }
             >
               <Image
-                src={`${item.thumbImg.path || imgUrl}`}
+                src={`${item.thumbImg.path}`}
                 alt={`${item?.img ? "img" : "local img"}`}
                 width={846}
                 height={560}

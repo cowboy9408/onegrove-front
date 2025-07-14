@@ -40,7 +40,8 @@ export default function Detail() {
   );
 
   useEffect(() => {
-    if (currentData !== null) {
+    console.log(currentData, "cu");
+    if (currentData !== null || true) {
       setBannerData({
         title: currentData?.brandName,
         desc: currentData?.brandDescription,
@@ -48,6 +49,7 @@ export default function Detail() {
         img: currentData?.bannerImgPc,
         moImg: currentData?.bannerImgMo,
       });
+      console.log(currentData, 123);
     }
   }, [currentData]);
 
@@ -131,6 +133,7 @@ export default function Detail() {
         {/*)}*/}
       </div>
       <BottomList
+        maxLength={3}
         path={basePath}
         data={eventRandomList}
         title={dict(`bottomList.listData.listTitle`)}

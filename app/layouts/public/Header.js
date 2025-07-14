@@ -48,15 +48,11 @@ export default function Header() {
       const scrollTop = window?.scrollY;
 
       if (scrollTop < 600) {
-        console.log(1);
         setIsScrollUp(false);
       } else {
-        console.log(2);
         if (!isActive) {
-          console.log(3);
           setIsScrollUp(scrollTop < lastScrollTop ? false : true);
         } else {
-          console.log(4);
           setIsScrollUp(false);
         }
       }
@@ -66,7 +62,6 @@ export default function Header() {
   );
 
   const scrollToTop = () => {
-    console.log(5);
     window.scrollTo({
       top: 0,
     });

@@ -43,7 +43,9 @@ export default function Detail() {
   useEffect(() => {
     if (allImagesLoaded) {
       console.log(1);
-      window.scrollTo(0, 0);
+      //window.scrollTo(0, 0);
+    } else {
+      return <>loading</>;
     }
   }, [allImagesLoaded]);
 
@@ -148,7 +150,7 @@ export default function Detail() {
         </div>
 
         <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:mt-[100px] mt-[60px]">
-          <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto min-h-[500px]">
+          <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto min-h-[100px] overflow-hidden">
             <Editor data={currentData?.content} />
           </div>
         </div>

@@ -231,25 +231,25 @@ function MapPage({
 
         // 지도 로드 후 추가 제어 설정
         if (newMap && newMap.context) {
-          // 줌 레벨 제한 설정 (API 메서드가 있는 경우)
-          try {
-            /**
-             * @reference https://api-doc.dabeeomaps.com/classes/mapContext_Control.Control.html#setOption
-             */
-            if (newMap.control && typeof newMap.control.setOption === "function") {
+          // 줌 레벨 제한 설정 (지도 로드 완료 후 약간의 지연)
+          setTimeout(() => {
+            try {
+              /**
+               * @reference https://api-doc.dabeeomaps.com/classes/mapContext_Control.Control.html#setOption
+               */
               newMap.control.setOption({
                 controlRangeOption: {
                   zoom: {
-                    min: 14,
-                    max: 23,
+                    min: 17,
+                    max: 21.5,
                   },
                 },
               });
-              console.log("줌 제한 설정 완료: min 14, max 23");
+              console.log("줌 제한 설정 완료: min 17, max 21.5");
+            } catch (error) {
+              console.log("줌 제한 설정 중 오류:", error);
             }
-          } catch (error) {
-            console.log("줌 제한 설정 중 오류:", error);
-          }
+          }, 500); // 500ms 지연
 
           // 대안: 직접 이벤트 리스너로 줌 제한 구현
           try {
@@ -260,19 +260,19 @@ function MapPage({
                 console.log("줌 이벤트 감지:", zoom);
                 
                 // 줌 레벨 제한
-                if (zoom < 14) {
-                  console.log("줌이 너무 작음, 14로 조정");
+                if (zoom < 17) {
+                  console.log("줌이 너무 작음, 17로 조정");
                   setTimeout(() => {
                     if (newMap.control && typeof newMap.control.changeZoom === "function") {
-                      newMap.control.changeZoom({ zoom: 14, transition: false });
+                      newMap.control.changeZoom({ zoom: 17, transition: false });
                     }
                   }, 100);
                 }
-                if (zoom > 23) {
-                  console.log("줌이 너무 큼, 23으로 조정");
+                if (zoom > 21.5) {
+                  console.log("줌이 너무 큼, 21.5로 조정");
                   setTimeout(() => {
                     if (newMap.control && typeof newMap.control.changeZoom === "function") {
-                      newMap.control.changeZoom({ zoom: 23, transition: false });
+                      newMap.control.changeZoom({ zoom: 21.5, transition: false });
                     }
                   }, 100);
                 }
@@ -288,10 +288,10 @@ function MapPage({
                     const currentZoom = newMap.control.getCurrentZoom();
                     console.log("휠 후 현재 줌:", currentZoom);
                     
-                    if (currentZoom < 14) {
-                      newMap.control.changeZoom({ zoom: 14, transition: false });
-                    } else if (currentZoom > 23) {
-                      newMap.control.changeZoom({ zoom: 23, transition: false });
+                    if (currentZoom < 17) {
+                      newMap.control.changeZoom({ zoom: 17, transition: false });
+                    } else if (currentZoom > 21.5) {
+                      newMap.control.changeZoom({ zoom: 21.5, transition: false });
                     }
                   }
                 }, 50);

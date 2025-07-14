@@ -107,8 +107,8 @@ const Map = ({
       if (poi.floorId) {
         let floorChanged = false;
         
-        // 방법 1: setActiveFloor 시도
-        if (dabeeoMap.context && dabeeoMap.context.setActiveFloor) {
+        // 방법 1: setActiveFloor 시도 (가장 안전한 방법)
+        if (dabeeoMap.context && typeof dabeeoMap.context.setActiveFloor === "function") {
           try {
             dabeeoMap.context.setActiveFloor(poi.floorId);
             floorChanged = true;
@@ -118,12 +118,17 @@ const Map = ({
           }
         }
         
-        // 방법 2: changeFloor 시도
+        // 방법 2: changeFloor 시도 (container 문제가 있을 수 있음)
         if (!floorChanged && dabeeoMap.context && typeof dabeeoMap.context.changeFloor === "function") {
           try {
-            await dabeeoMap.context.changeFloor(poi.floorId);
-            floorChanged = true;
-            console.log(`POI 층 변경 성공 (changeFloor): ${poi.floorId}`);
+            // container 확인 후 changeFloor 호출
+            if (dabeeoMap.context.container || document.querySelector(".map")) {
+              await dabeeoMap.context.changeFloor(poi.floorId);
+              floorChanged = true;
+              console.log(`POI 층 변경 성공 (changeFloor): ${poi.floorId}`);
+            } else {
+              console.log("POI changeFloor 스킵 - container 없음");
+            }
           } catch (e) {
             console.log("POI changeFloor 실패:", e.message);
           }
@@ -131,6 +136,9 @@ const Map = ({
         
         if (!floorChanged) {
           console.log("POI 층 변경 실패, 현재 층에서 진행");
+        } else {
+          // 층 변경 후 잠시 대기
+          await new Promise(resolve => setTimeout(resolve, 300));
         }
       }
       
@@ -195,68 +203,105 @@ const Map = ({
     try {
       console.log(`층 ${floorId} 센터 맞춤 시작`);
 
-      // changeFloor가 실패하는 경우가 많으므로 layer 방식으로 층 전환 시도
-      if (dabeeoMap.context && dabeeoMap.context.setActiveFloor) {
-        try {
-          dabeeoMap.context.setActiveFloor(floorId);
-          console.log(`setActiveFloor로 층 변경 시도: ${floorId}`);
-        } catch (e) {
-          console.log("setActiveFloor 실패:", e.message);
-        }
-      }
+      // 충분한 대기 시간 (층 변경 후)
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-      // 충분한 대기 시간
-      await new Promise(resolve => setTimeout(resolve, 800));
-
-      // 1단계: 간단한 방법 - 줌 아웃 후 다시 줌인
-      let centerPosition = { x: 0, y: 0 };
+      // 1단계: 다양한 방법으로 센터 좌표 시도
+      let centerPosition = null;
+      let zoomLevel = 19;
       
       try {
-        // 줌을 14로 아웃해서 전체 보기
-        if (dabeeoMap.control && typeof dabeeoMap.control.changeZoom === "function") {
-          await dabeeoMap.control.changeZoom({ zoom: 14, transition: false });
-          console.log("줌 14로 변경");
-          await new Promise(resolve => setTimeout(resolve, 300));
-        }
-
-        // fitBounds로 최적 뷰 설정
-        if (dabeeoMap.control && typeof dabeeoMap.control.fitBounds === "function") {
-          try {
-            await dabeeoMap.control.fitBounds();
-            console.log("fitBounds 실행 완료");
-            await new Promise(resolve => setTimeout(resolve, 500));
-          } catch (e) {
-            console.log("fitBounds 실패:", e.message);
+        // 방법 1: 층별 POI 분석을 통한 센터 계산
+        if (mapData && floorId) {
+          let pois = [];
+          if (mapData.pois) {
+            pois = mapData.pois.filter(poi => poi.floorId === floorId);
+          } else if (mapData.dataPoi && typeof mapData.dataPoi.getPois === "function") {
+            pois = mapData.dataPoi.getPois().filter(poi => poi.floorId === floorId);
+          }
+          
+          if (pois && pois.length > 0) {
+            // POI들의 평균 위치로 센터 계산
+            const sumX = pois.reduce((sum, poi) => sum + (poi.position ? poi.position.x : 0), 0);
+            const sumY = pois.reduce((sum, poi) => sum + (poi.position ? poi.position.y : 0), 0);
+            const avgX = sumX / pois.length;
+            const avgY = sumY / pois.length;
+            
+            if (avgX !== 0 || avgY !== 0) {
+              centerPosition = { x: avgX, y: avgY };
+              console.log(`POI 기반 센터 계산: ${avgX}, ${avgY} (${pois.length}개 POI)`);
+            }
           }
         }
 
-        // 현재 뷰의 센터 계산
-        if (dabeeoMap.control && typeof dabeeoMap.control.getCurrentCameraInfo === "function") {
-          const cameraInfo = dabeeoMap.control.getCurrentCameraInfo();
-          if (cameraInfo && cameraInfo.center) {
+        // 방법 2: 층 데이터에서 직접 센터 정보 확인
+        if (!centerPosition && mapData && mapData.floors) {
+          const floorData = mapData.floors.find(f => f.id === floorId);
+          if (floorData && floorData.center) {
+            centerPosition = { x: floorData.center.x, y: floorData.center.y };
+            console.log(`층 데이터 기반 센터: ${centerPosition.x}, ${centerPosition.y}`);
+          } else if (floorData && floorData.bounds) {
+            const bounds = floorData.bounds;
             centerPosition = {
-              x: cameraInfo.center.x,
-              y: cameraInfo.center.y
-            };
-            console.log(`현재 카메라 센터: ${centerPosition.x}, ${centerPosition.y}`);
-          }
-        }
-
-        // bounds 정보도 확인
-        if (dabeeoMap.control && typeof dabeeoMap.control.getCurrentBounds === "function") {
-          const bounds = dabeeoMap.control.getCurrentBounds();
-          if (bounds && bounds.minX !== undefined && bounds.maxX !== undefined && 
-              bounds.minY !== undefined && bounds.maxY !== undefined) {
-            const boundsCenter = {
               x: (bounds.minX + bounds.maxX) / 2,
               y: (bounds.minY + bounds.maxY) / 2
             };
-            console.log(`Bounds 센터: ${boundsCenter.x}, ${boundsCenter.y}`);
-            console.log("Bounds 정보:", bounds);
-            
-            // bounds 센터가 0,0이 아니면 사용
-            if (boundsCenter.x !== 0 || boundsCenter.y !== 0) {
-              centerPosition = boundsCenter;
+            console.log(`층 bounds 기반 센터: ${centerPosition.x}, ${centerPosition.y}`);
+          }
+        }
+
+        // 방법 3: API 기반 센터 계산
+        if (!centerPosition) {
+          // 줌을 15로 설정하고 fitBounds 실행
+          if (dabeeoMap.control && typeof dabeeoMap.control.set === "function") {
+            await dabeeoMap.control.set({
+              zoom: 15,
+              transition: false
+            });
+            await new Promise(resolve => setTimeout(resolve, 300));
+          }
+
+          // fitBounds로 최적 뷰 설정
+          if (dabeeoMap.control && typeof dabeeoMap.control.fitBounds === "function") {
+            try {
+              await dabeeoMap.control.fitBounds();
+              console.log("fitBounds 실행 완료");
+              await new Promise(resolve => setTimeout(resolve, 400));
+            } catch (e) {
+              console.log("fitBounds 실패:", e.message);
+            }
+          }
+
+          // 현재 뷰의 센터 가져오기
+          if (dabeeoMap.control && typeof dabeeoMap.control.getCurrentCameraInfo === "function") {
+            const cameraInfo = dabeeoMap.control.getCurrentCameraInfo();
+            if (cameraInfo && cameraInfo.center) {
+              centerPosition = {
+                x: cameraInfo.center.x,
+                y: cameraInfo.center.y
+              };
+              console.log(`API 기반 센터: ${centerPosition.x}, ${centerPosition.y}`);
+            }
+          }
+
+          // bounds 정보도 확인
+          if (dabeeoMap.control && typeof dabeeoMap.control.getCurrentBounds === "function") {
+            const bounds = dabeeoMap.control.getCurrentBounds();
+            if (bounds && bounds.minX !== undefined && bounds.maxX !== undefined && 
+                bounds.minY !== undefined && bounds.maxY !== undefined) {
+              const boundsCenter = {
+                x: (bounds.minX + bounds.maxX) / 2,
+                y: (bounds.minY + bounds.maxY) / 2
+              };
+              console.log(`현재 bounds 센터: ${boundsCenter.x}, ${boundsCenter.y}`);
+              
+              // 기존 centerPosition이 없거나 0,0이면 bounds 센터 사용
+              if (!centerPosition || (centerPosition.x === 0 && centerPosition.y === 0)) {
+                if (boundsCenter.x !== 0 || boundsCenter.y !== 0) {
+                  centerPosition = boundsCenter;
+                  console.log("bounds 센터로 업데이트됨");
+                }
+              }
             }
           }
         }
@@ -265,18 +310,32 @@ const Map = ({
         console.log("센터 좌표 계산 실패:", e.message);
       }
 
-      // 2단계: 줌을 19로 설정
+      // 2단계: 계산된 센터로 이동 및 줌 설정
       try {
-        if (dabeeoMap.control && typeof dabeeoMap.control.changeZoom === "function") {
-          await dabeeoMap.control.changeZoom({ zoom: 19, transition: true });
-          console.log("최종 줌 19 설정 완료");
-          await new Promise(resolve => setTimeout(resolve, 200));
+        if (centerPosition && (centerPosition.x !== 0 || centerPosition.y !== 0)) {
+          // 센터로 이동
+          if (dabeeoMap.control && typeof dabeeoMap.control.moveTo === "function") {
+            await dabeeoMap.control.moveTo({
+              position: centerPosition,
+              transition: true
+            });
+            console.log(`센터로 이동: ${centerPosition.x}, ${centerPosition.y}`);
+            await new Promise(resolve => setTimeout(resolve, 300));
+          }
         }
+
+        // 줌을 19로 설정
+        if (dabeeoMap.control && typeof dabeeoMap.control.changeZoom === "function") {
+          await dabeeoMap.control.changeZoom({ zoom: zoomLevel, transition: true });
+          console.log(`최종 줌 ${zoomLevel} 설정 완료`);
+        }
+
       } catch (e) {
-        console.log("최종 줌 설정 실패:", e.message);
+        console.log("센터 이동 및 줌 설정 실패:", e.message);
       }
 
-      console.log(`층 ${floorId} 센터 맞춤 완료 - 최종 위치: ${centerPosition.x}, ${centerPosition.y}`);
+      const finalPosition = centerPosition || { x: 0, y: 0 };
+      console.log(`층 ${floorId} 센터 맞춤 완료 - 최종 위치: ${finalPosition.x}, ${finalPosition.y}`);
 
     } catch (error) {
       console.log("센터 이동 실패:", error.message);
@@ -310,7 +369,33 @@ const Map = ({
       // 매칭되는 POI가 없으면: 첫 번째 층, 줌 19, 하이라이트 없음
       if (floors && floors.length > 0) {
         const firstFloor = floors[0];
-        await dabeeoMap.context.changeFloor(firstFloor.id);
+        
+        // 안전한 층 변경
+        let floorChanged = false;
+        if (dabeeoMap.context && typeof dabeeoMap.context.setActiveFloor === "function") {
+          try {
+            dabeeoMap.context.setActiveFloor(firstFloor.id);
+            floorChanged = true;
+          } catch (e) {
+            console.log("첫 번째 층 setActiveFloor 실패:", e.message);
+          }
+        }
+        
+        if (!floorChanged && dabeeoMap.context && typeof dabeeoMap.context.changeFloor === "function") {
+          try {
+            if (dabeeoMap.context.container || document.querySelector(".map")) {
+              await dabeeoMap.context.changeFloor(firstFloor.id);
+              floorChanged = true;
+            }
+          } catch (e) {
+            console.log("첫 번째 층 changeFloor 실패:", e.message);
+          }
+        }
+        
+        if (floorChanged) {
+          await new Promise(resolve => setTimeout(resolve, 300));
+        }
+        
         await centerMapAndZoom19(dabeeoMap);
         await moveToFloorCenter(dabeeoMap, firstFloor.id, mapData);
         removeHighlightTag(dabeeoMap);
@@ -468,8 +553,8 @@ const Map = ({
             // 층 변경 (여러 방법 시도)
             let floorChanged = false;
             
-            // 방법 1: setActiveFloor 시도
-            if (dabeeoMap.context && dabeeoMap.context.setActiveFloor) {
+            // 방법 1: setActiveFloor 시도 (가장 안전한 방법)
+            if (dabeeoMap.context && typeof dabeeoMap.context.setActiveFloor === "function") {
               try {
                 dabeeoMap.context.setActiveFloor(floor.id);
                 floorChanged = true;
@@ -479,12 +564,17 @@ const Map = ({
               }
             }
             
-            // 방법 2: changeFloor 시도 (setActiveFloor가 실패한 경우)
-            if (!floorChanged && dabeeoMap.context && dabeeoMap.context.changeFloor) {
+            // 방법 2: changeFloor 시도 (container 문제가 있을 수 있음)
+            if (!floorChanged && dabeeoMap.context && typeof dabeeoMap.context.changeFloor === "function") {
               try {
-                await dabeeoMap.context.changeFloor(floor.id);
-                floorChanged = true;
-                console.log(`changeFloor로 층 변경 성공: ${floor.id}`);
+                // container 확인 후 changeFloor 호출
+                if (dabeeoMap.context.container || document.querySelector(".map")) {
+                  await dabeeoMap.context.changeFloor(floor.id);
+                  floorChanged = true;
+                  console.log(`changeFloor로 층 변경 성공: ${floor.id}`);
+                } else {
+                  console.log("changeFloor 스킵 - container 없음");
+                }
               } catch (e) {
                 console.log("changeFloor 실패:", e.message);
               }
@@ -492,6 +582,9 @@ const Map = ({
             
             if (!floorChanged) {
               console.log("모든 층 변경 방법 실패, 화면 조정만 진행");
+            } else {
+              // 층 변경 후 잠시 대기
+              await new Promise(resolve => setTimeout(resolve, 300));
             }
             
             // 원래 타겟 층으로 돌아간 경우 하이라이트 복원

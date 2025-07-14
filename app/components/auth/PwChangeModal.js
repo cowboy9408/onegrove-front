@@ -64,9 +64,15 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
       <Modal
         rootClassName="login-modal"
         title={
-          <div className="flex flex-col gap-2.5 justify-center items-center lg:mt-10">
-            <Image src={logo} alt={"logo"} width={166} height={20} />
-            <h1 className="text-f20 font-semibold text-themeBlack">
+          <div className="flex flex-col gap-2 lg:gap-2.5 justify-center items-center lg:mt-10">
+            <Image
+              src={logo}
+              alt="logo"
+              width={166}
+              height={20}
+              className="h-4 lg:h-5"
+            />
+            <h1 className="text-f16 lg:text-f20 font-semibold text-themeBlack">
               {dict("common.login.title")}
             </h1>
           </div>

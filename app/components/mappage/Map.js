@@ -230,7 +230,7 @@ const Map = ({
         highlightTag.style.boxShadow = '0 0 10px rgba(255, 0, 0, 0.8)';
         highlightTag.style.pointerEvents = 'none';
         highlightTag.style.zIndex = '1000';
-        highlightTag.style.opacity = '0.2';
+        highlightTag.style.opacity = '0.3';
         
         const tagResult = dabeeoMap.tag.setPOITag({
           parentId: poi.id,

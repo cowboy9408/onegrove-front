@@ -58,7 +58,7 @@ function MapPage({
         mapContainer.style.width = "100%";
         mapContainer.style.height = "100%";
         mapContainer.style.minHeight = "300px"; // 팝업에서 높이 보장
-        mapContainer.style.marginTop = "40px";
+        mapContainer.style.backgroundColor = "#FAFAFA";
         mapContainer.style.cursor = "grab";
         mapContainer.classList.add("map");
         parent.appendChild(mapContainer);

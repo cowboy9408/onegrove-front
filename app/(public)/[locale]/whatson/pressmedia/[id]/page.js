@@ -119,6 +119,7 @@ export default function PressMediaDetail() {
       </div>
       {/*하단 리스트 영역*/}
       <BottomList
+        maxLength={3}
         data={eventRandomList || []}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}

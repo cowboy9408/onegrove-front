@@ -117,6 +117,7 @@ export default function Detail() {
         <BrandInfo data={currentData?.brandInfo} />
       </div>
       <BottomList
+        maxLength={3}
         data={eventRandomList}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}

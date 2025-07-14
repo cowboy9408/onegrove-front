@@ -21,7 +21,6 @@ export default function BrandBanner({ data, lang }) {
         <p className="txt leading-[18px] !font-semibold">
           {lang === "en" ? "View Brand Details" : "브랜드 자세히 보기"}
         </p>
-        {/*  todo en / ko 변경만하면됨*/}
       </Link>
       <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
         <Image

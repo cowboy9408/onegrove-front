@@ -236,16 +236,71 @@ function MapPage({
             /**
              * @reference https://api-doc.dabeeomaps.com/classes/mapContext_Control.Control.html#setOption
              */
-            newMap.control.setOption({
-              controlRangeOption: {
-                zoom: {
-                  min: 14,
-                  max: 23,
+            if (newMap.control && typeof newMap.control.setOption === "function") {
+              newMap.control.setOption({
+                controlRangeOption: {
+                  zoom: {
+                    min: 14,
+                    max: 23,
+                  },
                 },
-              },
-            });
+              });
+              console.log("줌 제한 설정 완료: min 14, max 23");
+            }
           } catch (error) {
-            console.log("추가 제어 설정 중 오류 (무시됨):", error);
+            console.log("줌 제한 설정 중 오류:", error);
+          }
+
+          // 대안: 직접 이벤트 리스너로 줌 제한 구현
+          try {
+            if (typeof newMap.context.on === "function") {
+              // 줌 변경 이벤트 리스너
+              newMap.context.on("zoom", (event) => {
+                const zoom = event.zoom || event.level || 19;
+                console.log("줌 이벤트 감지:", zoom);
+                
+                // 줌 레벨 제한
+                if (zoom < 14) {
+                  console.log("줌이 너무 작음, 14로 조정");
+                  setTimeout(() => {
+                    if (newMap.control && typeof newMap.control.changeZoom === "function") {
+                      newMap.control.changeZoom({ zoom: 14, transition: false });
+                    }
+                  }, 100);
+                }
+                if (zoom > 23) {
+                  console.log("줌이 너무 큼, 23으로 조정");
+                  setTimeout(() => {
+                    if (newMap.control && typeof newMap.control.changeZoom === "function") {
+                      newMap.control.changeZoom({ zoom: 23, transition: false });
+                    }
+                  }, 100);
+                }
+              });
+
+              // wheel 이벤트도 추가로 감지
+              newMap.context.on("wheel", (event) => {
+                console.log("휠 이벤트 감지");
+                
+                // 현재 줌 레벨 확인
+                setTimeout(() => {
+                  if (newMap.control && typeof newMap.control.getCurrentZoom === "function") {
+                    const currentZoom = newMap.control.getCurrentZoom();
+                    console.log("휠 후 현재 줌:", currentZoom);
+                    
+                    if (currentZoom < 14) {
+                      newMap.control.changeZoom({ zoom: 14, transition: false });
+                    } else if (currentZoom > 23) {
+                      newMap.control.changeZoom({ zoom: 23, transition: false });
+                    }
+                  }
+                }, 50);
+              });
+
+              console.log("줌 제한 이벤트 리스너 등록 완료");
+            }
+          } catch (error) {
+            console.log("줌 이벤트 리스너 등록 실패:", error);
           }
         }
 
@@ -257,47 +312,6 @@ function MapPage({
          * @reference https://api-sample.dabeeomaps.com/events
          *
          */
-        // // 지도 이벤트 리스너 추가로 직접 제어
-        // if (newMap && newMap.context) {
-        //   let currentZoom = 10;
-
-        //   // 줌 이벤트 리스너
-        //   if (typeof newMap.context.on === "function") {
-        //     newMap.context.on("zoom", (event) => {
-        //       const zoom = event.zoom || currentZoom;
-
-        //       // 줌 레벨 제한
-        //       if (zoom < 5) {
-        //         newMap.context.setZoom(5);
-        //         return false;
-        //       }
-        //       if (zoom > 18) {
-        //         newMap.context.setZoom(18);
-        //         return false;
-        //       }
-
-        //       currentZoom = zoom;
-        //     });
-
-        // 지도의 pan 영역은 자동적으로 object 범위에 맞게 제한되므로 따로 설정하지 않으셔도 됩니다.
-        // // Pan 이벤트 리스너 (이동 범위 제한)
-        // newMap.context.on("pan", (event) => {
-        //   // 맵 컨테이너 크기 기준으로 범위 제한
-        //   const containerRect = mapContainer.getBoundingClientRect();
-        //   const mapBounds = {
-        //     left: -containerRect.width * 0.3,
-        //     right: containerRect.width * 0.3,
-        //     top: -containerRect.height * 0.3,
-        //     bottom: containerRect.height * 0.3,
-        //   };
-
-        //   if (event.x < mapBounds.left) event.x = mapBounds.left;
-        //   if (event.x > mapBounds.right) event.x = mapBounds.right;
-        //   if (event.y < mapBounds.top) event.y = mapBounds.top;
-        //   if (event.y > mapBounds.bottom) event.y = mapBounds.bottom;
-        // });
-        // }
-        // }
 
         mapRef.current = newMap;
         // console.log("map load with controls");

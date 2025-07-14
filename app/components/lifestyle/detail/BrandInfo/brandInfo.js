@@ -106,7 +106,7 @@ export default function BrandInfo({ data, detailData }) {
         </a>
       )}
       {data?.sns && (
-        <div className="flex mt-[8px] xl:mt-4 justify-center items-center gap-5 xl:mt-5 xl:gap-5 ">
+        <div className="flex mt-[8px] xl:mt-4 justify-center items-center gap-5 xl:gap-5 ">
           {data?.sns?.map((item, index) =>
             item.link !== "null" ? (
               <a key={index} href={item?.link} target="_blank">
@@ -139,10 +139,10 @@ export default function BrandInfo({ data, detailData }) {
           xl: "90%",
           xxl: "90%",
         }}
-        // style={{ height: '90%' }}
         footer=""
       >
         <MapPage 
+          key={`${mapSettings.initialFloor}-${mapSettings.targetLocation}-${Date.now()}`}
           initialFloor={mapSettings.initialFloor}
           targetLocation={mapSettings.targetLocation}
         />

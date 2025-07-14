@@ -173,8 +173,8 @@
 /* 반응형 디자인 */
 @media (max-width: 768px) {
   .floorList {
-    top: 10px;
-    right: 10px;
+    /* top: 10px;
+    right: 10px; */
     padding: 6px;
   }
   

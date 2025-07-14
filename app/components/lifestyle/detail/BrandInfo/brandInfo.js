@@ -139,6 +139,7 @@ export default function BrandInfo({ data, detailData }) {
           xl: "90%",
           xxl: "90%",
         }}
+        // style={{ height: '90%' }}
         footer=""
       >
         <MapPage 

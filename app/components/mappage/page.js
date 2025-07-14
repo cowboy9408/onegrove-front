@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useRef, useState, useEffect } from "react";
+import Loading from "@/app/components/common/loading";
 
 // Maps 인스턴스를 클라이언트에서만 생성
 let dabeeoMaps = null;
@@ -57,6 +58,8 @@ function MapPage({
         mapContainer.style.width = "100%";
         mapContainer.style.height = "100%";
         mapContainer.style.minHeight = "300px"; // 팝업에서 높이 보장
+        mapContainer.style.marginTop = "40px";
+        mapContainer.style.cursor = "grab";
         mapContainer.classList.add("map");
         parent.appendChild(mapContainer);
 
@@ -129,7 +132,7 @@ function MapPage({
           showPoi: true,
           graphicLibrary: "2d", // 이 코드를 추가한 후에도 서버에서 에러가 나는지 확인 필요
           controlOption: {
-            zoom: 20, // 권장하는 zoom level 입니다
+            zoom: 19, // 권장하는 zoom level 입니다
           },
         };
 
@@ -236,8 +239,8 @@ function MapPage({
             newMap.control.setOption({
               controlRangeOption: {
                 zoom: {
-                  min: 16,
-                  max: 22,
+                  min: 14,
+                  max: 23,
                 },
               },
             });
@@ -334,7 +337,7 @@ function MapPage({
 
   return (
     <div className="map-page relative h-[calc(100vh-340px)] overflow-hidden">
-      {loading && <div>지도 로딩 중...</div>}
+      <Loading visible={loading} />
 
       <MapComponent
         map={mapRef.current}

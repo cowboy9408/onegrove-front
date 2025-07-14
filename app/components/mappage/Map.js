@@ -16,11 +16,42 @@ const Map = ({
   const [modalInfo, setModalInfo] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [currentFloor, setCurrentFloor] = useState(null);
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [highlightTagId, setHighlightTagId] = useState(null);
 
   // 모달 닫기 함수
   const closeModal = () => {
     setShowModal(false);
     setModalInfo(null);
+  };
+
+  // 지도 초기화 함수
+  const initializeMap = async (dabeeoMap) => {
+    if (!dabeeoMap || !dabeeoMap.control) return;
+    
+    try {
+      // 기본 zoom: 19로 설정
+      await dabeeoMap.control.set({
+        zoom: 19,
+        transition: true
+      });
+      console.log("지도 초기화 완료 - zoom: 19");
+    } catch (error) {
+      console.log("지도 초기화 실패:", error.message);
+    }
+  };
+
+  // 하이라이트 태그 제거 함수
+  const removeHighlightTag = (dabeeoMap) => {
+    if (highlightTagId && dabeeoMap && dabeeoMap.tag && typeof dabeeoMap.tag.clear === "function") {
+      try {
+        dabeeoMap.tag.clear(highlightTagId);
+        setHighlightTagId(null);
+        console.log("하이라이트 태그 제거 완료");
+      } catch (error) {
+        console.log("하이라이트 태그 제거 실패:", error.message);
+      }
+    }
   };
 
   useEffect(() => {
@@ -41,36 +72,25 @@ const Map = ({
         return;
       }
 
-      // 지도 데이터로부터 층별 정보를 가져옵니다 (다양한 방법 시도)
+      // 지도 초기화 (한 번만 실행)
+      if (!isInitialized) {
+        await initializeMap(dabeeoMap);
+        setIsInitialized(true);
+      }
+
+      // 지도 데이터로부터 층별 정보를 가져옵니다
       let floors = null;
 
-      // 방법 1: mapData.floors 직접 접근
       if (mapData.floors && mapData.floors.length > 0) {
         floors = mapData.floors;
-        console.log("Map.js - 방법 1 성공: mapData.floors 사용");
-      }
-      // 방법 2: dataFloor.getFloors() 메서드 사용
-      else if (
-        mapData.dataFloor &&
-        typeof mapData.dataFloor.getFloors === "function"
-      ) {
+      } else if (mapData.dataFloor && typeof mapData.dataFloor.getFloors === "function") {
         floors = mapData.dataFloor.getFloors();
-        if (floors && floors.length > 0) {
-          console.log("Map.js - 방법 2 성공: dataFloor.getFloors() 사용");
-        }
-      }
-      // 방법 3: dataFloor 직접 접근
-      else if (mapData.dataFloor && mapData.dataFloor.floors) {
+      } else if (mapData.dataFloor && mapData.dataFloor.floors) {
         floors = mapData.dataFloor.floors;
-        if (floors && floors.length > 0) {
-          console.log("Map.js - 방법 3 성공: dataFloor.floors 사용");
-        }
       }
 
       // 지도 클릭 이벤트 처리 함수
       const handleMapClick = (event) => {
-        console.log("지도 클릭 이벤트 발생:", event);
-        
         // event 객체에서 클릭 위치와 관련 정보 추출
         const clickInfo = {
           x: event.x || event.clientX || 0,
@@ -122,12 +142,8 @@ const Map = ({
       // 지도 객체에 클릭 이벤트 리스너 추가
       if (dabeeoMap && dabeeoMap.context) {
         try {
-          // dabeeomaps API의 클릭 이벤트 등록
           if (typeof dabeeoMap.context.on === "function") {
             dabeeoMap.context.on("click", handleMapClick);
-            console.log("지도 클릭 이벤트 리스너 등록 완료");
-          } else {
-            console.log("dabeeoMap.context.on 함수를 찾을 수 없습니다.");
           }
         } catch (error) {
           console.error("클릭 이벤트 리스너 등록 중 오류:", error);
@@ -136,7 +152,6 @@ const Map = ({
 
       // 층별 정보가 없거나 enableFloorSwitcher가 false인 경우 플로어 리스트를 숨깁니다.
       if (!floors || floors.length === 0 || !enableFloorSwitcher) {
-        console.log("Map.js - Floors 정보가 없거나 플로어 스위처가 비활성화되어 플로어 리스트를 숨깁니다.");
         const floorList = document.getElementById("floorList");
         if (floorList) {
           floorList.style.display = "none";
@@ -155,7 +170,6 @@ const Map = ({
           (dabeeoMap.context.getCurrentFloor ? dabeeoMap.context.getCurrentFloor() : null) || 
           floors[0]?.id;
         
-        // console.log("탭 활성화 대상 층:", currentActiveFloor, "매칭된 층:", matchedFloorId);
         setCurrentFloor(currentActiveFloor);
 
         // 각 층에 대한 UI 요소를 생성합니다.
@@ -175,7 +189,6 @@ const Map = ({
           // 현재 활성화된 층인지 확인하여 활성화 클래스 추가
           if (floor.id === currentActiveFloor) {
             item.classList.add(styles.floorItemActive);
-            // console.log("탭 활성화 적용:", floor.id, koName.text);
           }
           
           item.innerText = koName.text;
@@ -206,18 +219,11 @@ const Map = ({
         const allFloorItems = floorList.querySelectorAll(`.${styles.floorItem}`);
         let foundAndActivated = false;
         
-        // console.log("updateActiveTab 호출됨 - 활성화할 층:", activeFloorId);
-        // console.log("사용 가능한 층 탭들:", Array.from(allFloorItems).map(item => ({
-        //   id: item.getAttribute('data-floor-id'),
-        //   text: item.innerText
-        // })));
-        
         allFloorItems.forEach(floorItem => {
           floorItem.classList.remove(styles.floorItemActive);
           if (floorItem.getAttribute('data-floor-id') === activeFloorId) {
             floorItem.classList.add(styles.floorItemActive);
             foundAndActivated = true;
-            // console.log("탭 활성화 완료:", activeFloorId, floorItem.innerText);
           }
         });
         
@@ -237,15 +243,13 @@ const Map = ({
         
         if (targetFloorForTab) {
           updateActiveTab(targetFloorForTab);
-          // console.log("지도 로드 완료 후 현재 층 탭 활성화:", targetFloorForTab, "매칭된 층:", matchedFloorId);
         }
-      }, 1000); // 1초로 증가하여 지도 로드 완료 후 충분한 시간 확보
+      }, 1000);
       
       // 매칭된 층이 있는 경우 추가 확인을 위한 재시도
       if (matchedFloorId) {
         setTimeout(() => {
           updateActiveTab(matchedFloorId);
-          // console.log("매칭된 층 탭 활성화 재시도:", matchedFloorId);
         }, 2000);
       }
 
@@ -256,7 +260,6 @@ const Map = ({
             const newFloorId = event.floor || event.floorId;
             if (newFloorId) {
               updateActiveTab(newFloorId);
-              console.log("층 변경 이벤트 감지, 탭 활성화:", newFloorId);
             }
           });
           
@@ -265,7 +268,6 @@ const Map = ({
             const newFloorId = event.floor || event.floorId;
             if (newFloorId) {
               updateActiveTab(newFloorId);
-              console.log("층 변경 이벤트 감지 (floorChanged), 탭 활성화:", newFloorId);
             }
           });
           
@@ -273,12 +275,11 @@ const Map = ({
             const newFloorId = event.floor || event.floorId;
             if (newFloorId) {
               updateActiveTab(newFloorId);
-              console.log("층 변경 이벤트 감지 (changeFloor), 탭 활성화:", newFloorId);
             }
           });
           
         } catch (error) {
-          console.log("층 변경 이벤트 리스너 등록 중 오류 (무시됨):", error);
+          // 층 변경 이벤트 리스너 등록 실패는 무시
         }
       }
 
@@ -304,102 +305,79 @@ const Map = ({
       //   }
       // }, 10000); // 10초 후 주기적 체크 중단
 
-      // 지점명 기반 위치 이동 처리
+      // POI 이름 기반 위치 이동 처리
       if (targetLocation && dabeeoMap && dabeeoMap.context) {
-        try {
-          // POI 데이터에서 지점명과 일치하는 위치 찾기
-          const findPOIByLocation = async () => {
-            // mapData에서 POI 데이터 추출
-            let pois = [];
-            
-            // 다양한 방법으로 POI 데이터 접근 시도
-            if (mapData.pois) {
-              pois = mapData.pois;
-            } else if (mapData.dataPoi && typeof mapData.dataPoi.getPois === "function") {
-              pois = mapData.dataPoi.getPois();
-            } else if (mapData.dataPoi && mapData.dataPoi.pois) {
-              pois = mapData.dataPoi.pois;
-            }
+        // mapData에서 POI 데이터 추출
+        let pois = [];
+        if (mapData.pois) {
+          pois = mapData.pois;
+        } else if (mapData.dataPoi && typeof mapData.dataPoi.getPois === "function") {
+          pois = mapData.dataPoi.getPois();
+        } else if (mapData.dataPoi && mapData.dataPoi.pois) {
+          pois = mapData.dataPoi.pois;
+        }
 
-            console.log("POI 데이터:", pois);
+        // 지점명과 일치하는 POI 찾기
+        const matchedPOI = pois.find(poi => {
+          let poiNameText = null;
+          if (poi.titleByLanguages && Array.isArray(poi.titleByLanguages)) {
+            const koTitle = poi.titleByLanguages.find(n => n.lang === "ko");
+            if (koTitle && koTitle.text) poiNameText = koTitle.text;
+          }
+          if (!poiNameText && poi.name && Array.isArray(poi.name)) {
+            const koName = poi.name.find(n => n.lang === "ko");
+            if (koName && koName.text) poiNameText = koName.text;
+          }
+          if (!poiNameText && poi.title) poiNameText = poi.title;
+          if (poiNameText) {
+            const normalizeText = (text) => text.trim().toLowerCase().replace(/[^ - 가-힣\w\s]/g, '').replace(/\s+/g, ' ').trim();
+            const poiName = normalizeText(poiNameText);
+            const targetName = normalizeText(targetLocation);
+            if (poiName === targetName) return true;
+            if (poiName.includes(targetName) || targetName.includes(poiName)) return true;
+            const poiWords = poiName.split(' ').filter(word => word.length > 0);
+            const targetWords = targetName.split(' ').filter(word => word.length > 0);
+            return poiWords.some(poiWord => targetWords.some(targetWord => poiWord.includes(targetWord) || targetWord.includes(poiWord)));
+          }
+          return false;
+        });
 
-            // 지점명과 일치하는 POI 찾기 (trim과 includes를 사용한 정교한 비교)
-            const matchedPOI = pois.find(poi => {
-              if (poi.name) {
-                const koName = poi.name.find(n => n.lang === "ko");
-                if (koName) {
-                  // 텍스트 정규화 함수
-                  const normalizeText = (text) => {
-                    return text.trim()
-                      .toLowerCase()
-                      .replace(/[^\w\s가-힣]/g, '') // 특수문자 제거
-                      .replace(/\s+/g, ' ') // 연속된 공백을 하나로
-                      .trim();
-                  };
-                  
-                  const poiName = normalizeText(koName.text);
-                  const targetName = normalizeText(targetLocation);
-                  
-                  // 1. 완전 일치 확인
-                  if (poiName === targetName) {
-                    console.log("POI 완전 일치:", koName.text, "←→", targetLocation);
-                    return true;
-                  }
-                  
-                  // 2. 양방향 포함 관계 확인
-                  const includesMatch = poiName.includes(targetName) || targetName.includes(poiName);
-                  
-                  // 3. 단어 단위 비교 (공백으로 분리)
-                  const poiWords = poiName.split(' ').filter(word => word.length > 0);
-                  const targetWords = targetName.split(' ').filter(word => word.length > 0);
-                  
-                  const wordMatch = poiWords.some(poiWord => 
-                    targetWords.some(targetWord => 
-                      poiWord.includes(targetWord) || targetWord.includes(poiWord)
-                    )
-                  );
-                  
-                  const isMatch = includesMatch || wordMatch;
-                  
-                  console.log("POI 이름 비교:", {
-                    originalPoi: koName.text,
-                    originalTarget: targetLocation,
-                    normalizedPoi: poiName,
-                    normalizedTarget: targetName,
-                    includesMatch: includesMatch,
-                    wordMatch: wordMatch,
-                    isMatch: isMatch
-                  });
-                  
-                  return isMatch;
-                }
-              }
-              return false;
+        if (matchedPOI && matchedPOI.position) {
+          // 1. 해당 층으로 이동 (필요시)
+          if (dabeeoMap.context && typeof dabeeoMap.context.changeFloor === "function" && matchedPOI.floorId) {
+            await dabeeoMap.context.changeFloor(matchedPOI.floorId);
+          }
+          // 2. 좌표로 이동
+          if (dabeeoMap.control && typeof dabeeoMap.control.moveTo === "function") {
+            await dabeeoMap.control.moveTo({
+              position: { x: matchedPOI.position.x, y: matchedPOI.position.y },
+              transition: true
             });
-
-            if (matchedPOI) {
-              console.log("지점명 매칭 성공:", targetLocation, "->", matchedPOI);
-              
-              // POI 위치로 이동
-              if (dabeeoMap.context.moveToPosition) {
-                await dabeeoMap.context.moveToPosition(matchedPOI.position);
-              } else if (dabeeoMap.context.setCenter) {
-                await dabeeoMap.context.setCenter(matchedPOI.position);
-              }
-              
-              // POI 하이라이트 (가능한 경우)
-              if (dabeeoMap.context.highlightPoi) {
-                dabeeoMap.context.highlightPoi(matchedPOI.id);
-              }
-            } else {
-              console.log("지점명 매칭 실패:", targetLocation);
-            }
-          };
-
-          // 지도 로드 완료 후 POI 위치 이동
-          setTimeout(findPOIByLocation, 1000);
-        } catch (error) {
-          console.error("지점명 기반 위치 이동 중 오류:", error);
+          }
+          // 3. 줌 변경
+          if (dabeeoMap.control && typeof dabeeoMap.control.changeZoom === "function") {
+            await dabeeoMap.control.changeZoom({ zoom: 20.5, transition: true });
+          }
+          // 4. 하이라이트 (Tag API)
+          if (dabeeoMap.tag && typeof dabeeoMap.tag.setPOITag === "function") {
+            removeHighlightTag(dabeeoMap); // 기존 태그 제거
+            const highlightTag = document.createElement('div');
+            highlightTag.style.width = '40px';
+            highlightTag.style.height = '40px';
+            highlightTag.style.backgroundColor = 'rgba(255, 0, 0, 0.6)';
+            highlightTag.style.border = '3px solid #ff0000';
+            highlightTag.style.borderRadius = '50%';
+            highlightTag.style.boxShadow = '0 0 10px rgba(255, 0, 0, 0.8)';
+            highlightTag.style.pointerEvents = 'none';
+            highlightTag.style.zIndex = '1000';
+            highlightTag.style.opacity = '0.2';
+            const tagResult = dabeeoMap.tag.setPOITag({
+              parentId: matchedPOI.id,
+              pos: 'CENTER',
+              tag: highlightTag
+            });
+            if (tagResult && tagResult.id) setHighlightTagId(tagResult.id);
+          }
         }
       }
     };
@@ -415,7 +393,36 @@ const Map = ({
       // 부모로부터 받은 removeMap 함수를 호출하여 지도 관련 리소스를 정리합니다.
       removeMap();
     };
-  }, [addMap, removeMap, map, mapData, setLoading, targetLocation, matchedFloorId]); // 의존성 배열
+  }, [addMap, removeMap, map, mapData, setLoading, targetLocation, matchedFloorId, isInitialized]); // 의존성 배열
+
+  // 모달 상태 변경 시 초기화 처리
+  useEffect(() => {
+    if (!showModal && map) {
+      // 모달이 닫힐 때만 초기화
+      const resetMap = async () => {
+        try {
+          // 하이라이트 태그 제거
+          if (map && map.tag && typeof map.tag.clearAll === "function") {
+            map.tag.clearAll();
+            setHighlightTagId(null);
+          }
+          
+          // 지도를 중앙으로 이동하고 zoom: 19로 설정
+          if (map && map.control && typeof map.control.set === "function") {
+            await map.control.set({
+              zoom: 19,
+              transition: true
+            });
+            console.log("모달 닫힘 - 지도 초기화 완료 (zoom: 19)");
+          }
+        } catch (error) {
+          console.log("모달 닫힘 - 지도 초기화 실패:", error.message);
+        }
+      };
+      
+      resetMap();
+    }
+  }, [showModal, map]);
 
   return (
     <div className={styles.map} id="viewer">

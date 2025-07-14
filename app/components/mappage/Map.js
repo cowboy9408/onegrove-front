@@ -70,7 +70,8 @@ const Map = ({
       pois = mapData.dataPoi.pois;
     }
 
-    const matchedPOI = pois.find(poi => {
+    // 매칭 점수와 함께 POI 후보들을 수집
+    const candidates = pois.map(poi => {
       let poiNameText = null;
       if (poi.titleByLanguages && Array.isArray(poi.titleByLanguages)) {
         const koTitle = poi.titleByLanguages.find(n => n.lang === "ko");
@@ -82,20 +83,82 @@ const Map = ({
       }
       if (!poiNameText && poi.title) poiNameText = poi.title;
       
-      if (poiNameText) {
-        const normalizeText = (text) => text.trim().toLowerCase().replace(/[^ - 가-힣\w\s]/g, '').replace(/\s+/g, ' ').trim();
-        const poiName = normalizeText(poiNameText);
-        const targetName = normalizeText(targetLocation);
-        if (poiName === targetName) return true;
-        if (poiName.includes(targetName) || targetName.includes(poiName)) return true;
-        const poiWords = poiName.split(' ').filter(word => word.length > 0);
-        const targetWords = targetName.split(' ').filter(word => word.length > 0);
-        return poiWords.some(poiWord => targetWords.some(targetWord => poiWord.includes(targetWord) || targetWord.includes(poiWord)));
+      if (!poiNameText) return null;
+      
+      const normalizeText = (text) => text.trim().toLowerCase().replace(/[^ - 가-힣\w\s]/g, '').replace(/\s+/g, ' ').trim();
+      const poiName = normalizeText(poiNameText);
+      const targetName = normalizeText(targetLocation);
+      
+      let score = 0;
+      let matchType = '';
+      
+      // 1. 완전 일치 (최고 점수)
+      if (poiName === targetName) {
+        score = 1000;
+        matchType = '완전일치';
       }
-      return false;
-    });
+      // 2. 전체 문자열 포함 관계 (높은 점수)
+      else if (poiName.includes(targetName)) {
+        score = 500 + targetName.length; // 더 긴 검색어가 높은 점수
+        matchType = 'POI포함검색어';
+      }
+      else if (targetName.includes(poiName)) {
+        score = 400 + poiName.length; // 더 긴 POI명이 높은 점수
+        matchType = '검색어포함POI';
+      }
+      // 3. 단어 수준 매칭 (낮은 점수, 더 엄격한 조건)
+      else {
+        const poiWords = poiName.split(' ').filter(word => word.length > 2); // 3글자 이상만
+        const targetWords = targetName.split(' ').filter(word => word.length > 2); // 3글자 이상만
+        
+        if (poiWords.length > 0 && targetWords.length > 0) {
+          // 완전 단어 매칭만 허용 (부분 포함 제외)
+          const matchingWords = poiWords.filter(poiWord => 
+            targetWords.some(targetWord => poiWord === targetWord)
+          );
+          
+          if (matchingWords.length > 0) {
+            // 매칭된 단어의 길이와 개수를 고려하여 점수 계산
+            const wordScore = matchingWords.reduce((sum, word) => sum + word.length, 0);
+            const matchRatio = matchingWords.length / Math.max(poiWords.length, targetWords.length);
+            
+            // 매칭 비율이 50% 이상이고, 매칭된 단어가 충분히 긴 경우만 유효
+            if (matchRatio >= 0.5 && wordScore >= 6) {
+              score = 100 + wordScore + (matchRatio * 50);
+              matchType = '단어매칭';
+            }
+          }
+        }
+      }
+      
+      return score > 0 ? {
+        poi,
+        score,
+        matchType,
+        poiName: poiNameText,
+        normalizedName: poiName
+      } : null;
+    }).filter(Boolean);
+    
+    // 점수 순으로 정렬하여 최고 점수 반환
+    candidates.sort((a, b) => b.score - a.score);
+    
+    if (candidates.length > 0) {
+      const bestMatch = candidates[0];
+      console.log(`POI 매칭 결과: "${targetLocation}" -> "${bestMatch.poiName}" (점수: ${bestMatch.score}, 타입: ${bestMatch.matchType})`);
+      
+      // 디버깅을 위한 상위 3개 후보 출력
+      if (candidates.length > 1) {
+        console.log("상위 매칭 후보들:", candidates.slice(0, 3).map(c => 
+          `${c.poiName} (${c.score}, ${c.matchType})`
+        ));
+      }
+      
+      return bestMatch.poi;
+    }
 
-    return matchedPOI;
+    console.log(`POI 매칭 실패: "${targetLocation}" - 매칭되는 POI를 찾을 수 없음`);
+    return null;
   };
 
   // POI 하이라이트 및 이동 함수

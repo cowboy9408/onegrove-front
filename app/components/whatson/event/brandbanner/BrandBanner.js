@@ -29,6 +29,7 @@ export default function BrandBanner({ data, lang }) {
           width={1920}
           height={380}
           className="w-full h-full object-cover hidden lg:block aspect-[1920/360]"
+          sizes={"(max-width: 1)"}
         />
         <Image
           src={data?.moImg}

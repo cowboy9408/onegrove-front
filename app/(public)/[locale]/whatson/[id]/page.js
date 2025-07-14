@@ -25,7 +25,7 @@ export default function Detail() {
   const [bannerData, setBannerData] = useState({});
   const containerRef = useRef();
   const [prevHeight, setPrevHeight] = useState(0);
-  const [imgLoadCheck, setImgLoadCheck] = useState({
+  const [imgLoadStates, setImgLoadStates] = useState({
     bannerImg: false,
     imgBody: false,
   });
@@ -60,6 +60,7 @@ export default function Detail() {
       );
       router.push("/whatson");
     } else {
+      //bannerData
       setBannerData({
         title: currentData?.brandName,
         desc: currentData?.brandDescription,
@@ -69,12 +70,19 @@ export default function Detail() {
       });
 
       if (containerRef.current) {
+        //height 계산
         setPrevHeight(containerRef.current.offsetHeight);
       }
     }
   }, [currentData, currentLocale, router]);
 
-  useEffect(() => {}, [currentData]);
+  useLayoutEffect(() => {
+    //loading시 scroll issue fix
+    if (containerRef.current && !isLoading && currentData) {
+      const height = containerRef.current.offsetHeight;
+      setPrevHeight(height);
+    }
+  }, [isLoading, currentData]);
 
   useEffect(() => {
     if (pathname) {
@@ -91,19 +99,19 @@ export default function Detail() {
         <div className="whatson-detail detail-wrap box-border">
           <div className="h-full relative lg:w-full">
             <div className="w-full box-border text-center">
-              <div className="px-5 h-10  animate-pulse rounded" />{" "}
+              <div className="px-5 h-10  animate-pulse rounded" />
               {/* Title skeleton */}
-              <div className="mt-2 h-5 animate-pulse rounded w-1/2 mx-auto" />{" "}
+              <div className="mt-2 h-5 animate-pulse rounded w-1/2 mx-auto" />
               {/* Date skeleton */}
             </div>
           </div>
           <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[100px]">
-            <div className="w-full h-[160px] lg:h-[715px] blur-2xl animate-pulse rounded" />{" "}
+            <div className="w-full h-[160px] lg:h-[715px] blur-2xl animate-pulse rounded" />
             {/* Image skeleton */}
           </div>
-          <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:mt-[100px] mt-[60px]">
+          <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:pt-[100px] pt-[60px]">
             <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto min-h-[100px]">
-              <div className="h-20 blur-2xl animate-pulse rounded" />{" "}
+              <div className="h-20 blur-2xl animate-pulse rounded" />
               {/* Editor skeleton */}
             </div>
           </div>
@@ -134,7 +142,7 @@ export default function Detail() {
             </p>
           </div>
         </div>
-        <div className="w-full mt-[40px] mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[100px]">
+        <div className="w-full mt-10 mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[100px]">
           <Image
             src={currentData?.imgBodyPc}
             alt={"img pc"}
@@ -143,7 +151,8 @@ export default function Detail() {
             unoptimized
             priority
             className="w-full hidden lg:block "
-          />{" "}
+            sizes={"(max-width:1024px) 100vw, 1200px"}
+          />
           <Image
             src={currentData?.imgBodyMo}
             alt={"img mo"}
@@ -152,11 +161,12 @@ export default function Detail() {
             unoptimized
             priority
             className="w-full block lg:hidden"
+            sizes="100vw"
           />
         </div>
 
-        <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:mt-[100px] mt-[60px]">
-          <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto min-h-[100px] overflow-hidden">
+        <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:pt-[100px] pt-[60px] overflow-hidden min-h-fit">
+          <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto overflow-hidden">
             <Editor data={currentData?.content} />
           </div>
         </div>
@@ -169,42 +179,6 @@ export default function Detail() {
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
       {bannerData && <BrandBanner lang={currentLocale} data={bannerData} />}
-      {/*<div className="relative flex items-start justify-end mt-[60px] flex-col w-full h-[400px] px-5 pb-[40px] box-border lg:flex-row lg:justify-between lg:items-end lg:h-[380px] lg:mt-[120px] lg:px-[40px] lg:pb-[60px] ">*/}
-      {/*  <div className="z-10 flex flex-col lg:flex-[0_0_1200px]  lg:max-w-[calc(100%-236px)] ">*/}
-      {/*    <p className="text-f32 font-bold text-white lg:text-f44">*/}
-      {/*      {currentData?.brandName}*/}
-      {/*    </p>*/}
-      {/*    <p className="mt-2 text-white whitespace-pre-line text-f14 lg:text-f16 leading-[1.5] ">*/}
-      {/*      {currentData?.brandDescription}*/}
-      {/*    </p>*/}
-      {/*  </div>*/}
-      {/*  <Link*/}
-      {/*    href={`/lifestyle/${currentData?.brandMasterId}`}*/}
-      {/*    className="mt-5 button-basic bg-themeLGrey z-10 lg:mt-0"*/}
-      {/*  >*/}
-      {/*    <p className="txt leading-[18px] !font-semibold">*/}
-      {/*      {currentLocale === "en"*/}
-      {/*        ? "View Brand Details"*/}
-      {/*        : "브랜드 자세히 보기"}*/}
-      {/*    </p>*/}
-      {/*  </Link>*/}
-      {/*  <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-h-[300px] max-h-[400px]">*/}
-      {/*    <Image*/}
-      {/*      src={currentData?.bannerImgPc}*/}
-      {/*      alt={"img"}*/}
-      {/*      width={1920}*/}
-      {/*      height={380}*/}
-      {/*      className="w-full h-full object-cover hidden lg:block aspect-[1920/360]"*/}
-      {/*    />*/}
-      {/*    <Image*/}
-      {/*      src={currentData?.bannerImgMo}*/}
-      {/*      alt={"img"}*/}
-      {/*      width={360}*/}
-      {/*      height={400}*/}
-      {/*      className="w-full h-full object-cover block lg:hidden aspect-[360/400]"*/}
-      {/*    />*/}
-      {/*  </div>*/}
-      {/*</div>*/}
     </div>
   );
 }

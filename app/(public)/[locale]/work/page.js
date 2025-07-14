@@ -9,7 +9,6 @@ import LineBanner from "@/app/components/common/LineBanner/page";
 import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 
-
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || []);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 
@@ -33,7 +32,7 @@ export default function WorkPage({ params }) {
       fallbackData: {},
       revalidateOnFocus: false,
       dedupingInterval: 5000,
-    }
+    },
   );
 
   // 공통 하단 배너
@@ -50,7 +49,7 @@ export default function WorkPage({ params }) {
           keyVisualSubTitle: visual.subTitle,
           keyVisualPc: visual.pcImg?.path,
           keyVisualMo: visual.moImg?.path,
-        }))
+        })),
       );
     } else {
       setSubmainData([]);
@@ -85,19 +84,20 @@ export default function WorkPage({ params }) {
         button: dict("work.outdoor.button"),
         url: "/",
       },
-    }
+    },
   };
 
   return (
     <div className="">
       <KeyVisual data={submainData} />
       <div className="wrap">
-        {Array.isArray(workSubmain?.contentList) && workSubmain.contentList.length > 0 && (
-          <div className="w-full mx-auto xl:max-w-[1760px] box-border">
-            <InOnegrove data={workSubmain.contentList} />
-          </div>
-        )}
-        
+        {Array.isArray(workSubmain?.contentList) &&
+          workSubmain.contentList.length > 0 && (
+            <div className="w-full mx-auto xl:max-w-[1760px] box-border">
+              <InOnegrove data={workSubmain.contentList} />
+            </div>
+          )}
+
         <div>
           <FullImage data={workData.leasing} />
         </div>
@@ -110,6 +110,7 @@ export default function WorkPage({ params }) {
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         /> */}
         <BottomList
+          maxLength={2}
           data={Array.isArray(eventRandomList) ? eventRandomList : []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}

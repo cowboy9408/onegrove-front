@@ -21,22 +21,21 @@ export default function BrandBanner({ data, lang }) {
         <p className="txt leading-[18px] !font-semibold">
           {lang === "en" ? "View Brand Details" : "브랜드 자세히 보기"}
         </p>
-        {/*  todo en / ko 변경만하면됨*/}
       </Link>
-      <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+      <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-h-[300px] max-h-[400px]">
         <Image
           src={data?.img}
           alt={"img"}
           width={1920}
           height={380}
-          className="w-full h-full object-cover hidden lg:block"
+          className="w-full h-full object-cover hidden lg:block aspect-[1920/360]"
         />
         <Image
           src={data?.moImg}
           alt={"img"}
           width={360}
           height={400}
-          className="w-full h-full object-cover block lg:hidden"
+          className="w-full h-full object-cover block lg:hidden aspect-[360/400]"
         />
       </div>
     </div>

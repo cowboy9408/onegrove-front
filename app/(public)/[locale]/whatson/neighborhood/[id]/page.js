@@ -110,6 +110,7 @@ export default function NeighborhoodDetail() {
         </a>
       </div>
       <BottomList
+        maxLength={3}
         data={eventRandomList || []}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}

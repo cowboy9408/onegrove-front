@@ -3,7 +3,7 @@
 import { useParams, usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import "../style.scss";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import { useLocale, useTranslations } from "next-intl";
 import BrandBanner from "@/app/components/whatson/event/brandbanner/BrandBanner";
@@ -40,7 +40,8 @@ export default function Detail() {
   );
 
   useEffect(() => {
-    if (currentData !== null) {
+    console.log(currentData, "cu");
+    if (currentData !== null || true) {
       setBannerData({
         title: currentData?.brandName,
         desc: currentData?.brandDescription,
@@ -48,11 +49,11 @@ export default function Detail() {
         img: currentData?.bannerImgPc,
         moImg: currentData?.bannerImgMo,
       });
+      console.log(currentData, 123);
     }
   }, [currentData]);
 
   //en, ko 데이터 상이한 경우
-
   useEffect(() => {
     if (currentData === null) {
       alert(
@@ -70,6 +71,8 @@ export default function Detail() {
       setBasePath(segments[0]);
     }
   }, [pathname]);
+
+  useLayoutEffect(() => {}, []);
 
   if (currentData === null || currentData?.length === 0) return null;
   if (error) return notFound();
@@ -131,12 +134,13 @@ export default function Detail() {
         {/*)}*/}
       </div>
       <BottomList
+        maxLength={3}
         path={basePath}
         data={eventRandomList}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
-      <BrandBanner lang={currentLocale} data={bannerData} />{" "}
+      {bannerData && <BrandBanner lang={currentLocale} data={bannerData} />}
     </div>
   );
 }

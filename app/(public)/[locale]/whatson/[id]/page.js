@@ -22,6 +22,8 @@ export default function Detail() {
   const [basePath, setBasePath] = useState("");
   const router = useRouter();
   const [bannerData, setBannerData] = useState({});
+  const containerRef = useRef();
+  const [prevHeight, setPrevHeight] = useState(0);
 
   //detail
   const {
@@ -31,6 +33,10 @@ export default function Detail() {
   } = useSWR(
     id ? `/api/v1/event-promotion/${id}?lang=${currentLocale}` : null,
     fetcher,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+    },
   );
 
   //공통 하단 이벤트 리스트 api
@@ -38,20 +44,6 @@ export default function Detail() {
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
   );
-
-  useEffect(() => {
-    console.log(currentData, "cu");
-    if (currentData !== null || true) {
-      setBannerData({
-        title: currentData?.brandName,
-        desc: currentData?.brandDescription,
-        url: currentData?.brandMasterId,
-        img: currentData?.bannerImgPc,
-        moImg: currentData?.bannerImgMo,
-      });
-      console.log(currentData, 123);
-    }
-  }, [currentData]);
 
   //en, ko 데이터 상이한 경우
   useEffect(() => {
@@ -62,6 +54,17 @@ export default function Detail() {
           : "페이지가 존재하지 않습니다.",
       );
       router.push("/whatson");
+    } else {
+      setBannerData({
+        title: currentData?.brandName,
+        desc: currentData?.brandDescription,
+        url: currentData?.brandMasterId,
+        img: currentData?.bannerImgPc,
+        moImg: currentData?.bannerImgMo,
+      });
+      if (containerRef.current) {
+        setPrevHeight(containerRef.current.offsetHeight);
+      }
     }
   }, [currentData, currentLocale, router]);
 
@@ -79,7 +82,14 @@ export default function Detail() {
   if (isLoading || loading) return <>loading</>;
 
   return (
-    <div className="detail-wrap">
+    <div
+      className="detail-wrap"
+      ref={containerRef}
+      style={{
+        minHeight: loading ? `${prevHeight}px` : "100px",
+        transition: "min-height .2s ease-out",
+      }}
+    >
       <div className="whatson-detail detail-wrap box-border">
         <div className="h-full relative lg:w-full ">
           <div className=" w-full box-border text-center">

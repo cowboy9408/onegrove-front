@@ -17,7 +17,6 @@ const fetcher = (url) => _axios.get(url).then((res) => res.data.data || null);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 export default function PressMediaDetail() {
   const { id } = useParams();
-  const [isMobile, setIsMobile] = useState(false);
   const currentLocale = useLocale();
   const dict = useTranslations();
   const router = useRouter();
@@ -56,15 +55,6 @@ export default function PressMediaDetail() {
     }
   }, [currentData, currentLocale, router]);
   console.log(currentData, "pressmeida");
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1024px)");
-    setIsMobile(mediaQuery.matches);
-    const handleResize = () => {
-      setIsMobile(mediaQuery.matches);
-    };
-    mediaQuery.addEventListener("change", handleResize);
-    return () => mediaQuery.removeEventListener("change", handleResize);
-  }, []);
 
   const copyLink = async () => {
     try {

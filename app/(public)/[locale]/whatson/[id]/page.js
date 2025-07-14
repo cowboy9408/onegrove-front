@@ -11,6 +11,7 @@ import { notFound } from "next/navigation";
 import Editor from "@/app/components/common/editor/editor";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
+import { Link } from "@/i18n/routing";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || null);
 
@@ -24,6 +25,27 @@ export default function Detail() {
   const [bannerData, setBannerData] = useState({});
   const containerRef = useRef();
   const [prevHeight, setPrevHeight] = useState(0);
+  const [imgLoadCheck, setImgLoadCheck] = useState({
+    bannerImg: false,
+    imgBody: false,
+  });
+
+  const handleImageLoad = (imageName) => {
+    console.log(imageName, "name");
+    setImgLoadCheck((prev) => ({
+      ...prev,
+      [imageName]: true,
+    }));
+  };
+
+  const allImagesLoaded = Object.values(imgLoadCheck).every(Boolean);
+
+  useEffect(() => {
+    if (allImagesLoaded) {
+      console.log(1);
+      window.scrollTo(0, 0);
+    }
+  }, [allImagesLoaded]);
 
   //detail
   const {
@@ -40,7 +62,7 @@ export default function Detail() {
   );
 
   //공통 하단 이벤트 리스트 api
-  const { data: eventRandomList, loading } = useSWR(
+  const { data: eventRandomList } = useSWR(
     `/api/v1/event-promotion/random?lang=${currentLocale}&rand=3`,
     fetcher,
   );
@@ -55,13 +77,14 @@ export default function Detail() {
       );
       router.push("/whatson");
     } else {
-      setBannerData({
-        title: currentData?.brandName,
-        desc: currentData?.brandDescription,
-        url: currentData?.brandMasterId,
-        img: currentData?.bannerImgPc,
-        moImg: currentData?.bannerImgMo,
-      });
+      // setBannerData({
+      //   title: currentData?.brandName,
+      //   desc: currentData?.brandDescription,
+      //   url: currentData?.brandMasterId,
+      //   img: currentData?.bannerImgPc,
+      //   moImg: currentData?.bannerImgMo,
+      // });
+
       if (containerRef.current) {
         setPrevHeight(containerRef.current.offsetHeight);
       }
@@ -75,18 +98,16 @@ export default function Detail() {
     }
   }, [pathname]);
 
-  useLayoutEffect(() => {}, []);
-
   if (currentData === null || currentData?.length === 0) return null;
   if (error) return notFound();
-  if (isLoading || loading) return <>loading</>;
+  if (isLoading) return <>loading</>;
 
   return (
     <div
       className="detail-wrap"
       ref={containerRef}
       style={{
-        minHeight: loading ? `${prevHeight}px` : "100px",
+        minHeight: isLoading ? `${prevHeight}px` : "100vh",
         transition: "min-height .2s ease-out",
       }}
     >
@@ -113,6 +134,7 @@ export default function Detail() {
             unoptimized
             priority
             className="w-full hidden lg:block "
+            onLoad={() => handleImageLoad("imgBody")}
           />{" "}
           <Image
             src={currentData?.imgBodyMo}
@@ -126,22 +148,10 @@ export default function Detail() {
         </div>
 
         <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:mt-[100px] mt-[60px]">
-          <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto">
+          <div className="w-full lg:max-w-[980px] lg:px-10 mx-auto min-h-[500px]">
             <Editor data={currentData?.content} />
           </div>
         </div>
-
-        {/*{dict.has(`whatsOnSubMain.details.event.${id}.poster.src`) && (*/}
-        {/*  <div className="lg:mt-20 mt-[60px] lg:w-fit lg:h-fit mx-auto w-full px-5">*/}
-        {/*    <Image*/}
-        {/*      src={dict(`whatsOnSubMain.details.event.${id}.poster.src`)}*/}
-        {/*      alt={"img"}*/}
-        {/*      width={dict(`whatsOnSubMain.details.event.${id}.poster.w`)}*/}
-        {/*      height={dict(`whatsOnSubMain.details.event.${id}.poster.h`)}*/}
-        {/*      className="w-full h-full object-cover"*/}
-        {/*    />*/}
-        {/*  </div>*/}
-        {/*)}*/}
       </div>
       <BottomList
         maxLength={3}
@@ -150,7 +160,44 @@ export default function Detail() {
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
-      {bannerData && <BrandBanner lang={currentLocale} data={bannerData} />}
+      {/*{bannerData && <BrandBanner lang={currentLocale} data={bannerData} />}*/}
+      <div className="relative flex items-start justify-end mt-[60px] flex-col w-full h-[400px] px-5 pb-[40px] box-border lg:flex-row lg:justify-between lg:items-end lg:h-[380px] lg:mt-[120px] lg:px-[40px] lg:pb-[60px] ">
+        <div className="z-10 flex flex-col lg:flex-[0_0_1200px]  lg:max-w-[calc(100%-236px)] ">
+          <p className="text-f32 font-bold text-white lg:text-f44">
+            {currentData?.brandName}
+          </p>
+          <p className="mt-2 text-white whitespace-pre-line text-f14 lg:text-f16 leading-[1.5] ">
+            {currentData?.brandDescription}
+          </p>
+        </div>
+        <Link
+          href={`/lifestyle/${currentData?.brandMasterId}`}
+          className="mt-5 button-basic bg-themeLGrey z-10 lg:mt-0"
+        >
+          <p className="txt leading-[18px] !font-semibold">
+            {currentLocale === "en"
+              ? "View Brand Details"
+              : "브랜드 자세히 보기"}
+          </p>
+        </Link>
+        <div className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-h-[300px] max-h-[400px]">
+          <Image
+            src={currentData?.bannerImgPc}
+            alt={"img"}
+            width={1920}
+            height={380}
+            className="w-full h-full object-cover hidden lg:block aspect-[1920/360]"
+            onLoad={() => handleImageLoad("bannerImg")}
+          />
+          <Image
+            src={currentData?.bannerImgMo}
+            alt={"img"}
+            width={360}
+            height={400}
+            className="w-full h-full object-cover block lg:hidden aspect-[360/400]"
+          />
+        </div>
+      </div>
     </div>
   );
 }

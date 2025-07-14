@@ -54,7 +54,6 @@ export default function Detail() {
   }, [currentData]);
 
   //en, ko 데이터 상이한 경우
-
   useEffect(() => {
     if (currentData === null) {
       alert(
@@ -139,7 +138,7 @@ export default function Detail() {
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
-      <BrandBanner lang={currentLocale} data={bannerData} />{" "}
+      {bannerData && <BrandBanner lang={currentLocale} data={bannerData} />}
     </div>
   );
 }

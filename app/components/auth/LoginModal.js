@@ -133,12 +133,12 @@ export function LoginModal({ open, onClose, onSuccess }) {
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className=" flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey  text-themeblack box-border "
+            className=" flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey  text-themeblack box-border placeholder:text-themeLGrey "
           />
           <Input.Password
             rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px]"
-            className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border"
             placeholder={dict("common.login.pwPlaceholder")}
+            className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border text-themeBlack placeholder:text-themeLGrey"
             iconRender={(visible) => (
               <Image src={visible ? eyeOff : eyeOn} alt="ico" />
             )}
@@ -148,7 +148,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
           <button
             disabled={disabled}
             // onClick={handleLogin}
-            className="lg:max-w-[400px] w-full lg:h-10  h-[34px] bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:bg-themeWhite disabled:!text-themeGrey disabled:!text-opacity-50"
+            className="lg:max-w-[400px] w-full lg:h-10  h-[34px]  text-f12 lg:text-f14 bg-themeBlack text-themeWhite font-semibold rounded overflow-hidden  disabled:bg-themeWhite disabled:!text-themeGrey disabled:!text-opacity-50"
           >
             {dict("common.login.button")}
           </button>

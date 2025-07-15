@@ -14,7 +14,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import MapPage from "@/app/components/mappage/page";
+import MapPage from "@/app/components/mappage";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
 import useSWR from "swr";

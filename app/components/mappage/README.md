@@ -6,7 +6,7 @@ dabeeomaps를 활용한 지도 컴포넌트로, 클릭 시 층 정보와 위치 
 ## 기본 사용법
 
 ```javascript
-import MapPage from './components/mappage/page';
+import MapPage from './components/mappage';
 
 // 기본 사용
 <MapPage />

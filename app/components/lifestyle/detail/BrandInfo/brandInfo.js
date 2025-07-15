@@ -12,7 +12,7 @@ import youtube from "@images/icon/ic-40-sns-youtube.svg";
 import x from "@images/icon/ic-40-sns-x.svg";
 import blog from "@images/icon/ic-40-sns-blog.svg";
 import location from "@images/icon/icon_location.svg";
-import MapPage from "@/app/components/mappage/page";
+import MapPage from "@/app/components/mappage";
 import { Modal } from "antd";
 
 const snsIcon = {

@@ -11,6 +11,7 @@ export function AuthProvider({ children }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const getAccessToken = useAuthStore((state) => state.getAccessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
+  const syncWithBridge = useAuthStore((state) => state.syncWithBridge);
   const [showLogin, setShowLogin] = useState(false);
   const [showPwChange, setShowPwChange] = useState(false);
   const [showPw30Change, setShowPw30Change] = useState(false);
@@ -19,6 +20,9 @@ export function AuthProvider({ children }) {
     if (!hasHydrated) return;
 
     const checkAuth = async () => {
+      // 브릿지와 로컬 스토어 동기화
+      await syncWithBridge();
+      
       const token = await getAccessToken();
       if (!token) {
         setShowLogin(true);
@@ -27,7 +31,7 @@ export function AuthProvider({ children }) {
     };
 
     checkAuth();
-  }, [hasHydrated, getAccessToken, removeAccessToken]);
+  }, [hasHydrated, getAccessToken, removeAccessToken, syncWithBridge]);
 
   const handLoginSuccess = ({ warningLogin, isInit }) => {
     // setShowPwChange(isInit);

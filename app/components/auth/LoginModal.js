@@ -1,6 +1,8 @@
 "use client";
 import _axios from "@/app/lib/axios";
 import { useAuthStore } from "@/app/store/auth";
+import { setUserIdentity, isNativeApp } from "@/app/lib/bridge";
+import { sendLoginIdentityToApp } from "@/app/lib/identityBridge";
 import icoClose from "@images/icon/ic_close.svg";
 import eyeOff from "@images/icon/ico-visibility_off.svg";
 import eyeOn from "@images/icon/ico-visibility_on.svg";
@@ -48,10 +50,23 @@ export function LoginModal({ open, onClose, onSuccess }) {
       });
 
       if (res.status === 200) {
-        setAccessToken(res.data.accessToken);
-
         // 필요한 필드만 저장 (accessToken 제외)
         const { accessToken, warningLogin, isInit, ...restUserInfo } = res.data;
+        
+        // 사용자 식별자 추출 (여러 가능한 필드명 확인)
+        const userId = restUserInfo.userId || 
+                      restUserInfo.id || 
+                      restUserInfo.username || 
+                      restUserInfo.user_id || 
+                      restUserInfo.memberId || 
+                      username; // 입력한 username을 fallback으로 사용
+
+        // 토큰 저장 (기존 auth store 사용 - 이미 브릿지 통신 포함)
+        await setAccessToken(accessToken, userId);
+
+        // 전용 Identity 브릿지 함수로 사용자 식별자 전달
+        await sendLoginIdentityToApp(restUserInfo, username);
+
         setUserInfo(restUserInfo);
 
         setUsername("");

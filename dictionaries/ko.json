@@ -215,6 +215,7 @@
     "subtitle": "원그로브몰에서는 우리의 삶에 자연스레 함께 하고 있는,\n꼭 필요한 브랜드부터 트렌디하고 감각적인 리테일까지 모두 경험하실 수 있어요.",
     "placeholder" : "어떤 브랜드를 찾으시나요?",
     "nodata" : "검색하신 브랜드는 입점해 있지 않습니다.",
+    "contentNotAvailable": "해당 언어로 제공되는 콘텐츠가 없습니다.",
     "lifeStyleList":{
       "listTitle": "Walk, shop, eat and drink in One Grove",
       "listSubTitle": "일도 산책도 쇼핑도 함께, 오직 원그로브에서"

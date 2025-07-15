@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useRef, useState, useEffect } from "react";
+import { useLocale } from "next-intl";
 import Loading from "@/app/components/common/loading";
 
 // Maps 인스턴스를 클라이언트에서만 생성
@@ -26,6 +27,7 @@ function MapPage({
   const isMapAdding = useRef(false);
   const [loading, setLoading] = useState(false);
   const [matchedFloorId, setMatchedFloorId] = useState(null);
+  const currentLocale = useLocale();
 
   const getMapData = useCallback(async () => {
     if (mapDataRef.current) return mapDataRef.current;
@@ -82,7 +84,7 @@ function MapPage({
         if (mapData.floors && mapData.floors.length > 0) {
           floors = mapData.floors;
           defaultFloor = floors[0].id;
-          console.log("방법 1 성공: mapData.floors 사용");
+          // console.log("방법 1 성공: mapData.floors 사용");
         }
         // 방법 2: dataFloor.getFloors() 메서드 사용
         else if (
@@ -92,7 +94,7 @@ function MapPage({
           floors = mapData.dataFloor.getFloors();
           if (floors && floors.length > 0) {
             defaultFloor = floors[0].id;
-            console.log("방법 2 성공: dataFloor.getFloors() 사용");
+            // console.log("방법 2 성공: dataFloor.getFloors() 사용");
           }
         }
         // 방법 3: dataFloor 직접 접근
@@ -100,7 +102,7 @@ function MapPage({
           floors = mapData.dataFloor.floors;
           if (floors && floors.length > 0) {
             defaultFloor = floors[0].id;
-            console.log("방법 3 성공: dataFloor.floors 사용");
+            // console.log("방법 3 성공: dataFloor.floors 사용");
           }
         }
         // 방법 4: 기타 가능한 구조들
@@ -108,7 +110,7 @@ function MapPage({
           floors = mapData.buildingData.floors;
           if (floors && floors.length > 0) {
             defaultFloor = floors[0].id;
-            console.log("방법 4 성공: buildingData.floors 사용");
+            // console.log("방법 4 성공: buildingData.floors 사용");
           }
         }
 
@@ -128,7 +130,7 @@ function MapPage({
          */
         const mapOption = {
           camera: "2d",
-          language: "ko",
+          language: currentLocale || "ko",
           showPoi: true,
           graphicLibrary: "2d", // 이 코드를 추가한 후에도 서버에서 에러가 나는지 확인 필요
           controlOption: {
@@ -148,7 +150,7 @@ function MapPage({
           
           // 매칭 후보들을 점수와 함께 수집
           const candidates = floors.map(floor => {
-            const koName = floor.name.find(n => n.lang === "ko");
+            const koName = floor.name.find(n => n.lang === currentLocale || "ko");
             if (!koName) return null;
             
             const normalizedFloorName = normalizeFloorText(koName.text);
@@ -245,7 +247,7 @@ function MapPage({
                   },
                 },
               });
-              console.log("줌 제한 설정 완료: min 17, max 21.5");
+              // console.log("줌 제한 설정 완료: min 17, max 21.5");
             } catch (error) {
               console.log("줌 제한 설정 중 오류:", error);
             }
@@ -257,11 +259,11 @@ function MapPage({
               // 줌 변경 이벤트 리스너
               newMap.context.on("zoom", (event) => {
                 const zoom = event.zoom || event.level || 19;
-                console.log("줌 이벤트 감지:", zoom);
+                // console.log("줌 이벤트 감지:", zoom);
                 
                 // 줌 레벨 제한
                 if (zoom < 17) {
-                  console.log("줌이 너무 작음, 17로 조정");
+                  // console.log("줌이 너무 작음, 17로 조정");
                   setTimeout(() => {
                     if (newMap.control && typeof newMap.control.changeZoom === "function") {
                       newMap.control.changeZoom({ zoom: 17, transition: false });
@@ -269,7 +271,7 @@ function MapPage({
                   }, 100);
                 }
                 if (zoom > 21.5) {
-                  console.log("줌이 너무 큼, 21.5로 조정");
+                  // console.log("줌이 너무 큼, 21.5로 조정");
                   setTimeout(() => {
                     if (newMap.control && typeof newMap.control.changeZoom === "function") {
                       newMap.control.changeZoom({ zoom: 21.5, transition: false });
@@ -280,7 +282,7 @@ function MapPage({
 
               // wheel 이벤트도 추가로 감지
               newMap.context.on("wheel", (event) => {
-                console.log("휠 이벤트 감지");
+                // console.log("휠 이벤트 감지");
                 
                 // 현재 줌 레벨 확인
                 setTimeout(() => {
@@ -297,7 +299,7 @@ function MapPage({
                 }, 50);
               });
 
-              console.log("줌 제한 이벤트 리스너 등록 완료");
+              // console.log("줌 제한 이벤트 리스너 등록 완료");
             }
           } catch (error) {
             console.log("줌 이벤트 리스너 등록 실패:", error);
@@ -364,6 +366,7 @@ function MapPage({
         onMapClick={onMapClick}
         targetLocation={targetLocation}
         matchedFloorId={matchedFloorId}
+        lang={currentLocale || "ko"}
       />
     </div>
   );

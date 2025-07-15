@@ -335,25 +335,25 @@ export default function LifeStylePage(callback, deps) {
                   </span>
                 }
               />
-
-
-              <button
-                className={`lg:w-[24px] lg:h-[24px]`}
-                type={"button"}
-                onClick={(e) => {
-                  e.preventDefault();
-                  showModal();
-                }}
-              >
-                <Image
-                  src={map}
-                  width={24}
-                  height={24}
-                  alt={"map"}
-                  className="w-full h-full"
-                />
-              </button>
-
+              
+              {searchParams.get("map") === "true" && (
+                <button
+                  className={`lg:w-[24px] lg:h-[24px]`}
+                  type={"button"}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    showModal();
+                  }}
+                >
+                  <Image
+                    src={map}
+                    width={24}
+                    height={24}
+                    alt={"map"}
+                    className="w-full h-full"
+                  />
+                </button>
+              )}
 
               <Modal
                 closable={{ "aria-label": "Custom Close Button" }}

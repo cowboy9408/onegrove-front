@@ -87,8 +87,12 @@ const Map = ({
       if (!poiNameText) return null;
       
       const normalizeText = (text) => text.trim().toLowerCase().replace(/[^ - 가-힣\w\s]/g, '').replace(/\s+/g, ' ').trim();
+      const normalizeTextNoSpaces = (text) => text.trim().toLowerCase().replace(/[^가-힣\w]/g, ''); // 공백 완전 제거
+      
       const poiName = normalizeText(poiNameText);
       const targetName = normalizeText(targetLocation);
+      const poiNameNoSpaces = normalizeTextNoSpaces(poiNameText);
+      const targetNameNoSpaces = normalizeTextNoSpaces(targetLocation);
       
       let score = 0;
       let matchType = '';
@@ -98,6 +102,11 @@ const Map = ({
         score = 1000;
         matchType = '완전일치';
       }
+      // 1-1. 공백 제거 버전 완전 일치 (높은 점수)
+      else if (poiNameNoSpaces === targetNameNoSpaces && poiNameNoSpaces.length > 2) {
+        score = 950;
+        matchType = '공백제거완전일치';
+      }
       // 2. 전체 문자열 포함 관계 (높은 점수)
       else if (poiName.includes(targetName)) {
         score = 500 + targetName.length; // 더 긴 검색어가 높은 점수
@@ -106,6 +115,15 @@ const Map = ({
       else if (targetName.includes(poiName)) {
         score = 400 + poiName.length; // 더 긴 POI명이 높은 점수
         matchType = '검색어포함POI';
+      }
+      // 2-1. 공백 제거 버전 포함 관계 (중간 점수)
+      else if (poiNameNoSpaces.includes(targetNameNoSpaces) && targetNameNoSpaces.length > 2) {
+        score = 350 + targetNameNoSpaces.length;
+        matchType = '공백제거POI포함검색어';
+      }
+      else if (targetNameNoSpaces.includes(poiNameNoSpaces) && poiNameNoSpaces.length > 2) {
+        score = 300 + poiNameNoSpaces.length;
+        matchType = '공백제거검색어포함POI';
       }
       // 3. 단어 수준 매칭 (낮은 점수, 더 엄격한 조건)
       else {
@@ -408,10 +426,17 @@ const Map = ({
 
   // POI 기반 지도 설정 함수
   const setupMapWithPOI = async (dabeeoMap, floors) => {
+    // 허용된 층들만 필터링
+    const allowedFloors = ['2F', '1F', 'B1F', 'B2F'];
+    const filteredFloors = floors ? floors.filter((floor) => {
+      const koName = floor.name.find((n) => n.lang === lang || "ko");
+      return koName && allowedFloors.includes(koName.text);
+    }) : [];
+
     // 첫 번째 층 탭 활성화 함수
     const activateFirstFloorTab = () => {
-      if (floors && floors.length > 0) {
-        const firstFloorId = floors[0].id;
+      if (filteredFloors && filteredFloors.length > 0) {
+        const firstFloorId = filteredFloors[0].id;
         setCurrentFloor(firstFloorId);
         
         // 탭 UI 업데이트
@@ -432,8 +457,8 @@ const Map = ({
 
     if (!targetLocation) {
       // targetLocation이 없으면 첫 번째 층, 줌 19, 하이라이트 없음
-      if (floors && floors.length > 0) {
-        const firstFloor = floors[0];
+      if (filteredFloors && filteredFloors.length > 0) {
+        const firstFloor = filteredFloors[0];
         await dabeeoMap.context.changeFloor(firstFloor.id);
         await centerMapAndZoom19(dabeeoMap);
         await moveToFloorCenter(dabeeoMap, firstFloor.id, mapData);
@@ -455,8 +480,8 @@ const Map = ({
     } else {
       // 매칭되는 POI가 없으면: 첫 번째 층, 줌 19, 하이라이트 없음
       console.log("매칭되는 POI가 없음 - 첫 번째 층으로 이동");
-      if (floors && floors.length > 0) {
-        const firstFloor = floors[0];
+      if (filteredFloors && filteredFloors.length > 0) {
+        const firstFloor = filteredFloors[0];
         
         // 안전한 층 변경
         let floorChanged = false;
@@ -617,8 +642,15 @@ const Map = ({
         
         // console.log("초기 활성화 층 설정:", finalActiveFloor);
 
+        // 표시할 층들을 필터링합니다 (2F, 1F, B1F, B2F만 표시)
+        const allowedFloors = ['2F', '1F', 'B1F', 'B2F'];
+        const filteredFloors = floors.filter((floor) => {
+          const koName = floor.name.find((n) => n.lang === lang || "ko");
+          return koName && allowedFloors.includes(koName.text);
+        });
+
         // 각 층에 대한 UI 요소를 생성합니다.
-        floors.forEach((floor) => {
+        filteredFloors.forEach((floor) => {
           // 반복문 실행 중 언마운트가 발생하면 작업을 중단합니다.
           if (isCancelled) return;
 

@@ -12,7 +12,7 @@ import BrandInfo from "@/app/components/lifestyle/detail/BrandInfo/brandInfo";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useLocale, useTranslations } from "next-intl";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { facebook } from "@images/icon/ic-40-sns-facebook.svg";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data.data);
@@ -72,8 +72,9 @@ export default function Detail() {
   }, [detailData, id]);
 
   if (isLoading) return <div className="mt-[100px] text-center"></div>;
-  if (error) return notFound();
-  if (!detailData) return notFound();
+  if (error || !detailData) {
+    redirect(`/${currentLocale}/lifestyle?message=contentNotAvailable`);
+  }
 
   return (
     <div>

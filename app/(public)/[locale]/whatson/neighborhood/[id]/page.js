@@ -95,7 +95,7 @@ export default function NeighborhoodDetail() {
             </p>
           )}
         </div>
-        <p className="mt-[60px] lg:mt-[100px] lg:max-w-[900px] w-full mx-auto text-f20 font-normal text-themeblack whitespace-pre-line">
+        <p className="mt-[60px] lg:mt-[100px] lg:max-w-[900px] w-full mx-auto text-f20 font-normal text-themeBlack whitespace-pre-line">
           {currentData?.description}
         </p>
 

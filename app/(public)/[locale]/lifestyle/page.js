@@ -41,6 +41,7 @@ export default function LifeStylePage(callback, deps) {
   const [keyword, setKeyword] = useState(""); // 카테고리 탭
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submainData, setSubmainData] = useState([]);
+  const messageShownRef = useRef(false); // 메시지 표시 여부 추적
 
   const {
     data: lifeStyleApiList,
@@ -213,11 +214,27 @@ export default function LifeStylePage(callback, deps) {
     const cateVal = searchParams.get("category") || "";
     const sortVal = searchParams.get("order") || "";
     const keywordVal = searchParams.get("name") || "";
+    const messageVal = searchParams.get("message") || "";
 
     setSort(sortVal);
     setCategory(cateVal);
     setKeyword(keywordVal);
-  }, [searchParams]);
+
+    // 메시지가 있으면 알림 표시 후 URL에서 제거 (한 번만)
+    if (messageVal === "contentNotAvailable" && !messageShownRef.current) {
+      messageShownRef.current = true;
+      alert(dict("lifeStyle.contentNotAvailable"));
+      // URL에서 message 파라미터 제거
+      const newSearchParams = new URLSearchParams(searchParams);
+      newSearchParams.delete("message");
+      router.replace(`${pathname}?${newSearchParams.toString()}`, { scroll: false });
+    }
+  }, [searchParams, dict, router, pathname]);
+
+  // pathname이 변경되면 메시지 표시 상태 리셋
+  useEffect(() => {
+    messageShownRef.current = false;
+  }, [pathname]);
   return (
     <div className="mx-auto">
       <KeyVisual data={submainData} />

@@ -133,7 +133,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
             e.preventDefault();
             handleLogin();
           }}
-          className="flex flex-col gap-[12px] max-w-[400px] w-full mx-auto"
+          className="flex flex-col gap-2 lg:gap-3 max-w-[400px] w-full mx-auto"
         >
           <Input
             placeholder={dict("common.login.idPlaceholder")}

@@ -148,13 +148,13 @@ export function LoginModal({ open, onClose, onSuccess }) {
             e.preventDefault();
             handleLogin();
           }}
-          className="flex flex-col gap-[12px] max-w-[400px] w-full mx-auto"
+          className="flex flex-col gap-2 lg:gap-3 max-w-[400px] w-full mx-auto"
         >
           <Input
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className=" flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey  text-themeblack box-border placeholder:text-themeLGrey "
+            className="flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey  text-themeBlack box-border placeholder:text-themeLGrey "
           />
           <Input.Password
             rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px]"

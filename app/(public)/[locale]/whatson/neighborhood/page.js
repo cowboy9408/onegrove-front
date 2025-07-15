@@ -279,7 +279,7 @@ export default function Neighborhood() {
                     onMouseLeave={() => mapHoverEvent("", true)}
                   >
                     <Image src={pin} alt={"pin"} width={45} height={45} />
-                    <span className="font-bold text-[13.5px] text-themeblack">
+                    <span className="font-bold text-[13.5px] text-themeBlack">
                       {item?.title}
                     </span>
                   </button>
@@ -486,7 +486,7 @@ export default function Neighborhood() {
                 </p>
               )}
             </div>
-            <p className="mt-[60px] lg:mt-[60px] lg:max-w-[900px] w-full mx-auto text-f20 font-normal text-themeblack whitespace-pre-line">
+            <p className="mt-[60px] lg:mt-[60px] lg:max-w-[900px] w-full mx-auto text-f20 font-normal text-themeBlack whitespace-pre-line">
               {currentData?.description}
             </p>
 

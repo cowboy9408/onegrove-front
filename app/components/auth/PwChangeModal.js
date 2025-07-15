@@ -119,7 +119,7 @@ export function PwChangeModal({ open, onClose, onSuccess }) {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
           />
-          <p className="mt-1 text-f12 text-themeblack">
+          <p className="mt-1 text-f12 text-themeBlack">
             {dict("common.login.pwChangeRule")}
           </p>
           <Input.Password

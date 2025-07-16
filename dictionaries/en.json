@@ -297,6 +297,10 @@
         "memberPlaceholder": "Enter number of attendees",
         "user": "Actual User",
         "userPlaceholder": "Enter actual user",
+        "phone": "User Phone",
+        "phonePlaceholder": "Enter User Phone",
+        "email": "User Email",
+        "emailPlaceholder": "Enter User Email",
         "note": "Notes",
         "notePlaceholder": "Enter notes",
         "confirm": "Reserve"
@@ -323,6 +327,9 @@
         "reservationType": "Reservation Type",
         "meetingRoom": "Meeting Room",
         "reserver": "Reserver",
+        "realUser": "User",
+        "realUserPhone": "User Phone",
+        "realUserEmail": "User Email",
         "reservationDateTime": "Reservation Date & Time",
         "attendees": "Attendees",
         "reservationStatus": "Reservation Status"
@@ -362,6 +369,9 @@
         "reservationType": "Reservation Type",
         "meetingRoom": "Meeting Room",
         "reserver": "Reserver",
+        "realUser": "User",
+        "realUserPhone": "User Phone",
+        "realUserEmail": "User Email",
         "reservationDateTime": "Reservation Date & Time",
         "attendees": "Attendees",
         "reservationStatus": "Reservation Status"

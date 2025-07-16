@@ -1,16 +1,19 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Input, DatePicker, Select, Radio } from "antd";
+import { Input, DatePicker, Select, Radio, Checkbox, Modal } from "antd";
 import { useLocale } from "next-intl";
 import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import _axios from "@/app/lib/axios";
+import ModalPrivacy from "@/app/components/util/ModalPrivacy";
+import ModalTerms from "@/app/components/util/ModalTerms";
 dayjs.extend(isSameOrBefore);
 import Image from "next/image";
 import calendar from "@images/icon/icon-20-calendar.svg";
 import calendarMo from "@images/icon/icon-18-calendar.svg";
 import selectArrow from "@images/icon/icon-20-select-arrow.svg";
 import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
+import icoClose from "@images/icon/ic_close.svg";
 import "./style.scss";
 const { Option } = Select;
 
@@ -41,7 +44,55 @@ export default function ExecutiveForm({
   const [canModifyOrCancel, setCanModifyOrCancel] = useState(true);
   const [isThreeDay, setIsThreeDay] = useState(true);
   const [initPaymentType, setInitPaymentType] = useState("paid");
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+  const [termsModalOpen, setTermsModalOpen] = useState(false);
 
+  // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
+  const formatPhoneNumber = (phoneNumber) => {
+    const cleaned = phoneNumber.replace(/\D/g, '');
+    if (cleaned.length === 11) {
+      return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    } else if (cleaned.length === 10) {
+      return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+    }
+    return phoneNumber;
+  };
+
+  // 전화번호에서 숫자만 추출하는 함수
+  const extractNumbers = (phoneNumber) => {
+    return phoneNumber.replace(/\D/g, '');
+  };
+
+  // 전화번호 형식 validation 함수
+  const isValidPhoneNumber = (phoneNumber) => {
+    const cleaned = phoneNumber.replace(/\D/g, '');
+    // 최소 10자리, 0으로 시작하는지 확인
+    return cleaned.length >= 10 && cleaned.startsWith('0');
+  };
+
+  // 이메일 형식 validation 함수
+  const isValidEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const showModal = (val) => {
+    if (val === "terms") {
+      setTermsModalOpen(true);
+    } else if (val === "privacy") {
+      setPrivacyModalOpen(true);
+    }
+  };
+
+  const handleOk = () => {
+    setTermsModalOpen(false);
+    setPrivacyModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setTermsModalOpen(false);
+    setPrivacyModalOpen(false);
+  };
 
   // 유저 남은 시간 및 최대 인원 조회
   const fetchRoomInfo = async (roomId = null, resveDate = null) => {
@@ -245,7 +296,11 @@ export default function ExecutiveForm({
       content,
       numberVisitors,
       realUser,
+      realUserTel,
+      realUserEmail,
       paymentType,
+      agreedPrivacyPolicy,
+      agreedTerms,
     } = formData || {};
 
     const requiredFields = [
@@ -256,11 +311,17 @@ export default function ExecutiveForm({
       content,
       numberVisitors,
       realUser,
+      realUserTel,
+      realUserEmail,
       paymentType,
     ];
 
     // 모든 필수 항목이 true인 경우에만 버튼 활성화
-    const isAllFilled = requiredFields.every((field) => field !== null && field !== "" && field !== undefined);
+    const isAllFilled = requiredFields.every((field) => field !== null && field !== "" && field !== undefined) &&
+      isValidPhoneNumber(realUserTel || "") &&
+      isValidEmail(realUserEmail || "") &&
+      agreedPrivacyPolicy === "Y" &&
+      agreedTerms === "Y";
     setIsFormValid(isAllFilled);
 
     // 수정/취소 가능 여부 체크
@@ -294,7 +355,17 @@ export default function ExecutiveForm({
     }
 
     try {
-      const res = await _axios.post("/api/v1/meeting/insert", formData);
+      // API 요청 시 대시가 포함된 형식으로 전송
+      const submitData = {
+        ...formData,
+        tel: formatPhoneNumber(formData.realUserTel),
+        email: formData.realUserEmail,
+        realUserTel: formatPhoneNumber(formData.realUserTel),
+        realUserEmail: formData.realUserEmail,
+        status: "gs0101",
+      };
+      
+      const res = await _axios.post("/api/v1/meeting/insert", submitData);
       alert(res.data.message);
       onClose();
     } catch (error) {
@@ -325,7 +396,9 @@ export default function ExecutiveForm({
       !formData?.resveEndTime ||
       !formData?.content ||
       !formData?.numberVisitors ||
-      !formData?.realUser
+      !formData?.realUser ||
+      !formData?.realUserTel ||
+      !formData?.realUserEmail
     ) {
       alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
       return;
@@ -344,17 +417,16 @@ export default function ExecutiveForm({
       content: formData?.content,
       numberVisitors: Number(formData?.numberVisitors),
       realUser: formData?.realUser,
+      realUserTel: formatPhoneNumber(formData?.realUserTel),
+      realUserEmail: formData?.realUserEmail,
       note: formData?.note || "",
     };
-
-    // console.log(payload);
 
     try {
       const res = await _axios.post("/api/v1/meeting/update", payload);
       alert(res.data.message);
       onClose();
     } catch (error) {
-      // console.log(error?.response?.data);
       const msg = error?.response?.data?.message || error?.response?.data?.error;
       const status = error?.status;
       if (status === 400) {
@@ -704,6 +776,63 @@ export default function ExecutiveForm({
           </dl>
         </li>
 
+        <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.email")}</dt>
+            <dd className="text-f14">
+              <Input
+                placeholder={dict("work.guestservices.meetingroom.emailPlaceholder")}
+                value={formData?.realUserEmail || ""}
+                maxLength={50}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    realUserEmail: e.target.value,
+                  })
+                }
+                className={`p-2.5 rounded border w-full ${
+                  formData?.realUserEmail && !isValidEmail(formData?.realUserEmail)
+                    ? "border-red-500"
+                    : ""
+                }`}
+              />
+              {formData?.realUserEmail && !isValidEmail(formData?.realUserEmail) && (
+                <p className="text-red-500 text-xs mt-1">
+                  유효한 이메일 형식을 입력해주세요.
+                </p>
+              )}
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
+            <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.phone")}</dt>
+            <dd className="">
+              <Input
+                placeholder={dict("work.guestservices.meetingroom.phonePlaceholder")}
+                value={formData?.realUserTel ? formatPhoneNumber(formData.realUserTel) : ""}
+                maxLength={13}
+                onChange={(e) => {
+                  const onlyNumbers = e.target.value.replace(/\D/g, "");
+                  setFormData({
+                    ...formData,
+                    realUserTel: onlyNumbers,
+                  });
+                }}
+                className={`p-2.5 rounded border w-full ${
+                  formData?.realUserTel && !isValidPhoneNumber(formData?.realUserTel)
+                    ? "border-red-500"
+                    : ""
+                }`}
+              />
+              {formData?.realUserTel && !isValidPhoneNumber(formData?.realUserTel) && (
+                <p className="text-red-500 text-xs mt-1">
+                  유효한 전화번호 형식을 입력해주세요.
+                </p>
+              )}
+            </dd>
+          </dl>
+        </li>
+
         <li className="w-full">
           <dl className="flex flex-col gap-[4px] lg:gap-[18px]">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.note")}</dt>
@@ -720,6 +849,61 @@ export default function ExecutiveForm({
           </dl>
         </li>
       </ul>
+
+      {/* 동의사항 섹션 */}
+      <div className="lg:mt-10 mt-8 bg-[#E6E2E14D] lg:p-6 p-5">
+        <h4 className="text-f16 font-semibold">
+          회의실 예약 등록을 위한 필수 동의사항
+        </h4>
+        <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
+          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
+            <Checkbox
+              className="w-full custom-checkbox "
+              checked={formData?.agreedPrivacyPolicy === "Y"}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  agreedPrivacyPolicy: e.target.checked ? "Y" : "N",
+                });
+              }}
+            >
+              <button
+                rel="noopener noreferrer"
+                className="underline"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showModal("privacy");
+                }}
+              >
+                개인정보처리방침 동의(필수)
+              </button>
+            </Checkbox>
+          </div>
+          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
+            <Checkbox
+              className="w-full custom-checkbox flex-auto lg:max-w-fit"
+              checked={formData?.agreedTerms === "Y"}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  agreedTerms: e.target.checked ? "Y" : "N",
+                });
+              }}
+            >
+              <button
+                rel="noopener noreferrer"
+                className="underline"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showModal("terms");
+                }}
+              >
+                이용약관 동의(필수)
+              </button>
+            </Checkbox>
+          </div>
+        </div>
+      </div>
 
       {/* <div className="mt-6 text-center text-[#CC0000]">
         {formData.paymentType === "paid"
@@ -746,6 +930,18 @@ export default function ExecutiveForm({
           </button>
         )}
       </div>
+
+      {/* 모달들 */}
+      <ModalPrivacy
+        open={privacyModalOpen}
+        onOk={handleOk}
+        onCancel={handleCancel}
+      />
+      <ModalTerms
+        open={termsModalOpen}
+        onOk={handleOk}
+        onCancel={handleCancel}
+      />
     </div>
   );
 }

@@ -1,0 +1,198 @@
+.lifestyle-map {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lifestyle-map .floor-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.lifestyle-map .floor-tabs .floor-tab {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.lifestyle-map .floor-tabs .floor-tab:hover {
+  color: #333;
+}
+
+.lifestyle-map .floor-tabs .floor-tab.active {
+  color: #333;
+  font-weight: 700;
+}
+
+.lifestyle-map .floor-tabs .floor-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #333;
+}
+
+.lifestyle-map .map-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  background: #fff;
+}
+
+.lifestyle-map .map-container .zoom-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lifestyle-map .map-container .zoom-controls .zoom-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ddd;
+  background: #3C3A34;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.lifestyle-map .map-container .zoom-controls .zoom-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #999;
+}
+
+.lifestyle-map .map-container .zoom-controls .zoom-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #999;
+}
+
+.lifestyle-map .map-container .loading-overlay,
+.lifestyle-map .map-container .error-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(248, 249, 250, 0.9);
+  z-index: 5;
+}
+
+.lifestyle-map .map-container .loading-overlay p,
+.lifestyle-map .map-container .error-overlay p {
+  margin: 10px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.lifestyle-map .map-container .loading-overlay button,
+.lifestyle-map .map-container .error-overlay button {
+  padding: 8px 16px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.lifestyle-map .map-container .loading-overlay button:hover,
+.lifestyle-map .map-container .error-overlay button:hover {
+  background: #555;
+}
+
+.lifestyle-map .map-container .loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.lifestyle-map .map-container .image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  user-select: none;
+}
+
+.lifestyle-map .map-container .image-wrapper .map-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .lifestyle-map .floor-tabs .floor-tab {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .lifestyle-map .map-container {
+    height: 400px;
+  }
+  .lifestyle-map .map-container .zoom-controls {
+    top: 10px;
+    right: 10px;
+  }
+  .lifestyle-map .map-container .zoom-controls .zoom-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lifestyle-map .floor-tabs .floor-tab {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .lifestyle-map .map-container {
+    height: 350px;
+  }
+  .lifestyle-map .map-container .zoom-controls .zoom-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

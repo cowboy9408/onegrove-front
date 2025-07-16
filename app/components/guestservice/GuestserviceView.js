@@ -326,6 +326,8 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                   </div>
                 )}
 
+                <div className="flex items-center justify-center mt-4 gap-4">원그로브 방문 시, 신분증을 꼭 지참해주세요.</div>
+
                 {/* 하단 버튼들 - 현재 활성화된 슬라이드의 데이터와 연계 */}
                 <div className="mt-[60px] text-center gap-5 mb-[120px]">
                   <button

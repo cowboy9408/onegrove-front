@@ -195,7 +195,7 @@ export default function CommonCalendar({
           </>
         ) : (
           <div className="text-[#3C3A34] opacity-30 text-[12px] py-[2px] px-[4px] min-w-[118px] hover:bg-[#E6E2E180]">
-            {resource.resveStartTime} ~ {resource.resveEndTime} 예약됨
+            {resource.resveStartTime} ~ {resource.resveEndTime} {currentLocale === 'ko' ? '예약됨' : 'Reserved'}
           </div>
         )}
       </div>

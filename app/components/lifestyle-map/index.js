@@ -29,7 +29,7 @@ const LifestyleMap = () => {
   const [imageError, setImageError] = useState(false);
 
   // 확대/축소 단계 (10단계)
-  const scaleSteps = [0.4, 0.6, 0.8, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5];
+  const scaleSteps = [0.4, 0.6, 0.8, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
   const currentScaleIndex = scaleSteps.indexOf(scale);
 
   // 확대
@@ -166,14 +166,24 @@ const LifestyleMap = () => {
             onClick={zoomIn}
             disabled={currentScaleIndex >= scaleSteps.length - 1}
           >
-            +
+            <Image
+              src="/images/icon/icon_plus.svg"
+              alt="zoom-in"
+              width={24}
+              height={24}
+            />
           </button>
           <button 
             className="zoom-btn zoom-out"
             onClick={zoomOut}
             disabled={currentScaleIndex <= 0}
           >
-            -
+            <Image
+              src="/images/icon/icon_minus.svg"
+              alt="zoom-out"
+              width={24}
+              height={24}
+            />
           </button>
         </div>
 

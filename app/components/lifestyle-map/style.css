@@ -5,41 +5,37 @@
 }
 
 .lifestyle-map .floor-tabs {
+  position: relative;
   display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #e5e5e5;
+  margin-top: 30px;
+  margin-bottom: 40px;
+  padding: 0;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
 }
 
 .lifestyle-map .floor-tabs .floor-tab {
-  padding: 12px 24px;
-  background: none;
-  border: none;
+  flex: calc(25% - 15px) 0 0;
+  text-align: center;
   cursor: pointer;
-  font-size: 16px;
+  border: 1px solid #3C3A34;
+  font-size: 20px;
   font-weight: 500;
-  color: #666;
-  position: relative;
-  transition: all 0.3s ease;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  color: #828282;
 }
 
 .lifestyle-map .floor-tabs .floor-tab:hover {
-  color: #333;
+  background: #666;
+  color: #fff;
 }
 
 .lifestyle-map .floor-tabs .floor-tab.active {
-  color: #333;
-  font-weight: 700;
-}
-
-.lifestyle-map .floor-tabs .floor-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #333;
+  background: #3C3A34;
+  color: #fff;
+  font-weight: 600;
 }
 
 .lifestyle-map .map-container {
@@ -64,20 +60,19 @@
 .lifestyle-map .map-container .zoom-controls .zoom-btn {
   width: 40px;
   height: 40px;
-  border: 1px solid #ddd;
   background: #3C3A34;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
+  font-size: 24px;
   color: #fff;
   transition: all 0.2s ease;
 }
 
 .lifestyle-map .map-container .zoom-controls .zoom-btn:hover:not(:disabled) {
-  background: #f5f5f5;
-  border-color: #999;
+  background: #828282;
+  color: #3C3A34;
 }
 
 .lifestyle-map .map-container .zoom-controls .zoom-btn:disabled {
@@ -111,7 +106,7 @@
 .lifestyle-map .map-container .loading-overlay button,
 .lifestyle-map .map-container .error-overlay button {
   padding: 8px 16px;
-  background: #333;
+  background: #3C3A34;
   color: white;
   border: none;
   border-radius: 4px;
@@ -121,7 +116,7 @@
 
 .lifestyle-map .map-container .loading-overlay button:hover,
 .lifestyle-map .map-container .error-overlay button:hover {
-  background: #555;
+  background: #828282;
 }
 
 .lifestyle-map .map-container .loading-spinner {
@@ -154,11 +149,7 @@
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
-  .lifestyle-map .floor-tabs .floor-tab {
-    padding: 10px 16px;
-    font-size: 14px;
-  }
+@media (max-width: 1200px) {
   .lifestyle-map .map-container {
     height: 400px;
   }
@@ -173,10 +164,25 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 1200px) {
+  .lifestyle-map .floor-tabs {
+    position: relative;
+    display: flex;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
   .lifestyle-map .floor-tabs .floor-tab {
-    padding: 8px 12px;
-    font-size: 13px;
+    flex: calc(50% - 4px) 0;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #3C3A34;
+    font-size: 12px;
+    font-weight: 500;
+    padding-top: 5px;
+    padding-bottom: 5px;
   }
   .lifestyle-map .map-container {
     height: 350px;

@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import Image from "next/image";
+import { useTranslations, useLocale } from "next-intl";
 import moment from "moment";
 import icoNext from "@images/guestservices/icon-next.svg";
 import "react-big-calendar/lib/css/react-big-calendar.css";
@@ -15,7 +16,8 @@ export default function CommonCalendar({
   onCreateReservation,
 }) {
   const [currentDate, setCurrentDate] = useState(new Date());
-
+  const currentLocale = useLocale();
+  const dict = useTranslations();
   const today = moment().startOf("day");
   const tomorrow = moment().add(1, "day").startOf("day");
   const minDate = moment().subtract(1, "month").startOf("month").toDate();
@@ -121,11 +123,55 @@ export default function CommonCalendar({
     const dateStr = moment(date).format("YYYY-MM-DD");
     const isWeekend = day === 0 || day === 6;
     const isHoliday = HOLIDAYS.includes(dateStr);
-    const isDisabled = isWeekend || isHoliday;
+    
+    // 현재 표시되는 달과 비교하여 이전달/다음달인지 확인
+    const isCurrentMonth = moment(date).isSame(currentDate, 'month');
+    
+    // 현재 달이 아닌 경우는 기본 스타일 사용 (react-big-calendar 기본 opacity 적용)
+    if (!isCurrentMonth) {
+      return <span>{moment(date).date()}</span>;
+    }
+    
+    // 현재 달의 경우
+    let textColor = '';
+    let shouldApplyOpacity = false;
+    
+    if (day === 0) { // 일요일
+      textColor = '#CC0000';
+      // 현재 달의 일요일은 opacity 적용하지 않음
+    } else if (day === 6) { // 토요일
+      textColor = '#0060CC';
+      // 현재 달의 토요일은 opacity 적용하지 않음
+    } else if (isHoliday) {
+      // 현재 달의 공휴일만 opacity 적용
+      shouldApplyOpacity = true;
+    }
 
     return (
-      <span className={isDisabled ? "opacity-20" : ""}>
+      <span 
+        className={shouldApplyOpacity ? "opacity-20" : ""}
+        style={textColor ? { color: textColor } : {}}
+      >
         {moment(date).date()}
+      </span>
+    );
+  };
+
+  // 요일 헤더 커스터마이징
+  const CustomHeader = ({ date }) => {
+    const day = moment(date).day();
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    
+    let textColor = '';
+    if (day === 0) { // 일요일
+      textColor = '#CC0000';
+    } else if (day === 6) { // 토요일
+      textColor = '#0060CC';
+    }
+
+    return (
+      <span style={textColor ? { color: textColor } : {}}>
+        {dayNames[day]}
       </span>
     );
   };
@@ -141,7 +187,7 @@ export default function CommonCalendar({
                 ${resource.paymentType === "무료" ? "text-[#3C3A34] bg-[#E6E2E1]" : "text-[#E6E2E1] bg-[#3C3A34]"}
                 inline-block font-bold text-[12px] mr-[4px] py-[2px] px-[7px]`}
               >
-                  {resource.paymentType}
+                  {currentLocale === 'ko' ? resource.paymentType : (resource.paymentType === "무료" ? 'Free' : 'Paid')}
               </span>
               <span className="inline-block text-[#fff] font-medium">{resource.resveStartTime} ~ {resource.resveEndTime}</span>
               <div className="text-[#fff] text-[12px]">{resource.realUser} ({resource.companyName})</div>
@@ -193,6 +239,7 @@ export default function CommonCalendar({
           event: CustomEvent,
           month: {
             dateHeader: CustomDateHeader,
+            header: CustomHeader, // 요일 헤더 컴포넌트 추가
           },
         }}
         onSelectEvent={onSelectEvent}

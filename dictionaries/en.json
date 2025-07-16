@@ -327,6 +327,9 @@
         "reservationType": "Reservation Type",
         "meetingRoom": "Meeting Room",
         "reserver": "Reserver",
+        "realUser": "User",
+        "realUserPhone": "User Phone",
+        "realUserEmail": "User Email",
         "reservationDateTime": "Reservation Date & Time",
         "attendees": "Attendees",
         "reservationStatus": "Reservation Status"
@@ -366,6 +369,9 @@
         "reservationType": "Reservation Type",
         "meetingRoom": "Meeting Room",
         "reserver": "Reserver",
+        "realUser": "User",
+        "realUserPhone": "User Phone",
+        "realUserEmail": "User Email",
         "reservationDateTime": "Reservation Date & Time",
         "attendees": "Attendees",
         "reservationStatus": "Reservation Status"

@@ -559,11 +559,25 @@ export default function MeetingRoom({ params }) {
                     {detailModalContent?.location}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {dict("work.meetingroom.table.reserver")}
+                    {dict("work.meetingroom.table.realUser")}
                   </th>
                   <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.realUser}{" "}
                     {detailModalContent?.companyName}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.realUserPhone")}
+                  </th>
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.realUserTel || '-'}
+                  </td>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.realUserEmail")}
+                  </th>
+                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.realUserEmail || '-'}
                   </td>
                 </tr>
                 <tr>

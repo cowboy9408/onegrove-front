@@ -549,6 +549,9 @@
         "reservationType": "예약형태",
         "meetingRoom": "Meeting Room",
         "reserver": "예약자",
+        "realUser": "사용자",
+        "realUserPhone": "사용자 전화번호",
+        "realUserEmail": "사용자 이메일",
         "reservationDateTime": "예약일시",
         "attendees": "참석인원",
         "reservationStatus": "예약상태"
@@ -588,6 +591,9 @@
         "reservationType": "예약형태",
         "meetingRoom": "Meeting Room",
         "reserver": "예약자",
+        "realUser": "사용자",
+        "realUserPhone": "사용자 전화번호",
+        "realUserEmail": "사용자 이메일",
         "reservationDateTime": "예약일시",
         "attendees": "참석인원",
         "reservationStatus": "예약상태"

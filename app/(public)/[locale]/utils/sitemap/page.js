@@ -144,7 +144,7 @@ export default function Sitemap() {
                   <li key={i}>
                     {dep?.subList ? (
                       <div className="flex-col lg:gap-4">
-                        <p className="lg:text-f16 font-medium text-themeblack break-words ">
+                        <p className="lg:text-f16 font-medium text-themeBlack break-words ">
                           {dep.name}
                         </p>
                         <ul className="lg:pl-2.5 pl-1">
@@ -163,7 +163,7 @@ export default function Sitemap() {
                     ) : (
                       <Link
                         href={dep?.link}
-                        className="text-f14 lg:text-f16 font-medium text-themeblack"
+                        className="text-f14 lg:text-f16 font-medium text-themeBlack"
                       >
                         {dep.name}
                       </Link>

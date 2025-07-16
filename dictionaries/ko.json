@@ -519,6 +519,10 @@
         "memberPlaceholder": "참석인원을 입력해주세요",
         "user": "사용자",
         "userPlaceholder": "실제 사용자를 입력해주세요",
+        "phone": "전화번호",
+        "phonePlaceholder": "전화번호를 입력해주세요",
+        "email": "이메일",
+        "emailPlaceholder": "이메일을 입력해주세요",
         "note": "비고",
         "notePlaceholder": "비고사항을 입력해주세요",
         "confirm": "예약하기"
@@ -545,6 +549,9 @@
         "reservationType": "예약형태",
         "meetingRoom": "Meeting Room",
         "reserver": "예약자",
+        "realUser": "사용자",
+        "realUserPhone": "사용자 전화번호",
+        "realUserEmail": "사용자 이메일",
         "reservationDateTime": "예약일시",
         "attendees": "참석인원",
         "reservationStatus": "예약상태"
@@ -584,6 +591,9 @@
         "reservationType": "예약형태",
         "meetingRoom": "Meeting Room",
         "reserver": "예약자",
+        "realUser": "사용자",
+        "realUserPhone": "사용자 전화번호",
+        "realUserEmail": "사용자 이메일",
         "reservationDateTime": "예약일시",
         "attendees": "참석인원",
         "reservationStatus": "예약상태"

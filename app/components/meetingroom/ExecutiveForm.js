@@ -192,7 +192,13 @@ export default function ExecutiveForm({
       const firstRoom = roomListByLocation[0];
       if (!selectedRoom || !roomListByLocation.find(room => room.id === selectedRoom)) {
         setSelectedRoom(firstRoom.id);
-        setFormData(prev => ({ ...prev, roomId: firstRoom.id }));
+        setFormData(prev => ({ 
+          ...prev, 
+          roomId: firstRoom.id,
+          // 위치나 방이 변경될 때 기존 시간 초기화
+          resveStartTime: null,
+          resveEndTime: null
+        }));
         
         // 새로운 방이 선택되면 예약된 시간 조회 및 방 정보 조회
         if (formData?.resveDate) {
@@ -212,6 +218,23 @@ export default function ExecutiveForm({
       }
     }
   }, [selectedRoom, formData?.resveDate]);
+
+  // disabledTimes가 변경될 때 현재 선택된 시간이 disabled인지 체크
+  useEffect(() => {
+    if (disabledTimes.length > 0 && formData?.resveStartTime && formData?.resveEndTime) {
+      const startTime = dayjs(formData.resveStartTime, "HH:mm:ss");
+      const endTime = dayjs(formData.resveEndTime, "HH:mm:ss");
+      
+      // 현재 선택된 시간이 disabled인지 체크
+      if (isTimeDisabled(startTime, endTime)) {
+        setFormData(prev => ({
+          ...prev,
+          resveStartTime: null,
+          resveEndTime: null
+        }));
+      }
+    }
+  }, [disabledTimes]);
 
   useEffect(() => {
     const {

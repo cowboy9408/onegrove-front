@@ -14,7 +14,7 @@ import KeyVisual from "@/app/components/common/KeyVisual/KeyVisual";
 import ListCol4 from "@/app/components/common/ListCol4/page";
 import BottomList from "@/app/components/common/BottomList/bottomList";
 import LineBanner from "@/app/components/common/LineBanner/page";
-import MapPage from "@/app/components/mappage";
+import LifestyleMap from "@/app/components/lifestyle-map";
 import { useTranslations, useLocale } from "next-intl";
 import Nodata from "@/app/components/common/NoData/nodata";
 import useSWR from "swr";
@@ -336,7 +336,7 @@ export default function LifeStylePage(callback, deps) {
                 }
               />
               
-              {searchParams.get("map") === "true" && (
+              {/* {searchParams.get("map") === "true" && ( */}
                 <button
                   className={`lg:w-[24px] lg:h-[24px]`}
                   type={"button"}
@@ -353,7 +353,7 @@ export default function LifeStylePage(callback, deps) {
                     className="w-full h-full"
                   />
                 </button>
-              )}
+              {/* )} */}
 
               <Modal
                 closable={{ "aria-label": "Custom Close Button" }}
@@ -371,7 +371,7 @@ export default function LifeStylePage(callback, deps) {
                 }}
                 footer=""
               >
-                <MapPage />
+                <LifestyleMap key={isModalOpen ? 'modal-open' : 'modal-closed'} />
               </Modal>
             </div>
           </div>

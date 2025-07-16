@@ -5,13 +5,30 @@ import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { Modal } from "antd";
+import LifestyleMap from "@/app/components/lifestyle-map";
 
 export default function Footer() {
   const dict = useTranslations();
   const [isVisual, setIsVisual] = useState(40);
   const [lastScrollTop, setLastScrollTop] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const pathname = usePathname();
   const currentLocale = useLocale();
+
+  //modal
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
+
   const headerScrollUpDown = (e) => {
     const scrollTop = window?.scrollY;
     let tempIsVisual = false;
@@ -207,8 +224,11 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16  ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
-                  href="/utils/sitemap"
+                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16 cursor-pointer ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    showModal();
+                  }}
                 >
                   {dict("footer.etcmenu.floor")}
                 </span>
@@ -299,6 +319,26 @@ export default function Footer() {
         </ul>
         <div className="flex justify-between gap-[12px] xl:gap-0 items-start xl:items-center text-[#3D3935] flex-col xl:flex-row mt-[-8px] xl:mt-0"></div>
       </div>
+
+
+      <Modal
+        closable={{ "aria-label": "Custom Close Button" }}
+        open={isModalOpen}
+        onOk={handleOk}
+        onCancel={handleCancel}
+        centered
+        width={{
+          xs: "90%",
+          sm: "90%",
+          md: "90%",
+          lg: "90%",
+          xl: "90%",
+          xxl: "90%",
+        }}
+        footer=""
+      >
+        <LifestyleMap key={isModalOpen ? 'modal-open' : 'modal-closed'} />
+      </Modal>
     </footer>
   );
 }

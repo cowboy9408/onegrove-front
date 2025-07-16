@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useLocale } from "next-intl";
 import Image from "next/image";
 import Loading from "@/app/components/common/loading";
@@ -10,6 +10,8 @@ const LifestyleMap = () => {
   const locale = useLocale();
   const mapContainerRef = useRef(null);
   const imageRef = useRef(null);
+  const rafRef = useRef(null); // requestAnimationFrame 참조
+  const boundaryRef = useRef({ maxX: 0, maxY: 0 }); // 드래그 경계 캐시
   
   // 층별 데이터
   const floors = [
@@ -29,25 +31,41 @@ const LifestyleMap = () => {
   const [imageError, setImageError] = useState(false);
 
   // 확대/축소 단계 (10단계)
-  const scaleSteps = [0.4, 0.6, 0.8, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
+  const scaleSteps = [0.4, 0.6, 0.8, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5];
   const currentScaleIndex = scaleSteps.indexOf(scale);
 
+  // 드래그 경계 계산 및 캐시
+  const updateBoundary = useCallback(() => {
+    const container = mapContainerRef.current;
+    const image = imageRef.current;
+    
+    if (container && image) {
+      const containerRect = container.getBoundingClientRect();
+      const imageRect = image.getBoundingClientRect();
+      
+      boundaryRef.current = {
+        maxX: Math.max(0, (imageRect.width - containerRect.width) / 2),
+        maxY: Math.max(0, (imageRect.height - containerRect.height) / 2)
+      };
+    }
+  }, []);
+
   // 확대
-  const zoomIn = () => {
+  const zoomIn = useCallback(() => {
     if (currentScaleIndex < scaleSteps.length - 1) {
       setScale(scaleSteps[currentScaleIndex + 1]);
     }
-  };
+  }, [currentScaleIndex, scaleSteps]);
 
   // 축소
-  const zoomOut = () => {
+  const zoomOut = useCallback(() => {
     if (currentScaleIndex > 0) {
       setScale(scaleSteps[currentScaleIndex - 1]);
     }
-  };
+  }, [currentScaleIndex, scaleSteps]);
 
   // 드래그/터치 시작
-  const handleStart = (e) => {
+  const handleStart = useCallback((e) => {
     if (scale > 1) {
       setIsDragging(true);
       const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
@@ -56,41 +74,56 @@ const LifestyleMap = () => {
         x: clientX - position.x,
         y: clientY - position.y
       });
+      updateBoundary(); // 드래그 시작 시 한번만 경계 계산
     }
-  };
+  }, [scale, position, updateBoundary]);
 
   // 드래그/터치 중
-  const handleMove = (e) => {
+  const handleMove = useCallback((e) => {
     if (isDragging && scale > 1) {
       e.preventDefault(); // 터치 스크롤 방지
+      
       const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
       const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
       const newX = clientX - dragStart.x;
       const newY = clientY - dragStart.y;
       
-      // 드래그 범위 제한
-      const container = mapContainerRef.current;
-      const image = imageRef.current;
+      // requestAnimationFrame으로 부드러운 드래그
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
       
-      if (container && image) {
-        const containerRect = container.getBoundingClientRect();
-        const imageRect = image.getBoundingClientRect();
-        
-        const maxX = Math.max(0, (imageRect.width - containerRect.width) / 2);
-        const maxY = Math.max(0, (imageRect.height - containerRect.height) / 2);
+      rafRef.current = requestAnimationFrame(() => {
+        const { maxX, maxY } = boundaryRef.current;
         
         setPosition({
           x: Math.max(-maxX, Math.min(maxX, newX)),
           y: Math.max(-maxY, Math.min(maxY, newY))
         });
-      }
+      });
     }
-  };
+  }, [isDragging, scale, dragStart]);
 
   // 드래그/터치 종료
-  const handleEnd = () => {
+  const handleEnd = useCallback(() => {
     setIsDragging(false);
-  };
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+    }
+  }, []);
+
+  // 마우스 휠로 확대/축소
+  const handleWheel = useCallback((e) => {
+    e.preventDefault();
+    
+    if (e.deltaY < 0) {
+      // 휠을 위로 (확대)
+      zoomIn();
+    } else {
+      // 휠을 아래로 (축소)
+      zoomOut();
+    }
+  }, [zoomIn, zoomOut]);
 
   // 층 변경시 위치 리셋
   const handleFloorChange = (floorId) => {
@@ -105,6 +138,8 @@ const LifestyleMap = () => {
   const handleImageLoad = () => {
     setImageLoading(false);
     setImageError(false);
+    // 이미지 로딩 완료 후 경계 업데이트
+    setTimeout(updateBoundary, 0);
   };
 
   // 이미지 로딩 에러
@@ -122,20 +157,44 @@ const LifestyleMap = () => {
     setImageError(false);
   }, []);
 
+  // scale 변경시 경계 업데이트
+  useEffect(() => {
+    if (!imageLoading && !imageError) {
+      setTimeout(updateBoundary, 0);
+    }
+  }, [scale, updateBoundary, imageLoading, imageError]);
+
   // 이벤트 리스너 등록
   useEffect(() => {
+    const container = mapContainerRef.current;
+    
     document.addEventListener("mousemove", handleMove);
     document.addEventListener("mouseup", handleEnd);
     document.addEventListener("touchmove", handleMove, { passive: false });
     document.addEventListener("touchend", handleEnd);
+    
+    // 마우스 휠 이벤트 추가
+    if (container) {
+      container.addEventListener("wheel", handleWheel, { passive: false });
+    }
     
     return () => {
       document.removeEventListener("mousemove", handleMove);
       document.removeEventListener("mouseup", handleEnd);
       document.removeEventListener("touchmove", handleMove);
       document.removeEventListener("touchend", handleEnd);
+      
+      // 마우스 휠 이벤트 제거
+      if (container) {
+        container.removeEventListener("wheel", handleWheel);
+      }
+
+      // requestAnimationFrame 정리
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
     };
-  }, [isDragging, dragStart, scale]);
+  }, [handleMove, handleEnd, handleWheel]);
 
   const currentFloor = floors.find(floor => floor.id === activeFloor);
 
@@ -158,6 +217,10 @@ const LifestyleMap = () => {
       <div 
         className="map-container" 
         ref={mapContainerRef}
+        style={{
+          touchAction: 'none', // 모바일에서 기본 터치 동작 방지
+          userSelect: 'none'   // 텍스트 선택 방지
+        }}
       >
         {/* 확대/축소 버튼 */}
         <div className="zoom-controls">
@@ -187,13 +250,6 @@ const LifestyleMap = () => {
           </button>
         </div>
 
-        {/* 로딩 상태 */}
-        {/* {imageLoading && (
-          <div className="loading-overlay">
-            <div className="loading-spinner"></div>
-            <p>지도를 불러오는 중...</p>
-          </div>
-        )} */}
         <Loading visible={imageLoading} />
 
         {/* 에러 상태 */}
@@ -212,7 +268,10 @@ const LifestyleMap = () => {
           style={{
             transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
             cursor: scale > 1 ? (isDragging ? "grabbing" : "grab") : "default",
-            opacity: imageLoading || imageError ? 0 : 1
+            opacity: imageLoading || imageError ? 0 : 1,
+            touchAction: 'none', // 모바일에서 기본 터치 동작 방지
+            WebkitUserSelect: 'none', // Safari 텍스트 선택 방지
+            userSelect: 'none'
           }}
           onMouseDown={handleStart}
           onTouchStart={handleStart}

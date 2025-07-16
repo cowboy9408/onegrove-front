@@ -138,8 +138,13 @@ function MapPage({
           },
         };
 
-        // 층 정보 매칭 로직
-        let targetFloor = defaultFloor;
+        // 층 정보 매칭 로직 - 기본값을 1층으로 설정
+        const oneFloor = floors.find(floor => {
+          const koName = floor.name.find(n => n.lang === currentLocale || "ko");
+          return koName && koName.text === '1F';
+        });
+        let targetFloor = oneFloor ? oneFloor.id : defaultFloor;
+        
         if (initialFloor && floors) {
           // 텍스트 정규화 함수
           const normalizeFloorText = (text) => {
@@ -207,7 +212,13 @@ function MapPage({
             // console.log("층 정보 매칭 성공:", initialFloor, "->", bestMatch.floor.id, 
             //            `(${bestMatch.floorName}, 점수: ${bestMatch.score}, 타입: ${bestMatch.matchType})`);
           } else {
-            console.log("층 정보 매칭 실패, 기본 층 사용:", initialFloor);
+            console.log("층 정보 매칭 실패, 1층으로 설정:", initialFloor);
+            // 1층 찾기
+            const oneFloor = floors.find(floor => {
+              const koName = floor.name.find(n => n.lang === currentLocale || "ko");
+              return koName && koName.text === '1F';
+            });
+            targetFloor = oneFloor ? oneFloor.id : defaultFloor;
           }
         }
 

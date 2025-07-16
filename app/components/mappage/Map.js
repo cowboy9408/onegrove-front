@@ -164,7 +164,7 @@ const Map = ({
     
     if (candidates.length > 0) {
       const bestMatch = candidates[0];
-      console.log(`POI 매칭 결과: "${targetLocation}" -> "${bestMatch.poiName}" (점수: ${bestMatch.score}, 타입: ${bestMatch.matchType})`);
+      // console.log(`POI 매칭 결과: "${targetLocation}" -> "${bestMatch.poiName}" (점수: ${bestMatch.score}, 타입: ${bestMatch.matchType})`);
       
       // 디버깅을 위한 상위 3개 후보 출력
       if (candidates.length > 1) {
@@ -194,7 +194,7 @@ const Map = ({
           try {
             dabeeoMap.context.setActiveFloor(poi.floorId);
             floorChanged = true;
-            console.log(`POI 층 변경 성공 (setActiveFloor): ${poi.floorId}`);
+            // console.log(`POI 층 변경 성공 (setActiveFloor): ${poi.floorId}`);
           } catch (e) {
             console.log("POI setActiveFloor 실패:", e.message);
           }
@@ -207,9 +207,9 @@ const Map = ({
             if (dabeeoMap.context.container || document.querySelector(".map")) {
               await dabeeoMap.context.changeFloor(poi.floorId);
               floorChanged = true;
-              console.log(`POI 층 변경 성공 (changeFloor): ${poi.floorId}`);
+              // console.log(`POI 층 변경 성공 (changeFloor): ${poi.floorId}`);
             } else {
-              console.log("POI changeFloor 스킵 - container 없음");
+              // console.log("POI changeFloor 스킵 - container 없음");
             }
           } catch (e) {
             console.log("POI changeFloor 실패:", e.message);
@@ -217,7 +217,7 @@ const Map = ({
         }
         
         if (!floorChanged) {
-          console.log("POI 층 변경 실패, 현재 층에서 진행");
+          // console.log("POI 층 변경 실패, 현재 층에서 진행");
         } else {
           // 층 변경 후 잠시 대기
           await new Promise(resolve => setTimeout(resolve, 300));
@@ -241,10 +241,10 @@ const Map = ({
       if (dabeeoMap.tag && typeof dabeeoMap.tag.setPOITag === "function") {
         removeHighlightTag(dabeeoMap); // 기존 태그 제거
         const highlightTag = document.createElement('div');
-        highlightTag.style.width = '40px';
-        highlightTag.style.height = '40px';
-        highlightTag.style.backgroundColor = 'rgba(255, 0, 0, 0.6)';
-        highlightTag.style.border = '3px solid #ff0000';
+        highlightTag.style.width = '48px';
+        highlightTag.style.height = '48px';
+        highlightTag.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
+        highlightTag.style.border = '4px solid #ff0000';
         highlightTag.style.borderRadius = '50%';
         highlightTag.style.boxShadow = '0 0 10px rgba(255, 0, 0, 0.8)';
         highlightTag.style.pointerEvents = 'none';
@@ -426,18 +426,33 @@ const Map = ({
 
   // POI 기반 지도 설정 함수
   const setupMapWithPOI = async (dabeeoMap, floors) => {
-    // 허용된 층들만 필터링
-    const allowedFloors = ['2F', '1F', 'B1F', 'B2F'];
-    const filteredFloors = floors ? floors.filter((floor) => {
-      const koName = floor.name.find((n) => n.lang === lang || "ko");
-      return koName && allowedFloors.includes(koName.text);
-    }) : [];
+    // 허용된 층들만 필터링하고 순서 지정
+    const floorOrder = [
+      { original: 'B2F', display: lang === 'ko' ? '지하 2층' : 'B2F' },
+      { original: 'B1F', display: lang === 'ko' ? '지하 1층' : 'B1F' },
+      { original: '1F', display: lang === 'ko' ? '1층' : '1F' },
+      { original: '2F', display: lang === 'ko' ? '2층' : '2F' }
+    ];
 
-    // 첫 번째 층 탭 활성화 함수
-    const activateFirstFloorTab = () => {
-      if (filteredFloors && filteredFloors.length > 0) {
-        const firstFloorId = filteredFloors[0].id;
-        setCurrentFloor(firstFloorId);
+    const filteredFloors = floors ? floorOrder.map(floorInfo => {
+      return floors.find(floor => {
+        const koName = floor.name.find((n) => n.lang === lang || "ko");
+        return koName && koName.text === floorInfo.original;
+      });
+    }).filter(Boolean) : [];
+
+    // 1층 탭 활성화 함수 (매칭되는 층이나 가게명이 없을 경우 1층이 default)
+    const activateDefaultFloorTab = () => {
+      // 1층 찾기
+      const oneFloor = filteredFloors.find(floor => {
+        const koName = floor.name.find((n) => n.lang === lang || "ko");
+        return koName && koName.text === '1F';
+      });
+      
+      const defaultFloorId = oneFloor ? oneFloor.id : (filteredFloors.length > 0 ? filteredFloors[0].id : null);
+      
+      if (defaultFloorId) {
+        setCurrentFloor(defaultFloorId);
         
         // 탭 UI 업데이트
         setTimeout(() => {
@@ -446,7 +461,7 @@ const Map = ({
             const allFloorItems = floorList.querySelectorAll(`.${styles.floorItem}`);
             allFloorItems.forEach(floorItem => {
               floorItem.classList.remove(styles.floorItemActive);
-              if (floorItem.getAttribute('data-floor-id') === firstFloorId) {
+              if (floorItem.getAttribute('data-floor-id') === defaultFloorId) {
                 floorItem.classList.add(styles.floorItemActive);
               }
             });
@@ -456,14 +471,20 @@ const Map = ({
     };
 
     if (!targetLocation) {
-      // targetLocation이 없으면 첫 번째 층, 줌 19, 하이라이트 없음
-      if (filteredFloors && filteredFloors.length > 0) {
-        const firstFloor = filteredFloors[0];
-        await dabeeoMap.context.changeFloor(firstFloor.id);
+      // targetLocation이 없으면 1층, 줌 19, 하이라이트 없음
+      const oneFloor = filteredFloors.find(floor => {
+        const koName = floor.name.find((n) => n.lang === lang || "ko");
+        return koName && koName.text === '1F';
+      });
+      
+      const defaultFloor = oneFloor || (filteredFloors.length > 0 ? filteredFloors[0] : null);
+      
+      if (defaultFloor) {
+        await dabeeoMap.context.changeFloor(defaultFloor.id);
         await centerMapAndZoom19(dabeeoMap);
-        await moveToFloorCenter(dabeeoMap, firstFloor.id, mapData);
+        await moveToFloorCenter(dabeeoMap, defaultFloor.id, mapData);
         removeHighlightTag(dabeeoMap);
-        activateFirstFloorTab(); // 첫 번째 탭 활성화
+        activateDefaultFloorTab(); // 1층 탭 활성화
       }
       return;
     }
@@ -478,30 +499,35 @@ const Map = ({
       setOriginalTargetFloorId(matchedPOI.floorId); // 원래 타겟 층 저장
       await highlightAndMoveToPOI(dabeeoMap, matchedPOI);
     } else {
-      // 매칭되는 POI가 없으면: 첫 번째 층, 줌 19, 하이라이트 없음
-      console.log("매칭되는 POI가 없음 - 첫 번째 층으로 이동");
-      if (filteredFloors && filteredFloors.length > 0) {
-        const firstFloor = filteredFloors[0];
-        
+      // 매칭되는 POI가 없으면: 1층, 줌 19, 하이라이트 없음
+      console.log("매칭되는 POI가 없음 - 1층으로 이동");
+      const oneFloor = filteredFloors.find(floor => {
+        const koName = floor.name.find((n) => n.lang === lang || "ko");
+        return koName && koName.text === '1F';
+      });
+      
+      const defaultFloor = oneFloor || (filteredFloors.length > 0 ? filteredFloors[0] : null);
+      
+      if (defaultFloor) {        
         // 안전한 층 변경
         let floorChanged = false;
         if (dabeeoMap.context && typeof dabeeoMap.context.setActiveFloor === "function") {
           try {
-            dabeeoMap.context.setActiveFloor(firstFloor.id);
+            dabeeoMap.context.setActiveFloor(defaultFloor.id);
             floorChanged = true;
           } catch (e) {
-            console.log("첫 번째 층 setActiveFloor 실패:", e.message);
+            console.log("1층 setActiveFloor 실패:", e.message);
           }
         }
         
         if (!floorChanged && dabeeoMap.context && typeof dabeeoMap.context.changeFloor === "function") {
           try {
             if (dabeeoMap.context.container || document.querySelector(".map")) {
-              await dabeeoMap.context.changeFloor(firstFloor.id);
+              await dabeeoMap.context.changeFloor(defaultFloor.id);
               floorChanged = true;
             }
           } catch (e) {
-            console.log("첫 번째 층 changeFloor 실패:", e.message);
+            console.log("1층 changeFloor 실패:", e.message);
           }
         }
         
@@ -510,9 +536,9 @@ const Map = ({
         }
         
         await centerMapAndZoom19(dabeeoMap);
-        await moveToFloorCenter(dabeeoMap, firstFloor.id, mapData);
+        await moveToFloorCenter(dabeeoMap, defaultFloor.id, mapData);
         removeHighlightTag(dabeeoMap);
-        activateFirstFloorTab(); // 첫 번째 탭 활성화
+        activateDefaultFloorTab(); // 1층 탭 활성화
       }
     }
   };
@@ -631,32 +657,49 @@ const Map = ({
       // 목록을 새로 그리기 전에 기존 내용을 모두 지웁니다.
       floorList.innerHTML = "";
 
-        // 현재 활성화된 층 설정 (매칭된 층 ID 우선, 그 다음 현재 층, 마지막으로 첫 번째 층)
+        // 현재 활성화된 층 설정 (매칭된 층 ID 우선, 그 다음 현재 층, 마지막으로 1층)
+        const oneFloor = floors.find(floor => {
+          const koName = floor.name.find((n) => n.lang === lang || "ko");
+          return koName && koName.text === '1F';
+        });
+        
         const currentActiveFloor = matchedFloorId || 
           (dabeeoMap.context.getCurrentFloor ? dabeeoMap.context.getCurrentFloor() : null) || 
+          oneFloor?.id ||
           floors[0]?.id;
         
-        // 현재 층이 설정되지 않은 경우 강제로 첫 번째 층 설정
-        const finalActiveFloor = currentActiveFloor || floors[0]?.id;
+        // 현재 층이 설정되지 않은 경우 강제로 1층 설정
+        const finalActiveFloor = currentActiveFloor || oneFloor?.id || floors[0]?.id;
         setCurrentFloor(finalActiveFloor);
         
         // console.log("초기 활성화 층 설정:", finalActiveFloor);
 
-        // 표시할 층들을 필터링합니다 (2F, 1F, B1F, B2F만 표시)
-        const allowedFloors = ['2F', '1F', 'B1F', 'B2F'];
-        const filteredFloors = floors.filter((floor) => {
-          const koName = floor.name.find((n) => n.lang === lang || "ko");
-          return koName && allowedFloors.includes(koName.text);
+        // 표시할 층들을 필터링하고 순서 지정 (지하 2층, 지하 1층, 1층, 2층 순)
+        const floorOrder = [
+          { original: 'B2F', display: lang === 'ko' ? '지하 2층' : 'B2F' },
+          { original: 'B1F', display: lang === 'ko' ? '지하 1층' : 'B1F' },
+          { original: '1F', display: lang === 'ko' ? '1층' : '1F' },
+          { original: '2F', display: lang === 'ko' ? '2층' : '2F' }
+        ];
+
+        // 순서대로 층을 정렬
+        const filteredFloors = floorOrder.map(floorInfo => {
+          return floors.find(floor => {
+            const koName = floor.name.find((n) => n.lang === lang || "ko");
+            return koName && koName.text === floorInfo.original;
+          });
+        }).filter(Boolean).map((floor, index) => {
+          // 표시용 텍스트 추가
+          return {
+            ...floor,
+            displayName: floorOrder[index] ? floorOrder[index].display : floor.name.find((n) => n.lang === lang || "ko")?.text
+          };
         });
 
         // 각 층에 대한 UI 요소를 생성합니다.
         filteredFloors.forEach((floor) => {
           // 반복문 실행 중 언마운트가 발생하면 작업을 중단합니다.
           if (isCancelled) return;
-
-          // 층 이름 중 한국어(ko) 이름을 찾습니다.
-          const koName = floor.name.find((n) => n.lang === lang || "ko");
-          if (!koName) return; // 한국어 이름이 없으면 해당 층은 건너뜁니다.
 
           // 층 이름을 표시할 div 요소를 생성합니다.
           const item = document.createElement("div");
@@ -668,7 +711,8 @@ const Map = ({
             item.classList.add(styles.floorItemActive);
           }
           
-          item.innerText = koName.text;
+          // 표시용 텍스트 사용 (displayName이 있으면 사용, 없으면 기존 로직)
+          item.innerText = floor.displayName || floor.name.find((n) => n.lang === lang || "ko")?.text || "알 수 없음";
 
         // 각 층 아이템에 클릭 이벤트를 추가합니다.
         item.addEventListener("click", async () => {
@@ -764,18 +808,25 @@ const Map = ({
 
       // 지도 로드 완료 후 현재 층 확인 및 탭 활성화
       setTimeout(() => {
-        // 매칭된 층 ID가 있으면 우선 사용, 없으면 지도에서 현재 층 확인, 그것도 없으면 첫 번째 층
+        // 매칭된 층 ID가 있으면 우선 사용, 없으면 지도에서 현재 층 확인, 그것도 없으면 1층
+        const oneFloorForTab = floors.find(floor => {
+          const koName = floor.name.find((n) => n.lang === lang || "ko");
+          return koName && koName.text === '1F';
+        });
+        
         const targetFloorForTab = matchedFloorId || 
           (dabeeoMap.context.getCurrentFloor ? dabeeoMap.context.getCurrentFloor() : null) || 
           currentActiveFloor ||
+          oneFloorForTab?.id ||
           (floors && floors.length > 0 ? floors[0].id : null);
         
         if (targetFloorForTab) {
           updateActiveTab(targetFloorForTab);
         } else if (floors && floors.length > 0) {
-          // 모든 조건이 실패하면 강제로 첫 번째 층 활성화
-          console.log("모든 층 매칭 실패 - 강제로 첫 번째 층 활성화");
-          updateActiveTab(floors[0].id);
+          // 모든 조건이 실패하면 강제로 1층 활성화
+          const fallbackFloor = oneFloorForTab?.id || floors[0].id;
+          console.log("모든 층 매칭 실패 - 강제로 1층 활성화");
+          updateActiveTab(fallbackFloor);
         }
       }, 1000);
       
@@ -785,11 +836,16 @@ const Map = ({
           updateActiveTab(matchedFloorId);
         }, 2000);
       } else {
-        // 매칭된 층이 없는 경우 첫 번째 층 활성화 재시도
+        // 매칭된 층이 없는 경우 1층 활성화 재시도
         setTimeout(() => {
           if (floors && floors.length > 0) {
-            console.log("매칭된 층 없음 - 첫 번째 층 활성화 재시도");
-            updateActiveTab(floors[0].id);
+            const oneFloorForRetry = floors.find(floor => {
+              const koName = floor.name.find((n) => n.lang === lang || "ko");
+              return koName && koName.text === '1F';
+            });
+            const retryFloor = oneFloorForRetry?.id || floors[0].id;
+            console.log("매칭된 층 없음 - 1층 활성화 재시도");
+            updateActiveTab(retryFloor);
           }
         }, 2000);
       }

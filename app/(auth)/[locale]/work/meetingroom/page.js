@@ -294,9 +294,11 @@ export default function MeetingRoom({ params }) {
                   });
                   setIsModalOpen(true);
                 }}
-                className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
+                className="txt button-basic group !min-w-0 bg-themeBlack group-hover:text-themeWhite text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12 font-semibold"
               >
-                {dict("work.meetingroom.reserveButton")}
+                <span className="txt text-themeWhite group-hover:!text-themeBlack !font-semibold">
+                  {dict("work.meetingroom.reserveButton")}
+                </span>
               </button>
           </div>
 
@@ -466,7 +468,7 @@ export default function MeetingRoom({ params }) {
         open={noticeModalOpen}
         centered
         title={
-          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+          <h2 className="mb-[24px] lg:mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
             {dict("work.meetingroom.rules")}
           </h2>
         }

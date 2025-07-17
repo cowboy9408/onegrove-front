@@ -14,6 +14,7 @@ export default function KeyVisual({ data }) {
   const textbox2 = useRef();
   const textbox2in = useRef();
   const imageRefs = useRef([]); // array of image refs
+  const imageItems = useRef([]);
 
   const keyvisuals = [
     {
@@ -49,39 +50,69 @@ export default function KeyVisual({ data }) {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
+      // 텍스트 초기 상태 명시적 설정 (완전히 하얗게, 투명도 제거)
+      if (textbox.current) {
+        gsap.set(textbox.current, { autoAlpha: 1, y: 0 });
+      }
+      if (textbox2.current) {
+        gsap.set(textbox2.current, { autoAlpha: 1, y: 0 });
+      }
+      
+      // 첫 번째 이미지 컨테이너 초기 설정 (125%로 시작)
+      if (imageItems.current[0]) {
+        gsap.set(imageItems.current[0], { 
+          scale: 1.15, 
+          transformOrigin: "center center"
+        });
+      }
+      
+      const initialTl = gsap.timeline({
+        defaults: { ease: "power2.out" },
+      });
+      
+      if (imageItems.current[0]) {
+        initialTl.to(imageItems.current[0], { 
+          scale: 1, 
+          duration: 9
+        });
+      }
+      
       // fade in/out sequence
       const tl = gsap.timeline({
         repeat: -1,
+        delay: 6, // 첫 번째 애니메이션 완료 후 시작
         defaults: { ease: "power2.inOut" },
       });
 
       if(data?.length > 1) {
         data.forEach((_, i) => {
-          tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
-            .to(
-              imageRefs.current[i == (data?.length-1) ? 0 : i + 1],
-              { opacity: 1, duration: 8 },
-              "<",
-            )
-            .to(
-              imageRefs.current[i],
-              { scale: 1, duration: 3, delay: 6 },
-              "<",
-            );
+          const nextIndex = i === (data?.length - 1) ? 0 : i + 1;
+          
+          // 다음 슬라이드 컨테이너를 125%로 미리 설정
+          if (imageItems.current[nextIndex]) {
+            gsap.set(imageItems.current[nextIndex], { scale: 1.25 });
+          }
+          
+          tl
+            .to(imageRefs.current[nextIndex], { opacity: 1, duration: 9 })
+            .to(imageRefs.current[i], { opacity: 0, duration: 4 }, "<")
+            .to(imageItems.current[nextIndex], { scale: 1, duration: 9 }, "<")
+            .to(imageItems.current[i], { scale: 1.15, duration: 8, delay: 1  }, "<");
         });
       } else {
         keyvisuals.forEach((_, i) => {
-          tl.to(imageRefs.current[i], { opacity: 0, duration: 9, delay: 2 })
-            .to(
-              imageRefs.current[i == 4 ? 0 : i + 1],
-              { opacity: 1, duration: 8 },
-              "<",
-            )
-            .to(
-              imageRefs.current[i],
-              { scale: 1, duration: 3, delay: 6 },
-              "<",
-            );
+          const nextIndex = i === 4 ? 0 : i + 1;
+          
+          // 다음 슬라이드 컨테이너를 125%로 미리 설정
+          if (imageItems.current[nextIndex]) {
+            gsap.set(imageItems.current[nextIndex], { scale: 1.25 });
+          }
+          
+          tl
+            .to(imageRefs.current[nextIndex], { opacity: 1, duration: 9 })
+            .to(imageRefs.current[i], { opacity: 0, duration: 4 }, "<")
+            .to(imageItems.current[nextIndex], { scale: 1, duration: 9 }, "<")
+            .to(imageItems.current[i], { scale: 1.15, duration: 8, delay: 1 }, "<");
         });
       }
       
@@ -95,6 +126,11 @@ export default function KeyVisual({ data }) {
             end: () => `+=${container.current.scrollHeight / 2}`,
             pin: true,
             scrub: 0.3,
+            onRefresh: () => {
+              // 스크롤 리프레시시 텍스트 초기 상태 복원
+              if (textbox.current) gsap.set(textbox.current, { autoAlpha: 1, y: 0 });
+              if (textbox2.current) gsap.set(textbox2.current, { autoAlpha: 1, y: 0 });
+            }
           },
         })
         .to(
@@ -103,7 +139,7 @@ export default function KeyVisual({ data }) {
         )
         .to(
           textbox2.current,
-          { y: "-280%", autoAlpha: 0, duration: 4.9, delay: 0.8 },
+          { y: "-280%", autoAlpha: 0, duration: 4.9, delay: 0.2 },
           "<",
         );
     });
@@ -119,12 +155,12 @@ export default function KeyVisual({ data }) {
           <>
             {data?.map((item, index) => (
               <div
-                className={`absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full object-cover z-[-1] ${index === 0 ? "" : "opacity-0"}`}
+                className={`absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full z-[-1] ${index === 0 ? "" : "opacity-0"}`}
                 key={index}
                 ref={(el) => (imageRefs.current[index] = el)}
               >
                 <h1 className="relative z-[1]">
-                  <div className="flex flex-row items-center textboxes font-chap font-bold text-[28px] lg:text-[48px] tracking-widest text-white" ref={textbox}>
+                  <div className="flex flex-row items-center textboxes font-chap font-bold text-[38px] lg:text-[52px] tracking-widest text-white opacity-100" ref={textbox}>
                     {item?.title ? (
                       <>{item?.title}</>
                     ) : (
@@ -138,14 +174,18 @@ export default function KeyVisual({ data }) {
                     )}
                   </div>
                 </h1>
-                <h2 className="mt-[12px] lg:mt-[16px] mx-[20px] relative z-[1]" ref={textbox2}>
+                <h2 className="mt-0 lg:mt-0 mx-[20px] relative z-[1]" ref={textbox2}>
                   <div
-                    className="text-[1rem] lg:text-[1.375rem] font-medium opacity-60 text-center"
+                    className="text-f16 lg:text-f18 font-medium lg:font-normal text-white text-center opacity-100 whitespace-pre-line"
                     ref={textbox2in}
+                    dangerouslySetInnerHTML={{__html: item?.subTitle}}
                   >
-                    {item?.subTitle}
-                  </div>
-                </h2>
+                </div>
+              </h2>
+              <div 
+                className="absolute top-0 left-0 w-full h-full"
+                ref={(el) => (imageItems.current[index] = el)}
+              >
                 <Image
                   src={item?.pcImg?.path}
                   alt={item?.pcImg?.originalName}
@@ -165,24 +205,25 @@ export default function KeyVisual({ data }) {
                   className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
                 />
               </div>
+              </div>
             ))}
           </>
         ) : (
           <>
             <h1>
-              <div className="flex flex-row items-center textboxes" ref={textbox}>
+              <div className="flex flex-row items-center textboxes opacity-100" ref={textbox}>
                 <Image
                   src="/images/main/img_visual_logo.svg"
                   alt={"One Grove"}
-                  width={366}
-                  height={44}
-                  className="w-[279px] lg:w-[366px] h-auto"
+                  width={315}
+                  height={38}
+                  className="w-[237px] lg:w-[315px] h-auto"
                 />
               </div>
             </h1>
             <h2 className="mt-[12px] lg:mt-[16px] mx-[20px]" ref={textbox2}>
               <div
-                className="text-[1rem] lg:text-[1.375rem] font-medium opacity-60 text-center"
+                className="text-[1rem] lg:text-[1.375rem] font-medium text-center opacity-100"
                 ref={textbox2in}
               >
                 {"One Grove"}
@@ -195,24 +236,29 @@ export default function KeyVisual({ data }) {
                 key={index}
                 ref={(el) => (imageRefs.current[index] = el)}
               >
-                <Image
-                  src={item?.src}
-                  alt={item?.alt}
-                  width={1920}
-                  height={958}
-                  placeholder="blur"
-                  blurDataURL={base64 + blurImg}
-                  className={`absolute top-0 left-0 hidden lg:block w-full h-full object-cover`}
-                />
-                <Image
-                  src={item?.moSrc}
-                  alt={item?.moSrc}
-                  width={360}
-                  height={800}
-                  placeholder="blur"
-                  blurDataURL={base64 + blurImg}
-                  className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
-                />
+                <div 
+                  className="absolute top-0 left-0 w-full h-full"
+                  ref={(el) => (imageItems.current[index] = el)}
+                >
+                  <Image
+                    src={item?.src}
+                    alt={item?.alt}
+                    width={1920}
+                    height={958}
+                    placeholder="blur"
+                    blurDataURL={base64 + blurImg}
+                    className={`absolute top-0 left-0 hidden lg:block w-full h-full object-cover`}
+                  />
+                  <Image
+                    src={item?.moSrc}
+                    alt={item?.moSrc}
+                    width={360}
+                    height={800}
+                    placeholder="blur"
+                    blurDataURL={base64 + blurImg}
+                    className={`absolute top-0 left-0 block lg:hidden w-full h-full object-cover`}
+                  />
+                </div>
               </div>
             ))}
           </>

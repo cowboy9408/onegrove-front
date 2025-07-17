@@ -114,10 +114,11 @@ export default function KeyVisual({ data }) {
                     ref={textbox2}
                   >
                     <div
-                      className="opacity-80 lg:opacity-90 text-center"
+                      className="opacity-80 lg:opacity-90 text-center whitespace-pre-line"
                       ref={textbox2in}
+                      dangerouslySetInnerHTML={{__html: item?.keyVisualSubTitle}}
                     >
-                      {item?.keyVisualSubTitle}
+                      {/* {item?.keyVisualSubTitle} */}
                     </div>
                   </h2>
                   {/*<h2 className="text-f14 lg:text-f22 lg:mt-2.5 visible lg:hidden">*/}

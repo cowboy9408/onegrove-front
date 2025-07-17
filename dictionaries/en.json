@@ -323,7 +323,7 @@
       "reservationInfo": "Reservation Information",
       "reservationNotice": "A quotation will be sent within 3 days of Executive Room reservation.",
       "table": {
-        "meetingName": "Meeting Name",
+        "meetingName": "Meeting Contents",
         "reservationType": "Reservation Type",
         "meetingRoom": "Meeting Room",
         "reserver": "Reserver",
@@ -365,7 +365,7 @@
       "reservationInfo": "Reservation Information",
       "reservationNotice": "A quotation will be sent within 3 days of Meeting Room reservation.",
       "table": {
-        "meetingName": "Meeting Name",
+        "meetingName": "Meeting Contents",
         "reservationType": "Reservation Type",
         "meetingRoom": "Meeting Room",
         "reserver": "Reserver",

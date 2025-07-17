@@ -406,36 +406,3 @@ h3 {
   border-radius: 4px !important;
   border: 1px solid #e5e7eb !important;
 }
-
-// 모바일에서 input 자동 확대 방지
-// iOS Safari에서 font-size가 16px 미만인 input에 포커스할 때 자동 확대되는 것을 방지
-@media (max-width: 959px) {
-  // 모든 input 요소에 최소 16px font-size 적용하여 자동 확대 방지
-  input,
-  textarea,
-  select,
-  .ant-input,
-  .ant-input-affix-wrapper .ant-input,
-  .ant-picker-input > input,
-  .ant-select-selection-search-input {
-    font-size: 16px !important;
-  }
-  
-  // placeholder 텍스트도 16px로 설정
-  input::placeholder,
-  textarea::placeholder,
-  .ant-input::placeholder,
-  .ant-input-affix-wrapper .ant-input::placeholder {
-    font-size: 16px !important;
-  }
-  
-  // 개발자가 기존 12px 스타일을 유지하고 싶다면 이 클래스를 사용
-  // 예: <input className="input-no-zoom" />
-  .input-no-zoom {
-    font-size: 16px !important;
-    
-    &::placeholder {
-      font-size: 16px !important;
-    }
-  }
-}

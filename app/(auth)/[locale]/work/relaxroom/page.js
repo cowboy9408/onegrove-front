@@ -688,7 +688,7 @@ export default function RelaxRoom({ params }) {
         open={noticeModalOpen}
         centered
         title={
-          <h2 className="mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[14px]">
+          <h2 className="mb-[24px] lg:mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
             {dict("work.relaxroom.rules")}
           </h2>
         }

@@ -16,11 +16,11 @@ export default function TermsModal({
     <Modal
       rootClassName="util-modal policy-wrap"
       title={
-        <div className="w-full mx-auto box-border ">
-          <h1 className="text-f28 font-bold text-center xl:text-f44">
+        <div className="w-full mx-[-20px] lg:mx-auto box-border">
+          <h1 className="text-f28 font-bold text-center xl:text-f44 !mt-[20px] lg:!mt-[60px]">
             {dict("util.terms.title")}
           </h1>
-          <p className="text-f18 !text-themeBlack text-center font-bold lg:mt-10">
+          <p className="!text-f20 !text-themeBlack text-center font-bold lg:mt-10 xl:!text-f28">
             {dict("util.terms.subTitle")}
           </p>
         </div>
@@ -48,7 +48,7 @@ export default function TermsModal({
         xxl: "1200px",
       }}
     >
-      <div>
+      <div className="mx-[-20px] lg:mx-auto">
         {currentLocale === "en" ? (
           <div>
             <section>

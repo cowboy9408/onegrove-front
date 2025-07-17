@@ -536,19 +536,19 @@ export default function MeetingRoom({ params }) {
       >
         {detailModalContent && (
           <div className="px-[-4px] lg:px-[14px] pb-[20px]">
-            <table className="w-full border-collapse">
+            <table className="w-full border-collapse hidden lg:block">
               <tbody>
                 <tr>
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.meetingName")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.content}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.reservationType")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.paymentType}
                   </td>
                 </tr>
@@ -556,14 +556,14 @@ export default function MeetingRoom({ params }) {
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.meetingRoom")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.roomName}{" "}
                     {detailModalContent?.location}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.realUser")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.realUser}{" "}
                     {detailModalContent?.companyName}
                   </td>
@@ -572,13 +572,13 @@ export default function MeetingRoom({ params }) {
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.realUserPhone")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.realUserTel || '-'}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.realUserEmail")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.realUserEmail || '-'}
                   </td>
                 </tr>
@@ -586,7 +586,7 @@ export default function MeetingRoom({ params }) {
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.reservationDateTime")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.resveDate}{" "}
                     {detailModalContent?.resveStartTime} ~{" "}
                     {detailModalContent?.resveEndTime}
@@ -594,7 +594,7 @@ export default function MeetingRoom({ params }) {
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.attendees")}
                   </th>
-                  <td className="border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {detailModalContent?.numberVisitors}
                   </td>
                 </tr>
@@ -603,7 +603,7 @@ export default function MeetingRoom({ params }) {
                     {dict("work.meetingroom.table.reservationStatus")}
                   </th>
                   <td
-                    className={`border border-themeGrayCC w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16 ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
+                    className={`border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16 ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
                   >
                     {detailModalContent?.status}
                   </td>
@@ -611,7 +611,90 @@ export default function MeetingRoom({ params }) {
               </tbody>
             </table>
 
-            <div className="mt-[20px] bg-[#e6e2e180] p-[20px]">
+            <table className="w-ull fborder-collapse lg:hidden block">
+              <tbody>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.meetingName")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.content}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.reservationType")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.paymentType}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.meetingRoom")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.roomName}{" "}
+                    {detailModalContent?.location}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.realUser")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.realUser}{" "}
+                    {detailModalContent?.companyName}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.realUserPhone")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.realUserTel || '-'}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.realUserEmail")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.realUserEmail || '-'}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.reservationDateTime")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.resveDate}{" "}
+                    {detailModalContent?.resveStartTime} ~{" "}
+                    {detailModalContent?.resveEndTime}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.attendees")}
+                  </th>
+                  <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {detailModalContent?.numberVisitors}
+                  </td>
+                </tr>
+                <tr>
+                  <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
+                    {dict("work.meetingroom.table.reservationStatus")}
+                  </th>
+                  <td
+                    className={`border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16 ${detailModalContent?.status === "가예약" ? "text-[#CC0000]" : "text-[#0060CC]"}`}
+                  >
+                    {detailModalContent?.status}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div className="mt-[20px] bg-[#e6e2e180] py-[20px] px-[12px] lg:px-[20px]">
               <p className="font-semibold">
                 · {dict("work.meetingroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
                 
@@ -623,7 +706,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         호실
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         {detailRoom?.roomNumber}
                       </td>
                     </tr> */}
@@ -631,7 +714,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         {dict("work.meetingroom.roomInfo.location")}
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         {detailRoom?.location}
                       </td>
                     </tr>
@@ -639,7 +722,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         {dict("work.meetingroom.roomInfo.maxCapacity")}
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         {detailRoom?.capacity}명
                       </td>
                     </tr>
@@ -647,7 +730,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         {dict("work.meetingroom.roomInfo.operatingHours")}
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         {detailRoom?.startTime} ~ {detailRoom?.endTime}{" "}
                       </td>
                     </tr>
@@ -655,7 +738,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         {dict("work.meetingroom.roomInfo.paidReservationCost")}
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         Meeting Room 1 - 시간 당 200,000원(Vat 별도)<br />
                         Meeting Room 2 - 시간 당 100,000원(Vat 별도)
                       </td>
@@ -664,7 +747,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         {dict("work.meetingroom.roomInfo.freeReservationDeduction")}
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         Meeting Room 1 - 1시간 사용 당 무료 시간 2시간 차감<br />
                         Meeting Room 2 - 1시간 사용 당 무료 시간 1시간 차감
                       </td>
@@ -673,7 +756,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         {dict("work.meetingroom.roomInfo.cancellationPolicy")}
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         무료예약 : 1 영업일전까지 무료 취소 / 이용 당일 취소 및 변경 불가<br />
                         유료예약 : 3 영업일전까지 무료 취소 / 3 영업일 이내 변경 또는 취소시 수수료 20% / 이용 당일 변경 시 수수료 20% , 취소 시 수수료 100%
                       </td>
@@ -682,7 +765,7 @@ export default function MeetingRoom({ params }) {
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
                         {dict("work.meetingroom.roomInfo.notes")}
                       </th>
-                      <td className="border border-themeGrayCC w-[60%] text-f12 text-left py-[8px] px-[10px]">
+                      <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
                         1시간 단위로 예약 가능
                       </td>
                     </tr>

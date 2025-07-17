@@ -14,11 +14,11 @@ const PrivacyModal = ({
     <Modal
       rootClassName="util-modal policy-wrap"
       title={
-        <div className="w-full mx-auto box-border ">
-          <h1 className="text-f28 font-bold text-center xl:text-f44">
+        <div className="w-full mx-[-20px] lg:mx-auto box-border">
+          <h1 className="text-f28 font-bold text-center xl:text-f44 !mt-[20px] lg:!mt-[60px]">
             {dict("util.privacy.title")}
           </h1>
-          <p className="text-f18 !text-themeBlack text-center font-bold lg:mt-10">
+          <p className="!text-f20 !text-themeBlack text-center font-bold lg:mt-10 xl:!text-f28">
             {dict("util.privacy.subTitle")}
           </p>
         </div>
@@ -46,7 +46,7 @@ const PrivacyModal = ({
         xxl: "1200px",
       }}
     >
-      <div className="">
+      <div className="mx-[-20px] lg:mx-auto">
         {currentLocale === "en" ? (
           <div>
             <section>
@@ -87,12 +87,23 @@ const PrivacyModal = ({
                 operations. The outsourced entities and details of such tasks
                 are as follows:
               </p>
-              <table border="1">
+              <table border="1" className="hidden lg:table">
                 <tr>
-                  <th>Entrusted Company</th>
-                  <td>CBRE</td>
-                  <th>Task Description</th>
-                  <td>Leasing consulting services</td>
+                  <th className="!text-f12 lg:!text-f16">Entrusted Company</th>
+                  <td className="!text-f12 lg:!text-f16">CBRE</td>
+                  <th className="!text-f12 lg:!text-f16">Task Description</th>
+                  <td className="!text-f12 lg:!text-f16">Leasing consulting services</td>
+                </tr>
+              </table>
+
+              <table border="1" className="lg:hidden table">
+                <tr>
+                  <th className="!text-f12 lg:!text-f16 border-b border-themeGrayCC">Entrusted Company</th>
+                  <td className="!text-f12 lg:!text-f16">CBRE</td>
+                </tr>
+                <tr>
+                  <th className="!text-f12 lg:!text-f16">Task Description</th>
+                  <td className="!text-f12 lg:!text-f16">Leasing consulting services</td>
                 </tr>
               </table>
               <p>
@@ -216,10 +227,10 @@ const PrivacyModal = ({
                 <br />
               </p>
               <ul class="bullet-list">
-                <li>Privacy Officer: Sue Lee</li>
-                <li>Department: CBRE Marketing</li>
-                <li>Phone: +82-10-3994-8390</li>
-                <li>Email: sue.lee3@cbre.com</li>
+                <li className="!text-f12 lg:!text-f16">Privacy Officer: Sue Lee</li>
+                <li className="!text-f12 lg:!text-f16">Department: CBRE Marketing</li>
+                <li className="!text-f12 lg:!text-f16">Phone: +82-10-3994-8390</li>
+                <li className="!text-f12 lg:!text-f16">Email: sue.lee3@cbre.com</li>
               </ul>
               <p>
                 * Inquiries will be directed to the department in charge of
@@ -291,12 +302,22 @@ const PrivacyModal = ({
                 수 있습니다. 회사가 이용자의 개인정보를 위탁하는 업체 및 업무의
                 내용은 아래와 같습니다.
               </p>
-              <table border="1">
+              <table border="1" className="hidden lg:table">
                 <tr>
-                  <th>업체명</th>
-                  <td>CBRE</td>
-                  <th>위탁업무의 내용</th>
-                  <td>임대 컨설팅 권한의 부여</td>
+                  <th className="!text-f12 lg:!text-f16">업체명</th>
+                  <td className="!text-f12 lg:!text-f16">CBRE</td>
+                  <th className="!text-f12 lg:!text-f16">위탁업무의 내용</th>
+                  <td className="!text-f12 lg:!text-f16">임대 컨설팅 권한의 부여</td>
+                </tr>
+              </table>
+              <table border="1" className="lg:hidden table">
+                <tr>
+                  <th className="!text-f12 lg:!text-f16 border-b border-themeGrayCC">업체명</th>
+                  <td className="!text-f12 lg:!text-f16">CBRE</td>
+                </tr>
+                <tr>
+                  <th className="!text-f12 lg:!text-f16">위탁업무의 내용</th>
+                  <td className="!text-f12 lg:!text-f16">임대 컨설팅 권한의 부여</td>
                 </tr>
               </table>
               <p>
@@ -409,10 +430,10 @@ const PrivacyModal = ({
                 <br />
               </p>
               <ul className="bullet-list">
-                <li>성명 : 이수연</li>
-                <li>담당부서 : CBRE 마케팅</li>
-                <li>전화 : 010-3994-8390</li>
-                <li>이메일 : sue.lee3@cbre.com</li>
+                <li className="!text-f12 lg:!text-f16">성명 : 이수연</li>
+                <li className="!text-f12 lg:!text-f16">담당부서 : CBRE 마케팅</li>
+                <li className="!text-f12 lg:!text-f16">전화 : 010-3994-8390</li>
+                <li className="!text-f12 lg:!text-f16">이메일 : sue.lee3@cbre.com</li>
               </ul>
               <p>
                 * 개인정보 보호 담당부서로 연결됩니다.

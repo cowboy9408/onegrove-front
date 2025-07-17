@@ -17,7 +17,7 @@ export default function BigBanner({ data }) {
           alt={data?.title}
           width={465}
           height={456}
-          className="w-full max-h-[252px] sm:max-h-[504px] lg:max-h-none object-cover"
+          className="w-[320px] lg:w-full h-[256px] sm:h-auto sm:max-h-[504px] lg:max-h-none object-cover mx-auto"
         />
       </div>
       <div className="banner-desc max-w-full w-[640px]">

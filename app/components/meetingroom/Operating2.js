@@ -13,54 +13,54 @@ export default function Operating2() {
           <table className="p-2 w-full border m-2">
             <tbody>
               <tr>
-                <th className="border font-bold text-center p-2">구분</th>
-                <th className="border font-bold text-center p-2">내용</th>
-                <th className="border font-bold text-center p-2">비고</th>
+                <th className="border font-bold text-center p-2 text-f12 lg:text-f14">구분</th>
+                <th className="border font-bold text-center p-2 text-f12 lg:text-f14">내용</th>
+                <th className="border font-bold text-center p-2 text-f12 lg:text-f14">비고</th>
               </tr>
               <tr>
-                <td className="border text-center p-2">이용 대상</td>
-                <td className="border text-center p-2">원그로브 임차인</td>
-                <td className="border text-center p-2">-</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">이용 대상</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">원그로브 임차인</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">-</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">이용 방법</td>
-                <td className="border text-center p-2">원그로브 홈페이지 예약</td>
-                <td className="border text-center p-2">-</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">이용 방법</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">원그로브 홈페이지 예약</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">-</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">운영 시간</td>
-                <td className="border text-center p-2">평일 09:00 ~ 18:00</td>
-                <td className="border text-center p-2">주말 및 공휴일 휴무</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">운영 시간</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">평일 09:00 ~ 18:00</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">주말 및 공휴일 휴무</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">이용 인원</td>
-                <td className="border text-center p-2">3명</td>
-                <td className="border text-center p-2">최대 4명 이용 가능</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">이용 인원</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">3명</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">최대 4명 이용 가능</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">이용 금액</td>
-                <td className="border text-center p-2">시간당 100,000원</td>
-                <td className="border text-center p-2">VAT 별도</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">이용 금액</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">시간당 100,000원</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">VAT 별도</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">결제 방법</td>
-                <td className="border text-center p-2">이용 완료 후 카드 결제</td>
-                <td className="border text-center p-2">세금계산서 발행 가능</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">결제 방법</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">이용 완료 후 카드 결제</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">세금계산서 발행 가능</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">주 사용 용도</td>
-                <td className="border text-center p-2">소규모 미팅/간담회 용도</td>
-                <td className="border text-center p-2">간담회, 임원 면접 등</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">주 사용 용도</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">소규모 미팅/간담회 용도</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">간담회, 임원 면접 등</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">기본 구성</td>
-                <td className="border text-center p-2">정수기 / 75인치 TV / 소파(1인&3인) / 탁상</td>
-                <td className="border text-center p-2">PT 가능</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">기본 구성</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">정수기 / 75인치 TV / 소파(1인&3인) / 탁상</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">PT 가능</td>
               </tr>
               <tr>
-                <td className="border text-center p-2">제공 서비스</td>
-                <td className="border text-center p-2">이그제큐티브 전용 패키지 무료제공<br />(인원수 기준 1인당 1세트)</td>
-                <td className="border text-center p-2">스파클링워터(또는 스틸워터)<br />+ 커피(또는 차) + 다과</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">제공 서비스</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">이그제큐티브 전용 패키지 무료제공<br />(인원수 기준 1인당 1세트)</td>
+                <td className="border p-2 text-f12 lg:text-f14 text-left">스파클링워터(또는 스틸워터)<br />+ 커피(또는 차) + 다과</td>
               </tr>
             </tbody>
           </table>
@@ -76,74 +76,74 @@ export default function Operating2() {
       <table className="p-2 w-full border m-2">
         <tbody>
           <tr>
-            <th className="border font-bold text-center p-2" colSpan={2}>구분</th>
-            <th className="border font-bold text-center p-2">유선번호</th>
-            <th className="border font-bold text-center p-2">비 고</th>
+            <th className="border font-bold text-center p-2 text-f12 lg:text-f14" colSpan={2}>구분</th>
+            <th className="border font-bold text-center p-2 text-f12 lg:text-f14">유선번호</th>
+            <th className="border font-bold text-center p-2 text-f12 lg:text-f14">비 고</th>
           </tr>
           <tr>
-            <td className="border text-center p-2" rowSpan={4}>Reception</td>
-            <td className="border text-center p-2">A 동</td>
-            <td className="border text-center p-2">02-6444-7502 ~ 7503</td>
-            <td className="border text-center p-2">-</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left" rowSpan={4}>Reception</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">A 동</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7502 ~ 7503</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">-</td>
           </tr>
           <tr>
-            <td className="border text-center p-2">B 동</td>
-            <td className="border text-center p-2">02-6444-7504 ~ 7505</td>
-            <td className="border text-center p-2"></td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">B 동</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7504 ~ 7505</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left"></td>
           </tr>
           <tr>
-            <td className="border text-center p-2">C 동</td>
-            <td className="border text-center p-2">02-6444-7506 ~ 7507</td>
-            <td className="border text-center p-2"></td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">C 동</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7506 ~ 7507</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left"></td>
           </tr>
           <tr>
-            <td className="border text-center p-2">D 동</td>
-            <td className="border text-center p-2">02-6444-7508 ~ 7509</td>
-            <td className="border text-center p-2"></td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">D 동</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7508 ~ 7509</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left"></td>
           </tr>
           <tr>
-            <td className="border text-center p-2" rowSpan={2}>Grove Lounge</td>
-            <td className="border text-center p-2">EAST</td>
-            <td className="border text-center p-2">02-6444-7514</td>
-            <td className="border text-center p-2"></td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left" rowSpan={2}>Grove Lounge</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">EAST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7514</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left"></td>
           </tr>
           <tr>
-            <td className="border text-center p-2">WEST</td>
-            <td className="border text-center p-2">02-6444-7515</td>
-            <td className="border text-center p-2"></td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">WEST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7515</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left"></td>
           </tr>
           <tr>
-            <td className="border text-center p-2" rowSpan={2}>Concierge</td>
-            <td className="border text-center p-2">EAST</td>
-            <td className="border text-center p-2">02-6444-7510</td>
-            <td className="border text-center p-2">FAX) 02-6444-7511</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left" rowSpan={2}>Concierge</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">EAST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7510</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">FAX) 02-6444-7511</td>
           </tr>
           <tr>
-            <td className="border text-center p-2">WEST</td>
-            <td className="border text-center p-2">02-6444-7512</td>
-            <td className="border text-center p-2">FAX) 02-6444-7513</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">WEST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">02-6444-7512</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">FAX) 02-6444-7513</td>
           </tr>
           <tr>
-            <td className="border text-center p-2" rowSpan={2}>Meeting Room</td>
-            <td className="border text-center p-2">EAST</td>
-            <td className="border text-center p-2">-</td>
-            <td className="border text-center p-2">컨시어지 문의</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left" rowSpan={2}>Meeting Room</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">EAST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">-</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">컨시어지 문의</td>
           </tr>
           <tr>
-            <td className="border text-center p-2">WEST</td>
-            <td className="border text-center p-2">-</td>
-            <td className="border text-center p-2">컨시어지 문의</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">WEST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">-</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">컨시어지 문의</td>
           </tr>
           <tr>
-            <td className="border text-center p-2" rowSpan={2}>Relax Room</td>
-            <td className="border text-center p-2">EAST</td>
-            <td className="border text-center p-2">-</td>
-            <td className="border text-center p-2">컨시어지 문의</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left" rowSpan={2}>Relax Room</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">EAST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">-</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">컨시어지 문의</td>
           </tr>
           <tr>
-            <td className="border text-center p-2">WEST</td>
-            <td className="border text-center p-2">-</td>
-            <td className="border text-center p-2">컨시어지 문의</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">WEST</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">-</td>
+            <td className="border p-2 text-f12 lg:text-f14 text-left">컨시어지 문의</td>
           </tr>
         </tbody>
       </table>

@@ -545,7 +545,7 @@
       "reservationInfo": "예약 정보",
       "reservationNotice": "Executive Room 예약 시 3일 내로 견적서를 보내드립니다.",
       "table": {
-        "meetingName": "회의명",
+        "meetingName": "회의 내용",
         "reservationType": "예약형태",
         "meetingRoom": "Meeting Room",
         "reserver": "예약자",
@@ -587,7 +587,7 @@
       "reservationInfo": "예약 정보",
       "reservationNotice": "Meeting Room 예약 시 3일 내로 견적서를 보내드립니다.",
       "table": {
-        "meetingName": "회의명",
+        "meetingName": "회의 내용",
         "reservationType": "예약형태",
         "meetingRoom": "Meeting Room",
         "reserver": "예약자",

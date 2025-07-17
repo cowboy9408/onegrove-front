@@ -176,7 +176,7 @@ export default function KeyVisual({ data }) {
                 </h1>
                 <h2 className="mt-0 lg:mt-0 mx-[20px] relative z-[1]" ref={textbox2}>
                   <div
-                    className="text-f16 lg:text-f18 font-medium lg:font-normal text-white text-center opacity-100 whitespace-pre-line"
+                    className="text-f16 lg:text-f18 font-medium lg:font-normal text-white text-center opacity-80 whitespace-pre-line"
                     ref={textbox2in}
                     dangerouslySetInnerHTML={{__html: item?.subTitle}}
                   >
@@ -223,7 +223,7 @@ export default function KeyVisual({ data }) {
             </h1>
             <h2 className="mt-[12px] lg:mt-[16px] mx-[20px]" ref={textbox2}>
               <div
-                className="text-[1rem] lg:text-[1.375rem] font-medium text-center opacity-100"
+                className="text-f16 lg:text-f18 font-medium lg:font-normal text-white text-center opacity-80"
                 ref={textbox2in}
               >
                 {"One Grove"}

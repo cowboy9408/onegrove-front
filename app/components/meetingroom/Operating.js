@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function Operating() {
   return (
-    <div className="px-[14px] pb-[20px]">
+    <div className="px-[-4px] lg:px-[16px] pb-[20px]">
 
       <h4 className="mt-4 mb-2 font-bold">제 17조 [미팅룸 위치 및 운영]</h4>
       <ol>

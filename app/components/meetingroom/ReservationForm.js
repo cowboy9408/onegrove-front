@@ -660,7 +660,7 @@ export default function ReservationForm({
         <li className="w-full flex gap-[8px] lg:gap-[20px] flex-col lg:flex-row">
           <dl className="flex flex-col gap-[4px] lg:gap-[18px] w-full">
             <dt className="text-f16 font-medium">Meeting Room</dt>
-            <dd className="text-f14 flex gap-2">
+            <dd className="text-f14 flex flex-col lg:flex-row gap-2">
               <Select
                 value={selectedLocation}
                 onChange={value => setSelectedLocation(value)}

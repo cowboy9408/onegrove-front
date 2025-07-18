@@ -31,7 +31,7 @@ export default function WhatsOn({ data, listdata }) {
       for (let i = 0; i < listdata.length; i += 2) {
         newList.push(listdata?.slice(i, i + 2));
       }
-      console.log(newList, "2개씩 슬라이드 됨?");
+
       setSwiperList(newList);
       setIsReady(true);
     } else {

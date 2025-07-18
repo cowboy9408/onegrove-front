@@ -84,8 +84,8 @@ export default function InOnegrove({ data }) {
                         {slide.subTitle}
                       </div>
                       <Link
-                        href="/"
-                        className="button-basic group bg-themeBlack mt-5 lg:mt-[50px] mx-0 relative border-0 outline-0 overflow-hidden txt text-themeWhite !pt-0 !pb-[4px] ease-in-out duration-100 transition
+                        href="whatson/"
+                        className="button-basic group bg-themeBlack  relative lg:mt-6 mt-4 border-0 outline-0 overflow-hidden txt text-themeWhite !pt-0 !pb-[4px] ease-in-out duration-100 transition
               before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeWhite before:z-0 text-center !min-w-0
               hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
                         onClick={(e) => {

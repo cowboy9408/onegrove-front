@@ -25,10 +25,6 @@ export default function Detail() {
   const [bannerData, setBannerData] = useState({});
   const containerRef = useRef();
   const [prevHeight, setPrevHeight] = useState(0);
-  const [imgLoadStates, setImgLoadStates] = useState({
-    bannerImg: false,
-    imgBody: false,
-  });
 
   //detail
   const {

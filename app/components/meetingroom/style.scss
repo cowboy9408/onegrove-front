@@ -135,6 +135,7 @@
           height: 20px;
           &:after {
             border-color: var(--themeBlack) !important;
+            inset-inline-start: 30%;
           }
         }
 

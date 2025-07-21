@@ -919,7 +919,7 @@ export default function ReservationForm({
       <div className="mt-6 text-center">
         {isModify ? (
           <button
-            className="workbutton bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded font-semibold"
             onClick={updateSchedule}
             disabled={!isFormValid || !canModifyOrCancel}
           >
@@ -927,7 +927,7 @@ export default function ReservationForm({
           </button>
         ) : (
           <button
-            className="workbutton bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded font-semibold"
             onClick={saveSchedule}
             disabled={!isFormValid}
           >

@@ -844,6 +844,8 @@ export default function MeetingRoom({ params }) {
                             numberVisitors:
                               detailModalContent?.numberVisitors || null,
                             realUser: detailModalContent?.realUser || null,
+                            realUserEmail: detailModalContent?.realUserEmail || null,
+                            realUserTel: detailModalContent?.realUserTel || null,
                           });
                           setIsModalModify(true);
                           setIsModalOpen(true);

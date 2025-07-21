@@ -262,8 +262,10 @@
         "visitorPhonePlaceholder": "e.g., 01012345678 format",
         "visitorPhoneNotice": "SMS notifications will be sent to the phone number entered, so accurate entry is required.",
         "consentTitle": "Required Consent for Visitor Pre-Registration",
-        "privacyConsent": "I agree to the privacy policy.",
-        "termsConsent": "I agree to the terms of use.",
+        "privacyConsent": "I agree to the",
+        "privacyConsent2": "privacy policy.",
+        "termsConsent": "I agree to the",
+        "termsConsent2": "terms of use.",
         "registerButton": "Register Visit Reservation",
         "emailError": "Please enter a valid email format.",
         "phoneError": "Please enter a valid phone number format (minimum 10 digits, starting with 0).",
@@ -303,6 +305,7 @@
         "emailPlaceholder": "Enter User Email",
         "note": "Notes",
         "notePlaceholder": "Enter notes",
+        "agreement": "Required Consent for Meeting Room Reservation Registration",
         "confirm": "Reserve"
       },
       "relaxroom": {

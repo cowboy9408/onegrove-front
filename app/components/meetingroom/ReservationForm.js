@@ -855,8 +855,8 @@ export default function ReservationForm({
 
       {/* 동의사항 섹션 */}
       <div className="lg:mt-10 mt-8 bg-[#E6E2E14D] lg:p-6 p-5">
-        <h4 className="text-f16 font-semibold">
-          회의실 예약 등록을 위한 필수 동의사항
+        <h4 className="text-f16 font-semibold text-themeBlack">
+          {dict("work.guestservices.meetingroom.agreement")}
         </h4>
         <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
           <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
@@ -872,13 +872,14 @@ export default function ReservationForm({
             >
               <button
                 rel="noopener noreferrer"
-                className="underline"
+                className="text-themeBlack"
                 onClick={(e) => {
                   e.stopPropagation();
                   showModal("privacy");
                 }}
               >
-                개인정보처리방침 동의(필수)
+                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.privacyConsent")}</span>
+                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.privacyConsent2")}</span>
               </button>
             </Checkbox>
           </div>
@@ -895,13 +896,14 @@ export default function ReservationForm({
             >
               <button
                 rel="noopener noreferrer"
-                className="underline"
+                className="text-themeBlack"
                 onClick={(e) => {
                   e.stopPropagation();
                   showModal("terms");
                 }}
               >
-                이용약관 동의(필수)
+                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.termsConsent")}</span>
+                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.termsConsent2")}</span>
               </button>
             </Checkbox>
           </div>
@@ -917,7 +919,7 @@ export default function ReservationForm({
       <div className="mt-6 text-center">
         {isModify ? (
           <button
-            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded disabled:opacity-50"
             onClick={updateSchedule}
             disabled={!isFormValid || !canModifyOrCancel}
           >
@@ -925,7 +927,7 @@ export default function ReservationForm({
           </button>
         ) : (
           <button
-            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded disabled:opacity-50"
             onClick={saveSchedule}
             disabled={!isFormValid}
           >

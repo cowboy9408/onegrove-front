@@ -594,12 +594,12 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 }`}
               />
               {formData?.tel && !isValidPhoneNumber(formData?.tel) && (
-                <p className="text-red-500 text-xs mt-1">
+                <p className="text-red-500 text-xs mt-1 text-themeBlack">
                   {dict("work.guestservices.visitor.phoneError")}
                 </p>
               )}
-              <p className="text-gray-500 text-xs mt-1">
-                {dict("work.guestservices.visitor.visitorPhoneNotice")}
+              <p className="text-gray-500 text-xs mt-1 text-themeBlack">
+                * {dict("work.guestservices.visitor.visitorPhoneNotice")}
               </p>
             </dd>
           </dl>
@@ -624,13 +624,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
             >
               <button
                 rel="noopener noreferrer"
-                className="underline"
+                className=""
                 onClick={(e) => {
                   e.stopPropagation();
                   showModal("privacy");
                 }}
               >
-                {dict("work.guestservices.visitor.privacyConsent")}
+                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.privacyConsent")}</span>
+                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.privacyConsent2")}</span>
               </button>
             </Checkbox>
           </div>
@@ -647,13 +648,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
             >
               <button
                 rel="noopener noreferrer"
-                className="underline"
+                className=""
                 onClick={(e) => {
                   e.stopPropagation();
                   showModal("terms");
                 }}
               >
-                {dict("work.guestservices.visitor.termsConsent")}
+                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.termsConsent")}</span>
+                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.termsConsent2")}</span>
               </button>
             </Checkbox>
           </div>
@@ -662,7 +664,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
       <div className="mt-8 lg:mt-[60px] text-center">
         <button
-          className={`px-3 py-2 lg:px-4 lg:py-2.5  rounded text-f12 lg:text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+          className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5  rounded text-f12 lg:text-f14 ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={submitForm}
           disabled={!isFormValid || isSubmitting}
         >

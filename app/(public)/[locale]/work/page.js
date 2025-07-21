@@ -85,6 +85,20 @@ export default function WorkPage({ params }) {
         url: "/",
       },
     },
+    excellence: {
+      img: {
+        src: "/images/work/img_excellence_bg.png",
+        src2: "/images/work/img_excellence_bg2.png",
+        alt: dict("work.excellence.title"),
+        title: dict("work.excellence.title"),
+        subtitle: <>{dict("work.excellence.subtitle")}</>,
+        MoSubtitle: <>{dict("work.excellence.subtitle")}</>,
+        description: <>{dict("work.excellence.description")}</>,
+        MoDescription: <>{dict("work.excellence.description")}</>,
+        button: dict("work.excellence.button"),
+        url: "/",
+      },
+    },
   };
 
   return (

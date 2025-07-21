@@ -449,7 +449,13 @@
       "title": "OUTDOOR SPACE",
       "subtitle": "도심 속에서 누리는 편안한 휴식 공간",
       "description": "도심 속에서 누리는 편안한 휴식 공간\n원그로브의 아름다운 야외 공간에서 특별한 휴식을 경험해보세요.",
-      "button": "자세히 보기"
+      "button": "Read More"
+    },
+    "excellence": {
+      "title": "WORK IN EXCELLENCE",
+      "subtitle": "업무의 리듬을 완성하는 공간",
+      "description": "그로브 라운지는 원그로브 프라임 오피스 입주사를 위한 전용 어메니티 공간입니다.\n집중과 리프레시 사이, 흐름을 놓치지 않은 설계로 균형 잡힌 업무 환경을 제안합니다.",
+      "button": "Read More"
     },
     "guestservices": {
       "title": "Guest Services",

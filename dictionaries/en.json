@@ -509,16 +509,21 @@
     "leasing": {
       "title": "Leasing",
       "subtitle": "프라임 오피스의 새 지평을 열다",
-      "description":
-        "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
+      "description": "새로운 차원의 업무 경험을 제공하는 프라임 오피스/유니크 비즈니스 클러스터\n 특별한 라이프 스타일을 경험할 수 있는 새로운 공간, 원그로브에 대해 더 자세히 알아보세요.",
       "button": "Download Brochure"
     },
     "outdoor": {
       "title": "OUTDOOR SPACE",
-      "subtitle": "도심 속에서 누리는 편안한 휴식 공간",
+      "subtitle": "A comfortable resting space in the city center",
       "description":
-        "약 2,300평 규모의 중앙정원은 이용객에게 휴식공간이 되어주는 동시에 쾌적한 업무환경을 조성하며,\n작은 숲을 모티브로 한 약 700평 규모의 선큰가든은 도심 속 자연을 선사합니다.",
+        "The central garden of about 2,300 pyeong provides a resting space for users and creates a pleasant work environment,\nwhile the sunken garden of about 700 pyeong, inspired by a small forest, provides nature in the city.",
       "button": "Read more"
+    },
+    "excellence": {
+      "title": "WORK IN EXCELLENCE",
+      "subtitle": "A Space Designed to Complete the Rhythm of Work",
+      "description": "Grove Lounge is a dedicated amenity exclusively for tenants of One Grove Prime Office.\nCarefully designed to support both focus and refreshment, the space fosters a seamless flow and a well-balanced work environment.",
+      "button": "Read More"
     },
     "banner": {
       "title": "New to One Grove",

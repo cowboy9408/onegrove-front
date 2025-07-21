@@ -7,11 +7,19 @@
   .inputselect {
     height: 41px !important;
   }
+
+  input::placeholder, textarea::placeholder {
+    color: #D2CDC7;
+  }
+
   //selsect
   .ant-select {
     .ant-select-arrow {
       width: 20px;
       height: 20px;
+    }
+    .ant-select-selection-placeholder {
+      color: #D2CDC7;
     }
     .ant-select-selector {
       border: 1px solid #e6e2e1 !important;
@@ -88,6 +96,7 @@
           height: 20px;
           &:after {
             border-color: var(--themeBlack) !important;
+            inset-inline-start: 30%;
           }
         }
 

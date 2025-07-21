@@ -199,10 +199,8 @@ export default function ReservationForm({
         setSelectedRoom(firstRoom.id);
         setFormData(prev => ({ 
           ...prev, 
-          roomId: firstRoom.id,
-          // 위치나 방이 변경될 때 기존 시간 초기화
-          resveStartTime: null,
-          resveEndTime: null
+          roomId: firstRoom.id
+          // 시간 초기화 제거 - disabled 체크 후 결정
         }));
         
         // 새로운 방이 선택되면 예약된 시간 조회 및 방 정보 조회
@@ -226,12 +224,12 @@ export default function ReservationForm({
 
   // disabledTimes가 변경될 때 현재 선택된 시간이 disabled인지 체크
   useEffect(() => {
-    if (disabledTimes.length > 0 && formData?.resveStartTime && formData?.resveEndTime) {
+    if (formData?.resveStartTime && formData?.resveEndTime) {
       const startTime = dayjs(formData.resveStartTime, "HH:mm:ss");
       const endTime = dayjs(formData.resveEndTime, "HH:mm:ss");
       
-      // 현재 선택된 시간이 disabled인지 체크
-      if (isTimeDisabled(startTime, endTime)) {
+      // 현재 선택된 시간이 disabled인지 체크 (예약이 없는 경우에는 disabled되지 않음)
+      if (disabledTimes.length > 0 && isTimeDisabled(startTime, endTime)) {
         setFormData(prev => ({
           ...prev,
           resveStartTime: null,
@@ -692,21 +690,19 @@ export default function ReservationForm({
               </Select>
               <Select
                 value={selectedRoom ? String(selectedRoom) : ""}
-                onChange={value => {
+                onChange={async (value) => {
                   const newRoomId = Number(value);
                   setSelectedRoom(newRoomId);
                   setFormData(prev => ({ 
                     ...prev, 
-                    roomId: newRoomId,
-                    // 방이 변경될 때 기존 시간 초기화
-                    resveStartTime: null,
-                    resveEndTime: null
+                    roomId: newRoomId
+                    // 시간 초기화 제거 - disabled 체크 후 결정
                   }));
                   
                   // 방이 변경되면 예약된 시간 조회 및 방 정보 조회
                   fetchRoomInfo(newRoomId, formData?.resveDate);
                   if (formData?.resveDate) {
-                    mutateTimeList(newRoomId, formData.resveDate);
+                    await mutateTimeList(newRoomId, formData.resveDate);
                   }
                 }}
                 placeholder="회의실 선택"
@@ -859,8 +855,8 @@ export default function ReservationForm({
 
       {/* 동의사항 섹션 */}
       <div className="lg:mt-10 mt-8 bg-[#E6E2E14D] lg:p-6 p-5">
-        <h4 className="text-f16 font-semibold">
-          회의실 예약 등록을 위한 필수 동의사항
+        <h4 className="text-f16 font-semibold text-themeBlack">
+          {dict("work.guestservices.meetingroom.agreement")}
         </h4>
         <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
           <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
@@ -876,13 +872,14 @@ export default function ReservationForm({
             >
               <button
                 rel="noopener noreferrer"
-                className="underline"
+                className="text-themeBlack"
                 onClick={(e) => {
                   e.stopPropagation();
                   showModal("privacy");
                 }}
               >
-                개인정보처리방침 동의(필수)
+                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.privacyConsent")}</span>
+                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.privacyConsent2")}</span>
               </button>
             </Checkbox>
           </div>
@@ -899,13 +896,14 @@ export default function ReservationForm({
             >
               <button
                 rel="noopener noreferrer"
-                className="underline"
+                className="text-themeBlack"
                 onClick={(e) => {
                   e.stopPropagation();
                   showModal("terms");
                 }}
               >
-                이용약관 동의(필수)
+                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.termsConsent")}</span>
+                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.termsConsent2")}</span>
               </button>
             </Checkbox>
           </div>
@@ -921,7 +919,7 @@ export default function ReservationForm({
       <div className="mt-6 text-center">
         {isModify ? (
           <button
-            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded font-semibold"
             onClick={updateSchedule}
             disabled={!isFormValid || !canModifyOrCancel}
           >
@@ -929,7 +927,7 @@ export default function ReservationForm({
           </button>
         ) : (
           <button
-            className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded font-semibold"
             onClick={saveSchedule}
             disabled={!isFormValid}
           >

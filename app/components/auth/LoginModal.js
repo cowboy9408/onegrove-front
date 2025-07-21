@@ -52,14 +52,15 @@ export function LoginModal({ open, onClose, onSuccess }) {
       if (res.status === 200) {
         // 필요한 필드만 저장 (accessToken 제외)
         const { accessToken, warningLogin, isInit, ...restUserInfo } = res.data;
-        
+
         // 사용자 식별자 추출 (여러 가능한 필드명 확인)
-        const userId = restUserInfo.userId || 
-                      restUserInfo.id || 
-                      restUserInfo.username || 
-                      restUserInfo.user_id || 
-                      restUserInfo.memberId || 
-                      username; // 입력한 username을 fallback으로 사용
+        const userId =
+          restUserInfo.userId ||
+          restUserInfo.id ||
+          restUserInfo.username ||
+          restUserInfo.user_id ||
+          restUserInfo.memberId ||
+          username; // 입력한 username을 fallback으로 사용
 
         // 토큰 저장 (기존 auth store 사용 - 이미 브릿지 통신 포함)
         await setAccessToken(accessToken, userId);
@@ -154,12 +155,12 @@ export function LoginModal({ open, onClose, onSuccess }) {
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey  text-themeBlack box-border placeholder:text-themeLGrey "
+            className="flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite   text-themeBlack box-border  "
           />
           <Input.Password
-            rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px]"
+            rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
             placeholder={dict("common.login.pwPlaceholder")}
-            className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite placeholder-themeLGrey box-border text-themeBlack placeholder:text-themeLGrey"
+            className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
             iconRender={(visible) => (
               <Image src={visible ? eyeOff : eyeOn} alt="ico" />
             )}

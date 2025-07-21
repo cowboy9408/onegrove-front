@@ -22,20 +22,22 @@ import "swiper/css/grid";
 import "swiper/css/pagination";
 import "swiper/css/effect-creative";
 import "./style.scss";
+import { useTranslations } from "next-intl";
 
 // gsap.registerPlugin(ScrollTrigger);
 
 export default function InOnegrove({ data }) {
+  const dict = useTranslations();
   const [activeIndex, setActiveIndex] = useState(0);
 
   SwiperCore.use([Navigation, Scrollbar, Autoplay, EffectCreative]);
 
   const container = useRef();
-
+  console.log(data);
   return (
     <div ref={container}>
-      <div className="worklist relative pt-[60px] pb-[80px] px-[20px] xl:py-[150px] xl:px-0">
-        <div className="flex justify-between flex-col xl:flex-row gap-[24px] xl:gap-0 xl:px-[30px] xl:max-w-[1260px] xl:mx-auto">
+      <div className="worklist relative pt-[60px] pb-[80px] px-[20px] lg:py-[150px] lg:px-0">
+        <div className="flex justify-between flex-col lg:flex-row gap-[24px] lg:gap-0 lg:px-[30px] lg:max-w-[1260px] lg:mx-auto">
           <div className="relative overflow-hidden swiper-container h-full w-full">
             <Swiper
               // loop={true} // 슬라이드 루프
@@ -73,16 +75,27 @@ export default function InOnegrove({ data }) {
                   key={slide.sort}
                   className={`bg-white ${activeIndex === parseInt(index / 2) ? "" : ""}`}
                 >
-                  <div className="flex justify-between flex-col-reverse xl:flex-row gap-[32px] xl:gap-0">
-                    <div className="flex flex-col xl:w-[50%] justify-center items-center">
-                      <div className="font-chap text-themeBlack font-normal text-f24 xl:text-f32">
+                  <div className="flex justify-between flex-col-reverse lg:flex-row gap-[32px] lg:gap-0">
+                    <div className="flex flex-col lg:w-[50%] justify-center items-center">
+                      <div className="font-chap text-themeBlack font-normal text-f24 lg:text-f32">
                         {slide.title}
                       </div>
-                      <div className="mt-0 xl:mt-[4px] text-themeBlack font-medium text-f16 xl:text-f20 leading-[150%] text-center">
+                      <div className="mt-0 lg:mt-[4px] text-themeBlack font-medium text-f16 lg:text-f20 leading-[150%] text-center">
                         {slide.subTitle}
                       </div>
+                      <Link
+                        href="whatson/"
+                        className="button-basic group bg-themeBlack  relative lg:mt-6 mt-4 border-0 outline-0 overflow-hidden txt text-themeWhite !pt-0 !pb-[4px] ease-in-out duration-100 transition
+              before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeWhite before:z-0 text-center !min-w-0
+              hover:text-themeBlack hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all"
+                        onClick={(e) => {
+                          e.preventDefault();
+                        }}
+                      >
+                        <span className="txt">Read More</span>
+                      </Link>
                     </div>
-                    <div className="imagebox overflow-hidden xl:w-[50%] h-[360px] sm:h-[720px] ">
+                    <div className="imagebox overflow-hidden lg:w-[50%] h-[360px] sm:h-[720px] ">
                       <Image
                         src={slide?.pcImg?.path}
                         width={701}

@@ -914,7 +914,7 @@ export default function ExecutiveForm({
       <div className="mt-6 text-center">
         {isModify ? (
           <button
-            className="workbutton bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded text-semibold"
             onClick={updateSchedule}
             disabled={!isFormValid || !canModifyOrCancel}
           >
@@ -922,7 +922,7 @@ export default function ExecutiveForm({
           </button>
         ) : (
           <button
-            className="workbutton bg-black text-white px-4 py-2 rounded disabled:opacity-50"
+            className="workbutton bg-black text-white px-4 py-2 rounded text-semibold"
             onClick={saveSchedule}
             disabled={!isFormValid}
           >

@@ -88,15 +88,18 @@ const PrivacyModal = ({
                 are as follows:
               </p>
               <table border="1" className="hidden lg:table">
+                <tbody>
                 <tr>
                   <th className="!text-f12 lg:!text-f16">Entrusted Company</th>
                   <td className="!text-f12 lg:!text-f16">CBRE</td>
                   <th className="!text-f12 lg:!text-f16">Task Description</th>
                   <td className="!text-f12 lg:!text-f16">Leasing consulting services</td>
                 </tr>
+                </tbody>
               </table>
 
               <table border="1" className="lg:hidden table">
+                <tbody>
                 <tr>
                   <th className="!text-f12 lg:!text-f16 border-b border-themeGrayCC">Entrusted Company</th>
                   <td className="!text-f12 lg:!text-f16">CBRE</td>
@@ -105,6 +108,7 @@ const PrivacyModal = ({
                   <th className="!text-f12 lg:!text-f16">Task Description</th>
                   <td className="!text-f12 lg:!text-f16">Leasing consulting services</td>
                 </tr>
+                </tbody>
               </table>
               <p>
                 ② Any changes in the outsourced entities or entrusted tasks will
@@ -226,7 +230,7 @@ const PrivacyModal = ({
                 protect personal information and handle related complaints:
                 <br />
               </p>
-              <ul class="bullet-list">
+              <ul className="bullet-list">
                 <li className="!text-f12 lg:!text-f16">Privacy Officer: Sue Lee</li>
                 <li className="!text-f12 lg:!text-f16">Department: CBRE Marketing</li>
                 <li className="!text-f12 lg:!text-f16">Phone: +82-10-3994-8390</li>
@@ -303,14 +307,17 @@ const PrivacyModal = ({
                 내용은 아래와 같습니다.
               </p>
               <table border="1" className="hidden lg:table">
-                <tr>
-                  <th className="!text-f12 lg:!text-f16">업체명</th>
-                  <td className="!text-f12 lg:!text-f16">CBRE</td>
-                  <th className="!text-f12 lg:!text-f16">위탁업무의 내용</th>
-                  <td className="!text-f12 lg:!text-f16">임대 컨설팅 권한의 부여</td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <th className="!text-f12 lg:!text-f16">업체명</th>
+                    <td className="!text-f12 lg:!text-f16">CBRE</td>
+                    <th className="!text-f12 lg:!text-f16">위탁업무의 내용</th>
+                    <td className="!text-f12 lg:!text-f16">임대 컨설팅 권한의 부여</td>
+                  </tr>
+                </tbody>
               </table>
               <table border="1" className="lg:hidden table">
+                <tbody>
                 <tr>
                   <th className="!text-f12 lg:!text-f16 border-b border-themeGrayCC">업체명</th>
                   <td className="!text-f12 lg:!text-f16">CBRE</td>
@@ -319,6 +326,7 @@ const PrivacyModal = ({
                   <th className="!text-f12 lg:!text-f16">위탁업무의 내용</th>
                   <td className="!text-f12 lg:!text-f16">임대 컨설팅 권한의 부여</td>
                 </tr>
+                </tbody>
               </table>
               <p>
                 ② 회사는 개인정보 처리 업무위탁이 변경되는 경우 지체없이 본

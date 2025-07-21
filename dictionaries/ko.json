@@ -484,8 +484,10 @@
         "visitorPhonePlaceholder": "ex) 01012345678 형식으로 입력해 주세요.",
         "visitorPhoneNotice": "예약 등록 시 입력하신 전화번호로 문자 알림이 발송되므로 정확한 작성이 필요합니다.",
         "consentTitle": "방문자 사전 등록을 위한 필수 동의사항",
-        "privacyConsent": "개인정보 처리방침에 동의합니다.",
-        "termsConsent": "이용약관에 동의합니다.",
+        "privacyConsent": "개인정보 처리방침",
+        "privacyConsent2": "에 동의합니다.",
+        "termsConsent": "이용약관",
+        "termsConsent2": "에 동의합니다.",
         "registerButton": "방문예약 등록",
         "emailError": "올바른 이메일 형식을 입력해 주세요.",
         "phoneError": "올바른 전화번호 형식을 입력해 주세요. (최소 10자리, 0으로 시작)",
@@ -525,6 +527,7 @@
         "emailPlaceholder": "이메일을 입력해주세요",
         "note": "비고",
         "notePlaceholder": "비고사항을 입력해주세요",
+        "agreement": "회의실 예약 등록을 위한 필수 동의사항",
         "confirm": "예약하기"
       },
       "relaxroom": {

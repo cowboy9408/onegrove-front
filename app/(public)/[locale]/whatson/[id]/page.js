@@ -14,6 +14,7 @@ import _axios from "@/app/lib/axios";
 import "../style.scss";
 
 const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || null);
+const fetcher2 = (url) => _axios.get(url).then((res) => res.data || null);
 
 export default function Detail() {
   const dict = useTranslations("");
@@ -25,15 +26,17 @@ export default function Detail() {
   const [bannerData, setBannerData] = useState({});
   const containerRef = useRef();
   const [prevHeight, setPrevHeight] = useState(0);
+  const [useApiOption, setUseApiOption] = useState(0);
 
   //detail
   const {
     data: currentData,
     error,
     isLoading,
+    mutate: mutateApiList
   } = useSWR(
-    id ? `/api/v1/event-promotion/${id}?lang=${currentLocale}` : null,
-    fetcher,
+    id ? ( useApiOption === 0 ? `/api/v1/event-promotion/${id}?lang=${currentLocale}` : `/api/v1/work/content?contentId=${id}&lang=${currentLocale}`) : null,
+    useApiOption === 0 ? fetcher : fetcher2,
     {
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
@@ -48,13 +51,19 @@ export default function Detail() {
 
   //en, ko 데이터 상이한 경우
   useEffect(() => {
+    console.log('useApiOption', useApiOption, currentData);
     if (currentData === null) {
-      alert(
-        currentLocale === "en"
-          ? "The page you are looking for does not exist."
-          : "페이지가 존재하지 않습니다.",
-      );
-      router.push("/whatson");
+      if( useApiOption === 0 ) {
+        setUseApiOption(1);
+      } else {
+        console.log('useApiOption', useApiOption, currentData);
+        alert(
+          currentLocale === "en"
+            ? "The page you are looking for does not exist."
+            : "페이지가 존재하지 않습니다.",
+        );
+        router.push("/whatson");
+      }
     } else {
       //bannerData
       setBannerData({
@@ -71,6 +80,12 @@ export default function Detail() {
       }
     }
   }, [currentData, currentLocale, router]);
+
+  useEffect(() => {
+    if( useApiOption === 1 ) {
+      mutateApiList();
+    }
+  }, [useApiOption]);
 
   useLayoutEffect(() => {
     //loading시 scroll issue fix
@@ -174,7 +189,12 @@ export default function Detail() {
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
       />
-      {bannerData && <BrandBanner lang={currentLocale} data={bannerData} />}
+
+      {(bannerData && useApiOption === 0) ? (
+        <BrandBanner lang={currentLocale} data={bannerData} />
+      ) : (
+        <div className="lg:h-[120px] h-[60px]"></div>
+      )}
     </div>
   );
 }

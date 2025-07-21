@@ -245,10 +245,8 @@ export default function ExecutiveForm({
         setSelectedRoom(firstRoom.id);
         setFormData(prev => ({ 
           ...prev, 
-          roomId: firstRoom.id,
-          // 위치나 방이 변경될 때 기존 시간 초기화
-          resveStartTime: null,
-          resveEndTime: null
+          roomId: firstRoom.id
+          // 시간 초기화 제거 - disabled 체크 후 결정
         }));
         
         // 새로운 방이 선택되면 예약된 시간 조회 및 방 정보 조회
@@ -272,12 +270,12 @@ export default function ExecutiveForm({
 
   // disabledTimes가 변경될 때 현재 선택된 시간이 disabled인지 체크
   useEffect(() => {
-    if (disabledTimes.length > 0 && formData?.resveStartTime && formData?.resveEndTime) {
+    if (formData?.resveStartTime && formData?.resveEndTime) {
       const startTime = dayjs(formData.resveStartTime, "HH:mm:ss");
       const endTime = dayjs(formData.resveEndTime, "HH:mm:ss");
       
-      // 현재 선택된 시간이 disabled인지 체크
-      if (isTimeDisabled(startTime, endTime)) {
+      // 현재 선택된 시간이 disabled인지 체크 (예약이 없는 경우에는 disabled되지 않음)
+      if (disabledTimes.length > 0 && isTimeDisabled(startTime, endTime)) {
         setFormData(prev => ({
           ...prev,
           resveStartTime: null,
@@ -596,7 +594,7 @@ export default function ExecutiveForm({
                   {/* 종료 시간 선택 */}
                   <Select
                     placeholder="종료 시간 선택"
-                    value={formData.resveEndTime ? dayjs(formData.resveEndTime, "HH:mm:ss").format("HH:mm") : undefined}
+                    // value={formData.resveEndTime ? dayjs(formData.resveEndTime, "HH:mm:ss").format("HH:mm") : undefined}
                     onChange={(val) => {
                       setFormData((prev) => ({
                         ...prev,
@@ -691,7 +689,7 @@ export default function ExecutiveForm({
               </Select>
               <Select
                 value={selectedRoom ? String(selectedRoom) : ""}
-                onChange={value => {
+                onChange={async (value) => {
                   const newRoomId = Number(value);
                   setSelectedRoom(newRoomId);
                   setFormData({ ...formData, roomId: newRoomId });
@@ -699,7 +697,7 @@ export default function ExecutiveForm({
                   // 방이 변경되면 예약된 시간 조회 및 방 정보 조회
                   fetchRoomInfo(newRoomId, formData?.resveDate);
                   if (formData?.resveDate) {
-                    mutateTimeList(newRoomId, formData.resveDate);
+                    await mutateTimeList(newRoomId, formData.resveDate);
                   }
                 }}
                 placeholder="회의실 선택"

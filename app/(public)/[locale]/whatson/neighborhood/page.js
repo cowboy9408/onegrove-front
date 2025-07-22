@@ -188,7 +188,7 @@ export default function Neighborhood() {
 
   //mapValue 변경 감지
   useEffect(() => {
-    console.log("map value 감지", mapValue);
+    //console.log("map value 감지", mapValue);
     if (mapValue) {
       const detailAllData = dict
         .raw(`whatsOnSubMain.neighborhood.detail`)
@@ -211,7 +211,7 @@ export default function Neighborhood() {
 
   //modal //todo 추후 작업 예정
   const showModal = (val) => {
-    console.log(val, "showModal click");
+    //console.log(val, "showModal click");
     setMapValue(val);
     setIsModalOpen(true);
   };

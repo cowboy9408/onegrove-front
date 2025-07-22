@@ -3,7 +3,6 @@ import "./style.scss";
 import Link from "next/link";
 
 export default function FullImage({ data }) {
-  console.log(data, "data.url");
   return (
     <div
       className={`fullimage relative z-[1]  xl:max-h-[800px] overflow-hidden bg-[#151418] ${data?.img?.alt === "OUTDOOR SPACE" ? "pb-0" : "pb-[230px] xl:pb-0"}`}

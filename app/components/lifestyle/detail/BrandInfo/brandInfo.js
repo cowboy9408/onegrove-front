@@ -1,10 +1,6 @@
 "use client";
 
-import React, {
-  useEffect,
-  useRef,
-  useState
-} from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import insta from "@images/icon/ic-40-sns-instagram.svg";
 import facebook from "@images/icon/ic-40-sns-facebook.svg";
@@ -27,31 +23,31 @@ export default function BrandInfo({ data, detailData }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [mapSettings, setMapSettings] = useState({
     initialFloor: null,
-    targetLocation: null
+    targetLocation: null,
   });
 
   // 주소를 파싱하여 지점명과 층 정보 추출
   const parseAddress = (address) => {
     if (!address) return { locationName: null, floorInfo: null };
-    
-    const parts = address.trim().split(' ');
+
+    const parts = address.trim().split(" ");
     if (parts.length < 2) return { locationName: null, floorInfo: null };
-    
+
     // detailData?.name이 있으면 우선 사용, 없으면 기존 방식 사용
     const locationName = detailData?.name ? detailData.name.trim() : parts[0];
-    const floorInfo = parts[1];    // 두 번째 단어 (층 정보)
-    
+    const floorInfo = parts[1]; // 두 번째 단어 (층 정보)
+
     return { locationName, floorInfo };
   };
 
   const showModal = () => {
     const { locationName, floorInfo } = parseAddress(data?.address);
-    
+
     setMapSettings({
       initialFloor: floorInfo,
-      targetLocation: locationName
+      targetLocation: locationName,
     });
-    
+
     setIsModalOpen(true);
   };
 
@@ -63,7 +59,6 @@ export default function BrandInfo({ data, detailData }) {
     setIsModalOpen(false);
   };
 
-  //console.log(data);
   return (
     <div className="mt-[40px] px-5 box-border text-center xl:mt-[100px]">
       {data?.call && (
@@ -141,7 +136,7 @@ export default function BrandInfo({ data, detailData }) {
         }}
         footer=""
       >
-        <MapPage 
+        <MapPage
           key={`${mapSettings.initialFloor}-${mapSettings.targetLocation}-${Date.now()}`}
           initialFloor={mapSettings.initialFloor}
           targetLocation={mapSettings.targetLocation}

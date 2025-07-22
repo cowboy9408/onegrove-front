@@ -94,7 +94,6 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     });
   };
 
-
   useEffect(() => {
     if (!hasHydrated) return;
     if (accessToken) {
@@ -131,7 +130,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
         setBuildingList(null);
       }
     } catch (error) {
-      console.error('빌딩 목록 조회 실패:', error);
+      console.error("빌딩 목록 조회 실패:", error);
       setBuildingList(null);
     }
   };
@@ -156,9 +155,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
   // }, [formData]);
 
   const showModal = (val) => {
-    console.log(val);
     if (val === "terms") {
-      console.log(1);
       setTermsModalOpen(true);
     } else if (val === "privacy") {
       setPrivacyModalOpen(true);
@@ -175,37 +172,27 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     setPrivacyModalOpen(false);
   };
 
-  useEffect(() => {
-    if (termsModalOpen) {
-      console.log(2);
-    } else {
-      console.log(3);
-    }
-
-    console.log("click", termsModalOpen);
-  }, [termsModalOpen]);
-
   // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
   const formatPhoneNumber = (phoneNumber) => {
-    const cleaned = phoneNumber.replace(/\D/g, '');
+    const cleaned = phoneNumber.replace(/\D/g, "");
     if (cleaned.length === 11) {
-      return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+      return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
     } else if (cleaned.length === 10) {
-      return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+      return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
     }
     return phoneNumber;
   };
 
   // 전화번호에서 숫자만 추출하는 함수
   const extractNumbers = (phoneNumber) => {
-    return phoneNumber.replace(/\D/g, '');
+    return phoneNumber.replace(/\D/g, "");
   };
 
   // 전화번호 형식 validation 함수
   const isValidPhoneNumber = (phoneNumber) => {
-    const cleaned = phoneNumber.replace(/\D/g, '');
+    const cleaned = phoneNumber.replace(/\D/g, "");
     // 최소 10자리, 0으로 시작하는지 확인
-    return cleaned.length >= 10 && cleaned.startsWith('0');
+    return cleaned.length >= 10 && cleaned.startsWith("0");
   };
 
   // 이메일 형식 validation 함수
@@ -216,19 +203,19 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
   const submitForm = async () => {
     if (!isFormValid) return;
-    
+
     setIsSubmitting(true);
     try {
       // API 요청 시 대시가 포함된 형식으로 전송
       const submitData = {
         ...formData,
-        tel: formatPhoneNumber(formData.tel)
+        tel: formatPhoneNumber(formData.tel),
       };
-      
+
       const res = await _axios.post("/api/v1/visit/insert", submitData);
       if (res.status === 200) {
         alert(res.data.message);
-        
+
         // 모든 입력값 초기화
         setFormData({
           companyId: null,
@@ -243,10 +230,10 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           agreedPrivacyPolicy: "N",
           agreedTerms: "N",
         });
-        
+
         // 연관된 상태도 초기화
         setOfficeList(null);
-        
+
         onClose();
       }
     } catch (error) {
@@ -288,12 +275,13 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
   };
 
   // 이메일 형식 validation을 포함한 폼 유효성 검사
-  const isFormValid = formData?.visitDate && 
+  const isFormValid =
+    formData?.visitDate &&
     formData?.visitTime &&
-    formData?.name && 
-    formData?.tel?.length > 10 && 
+    formData?.name &&
+    formData?.tel?.length > 10 &&
     isValidPhoneNumber(formData?.tel) &&
-    formData?.email && 
+    formData?.email &&
     isValidEmail(formData?.email) &&
     formData?.companyId &&
     formData?.visitBuilding &&
@@ -303,7 +291,6 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
   return (
     <div className="relative guestmodal px-auto">
-      
       <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
         {dict("work.guestservices.visitor.tenantInfo")}
       </h4>
@@ -324,12 +311,16 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
       <ul className="flex flex-col gap-3 lg:gap-5 items-start">
         <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitDate")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitDate")}
+            </dt>
             <dd className="flex gap-3 lg:gap-5 items-center">
               <div className="w-full">
                 <DatePicker
                   locale={dayjs.locale()}
-                  placeholder={dict("work.guestservices.visitor.visitDatePlaceholder")}
+                  placeholder={dict(
+                    "work.guestservices.visitor.visitDatePlaceholder",
+                  )}
                   value={
                     formData?.visitDate ? dayjs(formData?.visitDate) : null
                   }
@@ -368,11 +359,15 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitTime")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitTime")}
+            </dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
                 <Select
-                  placeholder={dict("work.guestservices.visitor.visitTimePlaceholder")}
+                  placeholder={dict(
+                    "work.guestservices.visitor.visitTimePlaceholder",
+                  )}
                   value={
                     formData?.visitTime
                       ? dayjs(formData?.visitTime, "HH:mm:ss").format("HH:mm")
@@ -423,7 +418,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
         <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitBuilding")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitBuilding")}
+            </dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
                 <Select
@@ -437,7 +434,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                     mutateOfficeList(value);
                   }}
                   className="w-full "
-                  placeholder={dict("work.guestservices.visitor.visitBuildingPlaceholder")}
+                  placeholder={dict(
+                    "work.guestservices.visitor.visitBuildingPlaceholder",
+                  )}
                   suffixIcon={
                     <div>
                       <Image
@@ -472,7 +471,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitTenant")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitTenant")}
+            </dt>
             <dd className="font-0">
               <div className="w-full flex gap-[10px] items-center">
                 <Select
@@ -483,8 +484,12 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   className="w-full "
                   placeholder={
                     formData?.visitBuilding
-                      ? dict("work.guestservices.visitor.visitTenantPlaceholder")
-                      : dict("work.guestservices.visitor.visitTenantSelectFirst")
+                      ? dict(
+                          "work.guestservices.visitor.visitTenantPlaceholder",
+                        )
+                      : dict(
+                          "work.guestservices.visitor.visitTenantSelectFirst",
+                        )
                   }
                   open={officeList?.length > 0 ? undefined : false}
                   disabled={!officeList || officeList.length === 0}
@@ -524,10 +529,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
         <li className="w-full flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitPurpose")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitPurpose")}
+            </dt>
             <dd className="">
               <TextArea
-                placeholder={dict("work.guestservices.visitor.visitPurposePlaceholder")}
+                placeholder={dict(
+                  "work.guestservices.visitor.visitPurposePlaceholder",
+                )}
                 value={formData?.visitPurpose}
                 onChange={(e) =>
                   setFormData({
@@ -548,10 +557,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
       <ul className="flex flex-col gap-3 lg:gap-5 items-start">
         <li className="w-full flex gap-3 lg:gap-5  flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitorName")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitorName")}
+            </dt>
             <dd className="">
               <Input
-                placeholder={dict("work.guestservices.visitor.visitorNamePlaceholder")}
+                placeholder={dict(
+                  "work.guestservices.visitor.visitorNamePlaceholder",
+                )}
                 value={formData?.name || ""}
                 onChange={handleChange}
                 onCompositionStart={() => setIsComposing(true)}
@@ -570,10 +583,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitorCount")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitorCount")}
+            </dt>
             <dd className="text-0">
               <Input
-                placeholder={dict("work.guestservices.visitor.visitorCountPlaceholder")}
+                placeholder={dict(
+                  "work.guestservices.visitor.visitorCountPlaceholder",
+                )}
                 value={Number(formData?.visitNumber) || ""}
                 maxLength={2}
                 onChange={(e) =>
@@ -590,10 +607,14 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
         <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">{dict("work.guestservices.visitor.visitorEmail")}</dt>
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("work.guestservices.visitor.visitorEmail")}
+            </dt>
             <dd className="text-f14">
               <Input
-                placeholder={dict("work.guestservices.visitor.visitorEmailPlaceholder")}
+                placeholder={dict(
+                  "work.guestservices.visitor.visitorEmailPlaceholder",
+                )}
                 value={formData?.email || ""}
                 maxLength={50}
                 onChange={handleChangeEmail}
@@ -619,7 +640,9 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
             </dt>
             <dd className="">
               <Input
-                placeholder={dict("work.guestservices.visitor.visitorPhonePlaceholder")}
+                placeholder={dict(
+                  "work.guestservices.visitor.visitorPhonePlaceholder",
+                )}
                 value={formData?.tel ? formatPhoneNumber(formData.tel) : ""}
                 maxLength={13}
                 onChange={(e) => {
@@ -672,8 +695,16 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   showModal("privacy");
                 }}
               >
-                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.privacyConsent")}</span>
-                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.privacyConsent2")}</span>
+                <span
+                  className={`${currentLocale === "ko" ? "underline" : ""}`}
+                >
+                  {dict("work.guestservices.visitor.privacyConsent")}
+                </span>
+                <span
+                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
+                >
+                  {dict("work.guestservices.visitor.privacyConsent2")}
+                </span>
               </button>
             </Checkbox>
           </div>
@@ -696,8 +727,16 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   showModal("terms");
                 }}
               >
-                <span className={`${currentLocale==='ko' ? 'underline' : ''}`}>{dict("work.guestservices.visitor.termsConsent")}</span>
-                <span className={`${currentLocale==='ko' ? '' : 'underline ml-[4px]'}`}>{dict("work.guestservices.visitor.termsConsent2")}</span>
+                <span
+                  className={`${currentLocale === "ko" ? "underline" : ""}`}
+                >
+                  {dict("work.guestservices.visitor.termsConsent")}
+                </span>
+                <span
+                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
+                >
+                  {dict("work.guestservices.visitor.termsConsent2")}
+                </span>
               </button>
             </Checkbox>
           </div>

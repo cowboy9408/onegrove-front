@@ -53,15 +53,10 @@ export default function WorkPage({ params }) {
         })),
       );
       setDetailId(workSubmain?.contentList[0]?.contentId || 155);
-      console.log();
     } else {
       setSubmainData([]);
     }
   }, [workSubmain]);
-
-  useEffect(() => {
-    console.log(detailId, "id");
-  }, [detailId]);
 
   const workData = {
     leasing: {

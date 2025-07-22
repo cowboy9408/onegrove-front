@@ -92,9 +92,9 @@ export default function MeetingRoom({ params }) {
     try {
       removeAccessToken();
       setUser(null);
-      sessionStorage.removeItem('authPageScrolled');
+      sessionStorage.removeItem("authPageScrolled");
       // 현재 페이지가 /work가 아닌 경우에만 리다이렉트
-      if (window.location.pathname !== '/work') {
+      if (window.location.pathname !== "/work") {
         alert(dict("work.executiveroom.accessDenied"));
         router.push("/work");
       }
@@ -115,7 +115,6 @@ export default function MeetingRoom({ params }) {
 
     try {
       const res = await _axios.post("/api/v1/meeting/cancel", payload, {});
-      console.log(res, res.status);
 
       if (res.status === 200) {
         alert(res.data.message);
@@ -167,22 +166,26 @@ export default function MeetingRoom({ params }) {
       const locationRes = await _axios.get("/api/v1/meeting/location-list");
       const locationData = locationRes.data?.data || [];
       setLocationList(locationData);
-      
+
       if (locationData.length > 0) {
         const firstLocation = locationData[0].code;
         setSelectedLocation(firstLocation);
-        
+
         // 2. room-list 받기
-        const roomRes = await _axios.get(`/api/v1/meeting/room-list?isVip=N&location=${firstLocation}`);
+        const roomRes = await _axios.get(
+          `/api/v1/meeting/room-list?isVip=N&location=${firstLocation}`,
+        );
         const roomData = roomRes.data?.data || [];
         setRoomListByLocation(roomData);
-        
+
         if (roomData.length > 0) {
           const firstRoomId = roomData[0].id;
           setSelectedRoom(firstRoomId);
-          
+
           // 3. meeting 데이터 받기
-          const meetingRes = await _axios.get(`/api/v1/meeting?roomId=${firstRoomId}&isVip=N&lang=${currentLocale}`);
+          const meetingRes = await _axios.get(
+            `/api/v1/meeting?roomId=${firstRoomId}&isVip=N&lang=${currentLocale}`,
+          );
           const meetingData = meetingRes.data?.data || [];
           // meeting 데이터는 SWR이 자동으로 처리하므로 여기서는 호출만 함
         }
@@ -205,7 +208,7 @@ export default function MeetingRoom({ params }) {
           const targetScrollY = currentScrollY + window.innerHeight;
           window.scrollTo({
             top: targetScrollY,
-            behavior: 'smooth'
+            behavior: "smooth",
           });
         }, 500); // 데이터 로딩 후 스크롤 실행
       } else {
@@ -270,36 +273,37 @@ export default function MeetingRoom({ params }) {
                 {userInfo?.companyName}
               </span>
               <span className="text-f22 lg:text-f28 flex-auto">
-                <span className="text-28 font-bold">{userInfo?.name}</span>{currentLocale === 'ko' && '님'}
+                <span className="text-28 font-bold">{userInfo?.name}</span>
+                {currentLocale === "ko" && "님"}
               </span>
             </div>
-              <button
-                onClick={() => {
-                  setIsModalModify(false);
-                  setScheduleForm({
-                    roomId: selectedRoom,
-                    companyId: userInfo.companyId ?? 119,
-                    reserver: userInfo.name,
-                    email: userInfo.email,
-                    tel: userInfo.tel,
-                    paymentType: "paid",
-                    status: "gs0101",
-                    resveDate: null,
-                    resveStartTime: null,
-                    resveEndTime: null,
-                    content: null,
-                    numberVisitors: null,
-                    note: null,
-                    realUser: null,
-                  });
-                  setIsModalOpen(true);
-                }}
-                className="txt button-basic group !min-w-0 bg-themeBlack group-hover:text-themeWhite text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12 font-semibold"
-              >
-                <span className="txt text-themeWhite group-hover:!text-themeBlack !font-semibold">
-                  {dict("work.meetingroom.reserveButton")}
-                </span>
-              </button>
+            <button
+              onClick={() => {
+                setIsModalModify(false);
+                setScheduleForm({
+                  roomId: selectedRoom,
+                  companyId: userInfo.companyId ?? 119,
+                  reserver: userInfo.name,
+                  email: userInfo.email,
+                  tel: userInfo.tel,
+                  paymentType: "paid",
+                  status: "gs0101",
+                  resveDate: null,
+                  resveStartTime: null,
+                  resveEndTime: null,
+                  content: null,
+                  numberVisitors: null,
+                  note: null,
+                  realUser: null,
+                });
+                setIsModalOpen(true);
+              }}
+              className="txt button-basic group !min-w-0 bg-themeBlack group-hover:text-themeWhite text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12 font-semibold"
+            >
+              <span className="txt text-themeWhite group-hover:!text-themeBlack !font-semibold">
+                {dict("work.meetingroom.reserveButton")}
+              </span>
+            </button>
           </div>
 
           <div className="relative overflow-hidden bg-white">
@@ -345,10 +349,16 @@ export default function MeetingRoom({ params }) {
 
               <div className="absolute flex top-[80px] lg:top-[10px] left-0 lg:left-auto lg:right-0 gap-[16px] lg:gap-[20px] items-center justify-center">
                 <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
-                  <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]"> </span> {dict("work.meetingroom.legend.tentative")}
+                  <span className="inline-block w-[16px] h-[16px] bg-[#BF754D]">
+                    {" "}
+                  </span>{" "}
+                  {dict("work.meetingroom.legend.tentative")}
                 </div>
                 <div className="flex items-center gap-[4px] text-[#666] font-semibold text-f12 lg:text-f14">
-                  <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]"> </span> {dict("work.meetingroom.legend.confirmed")}
+                  <span className="inline-block w-[16px] h-[16px] bg-[#798CB1]">
+                    {" "}
+                  </span>{" "}
+                  {dict("work.meetingroom.legend.confirmed")}
                 </div>
               </div>
 
@@ -376,9 +386,7 @@ export default function MeetingRoom({ params }) {
                 const today = dayjs().startOf("day");
                 const selected = dayjs(dateStr).startOf("day");
                 if (selected.isSame(today)) {
-                  alert(
-                    dict("work.meetingroom.sameDayReservation"),
-                  );
+                  alert(dict("work.meetingroom.sameDayReservation"));
                   return; // 모달은 열지 않음(EAST: 02-6444-7510 / WEST: 02-6444-7512)
                 }
                 // 내일 이후 예약 가능
@@ -573,13 +581,13 @@ export default function MeetingRoom({ params }) {
                     {dict("work.meetingroom.table.realUserPhone")}
                   </th>
                   <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {detailModalContent?.realUserTel || '-'}
+                    {detailModalContent?.realUserTel || "-"}
                   </td>
                   <th className="border border-themeGrayCC w-[20%] font-medium bg-[#e6e2e180] text-left py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
                     {dict("work.meetingroom.table.realUserEmail")}
                   </th>
                   <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {detailModalContent?.realUserEmail || '-'}
+                    {detailModalContent?.realUserEmail || "-"}
                   </td>
                 </tr>
                 <tr>
@@ -652,7 +660,7 @@ export default function MeetingRoom({ params }) {
                     {dict("work.meetingroom.table.realUserPhone")}
                   </th>
                   <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {detailModalContent?.realUserTel || '-'}
+                    {detailModalContent?.realUserTel || "-"}
                   </td>
                 </tr>
                 <tr>
@@ -660,7 +668,7 @@ export default function MeetingRoom({ params }) {
                     {dict("work.meetingroom.table.realUserEmail")}
                   </th>
                   <td className="border border-themeGrayCC text-themeGray66 w-[30%] py-[10px] px-[12px] lg:py-[12px] lg:px-[16px] text-f14 lg:text-f16">
-                    {detailModalContent?.realUserEmail || '-'}
+                    {detailModalContent?.realUserEmail || "-"}
                   </td>
                 </tr>
                 <tr>
@@ -696,8 +704,8 @@ export default function MeetingRoom({ params }) {
 
             <div className="mt-[20px] bg-[#e6e2e180] py-[20px] px-[12px] lg:px-[20px]">
               <p className="font-semibold">
-                · {dict("work.meetingroom.roomInfo.title")} - {detailModalContent?.location}{" "} {detailModalContent?.roomName}
-                
+                · {dict("work.meetingroom.roomInfo.title")} -{" "}
+                {detailModalContent?.location} {detailModalContent?.roomName}
               </p>
               <div className="flex w-full flex-col lg:flex-row mt-[8px] gap-[20px]">
                 <table className="w-full border-collapse">
@@ -739,16 +747,20 @@ export default function MeetingRoom({ params }) {
                         {dict("work.meetingroom.roomInfo.paidReservationCost")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
-                        Meeting Room 1 - 시간 당 200,000원(Vat 별도)<br />
+                        Meeting Room 1 - 시간 당 200,000원(Vat 별도)
+                        <br />
                         Meeting Room 2 - 시간 당 100,000원(Vat 별도)
                       </td>
                     </tr>
                     <tr>
                       <th className="border border-themeGrayCC w-[40%] text-f12 font-medium text-left py-[8px] px-[10px]">
-                        {dict("work.meetingroom.roomInfo.freeReservationDeduction")}
+                        {dict(
+                          "work.meetingroom.roomInfo.freeReservationDeduction",
+                        )}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
-                        Meeting Room 1 - 1시간 사용 당 무료 시간 2시간 차감<br />
+                        Meeting Room 1 - 1시간 사용 당 무료 시간 2시간 차감
+                        <br />
                         Meeting Room 2 - 1시간 사용 당 무료 시간 1시간 차감
                       </td>
                     </tr>
@@ -757,8 +769,12 @@ export default function MeetingRoom({ params }) {
                         {dict("work.meetingroom.roomInfo.cancellationPolicy")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
-                        무료예약 : 1 영업일전까지 무료 취소 / 이용 당일 취소 및 변경 불가<br />
-                        유료예약 : 3 영업일전까지 무료 취소 / 3 영업일 이내 변경 또는 취소시 수수료 20% / 이용 당일 변경 시 수수료 20% , 취소 시 수수료 100%
+                        무료예약 : 1 영업일전까지 무료 취소 / 이용 당일 취소 및
+                        변경 불가
+                        <br />
+                        유료예약 : 3 영업일전까지 무료 취소 / 3 영업일 이내 변경
+                        또는 취소시 수수료 20% / 이용 당일 변경 시 수수료 20% ,
+                        취소 시 수수료 100%
                       </td>
                     </tr>
                     <tr>
@@ -789,92 +805,100 @@ export default function MeetingRoom({ params }) {
             </div>
 
             <div className="mt-[24px] lg:mt-[40px] flex gap-[20px] justify-center">
-              {detailModalContent?.status !== "예약 확정" && (() => {
-                // 날짜 비교 로직 추가
-                const today = dayjs().startOf('day');
-                const reservationDate = dayjs(detailModalContent?.resveDate).startOf('day');
-                const daysDiff = reservationDate.diff(today, 'day');
-                
-                // 유료예약일 경우 3일 전까지만, 무료예약일 경우 당일이 아닌 경우에만 버튼 표시
-                const isFreeReservation = detailModalContent?.paymentType === "무료 예약";
-                const isPaidReservation = detailModalContent?.paymentType === "유료 예약";
-                
-                const canModifyOrCancel = isFreeReservation 
-                  ? daysDiff > 0  // 무료예약: 당일이 아닌 경우
-                  : isPaidReservation 
-                    ? daysDiff >= 3  // 유료예약: 3일 전까지만
-                    : false;
-                
-                return canModifyOrCancel ? (
-                  <>
-                    <button
-                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
-                      text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-                      onClick={() => {
-                        const userConfirmed = confirm(
-                          dict("work.meetingroom.buttons.modifyConfirm"),
-                        );
-                        if (userConfirmed) {
-                          setDetailModalOpen(false);
-                          setScheduleForm({
-                            id: detailModalContent?.id,
-                            userId: user?.id || null,
-                            roomId: selectedRoom || 1,
-                            companyId: userInfo?.companyId || null,
-                            paymentType:
-                              detailModalContent?.paymentType === "무료 예약"
-                                ? "free"
-                                : "paid",
-                            content: detailModalContent?.content || null,
-                            resveDate: detailModalContent?.resveDate || null,
-                            resveStartTime:
-                              detailModalContent?.resveStartTime?.length === 5
-                                ? detailModalContent.resveStartTime + ":00"
-                                : detailModalContent?.resveStartTime,
-                            resveEndTime:
-                              detailModalContent?.resveEndTime?.length === 5
-                                ? detailModalContent.resveEndTime + ":00"
-                                : detailModalContent?.resveEndTime,
-                            email: userInfo?.email || null,
-                            reserver: userInfo?.name || null,
-                            tel: userInfo?.tel || null,
-                            status:
-                              detailModalContent?.status === "가예약"
-                                ? "gs0101"
-                                : "gs0101",
-                            note: detailModalContent?.note || null,
-                            numberVisitors:
-                              detailModalContent?.numberVisitors || null,
-                            realUser: detailModalContent?.realUser || null,
-                            realUserEmail: detailModalContent?.realUserEmail || null,
-                            realUserTel: detailModalContent?.realUserTel || null,
-                          });
-                          setIsModalModify(true);
-                          setIsModalOpen(true);
-                          mutateRoomList();
-                          console.log("수정될 내용", scheduleForm);
-                        }
-                      }}
-                    >
-                      {dict("work.meetingroom.buttons.modify")}
-                    </button>
+              {detailModalContent?.status !== "예약 확정" &&
+                (() => {
+                  // 날짜 비교 로직 추가
+                  const today = dayjs().startOf("day");
+                  const reservationDate = dayjs(
+                    detailModalContent?.resveDate,
+                  ).startOf("day");
+                  const daysDiff = reservationDate.diff(today, "day");
 
-                    <button
-                      className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                  // 유료예약일 경우 3일 전까지만, 무료예약일 경우 당일이 아닌 경우에만 버튼 표시
+                  const isFreeReservation =
+                    detailModalContent?.paymentType === "무료 예약";
+                  const isPaidReservation =
+                    detailModalContent?.paymentType === "유료 예약";
+
+                  const canModifyOrCancel = isFreeReservation
+                    ? daysDiff > 0 // 무료예약: 당일이 아닌 경우
+                    : isPaidReservation
+                      ? daysDiff >= 3 // 유료예약: 3일 전까지만
+                      : false;
+
+                  return canModifyOrCancel ? (
+                    <>
+                      <button
+                        className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
                       text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
-                      onClick={() => {
-                        const userConfirmed =
-                          confirm(dict("work.meetingroom.buttons.cancelConfirm"));
-                        if (userConfirmed) {
-                          deleteSchedule();
-                        }
-                      }}
-                    >
-                      {dict("work.meetingroom.buttons.cancel")}
-                    </button>
-                  </>
-                ) : null;
-              })()}
+                        onClick={() => {
+                          const userConfirmed = confirm(
+                            dict("work.meetingroom.buttons.modifyConfirm"),
+                          );
+                          if (userConfirmed) {
+                            setDetailModalOpen(false);
+                            setScheduleForm({
+                              id: detailModalContent?.id,
+                              userId: user?.id || null,
+                              roomId: selectedRoom || 1,
+                              companyId: userInfo?.companyId || null,
+                              paymentType:
+                                detailModalContent?.paymentType === "무료 예약"
+                                  ? "free"
+                                  : "paid",
+                              content: detailModalContent?.content || null,
+                              resveDate: detailModalContent?.resveDate || null,
+                              resveStartTime:
+                                detailModalContent?.resveStartTime?.length === 5
+                                  ? detailModalContent.resveStartTime + ":00"
+                                  : detailModalContent?.resveStartTime,
+                              resveEndTime:
+                                detailModalContent?.resveEndTime?.length === 5
+                                  ? detailModalContent.resveEndTime + ":00"
+                                  : detailModalContent?.resveEndTime,
+                              email: userInfo?.email || null,
+                              reserver: userInfo?.name || null,
+                              tel: userInfo?.tel || null,
+                              status:
+                                detailModalContent?.status === "가예약"
+                                  ? "gs0101"
+                                  : "gs0101",
+                              note: detailModalContent?.note || null,
+                              numberVisitors:
+                                detailModalContent?.numberVisitors || null,
+                              realUser: detailModalContent?.realUser || null,
+                              realUserEmail:
+                                detailModalContent?.realUserEmail || null,
+                              realUserTel:
+                                detailModalContent?.realUserTel || null,
+                            });
+                            setIsModalModify(true);
+                            setIsModalOpen(true);
+                            mutateRoomList();
+                            //console.log("수정될 내용", scheduleForm);
+                          }
+                        }}
+                      >
+                        {dict("work.meetingroom.buttons.modify")}
+                      </button>
+
+                      <button
+                        className="mt-[8px] inline-block bg-themeBlack text-white border-none font-bold h-[30px] p-[6px_12px] border rounded border-themeBlack box-border
+                      text-f12 lg:h-[37px] lg:p-[8px_16px] lg:text-f14"
+                        onClick={() => {
+                          const userConfirmed = confirm(
+                            dict("work.meetingroom.buttons.cancelConfirm"),
+                          );
+                          if (userConfirmed) {
+                            deleteSchedule();
+                          }
+                        }}
+                      >
+                        {dict("work.meetingroom.buttons.cancel")}
+                      </button>
+                    </>
+                  ) : null;
+                })()}
             </div>
           </div>
         )}

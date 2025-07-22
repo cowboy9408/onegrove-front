@@ -55,17 +55,13 @@ export default function NeighborhoodDetail() {
     }
   }, [dict, id]);
 
-  useEffect(() => {
-    console.log(currentData, "data");
-  }, [currentData]);
-
   if (currentData === undefined) {
-    console.log("currentData is null", currentData);
+    //console.log("currentData is null", currentData);
     notFound();
   }
 
   if (!currentData) {
-    console.log("currentData is null", currentData);
+    //console.log("currentData is null", currentData);
     return <div></div>;
   }
 

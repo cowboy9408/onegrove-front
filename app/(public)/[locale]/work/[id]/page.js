@@ -18,7 +18,6 @@ const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || null);
 export default function Detail() {
   //const dict = useTranslations("");
   const { id } = useParams();
-  console.log(id);
   const currentLocale = useLocale();
   const router = useRouter();
   const containerRef = useRef();

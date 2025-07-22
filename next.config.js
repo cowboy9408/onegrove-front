@@ -9,6 +9,9 @@ const nextConfig = {
     domains: ["assets.onegrove.kr"],
     unoptimized: true,
   },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production",
+  },
   async headers() {
     return [
       {

@@ -37,6 +37,21 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
     name: null,
     tel: null,
   });
+  const [isComposing, setIsComposing] = useState(false);
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    if (isComposing) {
+      // 조합 중에는 그대로 입력
+      setFormData({ ...formData, name: value });
+    } else {
+      // 조합이 끝난 후에만 필터 적용
+      setFormData({
+        ...formData,
+        name: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+      });
+    }
+  };
 
   const logout = () => {
     try {
@@ -412,12 +427,15 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                   <Input
                     placeholder={dict("work.guestservices.visitor.visitorNamePlaceholder")}
                     value={formData?.name || ""}
-                    onChange={(e) =>
+                    onChange={handleChange}
+                    onCompositionEnd={(e) => {
+                      setIsComposing(false);
                       setFormData({
                         ...formData,
-                        name: e.target.value,
+                        name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
                       })
-                    }
+                    }}
+                    onCompositionStart={() => setIsComposing(true)}
                     maxLength={20}
                     className="p-2.5 rounded border w-full"
                   />

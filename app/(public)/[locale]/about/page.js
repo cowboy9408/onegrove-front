@@ -23,7 +23,7 @@ export default function AboutPage({ params }) {
         keyVisualMo: "/images/about/bg_gettinghere.png",
         alt: dict("about.title"),
         keyVisualTitle: dict("about.title"),
-        keyVisualSubTitle: <>{dict("about.subtitle")}</>,
+        keyVisualSubTitle: dict("about.subtitle"),
       },
     ],
   };

@@ -53,15 +53,10 @@ export default function WorkPage({ params }) {
         })),
       );
       setDetailId(workSubmain?.contentList[0]?.contentId || 155);
-      console.log();
     } else {
       setSubmainData([]);
     }
   }, [workSubmain]);
-
-  useEffect(() => {
-    console.log(detailId, "id");
-  }, [detailId]);
 
   const workData = {
     leasing: {
@@ -125,9 +120,9 @@ export default function WorkPage({ params }) {
         <div>
           <FullImage data={workData.outdoor} />
         </div>
-        <div>
-          <FullImage data={workData.excellence} />
-        </div>
+        {/*<div>*/}
+        {/*  <FullImage data={workData.excellence} />*/}
+        {/*</div>*/}
         {/* <BottomList
           data={workData.bottomList}
           title={dict(`bottomList.listData.listTitle`)}

@@ -61,11 +61,6 @@ export default function StoriesDetail() {
   );
 
   useEffect(() => {
-    console.log(pathname, "pathname");
-    console.log(
-      pathname.replace(/^\/[^/]+/, "").replace(/\/[^/]+$/, ""),
-      "replace",
-    );
     setPath(
       pathname
         ? pathname.replace(/^\/[^/]+/, "").replace(/\/[^/]+$/, "")
@@ -84,9 +79,9 @@ export default function StoriesDetail() {
   }, []);
 
   useEffect(() => {
-    if (storiesStoriesDetail) {
-      console.log("상세 불러오기:", storiesStoriesDetail);
-    }
+    // if (storiesStoriesDetail) {
+    //   console.log("상세 불러오기:", storiesStoriesDetail);
+    // }
     if (storiesStoriesDetail === null || storiesStoriesDetail?.length === 0) {
       alert(
         currentLocale === "en"

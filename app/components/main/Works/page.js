@@ -20,7 +20,6 @@ import "./style.scss";
 export default function Works({ data }) {
   SwiperCore.use([Navigation, Scrollbar, Autoplay]);
 
-  //console.log(data);
   const container = useRef();
   const textbox = useRef();
   const textbox2 = useRef();

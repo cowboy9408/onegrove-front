@@ -119,7 +119,6 @@ export default function Header() {
   }, [hasHydrated, accessToken]);
 
   const headerLogout = () => {
-    console.log(pathname);
     try {
       removeAccessToken();
       setUser(null);

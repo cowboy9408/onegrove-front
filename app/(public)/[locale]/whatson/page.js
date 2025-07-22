@@ -242,7 +242,6 @@ export default function WhatsonPage({ params }) {
                 className={`w-fit flex items-center justify-center ${item?.active ? "bg-themeBlack  text-white border-none font-bold " : ""}  h-[30px] p-[6px_12px] border rounded border-themeBlack box-border  text-f12 text-themeBlack lg:h-[37px] lg:p-[8px_16px] lg:text-f14`}
                 key={index}
                 onClick={(e) => {
-                  //console.log(item, index, e);
                   tabClickHandler(item, index);
                 }}
               >

@@ -42,9 +42,6 @@ export default function PressMediaDetail() {
 
   //en과 ko의 데이터가 다른 경우
   useEffect(() => {
-    // if (currentData) {
-    //   console.log("상세 불러오기:", currentData);
-    // }
     if (currentData === null) {
       alert(
         currentLocale === "en"
@@ -54,7 +51,6 @@ export default function PressMediaDetail() {
       router.push("/whatson/pressmedia");
     }
   }, [currentData, currentLocale, router]);
-  console.log(currentData, "pressmeida");
 
   const copyLink = async () => {
     try {

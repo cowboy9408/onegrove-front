@@ -40,6 +40,7 @@
     "babel-plugin-transform-remove-console": "^6.9.4",
     "eslint": "^8",
     "eslint-config-next": "^14.2.25",
+    "ignore-loader": "^0.1.2",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17"
   },

@@ -5,7 +5,9 @@ import icoNodata from "@images/icon/icon_nodata.svg";
 export default function Nodata({ description, lang, border }) {
   if (description === "") {
     description =
-      lang === "ko" ? "아직 원그로브에 올라온 소식이 없습니다." : "nodata";
+      lang === "ko"
+        ? "아직 원그로브에 올라온 소식이 없습니다."
+        : "Please stay tuned for upcoming updates on OneGrove.";
   }
 
   return (

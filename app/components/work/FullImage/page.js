@@ -21,19 +21,7 @@ export default function FullImage({ data }) {
           </h3>
         </div>
         <div>
-          {data?.url ? (
-            <Link
-              href={data?.url}
-              className="button-basic bg-themeWhite mt-[20px] lg:mt-12 inline-block relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-[3px] !pb-[4px] xl:!pt-[4px] ease-in-out duration-100 transition
-              before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
-              hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
-            "
-            >
-              <span className="txt relative z-1 !font-semibold">
-                {data?.img?.button}
-              </span>
-            </Link>
-          ) : data?.img?.title === "Leasing" ? (
+          {data?.img?.title === "Leasing" ? (
             <Link
               className="button-basic bg-themeWhite mt-[20px] lg:mt-12 inline-block relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-[3px] !pb-[4px] xl:!pt-[4px] ease-in-out duration-100 transition
                 before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
@@ -49,7 +37,8 @@ export default function FullImage({ data }) {
               </span>
             </Link>
           ) : (
-            <button
+            <Link
+              href={`${data.url}`}
               className="button-basic bg-themeWhite mt-[20px] lg:mt-12 inline-block relative border-0 outline-0 overflow-hidden txt text-themeBlack !pt-[3px] !pb-[4px] xl:!pt-[4px] ease-in-out duration-100 transition
               before:content-[''] before:block before:absolute before:left-0 before:bottom-[-100%] before:w-full before:h-full before:bg-themeBlack before:z-0
               hover:text-themeWhite hover:before:bottom-0 hover:before:scale-110 before:ease-in-out before:duration-300 before:transition-all
@@ -58,7 +47,7 @@ export default function FullImage({ data }) {
               <span className="txt relative z-1 !font-semibold">
                 {data?.img?.button}
               </span>
-            </button>
+            </Link>
           )}
         </div>
       </div>

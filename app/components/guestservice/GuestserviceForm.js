@@ -69,31 +69,19 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     }
   };
 
-  const emailRegex = /[^가-힣a-zA-Z0-9@._\-]/g;
-
   const handleChangeEmail = (e) => {
     const value = e.target.value;
     if (isComposing) {
-      // 조합 중엔 가공 없이 저장
+      // 조합 중에는 그대로 입력
       setFormData({ ...formData, email: value });
     } else {
-      // 조합이 끝난 후 정제
+      // 조합이 끝난 후에만 필터 적용
       setFormData({
         ...formData,
-        email: value.replace(emailRegex, "").replace(/\s/g, ""),
+        email: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
       });
     }
   };
-
-  const handleCompositionEnd = (e) => {
-    setIsComposing(false);
-    const value = e.target.value;
-    setFormData({
-      ...formData,
-      email: value.replace(emailRegex, "").replace(/\s/g, ""),
-    });
-  };
-
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -291,7 +279,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
   const isFormValid = formData?.visitDate && 
     formData?.visitTime &&
     formData?.name && 
-    formData?.tel?.length > 10 && 
+    formData?.tel && 
     isValidPhoneNumber(formData?.tel) &&
     formData?.email && 
     isValidEmail(formData?.email) &&
@@ -598,7 +586,13 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 maxLength={50}
                 onChange={handleChangeEmail}
                 onCompositionStart={() => setIsComposing(true)}
-                onCompositionEnd={handleCompositionEnd}
+                onCompositionEnd={(e) =>
+                  setFormData({
+                    ...formData,
+                    // 이메일 허용 문자만 남기고, 띄어쓰기 제거
+                    email: e.target.value.replace(/[^가-힣a-zA-Z0-9@._\-]/g, "").replace(/\s/g, ""),
+                  })
+                }
                 className={`p-2.5 rounded border w-full ${
                   formData?.email && !isValidEmail(formData?.email)
                     ? "border-red-500"

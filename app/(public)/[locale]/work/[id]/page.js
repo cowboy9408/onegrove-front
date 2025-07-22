@@ -13,6 +13,7 @@ import useSWR from "swr";
 import _axios from "@/app/lib/axios";
 import "../style.scss";
 
+const fetcher = (url) => _axios.get(url).then((res) => res.data?.data || null);
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || null);
 
 export default function Detail() {
@@ -48,6 +49,7 @@ export default function Detail() {
       );
       router.push("/work");
     } else {
+      console.log(currentData);
       if (containerRef.current) {
         //height 계산
         setPrevHeight(containerRef.current.offsetHeight);

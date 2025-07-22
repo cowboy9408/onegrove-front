@@ -53,6 +53,35 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [termsModalOpen, setTermsModalOpen] = useState(false);
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
+  const [isComposing, setIsComposing] = useState(false);
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    if (isComposing) {
+      // 조합 중에는 그대로 입력
+      setFormData({ ...formData, name: value });
+    } else {
+      // 조합이 끝난 후에만 필터 적용
+      setFormData({
+        ...formData,
+        name: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+      });
+    }
+  };
+
+  const handleChangeEmail = (e) => {
+    const value = e.target.value;
+    if (isComposing) {
+      // 조합 중에는 그대로 입력
+      setFormData({ ...formData, email: value });
+    } else {
+      // 조합이 끝난 후에만 필터 적용
+      setFormData({
+        ...formData,
+        email: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+      });
+    }
+  };
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -512,12 +541,16 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
               <Input
                 placeholder={dict("work.guestservices.visitor.visitorNamePlaceholder")}
                 value={formData?.name || ""}
-                onChange={(e) =>
+                onChange={handleChange}
+                onCompositionStart={() => setIsComposing(true)}
+                onCompositionEnd={(e) => {
+                  setIsComposing(false);
+                  // 조합 끝난 값도 정제
                   setFormData({
                     ...formData,
-                    name: e.target.value,
-                  })
-                }
+                    name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                  });
+                }}
                 maxLength={20}
                 className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
               />
@@ -551,10 +584,13 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 placeholder={dict("work.guestservices.visitor.visitorEmailPlaceholder")}
                 value={formData?.email || ""}
                 maxLength={50}
-                onChange={(e) =>
+                onChange={handleChangeEmail}
+                onCompositionStart={() => setIsComposing(true)}
+                onCompositionEnd={(e) =>
                   setFormData({
                     ...formData,
-                    email: e.target.value,
+                    // 이메일 허용 문자만 남기고, 띄어쓰기 제거
+                    email: e.target.value.replace(/[^가-힣a-zA-Z0-9@._\-]/g, "").replace(/\s/g, ""),
                   })
                 }
                 className={`p-2.5 rounded border w-full ${
@@ -594,11 +630,11 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 }`}
               />
               {formData?.tel && !isValidPhoneNumber(formData?.tel) && (
-                <p className="text-red-500 text-xs mt-1 text-themeBlack">
+                <p className="text-red-500 text-xs mt-1">
                   {dict("work.guestservices.visitor.phoneError")}
                 </p>
               )}
-              <p className="text-gray-500 text-xs mt-1 text-themeBlack">
+              <p className="text-xs mt-1 text-themeBlack">
                 * {dict("work.guestservices.visitor.visitorPhoneNotice")}
               </p>
             </dd>
@@ -606,7 +642,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
         </li>
       </ul>
 
-      <div className="mt-10 mt-8 bg-[#E6E2E14D] lg:p-6 p-5">
+      <div className="lg:mt-10 mt-8 bg-[#E6E2E14D] lg:p-6 p-5">
         <h4 className="text-f16 font-semibold">
           {dict("work.guestservices.visitor.consentTitle")}
         </h4>

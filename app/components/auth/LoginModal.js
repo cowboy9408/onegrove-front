@@ -154,8 +154,10 @@ export function LoginModal({ open, onClose, onSuccess }) {
           <Input
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2  lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite   text-themeBlack box-border  "
+            onChange={(e) =>
+              setUsername(e.target.value.replace(/[^a-zA-Z0-9]/g, "")) // 영문+숫자만 허용, 공백 및 특수문자 제거
+            }
+            className="flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite text-themeBlack box-border"
           />
           <Input.Password
             rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "

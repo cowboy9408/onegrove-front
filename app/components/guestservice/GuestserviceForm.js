@@ -634,7 +634,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   {dict("work.guestservices.visitor.phoneError")}
                 </p>
               )}
-              <p className="text-xs mt-1 text-themeBlack">
+              <p className="text-[0.9rem] mt-1 text-themeBlack">
                 * {dict("work.guestservices.visitor.visitorPhoneNotice")}
               </p>
             </dd>

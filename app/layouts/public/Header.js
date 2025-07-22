@@ -14,9 +14,6 @@ import useSWR from "swr";
 import { invalidateOnAuthChange } from "@/app/lib/swrUtils";
 import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
-import dynamic from 'next/dynamic';
-
-const MapComponent = dynamic(() => import('dabeeomaps'), { ssr: false });
 
 const fetchUser = async () => {
   const token = await useAuthStore.getState().getAccessToken();

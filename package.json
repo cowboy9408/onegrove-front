@@ -37,6 +37,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.17",
+    "babel-plugin-transform-remove-console": "^6.9.4",
     "eslint": "^8",
     "eslint-config-next": "^14.2.25",
     "postcss": "^8.5.3",

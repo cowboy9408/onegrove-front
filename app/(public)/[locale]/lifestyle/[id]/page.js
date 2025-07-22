@@ -56,7 +56,6 @@ export default function Detail() {
         { name: "youtube", link: detailData?.youtube || null },
         { name: "blog", link: detailData?.blog || null },
       ].filter((item) => item.link && item.link !== "");
-      // console.log(snsArr);
 
       setCurrentData({
         brandInfo: {

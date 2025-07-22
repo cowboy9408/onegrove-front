@@ -6,10 +6,6 @@ export default function BottomList({ data, title, subtitle, path, maxLength }) {
   if (!data || data.length === 0) {
     return <></>;
   }
-  // console.log(data);
-  // if (data?.length < 1) {
-  //   return <></>;
-  // }
 
   return (
     <div

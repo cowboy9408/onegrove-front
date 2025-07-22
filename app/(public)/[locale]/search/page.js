@@ -115,10 +115,6 @@ export default function Search() {
   const { data: addEventData = {} } = useSWR(searchKeys.event, fetcherOnly);
   const { data: addPressData = {} } = useSWR(searchKeys.press, fetcherOnly);
   const { data: addStoriesData = {} } = useSWR(searchKeys.stories, fetcherOnly);
-  //todo 추후 삭제
-  // useEffect(() => {
-  //   console.log("api 출력", addBrandData);
-  // }, [addBrandData]);
 
   //초기 키워드 값 (헤더에서 검색시 넘어오는 키워드)
   useEffect(() => {
@@ -200,7 +196,6 @@ export default function Search() {
 
   //category setting
   useEffect(() => {
-    console.log(allSearchContent, "allSearchContent");
     if (allSearchContent?.pageable?.totalElements > 0) {
       setAllCategories((prevList) => {
         const activeIndex = prevList.findIndex((ca) => ca.active);
@@ -372,7 +367,6 @@ export default function Search() {
 
   //더보기 클릭 핸들러
   const moreBtnClickHandler = (category) => {
-    // console.log(category, keyword, "필수값 체크 카테고리 키워드 ");
     if (keyword) {
       const newIndex = indices[category];
       const newKey = `/api/v1/search/${category}?lang=${currentLocale}&keyword=${encodeURIComponent(keyword)}&currentPageNo=${newIndex}`;
@@ -396,7 +390,7 @@ export default function Search() {
           <Input
             rootClassName="search-input"
             placeholder={dict("search.placeholder")}
-            onPressEnter={() => console.log("onPressEnter")}
+            //onPressEnter={() => console.log("onPressEnter")}
             value={keyword}
             onChange={onSearchKeyUp}
             variant="underlined"
@@ -404,7 +398,7 @@ export default function Search() {
               <span className="">
                 <Image
                   onClick={() => {
-                    console.log("search");
+                    //console.log("search");
                   }}
                   src={searchBlack}
                   alt="search_black"

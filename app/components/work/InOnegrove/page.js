@@ -49,7 +49,6 @@ export default function InOnegrove({ data }) {
                 disableOnInteraction: true, // 사용자 상호작용시 슬라이더 일시 정지 비활성
               }}
               onSlideChange={(e) => setActiveIndex(e.activeIndex)}
-              //onSwiper={(swiper) => console.log(swiper)}
               speed={1300}
               modules={[Grid, EffectCreative]}
               creativeEffect={{

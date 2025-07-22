@@ -17,6 +17,7 @@ export default function WorkPage({ params }) {
   const currentLocale = useLocale();
   const { locale } = params;
   const [submainData, setSubmainData] = useState([]);
+  const [detailId, setDetailId] = useState(null);
 
   //공통 하단 이벤트 리스트
   const { data: eventRandomList } = useSWR(
@@ -51,10 +52,16 @@ export default function WorkPage({ params }) {
           keyVisualMo: visual.moImg?.path,
         })),
       );
+      setDetailId(workSubmain?.contentList[0]?.contentId || 155);
+      console.log();
     } else {
       setSubmainData([]);
     }
   }, [workSubmain]);
+
+  useEffect(() => {
+    console.log(detailId, "id");
+  }, [detailId]);
 
   const workData = {
     leasing: {
@@ -96,8 +103,8 @@ export default function WorkPage({ params }) {
         description: <>{dict("work.excellence.description")}</>,
         MoDescription: <>{dict("work.excellence.description")}</>,
         button: dict("work.excellence.button"),
-        url: "/",
       },
+      url: `/work/${detailId}`,
     },
   };
 

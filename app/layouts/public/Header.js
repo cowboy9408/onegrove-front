@@ -378,10 +378,24 @@ export default function Header() {
               >
                 {dict("header.menu.lifestyle")}
               </Link>
+
+              <button
+                className={`absolute lg:hidden right-0 top-[19px] ${mobileMenuOpen === 1 ? "" : "rotate-180"} transition-transform duration-300 ease-in-out`}
+                onClick={() => setMobileMenuOpen(mobileMenuOpen === 2 ? 0 : 2)}
+              >
+                <Image
+                  src={"/images/icon/btn_nav_arrow.svg"}
+                  width={20}
+                  height={20}
+                  alt={""}
+                />
+              </button>
               {/* 서브메뉴 */}
-              {/* <ul
-                className="transform lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300 border-t border-t-white border-opacity-20 py-[6px]
-                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100"
+              <ul
+                className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:w-[195px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[500px]
+                ${mobileMenuOpen === 2 ? "max-h-100 py-[6px] border-t" : "max-h-0 py-0"}
+              `}
               >
                 <li
                   className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700`}
@@ -453,7 +467,7 @@ export default function Header() {
                     {dict("header.menu.lifeCulture")}
                   </Link>
                 </li>
-              </ul> */}
+              </ul>
             </li>
 
             <li className="relative mx-[20px] min-h-[58px] lg:min-h-[50px] leading-[58px] lg:leading-[50px] border-b border-b-white border-opacity-20 lg:border-b-themeGrayCC lg:border-opacity-100 lg:mx-0 lg:border-b-0 lg:h-auto group">

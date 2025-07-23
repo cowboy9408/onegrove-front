@@ -139,7 +139,7 @@ export default function Header() {
     };
   }, [headerScrollUpDown]);
 
-  // visual 없이 header가 바로 보여야할 pathList
+  // visual 없이header가 바로 보여야할 pathList
   const DetailPathList = [
     "grand-open",
     "map",
@@ -149,12 +149,15 @@ export default function Header() {
     "whatson/stories/",
     "utils/",
     "search",
+    "work/",
   ];
 
   useEffect(() => {
     // console.log(pathname);
+    const workNumberPattern = /^work\/\d+$/;
     if (
       DetailPathList.some((item) => pathname?.includes(item)) ||
+      workNumberPattern.test(pathname) ||
       (pathname?.includes("whatson/" || pathname?.includes("whatson_/")) &&
         !pathname?.includes("whatson/pressmedia") &&
         !pathname?.includes("whatson/stories"))

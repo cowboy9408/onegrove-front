@@ -52,7 +52,7 @@ export default function WorkPage({ params }) {
           keyVisualMo: visual.moImg?.path,
         })),
       );
-      setDetailId(workSubmain?.contentList[0]?.contentId || 155);
+      setDetailId(workSubmain?.contentList[0]?.contentId);
     } else {
       setSubmainData([]);
     }
@@ -99,7 +99,7 @@ export default function WorkPage({ params }) {
         MoDescription: <>{dict("work.excellence.description")}</>,
         button: dict("work.excellence.button"),
       },
-      url: `/work/${detailId}`,
+      url: detailId === null ? "" : `/work/${detailId}`,
     },
   };
 
@@ -120,9 +120,9 @@ export default function WorkPage({ params }) {
         <div>
           <FullImage data={workData.outdoor} />
         </div>
-        {/*<div>*/}
-        {/*  <FullImage data={workData.excellence} />*/}
-        {/*</div>*/}
+        <div>
+          <FullImage data={workData.excellence} />
+        </div>
         {/* <BottomList
           data={workData.bottomList}
           title={dict(`bottomList.listData.listTitle`)}

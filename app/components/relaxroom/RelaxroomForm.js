@@ -175,13 +175,13 @@ export default function RelaxroomForm({
   };
 
   return (
-    <div className="guestmodal px-[16px] pb-[20px]">
+    <div className="guestmodal px-[-4px] lg:px-[16px] pb-[20px]">
       <h4 className="text-f14 text-[#828282] mb-[40px]">
         Relax Room은 하루 50분 1회만 예약 가능합니다.
       </h4>
 
       <ul className="flex flex-col gap-[20px] items-start">
-        <li className="w-full flex gap-[20px]">
+        <li className="w-full flex lg:flex-row flex-col gap-[20px]">
           <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">Relax Room 선택</dt>
             <dd>
@@ -309,14 +309,14 @@ export default function RelaxroomForm({
           </dl>
         </li>
 
-       <li className="w-full flex gap-[20px]">
+       <li className="w-full flex lg:flex-row flex-col gap-[20px]">
           <dl className="flex flex-col gap-[18px] w-full">
             <dt className="text-f16 font-medium">{dict("work.guestservices.meetingroom.date")}</dt>
             <dd>
               <Input
                 value={dayjs().format('YYYY-MM-DD')}
                 readOnly
-                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
+                className="!border-[#e6e2e1] p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
               />
             </dd>
           </dl>

@@ -12,6 +12,7 @@ import Editor from "@/app/components/common/editor/editor";
 import useSWR from "swr";
 import _axios from "@/app/lib/axios";
 import "../style.scss";
+import LineBanner from "@/app/components/common/LineBanner/page";
 
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || null);
 
@@ -22,7 +23,7 @@ export default function Detail() {
   const router = useRouter();
   const containerRef = useRef();
   const [prevHeight, setPrevHeight] = useState(0);
-
+  const [bannerData, setBannerData] = useState(null);
   //detail
   const {
     data: currentData,
@@ -36,7 +37,10 @@ export default function Detail() {
       revalidateOnReconnect: false,
     },
   );
-
+  const { data: bannerDataList } = useSWR(
+    `/api/v1/banner/detail/bn0101?lang=${currentLocale}`,
+    fetcherOnly,
+  );
   //en, ko 데이터 상이한 경우
   useEffect(() => {
     if (currentData === null) {
@@ -62,7 +66,12 @@ export default function Detail() {
       setPrevHeight(height);
     }
   }, [isLoading, currentData]);
-
+  useEffect(() => {
+    if (bannerDataList) {
+      //console.log(bannerDataList);
+      setBannerData(bannerDataList);
+    }
+  }, [bannerDataList]);
   if (currentData === null) return null;
   if (error) return notFound();
   if (isLoading)
@@ -94,54 +103,59 @@ export default function Detail() {
     );
 
   return (
-    <div
-      className="detail-wrap"
-      ref={containerRef}
-      style={{
-        minHeight: isLoading ? `${prevHeight}px` : "100vh",
-        transition: "min-height .2s ease-out",
-      }}
-    >
-      <div className="inside-detail work-detail box-border">
-        <div className="h-full relative lg:w-full ">
-          <div className=" w-full box-border text-center">
-            <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep lg:text-f44">
-              {currentData?.title}
-            </h1>
-            {/*todo 추후 체크*/}
-            {/*<p className="mt-[6px] text-f14 text-themeGray66 font-normal lg:mt-2.5 lg:text-f16 opacity-80">*/}
-            {/*  {currentData?.startDate} ~ {currentData?.endDate}*/}
-            {/*</p>*/}
+    <div>
+      <div
+        className="detail-wrap"
+        ref={containerRef}
+        style={{
+          minHeight: isLoading ? `${prevHeight}px` : "100vh",
+          transition: "min-height .2s ease-out",
+        }}
+      >
+        <div className="inside-detail work-detail box-border">
+          <div className="h-full relative lg:w-full ">
+            <div className=" w-full box-border text-center">
+              <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep lg:text-f44">
+                {currentData?.title}
+              </h1>
+              {/*todo 추후 체크*/}
+              {/*<p className="mt-[6px] text-f14 text-themeGray66 font-normal lg:mt-2.5 lg:text-f16 opacity-80">*/}
+              {/*  {currentData?.startDate} ~ {currentData?.endDate}*/}
+              {/*</p>*/}
+            </div>
           </div>
-        </div>
-        <div className="w-full mt-10 mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[20px]">
-          <Image
-            src={currentData?.imgBodyPc}
-            alt={"img pc"}
-            width={1080}
-            height={715}
-            unoptimized
-            priority
-            className="w-full hidden lg:block "
-            sizes={"(max-width:1024px) 100vw, 1200px"}
-          />
-          <Image
-            src={currentData?.imgBodyMo}
-            alt={"img mo"}
-            width={320}
-            height={160}
-            unoptimized
-            priority
-            className="w-full block lg:hidden"
-            sizes="100vw"
-          />
-        </div>
+          <div className="w-full mt-10 mx-auto px-5 box-border lg:mt-[100px] lg:max-w-[1240px] lg:px-[20px]">
+            <Image
+              src={currentData?.imgBodyPc}
+              alt={"img pc"}
+              width={1080}
+              height={715}
+              unoptimized
+              priority
+              className="w-full hidden lg:block "
+              sizes={"(max-width:1024px) 100vw, 1200px"}
+            />
+            <Image
+              src={currentData?.imgBodyMo}
+              alt={"img mo"}
+              width={320}
+              height={160}
+              unoptimized
+              priority
+              className="w-full block lg:hidden"
+              sizes="100vw"
+            />
+          </div>
 
-        <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:pt-[100px] pt-[60px] overflow-hidden min-h-fit">
-          <div className="w-full lg:max-w-[1280px] lg:px-10 mx-auto overflow-hidden">
-            <Editor data={currentData?.content} />
+          <div className="w-full mx-auto px-5 lg:max-w-[1280px] box-border lg:pt-[100px] pt-[60px] overflow-hidden min-h-fit">
+            <div className="w-full lg:max-w-[1280px] lg:px-10 mx-auto overflow-hidden">
+              <Editor data={currentData?.content} />
+            </div>
           </div>
         </div>
+      </div>
+      <div className="mt-[60px] lg:mt-[120px]">
+        {bannerData && <LineBanner data={bannerData} />}
       </div>
     </div>
   );

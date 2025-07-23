@@ -42,15 +42,17 @@
         }
         &[data-alert-type="f22"] {
           strong,
-          p {
+          p,
+          .inline-content {
             font-size: 16px;
           }
         }
         &[data-alert-type="f20"] {
           strong,
-          p {
+          p,
+          .inline-content {
             font-size: 16px;
-            text-align: left;
+            text-align: left !important;
           }
         }
       }

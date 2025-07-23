@@ -745,7 +745,8 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
       <div className="mt-8 lg:mt-[60px] text-center">
         <button
-          className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5  rounded text-f12 lg:text-f14 font-semibold ${isFormValid && !isSubmitting ? "bg-black text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+          className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold
+            ${isFormValid && !isSubmitting ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={submitForm}
           disabled={!isFormValid || isSubmitting}
         >

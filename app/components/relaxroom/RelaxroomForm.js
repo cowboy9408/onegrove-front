@@ -412,7 +412,7 @@ export default function RelaxroomForm({
         </li>
 
         <li className="w-full flex flex-col gap-[18px]">
-          <dt className="text-f16 font-medium">전화번호</dt>
+          <dt className="text-f16 font-medium">{dict("work.forms.meetingroomForm.phone")}</dt>
           <dd>{userInfo?.tel || "010-0000-0000"}</dd>
         </li>
       </ul>
@@ -421,19 +421,25 @@ export default function RelaxroomForm({
         Relax Room 이용 시 본인 확인을 하고 있습니다. 사원증 또는 명함을 꼭 지참해주세요.
       </div>
 
-      <div className="mt-6 text-center gap-[20px]">
+      <div className="mt-6 text-center gap-[20px] flex justify-center">
         {isModify ? (
           <>
-            <button className="bg-[#3C3A34] text-white px-4 py-2 rounded mr-2" onClick={updateSchedule}>
-              수정하기
+            <button className="button-basic !min-w-0 group bg-themeBlack hover:bg-themeWhite px-4 py-2" onClick={updateSchedule}>
+              <span className="txt text-themeWhite group-hover:text-themeBlack !font-semibold">
+                {dict("work.forms.relaxroomForm.buttons.update")}
+              </span>
             </button>
-            <button className="bg-[#D2CDC7] text-themeBlack px-4 py-2 rounded" onClick={cancelSchedule}>
-              예약취소
+            <button className="button-basic !min-w-0 group bg-themeBlack hover:bg-themeBlack px-4 py-2" onClick={cancelSchedule}>
+              <span className="txt text-themeBlack group-hover:text-themeWhite !font-semibold">
+                {dict("work.forms.relaxroomForm.buttons.cancel")}
+                </span>
             </button>
           </>
         ) : (
-          <button className="bg-black text-white px-4 py-2 rounded" onClick={saveSchedule}>
-            {dict("work.guestservices.meetingroom.confirm")}
+          <button className="button-basic !min-w-0 group bg-themeBlack hover:bg-themeWhite px-4 py-2" onClick={saveSchedule}>
+            <span className="txt text-themeWhite group-hover:text-themeBlack !font-semibold">
+              {dict("work.forms.relaxroomForm.buttons.save")}
+            </span>
           </button>
         )}
       </div>

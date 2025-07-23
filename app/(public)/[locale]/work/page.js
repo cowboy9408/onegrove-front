@@ -52,7 +52,7 @@ export default function WorkPage({ params }) {
           keyVisualMo: visual.moImg?.path,
         })),
       );
-      setDetailId(workSubmain?.contentList[0]?.contentId || 155);
+      setDetailId(workSubmain?.contentList[0]?.contentId);
     } else {
       setSubmainData([]);
     }
@@ -71,7 +71,6 @@ export default function WorkPage({ params }) {
         MoDescription: <>{dict("work.leasing.description")}</>,
         button: dict("work.leasing.button"),
         url: dict("work.leasing.download"),
-        isNewTab: false,
       },
     },
     outdoor: {
@@ -85,8 +84,7 @@ export default function WorkPage({ params }) {
         description: <>{dict("work.outdoor.description")}</>,
         MoDescription: <>{dict("work.outdoor.description")}</>,
         button: dict("work.outdoor.button"),
-        url: "/work",
-        isNewTab: false,
+        url: "/",
       },
     },
     excellence: {
@@ -100,10 +98,8 @@ export default function WorkPage({ params }) {
         description: <>{dict("work.excellence.description")}</>,
         MoDescription: <>{dict("work.excellence.description")}</>,
         button: dict("work.excellence.button"),
-        // url: `/work/${detailId}`,
-        url: `https://www.notion.so/Grove-Lounge-1a1f1317c2a7804083cfc4b7156f3ad8`,
-        isNewTab: true,
       },
+      url: detailId === null ? "" : `/work/${detailId}`,
     },
   };
 

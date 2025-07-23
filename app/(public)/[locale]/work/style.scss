@@ -1,95 +1,60 @@
-.detail-wrap {
-  margin: 220px auto 0;
-  width: 100%;
-
-  @media (max-width: 960px) {
-    margin-top: 120px;
-  }
-}
-
-//editor css
-.editor {
-  width: 100%;
-  max-width: 1280px;
-  margin: 20px auto 0;
-  padding: 0 20px;
-  box-sizing: border-box;
-
-  p {
-    font-size: 26px;
-    line-height: 150%;
-    text-align: center;
-    word-break: keep-all;
-    color: var(--themeBlack);
-  }
-  @media (max-width: 960px) {
-    margin-top: 40px;
-    p {
-      font-size: 16px;
+.work-detail {
+  .editor {
+    .bn-file-block-content-wrapper {
+      width: 100% !important;
     }
-  }
-}
 
-.time-table {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--themeBlack);
-  grid-column: span 1;
-  ul {
-    width: 100%;
-    max-width: calc(100% - 80px);
-  }
-  ul > li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    & + li {
+    .bn-visual-media {
+      width: 100% !important;
+    }
+    p {
+      font-size: 22px;
+    }
+    .bn-block-column-list {
+      max-width: 1200px !important;
+    }
+    .bn-block-column-list
+      + .bn-block-column-list:not(
+        :has(.bn-block-content[data-content-type="image"])
+      ) {
       margin-top: 20px;
     }
-    span {
-      flex: 1 auto;
-      color: var(--white);
-      text-align: right;
-      font-size: 20px;
-      &:first-of-type {
-        position: relative;
-        flex: 0 1 max(33%, 48px);
-        padding-right: 24px;
-        color: var(--themeLGrey);
-        text-align: left;
-        &:after {
-          content: "";
-          position: absolute;
-          top: 0;
-          right: 0;
-          width: 2px;
+    .bn-block {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) {
+      p {
+        font-size: 16px;
+        &.bn-inline-content:empty {
           height: 14px;
-          background: rgba(#fff, 0.2);
         }
       }
-    }
-  }
-  @media (max-width: 960px) {
-    grid-column: span 2;
-    ul {
-      padding: 40px 0;
-
-      li {
-        & + li {
-          margin-top: 12px;
+      h3 {
+        font-size: 22px;
+      }
+      .fontsize {
+        &[data-alert-type="f24"] {
+          strong,
+          p {
+            font-size: 18px;
+          }
         }
-        span {
-          font-size: 14px;
-          &:first-of-type {
-            width: 90px;
-            &:after {
-              content: "";
-              width: 1px;
-            }
+        &[data-alert-type="f22"] {
+          strong,
+          p {
+            font-size: 16px;
+          }
+        }
+        &[data-alert-type="f20"] {
+          strong,
+          p {
+            font-size: 16px;
+            text-align: left;
           }
         }
       }
+      //<div class="fontsize" data-alert-type="f24"><div class="alert-icon-wrapper" contenteditable="false" aria-haspopup="menu" aria-expanded="false" aria-controls="mantine-a0srn3edn-dropdown" id="mantine-a0srn3edn-target"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" class="alert-icon" data-alert-icon-type="f24" height="32" width="32" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M2 20h20v4H2v-4zm3.49-3h2.42l1.27-3.58h5.65L16.09 17h2.42L13.25 3h-2.5L5.49 17zm4.42-5.61 2.03-5.79h.12l2.03 5.79H9.91z"></path></svg></div><div class="inline-content" data-editable=""><strong>EAST 라운지</strong></div></div>
     }
   }
 }

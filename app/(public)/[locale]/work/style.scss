@@ -32,6 +32,9 @@
       }
       h3 {
         font-size: 22px;
+        strong {
+          font-size: 22px;
+        }
       }
       .fontsize {
         &[data-alert-type="f24"] {

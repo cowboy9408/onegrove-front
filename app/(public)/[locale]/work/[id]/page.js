@@ -115,7 +115,7 @@ export default function Detail() {
         <div className="inside-detail work-detail box-border">
           <div className="h-full relative lg:w-full ">
             <div className=" w-full box-border text-center">
-              <h1 className=" px-5 text-f28 font-bold text-center text-black break-words break-keep lg:text-f44">
+              <h1 className=" px-5 text-f28 font-bold text-left text-black break-words break-keep lg:text-f44 lg:max-w-[940px]  mx-auto">
                 {currentData?.title}
               </h1>
               {/*todo 추후 체크*/}

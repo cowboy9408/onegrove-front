@@ -52,7 +52,7 @@ export default function WorkPage({ params }) {
           keyVisualMo: visual.moImg?.path,
         })),
       );
-      setDetailId(workSubmain?.contentList[0]?.contentId || 155);
+      setDetailId(workSubmain?.contentList[0]?.contentId);
     } else {
       setSubmainData([]);
     }

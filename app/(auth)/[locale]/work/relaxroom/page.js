@@ -242,9 +242,11 @@ export default function RelaxRoom({ params }) {
                 });
                 setIsModalOpen(true);
               }}
-              className="bg-black text-white lg:px-4 lg:py-2 px-3 py-2 rounded lg:text-f14 text-f12"
+              className="button-basic !min-w-0 group bg-themeBlack hover:bg-themeWhite"
             >
-              {dict("work.relaxroom.reserveButton")}
+              <span className="txt text-themeWhite group-hover:text-themeBlack !font-semibold">
+                {dict("work.relaxroom.reserveButton")}
+              </span>
             </button>
           </div>
 

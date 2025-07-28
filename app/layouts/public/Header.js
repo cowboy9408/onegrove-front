@@ -150,6 +150,7 @@ export default function Header() {
     "utils/",
     "search",
     "work/",
+    "join/",
   ];
 
   useEffect(() => {

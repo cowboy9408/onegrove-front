@@ -671,7 +671,7 @@
     "utilmenu": {
       "terms": "Terms of Use",
       "privacy": "Privacy Policy",
-      "videoterms": "영상정보처리기기 운영관리 방침",
+      "videoterms": "Video Information Processing Device Operation Management Policy",
       "copyright": "COPYRIGHT © ONE GROVE. ALL RIGHTS RESERVED."
     }
   },
@@ -732,29 +732,29 @@
     "sort" : "A to Z Order",
     "placeholder" : "",
     "login" : {
-      "title" : "입주사 로그인",
-      "idPlaceholder" : "아이디를 입력해주세요.",
-      "pwPlaceholder" : "비밀번호를 입력해주세요",
-      "button" : "로그인",
-      "notice" : "본 서비스는 원그로브 입주사 회원과 관리자 전용 서비스로\n입주사 매니저의 승인을 받은 회원에 한하여 로그인이 가능합니다.",
-      "listTitle" : "로그인에 어려움이 있으신가요?",
-      "pwChangeBtn": "비밀번호 변경",
-      "pwChangeBtnS" : "변경하기",
-      "pwChangeTitle" : "비밀번호 변경 안내",
-      "pwNextChangeBtn" : "다음에 변경하기",
-      "pwNextChangeNotice" : "안전한 개인 정보 보호를 위해\n주기적으로 비밀번호를 변경해 주세요.",
-      "pwChangeNotice": "비밀번호 변경 후 새로운 비밀번호로 로그인이 필요합니다.",
-      "pwChangeRule" : "(영문 대소문자 / 숫자 / 특수문자 중 2가지 조합, 8자 이상)",
+      "title" : "TENANT LOG IN",
+      "idPlaceholder" : "Input Id",
+      "pwPlaceholder" : "Input Password",
+      "button" : "LOG IN",
+      "notice" : "This service is for One Grove tenant company members and admins only.\nYou can log in after your company manager approves your membership.",
+      "listTitle" : "Having trouble logging in?",
+      "pwChangeBtn": "Change Password",
+      "pwChangeBtnS" : "Change Password",
+      "pwChangeTitle" : "Password Change Guide",
+      "pwNextChangeBtn" : "Change next time",
+      "pwNextChangeNotice" : "To protect your personal information,\nplease change your password periodically.",
+      "pwChangeNotice": "After changing your password, you will need to log in with your new password.",
+      "pwChangeRule" : "(Combination of 2 of English uppercase and lowercase letters/numbers/special characters, 8 characters or more)",
       "list": {
-        "desc1" :"입주사 회원가입 / 매니저 승인 문의 : EAST 02-6444-7510 / WEST 02-6444-7512",
-        "desc2" :"ID / PW를 잊어버리신 경우 각 입주사별 관리자에게 문의 바랍니다."
+        "desc1" :"Inquiry for tenant membership registration/manager approval : EAST 02-6444-7510 / WEST 02-6444-7512",
+        "desc2" :"If you’ve forgotten your ID or password, please contact your company’s administrator."
       }
     }
   },
   "util": {
     "siteMap": {
       "title": "Site Map",
-      "desc": "원그로브 홈페이지를 둘러보세요."
+      "desc": "Visit the ONEGROVE website."
     },
     "privacy" : {
       "title": "Privacy Policy ",

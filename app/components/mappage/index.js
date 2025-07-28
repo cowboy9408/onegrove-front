@@ -135,7 +135,27 @@ function MapPage({
           graphicLibrary: "2d", // 이 코드를 추가한 후에도 서버에서 에러가 나는지 확인 필요
           controlOption: {
             zoom: 19, // 권장하는 zoom level 입니다
+            minZoom: 17, // 최소 줌 레벨
+            maxZoom: 21.5, // 최대 줌 레벨
           },
+          // 안전한 이벤트 처리를 위한 추가 설정
+          eventOption: {
+            wheel: false, // 휠 이벤트 비활성화 (직접 처리)
+            drag: true,  // 드래그 이벤트 활성화
+            zoom: false,  // 줌 이벤트 비활성화 (직접 처리)
+            pan: true,   // 팬 이벤트 활성화
+          },
+          // 카메라 애니메이션 안정성을 위한 설정
+          animationOption: {
+            duration: 300, // 애니메이션 지속 시간 (ms)
+            easing: "easeOutCubic", // 애니메이션 이징 함수
+            enabled: true, // 애니메이션 활성화
+          },
+          // 내부 오류 방지를 위한 추가 설정
+          renderOption: {
+            antialias: true, // 안티앨리어싱 활성화
+            preserveDrawingBuffer: false, // 성능 최적화
+          }
         };
 
         // 층 정보 매칭 로직 - 기본값을 1층으로 설정
@@ -264,56 +284,100 @@ function MapPage({
             }
           }, 500); // 500ms 지연
 
-          // 대안: 직접 이벤트 리스너로 줌 제한 구현
+          // dabeeomaps 내부 오류 방지를 위한 안전한 설정
           try {
-            if (typeof newMap.context.on === "function") {
-              // 줌 변경 이벤트 리스너
-              newMap.context.on("zoom", (event) => {
-                const zoom = event.zoom || event.level || 19;
-                // console.log("줌 이벤트 감지:", zoom);
-                
-                // 줌 레벨 제한
-                if (zoom < 17) {
-                  // console.log("줌이 너무 작음, 17로 조정");
-                  setTimeout(() => {
-                    if (newMap.control && typeof newMap.control.changeZoom === "function") {
-                      newMap.control.changeZoom({ zoom: 17, transition: false });
-                    }
-                  }, 100);
+            // 지도 컨테이너에 직접 이벤트 리스너 추가 (API 이벤트 대신)
+            const mapContainer = document.querySelector(".map");
+            if (mapContainer) {
+              let isProcessing = false;
+              let processingTimeout = null;
+              
+              // 휠 이벤트 처리 (안전한 방식)
+              const handleWheel = (event) => {
+                if (isProcessing) {
+                  event.preventDefault();
+                  return;
                 }
-                if (zoom > 21.5) {
-                  // console.log("줌이 너무 큼, 21.5로 조정");
-                  setTimeout(() => {
-                    if (newMap.control && typeof newMap.control.changeZoom === "function") {
-                      newMap.control.changeZoom({ zoom: 21.5, transition: false });
-                    }
-                  }, 100);
-                }
-              });
-
-              // wheel 이벤트도 추가로 감지
-              newMap.context.on("wheel", (event) => {
-                // console.log("휠 이벤트 감지");
                 
-                // 현재 줌 레벨 확인
-                setTimeout(() => {
-                  if (newMap.control && typeof newMap.control.getCurrentZoom === "function") {
-                    const currentZoom = newMap.control.getCurrentZoom();
-                    console.log("휠 후 현재 줌:", currentZoom);
-                    
-                    if (currentZoom < 17) {
-                      newMap.control.changeZoom({ zoom: 17, transition: false });
-                    } else if (currentZoom > 21.5) {
-                      newMap.control.changeZoom({ zoom: 21.5, transition: false });
+                isProcessing = true;
+                
+                if (processingTimeout) {
+                  clearTimeout(processingTimeout);
+                }
+                
+                processingTimeout = setTimeout(() => {
+                  try {
+                    if (newMap.control && typeof newMap.control.getCurrentZoom === "function") {
+                      const currentZoom = newMap.control.getCurrentZoom();
+                      
+                      // 줌 레벨이 범위를 벗어나면 조정
+                      if (currentZoom < 17 || currentZoom > 21.5) {
+                        const targetZoom = currentZoom < 17 ? 17 : 21.5;
+                        if (newMap.control && typeof newMap.control.changeZoom === "function") {
+                          newMap.control.changeZoom({ 
+                            zoom: targetZoom, 
+                            transition: false 
+                          });
+                        }
+                      }
                     }
+                  } catch (error) {
+                    console.log("휠 이벤트 처리 실패:", error.message);
+                  } finally {
+                    isProcessing = false;
                   }
-                }, 50);
-              });
-
-              // console.log("줌 제한 이벤트 리스너 등록 완료");
+                }, 100);
+              };
+              
+              // 드래그 이벤트 처리 (안전한 방식)
+              let isDragging = false;
+              let dragTimeout = null;
+              
+              const handleMouseDown = () => {
+                isDragging = true;
+              };
+              
+              const handleMouseUp = () => {
+                isDragging = false;
+                
+                if (dragTimeout) {
+                  clearTimeout(dragTimeout);
+                }
+                
+                dragTimeout = setTimeout(() => {
+                  try {
+                    if (newMap.control && typeof newMap.control.getCurrentZoom === "function") {
+                      const currentZoom = newMap.control.getCurrentZoom();
+                      if (currentZoom < 17 || currentZoom > 21.5) {
+                        const targetZoom = currentZoom < 17 ? 17 : 21.5;
+                        if (newMap.control && typeof newMap.control.changeZoom === "function") {
+                          newMap.control.changeZoom({ 
+                            zoom: targetZoom, 
+                            transition: false 
+                          });
+                        }
+                      }
+                    }
+                  } catch (error) {
+                    console.log("드래그 이벤트 처리 실패:", error.message);
+                  }
+                }, 200);
+              };
+              
+              // 이벤트 리스너 등록
+              mapContainer.addEventListener('wheel', handleWheel, { passive: false });
+              mapContainer.addEventListener('mousedown', handleMouseDown);
+              mapContainer.addEventListener('mouseup', handleMouseUp);
+              mapContainer.addEventListener('mouseleave', handleMouseUp);
+              
+              // 터치 이벤트도 처리
+              mapContainer.addEventListener('touchstart', handleMouseDown);
+              mapContainer.addEventListener('touchend', handleMouseUp);
+              
+              // console.log("안전한 DOM 이벤트 리스너 등록 완료");
             }
           } catch (error) {
-            console.log("줌 이벤트 리스너 등록 실패:", error);
+            console.log("DOM 이벤트 리스너 등록 실패:", error);
           }
         }
 

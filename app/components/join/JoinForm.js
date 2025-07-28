@@ -292,9 +292,84 @@ export default function JoinForm({ onClose, userInfo, dict }) {
   return (
     <div className="relative guestmodal px-auto">
       <h4 className="text-f18 lg:text-f24 font-bold mb-4 lg:mb-5">
-        {dict("work.guestservices.visitor.tenantInfo")}
+        {dict("join.agreement.title")}
       </h4>
 
+      <div className="lg:mt-4 mt-2">
+        <h4 className="text-f16 font-semibold">
+          {dict("work.guestservices.visitor.consentTitle")}
+        </h4>
+        <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
+          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
+            <Checkbox
+              className="w-full custom-checkbox "
+              checked={formData?.agreedPrivacyPolicy === "Y"}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  agreedPrivacyPolicy: e.target.checked ? "Y" : "N",
+                });
+              }}
+            >
+              <button
+                rel="noopener noreferrer"
+                className=""
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showModal("privacy");
+                }}
+              >
+                <span
+                  className={`${currentLocale === "ko" ? "underline" : ""}`}
+                >
+                  {dict("work.guestservices.visitor.privacyConsent")}
+                </span>
+                <span
+                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
+                >
+                  {dict("work.guestservices.visitor.privacyConsent2")}
+                </span>
+              </button>
+            </Checkbox>
+          </div>
+          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
+            <Checkbox
+              className="w-full custom-checkbox flex-auto lg:max-w-fit"
+              checked={formData?.agreedTerms === "Y"}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  agreedTerms: e.target.checked ? "Y" : "N",
+                });
+              }}
+            >
+              <button
+                rel="noopener noreferrer"
+                className=""
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showModal("terms");
+                }}
+              >
+                <span
+                  className={`${currentLocale === "ko" ? "underline" : ""}`}
+                >
+                  {dict("work.guestservices.visitor.termsConsent")}
+                </span>
+                <span
+                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
+                >
+                  {dict("work.guestservices.visitor.termsConsent2")}
+                </span>
+              </button>
+            </Checkbox>
+          </div>
+        </div>
+      </div>
+
+      <h4 className="text-f18 lg:text-f24 font-bold mt-9 mb-4 lg:mt-10 lg:mb-5">
+        {dict("join.userInfo.title")}
+      </h4>
       <ul className="flex flex-col gap-3 lg:gap-5 items-start">
         <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
@@ -536,12 +611,6 @@ export default function JoinForm({ onClose, userInfo, dict }) {
             </dd>
           </dl>
         </li>
-      </ul>
-
-      <h4 className="text-f18 lg:text-f24 font-bold mt-9 mb-4 lg:mt-10 lg:mb-5">
-        {dict("work.guestservices.visitor.visitorInfo")}
-      </h4>
-      <ul className="flex flex-col gap-3 lg:gap-5 items-start">
         <li className="w-full flex gap-3 lg:gap-5  flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
@@ -657,78 +726,6 @@ export default function JoinForm({ onClose, userInfo, dict }) {
           </dl>
         </li>
       </ul>
-
-      <div className="lg:mt-10 mt-8 bg-[#E6E2E14D] lg:p-6 p-5">
-        <h4 className="text-f16 font-semibold">
-          {dict("work.guestservices.visitor.consentTitle")}
-        </h4>
-        <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
-          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
-            <Checkbox
-              className="w-full custom-checkbox "
-              checked={formData?.agreedPrivacyPolicy === "Y"}
-              onChange={(e) => {
-                setFormData({
-                  ...formData,
-                  agreedPrivacyPolicy: e.target.checked ? "Y" : "N",
-                });
-              }}
-            >
-              <button
-                rel="noopener noreferrer"
-                className=""
-                onClick={(e) => {
-                  e.stopPropagation();
-                  showModal("privacy");
-                }}
-              >
-                <span
-                  className={`${currentLocale === "ko" ? "underline" : ""}`}
-                >
-                  {dict("work.guestservices.visitor.privacyConsent")}
-                </span>
-                <span
-                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
-                >
-                  {dict("work.guestservices.visitor.privacyConsent2")}
-                </span>
-              </button>
-            </Checkbox>
-          </div>
-          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
-            <Checkbox
-              className="w-full custom-checkbox flex-auto lg:max-w-fit"
-              checked={formData?.agreedTerms === "Y"}
-              onChange={(e) => {
-                setFormData({
-                  ...formData,
-                  agreedTerms: e.target.checked ? "Y" : "N",
-                });
-              }}
-            >
-              <button
-                rel="noopener noreferrer"
-                className=""
-                onClick={(e) => {
-                  e.stopPropagation();
-                  showModal("terms");
-                }}
-              >
-                <span
-                  className={`${currentLocale === "ko" ? "underline" : ""}`}
-                >
-                  {dict("work.guestservices.visitor.termsConsent")}
-                </span>
-                <span
-                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
-                >
-                  {dict("work.guestservices.visitor.termsConsent2")}
-                </span>
-              </button>
-            </Checkbox>
-          </div>
-        </div>
-      </div>
 
       <div className="mt-8 lg:mt-[60px] text-center">
         <button

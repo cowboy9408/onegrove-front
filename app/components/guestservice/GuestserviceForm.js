@@ -513,13 +513,16 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                   }
                 >
                   {officeList?.map((company) => (
-                    <Option
-                      key={company.companyId}
-                      value={company.companyId}
-                      className="inputoption"
-                    >
-                      {company.companyName}
-                    </Option>
+                    <React.Fragment key={company.companyId}>
+                      {company.companyName && (
+                        <Option
+                          value={company.companyId}
+                          className="inputoption"
+                        >
+                          {company.companyName}
+                        </Option>
+                      )}
+                    </React.Fragment>
                   ))}
                 </Select>
               </div>

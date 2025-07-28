@@ -25,7 +25,6 @@ import locale from "antd/es/date-picker/locale/ko_KR";
 
 import JoinForm from "@/app/components/join/JoinForm";
 import GuestserviceView from "@/app/components/guestservice/GuestserviceView";
-import ReserveTap from "@/app/components/common/Tab/ReserveTap";
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 const { Option } = Select;
 import icoClose from "@images/icon/ic_close.svg";
@@ -91,15 +90,14 @@ export default function JoinPage({ params }) {
       <div className="wrap">
         <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
           <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
-            {dict("work.guestservices.visitor.listTitle")}
+            {dict("join.title")}
           </h3>
           <p className="text-themeBlack font-medium text-center text-f14 xl:text-f18">
-            {dict("work.guestservices.visitor.listSubTitle")}
+            {dict("join.subtitle")}
           </p>
         </div>
 
         <div className="max-w-[1240px] px-5 box-border mx-auto min-h-[50vh]">
-          <ReserveTap tabData={tabData} />
 
           <div className="overflow-hidden pt-10 lg:pt-[60px] lg:px-[60px] flex flex-col gap-[16px] lg:gap-[32px]">
             <div className="flex flex-col justify-center gap-[20px]">

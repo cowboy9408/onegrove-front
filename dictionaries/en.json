@@ -588,6 +588,18 @@
       }
     }
   },
+  "join": {
+    "title": "Sign Up",
+    "subtitle": "Sign up for a membership",
+    "visitor": {
+      "title": "Visitor Reservation",
+      "preRegistration": "방문자 사전 등록",
+      "preRegistrationInquiry": "방문자 사전 등록 조회",
+      "checkRegistration": "방문자 사전 등록 조회",
+      "listTitle": "Visitor Reservation",
+      "listSubTitle": "방문자 사전 등록 서비스"
+    }
+  },
   "header": {
     "logo": "logo",
     "menu": {

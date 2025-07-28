@@ -123,7 +123,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
 
   const mutateBuildingList = async () => {
     try {
-      const res = await _axios.get(`/api/v1/visit/building-list`);
+      const res = await _axios.get(`/api/v1/visit/building-list?lang=${currentLocale}`);
       if (res.data.success) {
         setBuildingList(res.data?.data);
       } else {
@@ -295,19 +295,6 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         {dict("work.guestservices.visitor.tenantInfo")}
       </h4>
 
-      <div
-        className="absolute flex top-[0] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0"
-        onClick={() => setNoticeModalOpen(true)}
-      >
-        {dict("work.guestservices.rules")}
-        <Image
-          src={icoNotice}
-          width={18}
-          height={18}
-          alt="notice"
-          className="lg:w-[18px] lg:h-[18px] w-[14px] h-[14px]"
-        />
-      </div>
       <ul className="flex flex-col gap-3 lg:gap-5 items-start">
         <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
@@ -754,29 +741,8 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         </button>
       </div>
       <Loading visible={isSubmitting} />
-      <Modal
-        closable={{ "aria-label": "" }}
-        open={noticeModalOpen}
-        centered
-        title={
-          <h2 className="mb-[24px] lg:mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
-            {dict("work.guestservices.rules")}
-          </h2>
-        }
-        footer={null}
-        closeIcon={
-          <Image
-            src={icoClose}
-            width={40}
-            height={40}
-            alt="close"
-            onClick={() => setNoticeModalOpen(false)}
-          />
-        }
-        width={800}
-      >
-        <Operating4 />
-      </Modal>
+      
+      
       <ModalPrivacy
         open={privacyModalOpen}
         onOk={handleOk}

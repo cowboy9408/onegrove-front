@@ -746,7 +746,7 @@
       "pwChangeNotice": "After changing your password, you will need to log in with your new password.",
       "pwChangeRule" : "(Combination of 2 of English uppercase and lowercase letters/numbers/special characters, 8 characters or more)",
       "list": {
-        "desc1" :"Inquiry for tenant membership registration/manager approval : EAST 02-6444-7510 / WEST 02-6444-7512",
+        "desc1" :"Tenant Sign-Up / Manager Approval Inquiries : EAST : 02-6444-7510 / WEST : 02-6444-7512",
         "desc2" :"If you’ve forgotten your ID or password, please contact your company’s administrator."
       }
     }

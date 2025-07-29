@@ -150,16 +150,16 @@ export default function Header() {
     "utils/",
     "search",
     "work/",
-    "join/",
+    "join",
   ];
 
   useEffect(() => {
-    // console.log(pathname);
+    console.log(pathname);
     const workNumberPattern = /^work\/\d+$/;
     if (
       DetailPathList.some((item) => pathname?.includes(item)) ||
       workNumberPattern.test(pathname) ||
-      (pathname?.includes("whatson/" || pathname?.includes("whatson_/")) &&
+      (pathname?.includes("whatson/") &&
         !pathname?.includes("whatson/pressmedia") &&
         !pathname?.includes("whatson/stories"))
     ) {

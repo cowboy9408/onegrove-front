@@ -731,7 +731,7 @@ export default function MeetingRoom({ params }) {
                         {dict("work.meetingroom.roomInfo.maxCapacity")}
                       </th>
                       <td className="border border-themeGrayCC w-[60%] text-f12 text-themeGray66 text-left py-[8px] px-[10px]">
-                        {detailRoom?.capacity}명
+                        {detailModalContent?.roomName === "Meeting Room 2" ? "14명 (최대 " + detailRoom?.capacity + "명까지)" : detailRoom?.capacity + "명"}
                       </td>
                     </tr>
                     <tr>

@@ -496,7 +496,7 @@
         "termsConsent2": "에 동의합니다.",
         "registerButton": "방문예약 등록",
         "emailError": "올바른 이메일 형식을 입력해 주세요.",
-        "phoneError": "올바른 전화번호 형식을 입력해 주세요. (최소 10자리, 0으로 시작)",
+        "phoneError": "올바른 전화번호 형식을 입력해 주세요.",
         "checkTitle": "방문자 정보",
         "visitDetails": "방문 등록 내용",
         "checkButton": "방문예약 확인",

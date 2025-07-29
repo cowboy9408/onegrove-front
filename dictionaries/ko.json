@@ -810,8 +810,16 @@
   "join": {
     "title": "Sign Up",
     "subtitle": "입주사 회원가입",
-    "visitor": {
-      "title": "Visitor Reservation",
+    "agreement": {
+      "title": "개인정보 수집·이용 동의",
+      "preRegistration": "방문자 사전 등록",
+      "preRegistrationInquiry": "방문자 사전 등록 조회",
+      "checkRegistration": "방문자 사전 등록 조회",
+      "listTitle": "개인정보 수집·이용에 동의합니다. (필수)",
+      "listSubTitle": "방문자 사전 등록 서비스"
+    },
+    "userInfo": {
+      "title": "개인정보 입력",
       "preRegistration": "방문자 사전 등록",
       "preRegistrationInquiry": "방문자 사전 등록 조회",
       "checkRegistration": "방문자 사전 등록 조회",

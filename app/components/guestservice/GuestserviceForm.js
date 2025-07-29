@@ -45,7 +45,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     name: null,
     visitNumber: null,
     email: null,
-    tel: null,
+    tel: "010-",
     agreedPrivacyPolicy: "N",
     agreedTerms: "N",
   });
@@ -172,15 +172,21 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     setPrivacyModalOpen(false);
   };
 
-  // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
+  // 전화번호 형식 변환 함수 (010 고정 + 8자리)
   const formatPhoneNumber = (phoneNumber) => {
-    const cleaned = phoneNumber.replace(/\D/g, "");
-    if (cleaned.length === 11) {
-      return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
-    } else if (cleaned.length === 10) {
-      return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+    if (!phoneNumber || phoneNumber === "010-") return "010-";
+    
+    // 010- 제거 후 숫자만 추출
+    const withoutPrefix = phoneNumber.replace("010-", "");
+    const cleaned = withoutPrefix.replace(/\D/g, "");
+    
+    if (cleaned.length === 8) {
+      return `010-${cleaned.replace(/(\d{4})(\d{4})/, "$1-$2")}`;
+    } else if (cleaned.length > 0) {
+      // 8자리 미만일 때는 입력된 숫자만 표시
+      return `010-${cleaned}`;
     }
-    return phoneNumber;
+    return "010-";
   };
 
   // 전화번호에서 숫자만 추출하는 함수
@@ -188,11 +194,15 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     return phoneNumber.replace(/\D/g, "");
   };
 
-  // 전화번호 형식 validation 함수
+  // 전화번호 형식 validation 함수 (010 고정 + 8자리)
   const isValidPhoneNumber = (phoneNumber) => {
-    const cleaned = phoneNumber.replace(/\D/g, "");
-    // 최소 10자리, 0으로 시작하는지 확인
-    return cleaned.length >= 10 && cleaned.startsWith("0");
+    if (!phoneNumber || phoneNumber === "010-") return false;
+    
+    // 010- 제거 후 숫자만 추출
+    const withoutPrefix = phoneNumber.replace("010-", "");
+    const cleaned = withoutPrefix.replace(/\D/g, "");
+    // 8자리인지 확인 (010은 고정이므로)
+    return cleaned.length === 8;
   };
 
   // 이메일 형식 validation 함수
@@ -206,10 +216,10 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
 
     setIsSubmitting(true);
     try {
-      // API 요청 시 대시가 포함된 형식으로 전송
+      // API 요청 시 010-XXXX-XXXX 형식으로 전송
       const submitData = {
         ...formData,
-        tel: formatPhoneNumber(formData.tel),
+        tel: formData.tel,
       };
 
       const res = await _axios.post("/api/v1/visit/insert", submitData);
@@ -226,7 +236,7 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
           name: null,
           visitNumber: null,
           email: null,
-          tel: null,
+          tel: "010-",
           agreedPrivacyPolicy: "N",
           agreedTerms: "N",
         });
@@ -279,7 +289,8 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
     formData?.visitDate &&
     formData?.visitTime &&
     formData?.name &&
-    formData?.tel?.length > 10 &&
+    formData?.tel &&
+    formData?.tel !== "010-" &&
     isValidPhoneNumber(formData?.tel) &&
     formData?.email &&
     isValidEmail(formData?.email) &&
@@ -646,14 +657,63 @@ export default function GuestserviceForm({ onClose, userInfo, dict }) {
                 placeholder={dict(
                   "work.guestservices.visitor.visitorPhonePlaceholder",
                 )}
-                value={formData?.tel ? formatPhoneNumber(formData.tel) : ""}
+                value={formData?.tel || "010-"}
                 maxLength={13}
                 onChange={(e) => {
-                  const onlyNumbers = e.target.value.replace(/\D/g, "");
+                  const value = e.target.value;
+                  
+                  // 010-으로 시작하지 않으면 010- 추가
+                  if (!value.startsWith("010-")) {
+                    setFormData({
+                      ...formData,
+                      tel: "010-",
+                    });
+                    return;
+                  }
+                  
+                  // 010- 이후 부분만 숫자 허용
+                  const afterPrefix = value.substring(4);
+                  const onlyNumbers = afterPrefix.replace(/\D/g, "");
+                  
+                  // 8자리까지만 입력 가능
+                  const limitedNumbers = onlyNumbers.slice(0, 8);
+                  
+                  // 포맷팅된 번호 생성
+                  let formattedNumber = "010-";
+                  if (limitedNumbers.length === 0) {
+                    // 숫자가 없으면 010-만 유지
+                    formattedNumber = "010-";
+                  } else if (limitedNumbers.length >= 4) {
+                    formattedNumber += `${limitedNumbers.substring(0, 4)}-${limitedNumbers.substring(4)}`;
+                  } else {
+                    formattedNumber += limitedNumbers;
+                  }
+                  
                   setFormData({
                     ...formData,
-                    tel: onlyNumbers,
+                    tel: formattedNumber,
                   });
+                }}
+                onKeyDown={(e) => {
+                  // 백스페이스 키 처리
+                  if (e.key === 'Backspace') {
+                    const currentValue = e.target.value;
+                    const cursorPosition = e.target.selectionStart;
+                    
+                    // 커서가 대시 바로 앞에 있을 때 대시를 건너뛰도록 처리
+                    if (cursorPosition === 9 && currentValue.charAt(8) === '-') {
+                      e.preventDefault();
+                      const newValue = currentValue.substring(0, 8) + currentValue.substring(9);
+                      setFormData({
+                        ...formData,
+                        tel: newValue,
+                      });
+                      // 커서 위치 조정
+                      setTimeout(() => {
+                        e.target.setSelectionRange(8, 8);
+                      }, 0);
+                    }
+                  }
                 }}
                 className={`p-2.5 rounded border w-full ${
                   formData?.tel && !isValidPhoneNumber(formData?.tel)

@@ -67,7 +67,7 @@ export default function ExecutiveForm({
   const isValidPhoneNumber = (phoneNumber) => {
     const cleaned = phoneNumber.replace(/\D/g, '');
     // 최소 10자리, 0으로 시작하는지 확인
-    return cleaned.length >= 10 && cleaned.startsWith('0');
+    return cleaned.length > 10 && cleaned.startsWith('0');
   };
 
   // 이메일 형식 validation 함수
@@ -353,12 +353,12 @@ export default function ExecutiveForm({
     }
 
     try {
-      // API 요청 시 대시가 포함된 형식으로 전송
+      // API 요청 시 하이픈이 포함된 형식으로 전송
       const submitData = {
         ...formData,
-        tel: formatPhoneNumber(formData.realUserTel),
+        tel: formData.realUserTel,
         email: formData.realUserEmail,
-        realUserTel: formatPhoneNumber(formData.realUserTel),
+        realUserTel: formData.realUserTel,
         realUserEmail: formData.realUserEmail,
         status: "gs0101",
       };
@@ -415,7 +415,7 @@ export default function ExecutiveForm({
       content: formData?.content,
       numberVisitors: Number(formData?.numberVisitors),
       realUser: formData?.realUser,
-      realUserTel: formatPhoneNumber(formData?.realUserTel),
+      realUserTel: formData?.realUserTel,
       realUserEmail: formData?.realUserEmail,
       note: formData?.note || "",
     };
@@ -807,10 +807,17 @@ export default function ExecutiveForm({
             <dd className="">
               <Input
                 placeholder={dict("work.guestservices.meetingroom.phonePlaceholder")}
-                value={formData?.realUserTel ? formatPhoneNumber(formData.realUserTel) : ""}
+                value={formData?.realUserTel ? formatPhoneNumber(formData.realUserTel) : "010-"}
                 maxLength={13}
                 onChange={(e) => {
-                  const onlyNumbers = e.target.value.replace(/\D/g, "");
+                  const inputValue = e.target.value;
+                  // "010-"으로 시작하지 않으면 "010-"을 강제로 추가
+                  let processedValue = inputValue;
+                  if (!processedValue.startsWith("010-")) {
+                    processedValue = "010-" + processedValue.replace(/^010-?/, "");
+                  }
+                  
+                  const onlyNumbers = processedValue.replace(/\D/g, "");
                   setFormData({
                     ...formData,
                     realUserTel: onlyNumbers,

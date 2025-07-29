@@ -274,7 +274,7 @@
         "termsConsent2": "terms of use.",
         "registerButton": "Register Visit Reservation",
         "emailError": "Please enter a valid email format.",
-        "phoneError": "Please enter a valid phone number format (minimum 10 digits, starting with 0).",
+        "phoneError": "Please enter a valid phone number format.",
         "checkTitle": "Visitor Information",
         "visitDetails": "Visit Registration Details",
         "checkButton": "Check Visit Reservation",

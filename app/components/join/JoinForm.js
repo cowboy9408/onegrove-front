@@ -296,9 +296,10 @@ export default function JoinForm({ onClose, userInfo, dict }) {
       </h4>
 
       <div className="lg:mt-4 mt-2">
-        <h4 className="text-f16 font-semibold">
-          {dict("work.guestservices.visitor.consentTitle")}
-        </h4>
+        <div className="text-f14 font-normal border border-[#D2CDC7] p-3 h-[110px] overflow-auto">
+          <strong>개인정보 처리방침</strong><br /><br />
+          이지스자산운용 주식회사(이하 ‘회사’라고 합니다)는 이용자의 개인정보를 안전하게 관리하고 있으며, 이용자가 언제든지 쉽게 확인할 수 있도록 「개인정보 보호법」 제30조에 따라 개인정보 처리방침을 공개하고 있습니다.
+        </div>
         <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
           <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
             <Checkbox
@@ -319,47 +320,8 @@ export default function JoinForm({ onClose, userInfo, dict }) {
                   showModal("privacy");
                 }}
               >
-                <span
-                  className={`${currentLocale === "ko" ? "underline" : ""}`}
-                >
-                  {dict("work.guestservices.visitor.privacyConsent")}
-                </span>
-                <span
-                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
-                >
-                  {dict("work.guestservices.visitor.privacyConsent2")}
-                </span>
-              </button>
-            </Checkbox>
-          </div>
-          <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
-            <Checkbox
-              className="w-full custom-checkbox flex-auto lg:max-w-fit"
-              checked={formData?.agreedTerms === "Y"}
-              onChange={(e) => {
-                setFormData({
-                  ...formData,
-                  agreedTerms: e.target.checked ? "Y" : "N",
-                });
-              }}
-            >
-              <button
-                rel="noopener noreferrer"
-                className=""
-                onClick={(e) => {
-                  e.stopPropagation();
-                  showModal("terms");
-                }}
-              >
-                <span
-                  className={`${currentLocale === "ko" ? "underline" : ""}`}
-                >
-                  {dict("work.guestservices.visitor.termsConsent")}
-                </span>
-                <span
-                  className={`${currentLocale === "ko" ? "" : "underline ml-[4px]"}`}
-                >
-                  {dict("work.guestservices.visitor.termsConsent2")}
+                <span>
+                  {dict("join.agreement.listTitle")}
                 </span>
               </button>
             </Checkbox>

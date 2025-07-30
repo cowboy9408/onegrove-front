@@ -192,7 +192,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
             {dict("common.login.listTitle")}
           </p>
           <ul className="bullet-list mt-1">
-            <li>{dict("common.login.list.desc1")}</li>
+            {/* <li>{dict("common.login.list.desc1")}</li> */}
             <li>{dict("common.login.list.desc2")}</li>
           </ul>
         </div>

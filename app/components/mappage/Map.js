@@ -34,12 +34,19 @@ const Map = ({
     if (!dabeeoMap || !dabeeoMap.control) return;
     
     try {
-      // 기본 zoom: 19로 설정
-      await dabeeoMap.control.set({
-        zoom: 19,
-        transition: true
-      });
-      // console.log("지도 초기화 완료 - zoom: 19");
+      // 지도 로드 완료 후 충분한 대기 시간
+      await new Promise(resolve => setTimeout(resolve, 300));
+      
+      // 기본 zoom: 19로 설정 (안전한 방식)
+      if (dabeeoMap.control && typeof dabeeoMap.control.set === "function") {
+        await dabeeoMap.control.set({
+          zoom: 19,
+          transition: false // 애니메이션 비활성화로 안정성 확보
+        });
+        // 줌 설정 완료 후 잠시 대기
+        await new Promise(resolve => setTimeout(resolve, 200));
+        // console.log("지도 초기화 완료 - zoom: 19");
+      }
     } catch (error) {
       console.log("지도 초기화 실패:", error.message);
     }
@@ -219,44 +226,60 @@ const Map = ({
         if (!floorChanged) {
           // console.log("POI 층 변경 실패, 현재 층에서 진행");
         } else {
-          // 층 변경 후 잠시 대기
-          await new Promise(resolve => setTimeout(resolve, 300));
+          // 층 변경 후 충분한 대기 시간
+          await new Promise(resolve => setTimeout(resolve, 800));
         }
       }
       
-      // 2. 좌표로 이동
+      // 2. 좌표로 이동 (안전한 방식 - transition false)
       if (dabeeoMap.control && typeof dabeeoMap.control.moveTo === "function") {
-        await dabeeoMap.control.moveTo({
-          position: { x: poi.position.x, y: poi.position.y },
-          transition: true
-        });
+        try {
+          await dabeeoMap.control.moveTo({
+            position: { x: poi.position.x, y: poi.position.y },
+            transition: false // 애니메이션 비활성화로 안정성 확보
+          });
+          // 이동 완료 후 잠시 대기
+          await new Promise(resolve => setTimeout(resolve, 200));
+        } catch (error) {
+          console.log("POI 좌표 이동 실패:", error.message);
+        }
       }
       
-      // 3. 줌 변경 (20.5)
+      // 3. 줌 변경 (20.5) - 안전한 방식 (transition false)
       if (dabeeoMap.control && typeof dabeeoMap.control.changeZoom === "function") {
-        await dabeeoMap.control.changeZoom({ zoom: 20.5, transition: true });
+        try {
+          await dabeeoMap.control.changeZoom({ zoom: 20.5, transition: false });
+          // 줌 변경 완료 후 잠시 대기
+          await new Promise(resolve => setTimeout(resolve, 200));
+        } catch (error) {
+          console.log("POI 줌 변경 실패:", error.message);
+        }
       }
       
-      // 4. 하이라이트 (Tag API)
+      // 4. 하이라이트 (Tag API) - 마지막에 실행
       if (dabeeoMap.tag && typeof dabeeoMap.tag.setPOITag === "function") {
-        removeHighlightTag(dabeeoMap); // 기존 태그 제거
-        const highlightTag = document.createElement('div');
-        highlightTag.style.width = '48px';
-        highlightTag.style.height = '48px';
-        highlightTag.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
-        highlightTag.style.border = '4px solid #ff0000';
-        highlightTag.style.borderRadius = '50%';
-        highlightTag.style.boxShadow = '0 0 10px rgba(255, 0, 0, 0.8)';
-        highlightTag.style.pointerEvents = 'none';
-        highlightTag.style.zIndex = '1000';
-        highlightTag.style.opacity = '0.3';
-        
-        const tagResult = dabeeoMap.tag.setPOITag({
-          parentId: poi.id,
-          pos: 'CENTER',
-          tag: highlightTag
-        });
-        if (tagResult && tagResult.id) setHighlightTagId(tagResult.id);
+        try {
+          removeHighlightTag(dabeeoMap); // 기존 태그 제거
+          const highlightTag = document.createElement('div');
+          highlightTag.style.width = '48px';
+          highlightTag.style.height = '48px';
+          highlightTag.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
+          highlightTag.style.border = '4px solid #ff0000';
+          highlightTag.style.borderRadius = '50%';
+          highlightTag.style.boxShadow = '0 0 10px rgba(255, 0, 0, 0.8)';
+          highlightTag.style.pointerEvents = 'none';
+          highlightTag.style.zIndex = '1000';
+          highlightTag.style.opacity = '0.3';
+          
+          const tagResult = dabeeoMap.tag.setPOITag({
+            parentId: poi.id,
+            pos: 'CENTER',
+            tag: highlightTag
+          });
+          if (tagResult && tagResult.id) setHighlightTagId(tagResult.id);
+        } catch (error) {
+          console.log("POI 하이라이트 태그 설정 실패:", error.message);
+        }
       }
     } catch (error) {
       console.log("POI 하이라이트 및 이동 실패:", error.message);
@@ -268,11 +291,16 @@ const Map = ({
     if (!dabeeoMap) return;
     
     try {
+      // 카메라 조작 전 잠시 대기
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
       if (dabeeoMap.control && typeof dabeeoMap.control.set === "function") {
         await dabeeoMap.control.set({
           zoom: 19,
-          transition: true
+          transition: false // 애니메이션 비활성화로 안정성 확보
         });
+        // 줌 설정 완료 후 잠시 대기
+        await new Promise(resolve => setTimeout(resolve, 200));
         // console.log("지도 중앙 이동 및 줌 19 설정 완료");
       }
     } catch (error) {
@@ -752,19 +780,28 @@ const Map = ({
             if (!floorChanged) {
               console.log("모든 층 변경 방법 실패, 화면 조정만 진행");
             } else {
-              // 층 변경 후 잠시 대기
-              await new Promise(resolve => setTimeout(resolve, 300));
+              // 층 변경 후 충분한 대기 시간
+              await new Promise(resolve => setTimeout(resolve, 500));
             }
             
             // 원래 타겟 층으로 돌아간 경우 하이라이트 복원
             if (floor.id === originalTargetFloorId && targetPOI && targetPOI.position) {
               // console.log("원래 타겟 층으로 복귀 - 하이라이트 복원");
-              await highlightAndMoveToPOI(dabeeoMap, targetPOI);
+              try {
+                await highlightAndMoveToPOI(dabeeoMap, targetPOI);
+              } catch (error) {
+                console.log("하이라이트 복원 실패:", error.message);
+              }
             } else {
               // 다른 층으로 이동 시: 줌 19, 센터 이동, 하이라이트 제거
-              await centerMapAndZoom19(dabeeoMap);
-              await moveToFloorCenter(dabeeoMap, floor.id, mapData);
-              removeHighlightTag(dabeeoMap);
+              try {
+                await centerMapAndZoom19(dabeeoMap);
+                await new Promise(resolve => setTimeout(resolve, 200));
+                await moveToFloorCenter(dabeeoMap, floor.id, mapData);
+                removeHighlightTag(dabeeoMap);
+              } catch (error) {
+                console.log("층 이동 후 카메라 조정 실패:", error.message);
+              }
             }
             
             // 탭 활성화 상태 업데이트

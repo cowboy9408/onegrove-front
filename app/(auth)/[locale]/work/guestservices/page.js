@@ -66,7 +66,7 @@ export default function GuestServicePage({ params }) {
         setUser(claims);
         setTimeout(() => {
           const currentScrollY = window.scrollY;
-          const targetScrollY = currentScrollY + window.innerHeight;
+          const targetScrollY = window.innerHeight;
           window.scrollTo({
             top: targetScrollY,
             behavior: 'smooth'

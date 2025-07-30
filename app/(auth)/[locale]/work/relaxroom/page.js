@@ -137,7 +137,7 @@ export default function RelaxRoom({ params }) {
         setUser(claims);
         setTimeout(() => {
           const currentScrollY = window.scrollY;
-          const targetScrollY = currentScrollY + window.innerHeight;
+          const targetScrollY = window.innerHeight;
           window.scrollTo({
             top: targetScrollY,
             behavior: "smooth",
@@ -251,13 +251,12 @@ export default function RelaxRoom({ params }) {
           </div>
 
           <div className="relative overflow-hidden bg-white space-y-4 min-h-[50vh]">
-            <div className="absolute flex top-[45px] lg:left-0">
+            <div className="absolute flex top-[70px] lg:top-[45px] lg:left-0">
               <Select
                 placeholder={dict("work.relaxroom.roomSelect")}
                 value={selectedRoom}
                 onChange={(e) => setSelectedRoom(e)}
-                className="custom-select-small"
-                style={{ width: 240 }}
+                className="custom-select-small w-[180px] lg:w-[240px]"
                 suffixIcon={
                   <Image
                     width={24}
@@ -277,7 +276,7 @@ export default function RelaxRoom({ params }) {
             </div>
 
             <div
-              className="absolute flex top-[55px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0"
+              className="absolute flex top-[70px] lg:top-[55px] right-0 cursor-pointer gap-[4px] items-center text-[#666] font-medium text-f12 lg:text-f14 !mt-0"
               onClick={() => setNoticeModalOpen(true)}
             >
               {dict("work.relaxroom.rules")}
@@ -290,7 +289,7 @@ export default function RelaxRoom({ params }) {
               />
             </div>
 
-            <div className="flex justify-center items-center gap-2 lg:pt-10 pt-6 !mt-0">
+            <div className="flex justify-center items-center gap-2 lg:pt-10 pt-6 !mt-0 lg:!mb-0 !mb-[40px]">
               <span className="text-f24 font-bold text-themeBlack">
                 {dayjs().format("YYYY년 MM월 DD일")}
               </span>
@@ -528,7 +527,7 @@ export default function RelaxRoom({ params }) {
         footer={null}
         centered
         title={
-          <h2 className="mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] ml-[16px]">
+          <h2 className="mb-[4px] lg:mb-[4px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
             {isModalModify
               ? dict("work.forms.relaxroomForm.modifyTitle")
               : dict("work.forms.relaxroomForm.title")}
@@ -544,6 +543,7 @@ export default function RelaxRoom({ params }) {
           />
         }
         width={800}
+        className="relaxmodal"
       >
         <RelaxroomForm
           isModify={isModalModify}
@@ -599,6 +599,7 @@ export default function RelaxRoom({ params }) {
           xl: "800px",
           xxl: "800px",
         }}
+        className="relaxmodal"
       >
         {detailData && (
           <div className="px-[14px] pb-[20px]">

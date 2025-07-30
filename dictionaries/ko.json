@@ -496,7 +496,7 @@
         "termsConsent2": "에 동의합니다.",
         "registerButton": "방문예약 등록",
         "emailError": "올바른 이메일 형식을 입력해 주세요.",
-        "phoneError": "올바른 전화번호 형식을 입력해 주세요. (최소 10자리, 0으로 시작)",
+        "phoneError": "올바른 전화번호 형식을 입력해 주세요.",
         "checkTitle": "방문자 정보",
         "visitDetails": "방문 등록 내용",
         "checkButton": "방문예약 확인",
@@ -805,6 +805,26 @@
           }
         }
       }
+    }
+  },
+  "join": {
+    "title": "Sign Up",
+    "subtitle": "입주사 회원가입",
+    "agreement": {
+      "title": "개인정보 수집·이용 동의",
+      "preRegistration": "방문자 사전 등록",
+      "preRegistrationInquiry": "방문자 사전 등록 조회",
+      "checkRegistration": "방문자 사전 등록 조회",
+      "listTitle": "개인정보 수집·이용에 동의합니다. (필수)",
+      "listSubTitle": "방문자 사전 등록 서비스"
+    },
+    "userInfo": {
+      "title": "개인정보 입력",
+      "preRegistration": "방문자 사전 등록",
+      "preRegistrationInquiry": "방문자 사전 등록 조회",
+      "checkRegistration": "방문자 사전 등록 조회",
+      "listTitle": "Visitor Reservation",
+      "listSubTitle": "방문자 사전 등록 서비스"
     }
   },
   "header": {

@@ -147,6 +147,14 @@ export default function LifeStylePage(callback, deps) {
       }
 
       setCategoryList(updateCate);
+
+      setTimeout(() => {
+        const targetScrollY = window.innerHeight;
+        window.scrollTo({
+          top: targetScrollY,
+          behavior: "smooth",
+        });
+      }, 500); // 데이터 로딩 후 스크롤 실행
     }
   }, [lifeStyleCategoriesList, category]);
 

@@ -35,7 +35,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
   const [formData, setFormData] = useState({
     visitDate: null,
     name: null,
-    tel: null,
+    tel: "010-",
   });
   const [isComposing, setIsComposing] = useState(false);
 
@@ -173,7 +173,7 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
     setFormData({
       visitDate: null,
       name: null,
-      tel: null,
+      tel: "010-",
     });
     setIsDataChecked(false);
     setActiveSlideIndex(0);
@@ -449,10 +449,17 @@ export default function GuestserviceView({ onClose, userInfo, dict }) {
                 <dd className="">
                   <Input
                     placeholder={dict("work.guestservices.visitor.visitorPhonePlaceholder")}
-                    value={formData?.tel ? formatPhoneNumber(formData.tel) : ""}
+                    value={formData?.tel ? formatPhoneNumber(formData.tel) : "010-"}
                     maxLength={13}
                     onChange={(e) => {
-                      const onlyNumbers = e.target.value.replace(/\D/g, "");
+                      const inputValue = e.target.value;
+                      // "010-"으로 시작하지 않으면 "010-"을 강제로 추가
+                      let processedValue = inputValue;
+                      if (!processedValue.startsWith("010-")) {
+                        processedValue = "010-" + processedValue.replace(/^010-?/, "");
+                      }
+                      
+                      const onlyNumbers = processedValue.replace(/\D/g, "");
                       setFormData({
                         ...formData,
                         tel: onlyNumbers,

@@ -182,18 +182,11 @@ export default function LifeStylePage(callback, deps) {
   //검색어
   const handleSearch = useCallback(
     debounce((val) => {
-      console.log("category", category, "sort", sort, val);
-      if (val !== "") {
-        router.replace(
-          `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
-          { scroll: false },
-        );
-      } else {
-        router.replace(
-          `?lang=${currentLocale}&currentPageNo=${1}&category=&order=&name=`,
-          { scroll: false },
-        );
-      }
+      // console.log("category", category, "sort", sort, val);
+      router.replace(
+        `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
+        { scroll: false },
+      );
     }, 1),
     [currentLocale, router, category, sort],
   );

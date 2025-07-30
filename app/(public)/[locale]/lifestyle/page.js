@@ -182,12 +182,20 @@ export default function LifeStylePage(callback, deps) {
   //검색어
   const handleSearch = useCallback(
     debounce((val) => {
-      router.replace(
-        `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
-        { scroll: false },
-      );
+      console.log("category", category, "sort", sort, val);
+      if (val !== "") {
+        router.replace(
+          `?lang=${currentLocale}&currentPageNo=${1}&category=${category}&order=${sort}&name=${val}`,
+          { scroll: false },
+        );
+      } else {
+        router.replace(
+          `?lang=${currentLocale}&currentPageNo=${1}&category=&order=&name=`,
+          { scroll: false },
+        );
+      }
     }, 1),
-    [currentLocale, router],
+    [currentLocale, router, category, sort],
   );
 
   //검색 keyup
@@ -227,6 +235,10 @@ export default function LifeStylePage(callback, deps) {
     setSort(sortVal);
     setCategory(cateVal);
     setKeyword(keywordVal);
+  }, [searchParams]);
+
+  useEffect(() => {
+    const messageVal = searchParams.get("message") || "";
 
     // 메시지가 있으면 알림 표시 후 URL에서 제거 (한 번만)
     if (messageVal === "contentNotAvailable" && !messageShownRef.current) {
@@ -235,7 +247,9 @@ export default function LifeStylePage(callback, deps) {
       // URL에서 message 파라미터 제거
       const newSearchParams = new URLSearchParams(searchParams);
       newSearchParams.delete("message");
-      router.replace(`${pathname}?${newSearchParams.toString()}`, { scroll: false });
+      router.replace(`${pathname}?${newSearchParams.toString()}`, {
+        scroll: false,
+      });
     }
   }, [searchParams, dict, router, pathname]);
 
@@ -343,24 +357,24 @@ export default function LifeStylePage(callback, deps) {
                   </span>
                 }
               />
-              
+
               {/* {searchParams.get("map") === "true" && ( */}
-                <button
-                  className={`lg:w-[24px] lg:h-[24px]`}
-                  type={"button"}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    showModal();
-                  }}
-                >
-                  <Image
-                    src={map}
-                    width={24}
-                    height={24}
-                    alt={"map"}
-                    className="w-full h-full"
-                  />
-                </button>
+              <button
+                className={`lg:w-[24px] lg:h-[24px]`}
+                type={"button"}
+                onClick={(e) => {
+                  e.preventDefault();
+                  showModal();
+                }}
+              >
+                <Image
+                  src={map}
+                  width={24}
+                  height={24}
+                  alt={"map"}
+                  className="w-full h-full"
+                />
+              </button>
               {/* )} */}
 
               <Modal
@@ -379,27 +393,27 @@ export default function LifeStylePage(callback, deps) {
                 }}
                 footer=""
               >
-                <LifestyleMap key={isModalOpen ? 'modal-open' : 'modal-closed'} />
+                <LifestyleMap
+                  key={isModalOpen ? "modal-open" : "modal-closed"}
+                />
               </Modal>
             </div>
           </div>
 
-          <div className="mt-[20px] mx-[20px] xl:mx-auto">
-            {isLoading && !allData?.length ? (
-              <p className="text-center"></p>
-            ) : !allData?.length ? (
+          <div className="mt-[20px] mx-[20px] xl:mx-auto lg:min-h-[400px] transition-[minHeight] duration-150 ease-in-out overflow-y-hidden">
+            {isLoading || !allData?.length ? (
               <Nodata
                 description={dict("lifeStyle.nodata")}
                 lang={currentLocale}
               />
             ) : (
-              <>
+              <div className="lg:min-h-[400px] transition-[minHeight] duration-150 ease-in-out overflow-y-hidden">
                 <ListCol4 data={allData} path={basePath} />
                 <div ref={lastElementRef} className="h-[1px]" />
                 {/* {isValidating && (
                   <p className="text-center mt-4">불러오는 중...</p>
                 )} */}
-              </>
+              </div>
             )}
           </div>
         </div>

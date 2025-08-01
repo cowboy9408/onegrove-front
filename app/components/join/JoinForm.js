@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Input, DatePicker, Select, Checkbox, Modal } from "antd";
+import { Input, DatePicker, Select, Radio, Checkbox, Modal } from "antd";
 import { Link } from "@/i18n/routing";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/app/store/auth";
@@ -19,6 +19,8 @@ import selectArrow from "@images/icon/icon-20-select-arrow.svg";
 import selectArrowMo from "@images/icon/icon-18-select-arrow.svg";
 import icoNotice from "@images/icon/ic_notice.svg";
 import icoClose from "@images/icon/ic_close.svg";
+import eyeOff from "@images/icon/ico-visibility_off.svg";
+import eyeOn from "@images/icon/ico-visibility_on.svg";
 import "./style.scss";
 import Image from "next/image";
 dayjs.extend(isSameOrBefore);
@@ -54,6 +56,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
   const [termsModalOpen, setTermsModalOpen] = useState(false);
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [isComposing, setIsComposing] = useState(false);
+  const [password, setPassword] = useState("");
 
   const handleChange = (e) => {
     const value = e.target.value;
@@ -312,18 +315,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
                 });
               }}
             >
-              <button
-                rel="noopener noreferrer"
-                className=""
-                onClick={(e) => {
-                  e.stopPropagation();
-                  showModal("privacy");
-                }}
-              >
-                <span>
-                  {dict("join.agreement.listTitle")}
-                </span>
-              </button>
+              <span>{dict("join.agreement.listTitle")}</span>
             </Checkbox>
           </div>
         </div>
@@ -333,172 +325,13 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         {dict("join.userInfo.title")}
       </h4>
       <ul className="flex flex-col gap-3 lg:gap-5 items-start">
-        <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
-          <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitDate")}
-            </dt>
-            <dd className="flex gap-3 lg:gap-5 items-center">
-              <div className="w-full">
-                <DatePicker
-                  locale={dayjs.locale()}
-                  placeholder={dict(
-                    "work.guestservices.visitor.visitDatePlaceholder",
-                  )}
-                  value={
-                    formData?.visitDate ? dayjs(formData?.visitDate) : null
-                  }
-                  onChange={(date, dateString) =>
-                    setFormData({ ...formData, visitDate: dateString })
-                  }
-                  disabledDate={(current) => {
-                    const today = dayjs().startOf("day");
-                    const isBeforeToday = current && current.isBefore(today); // 오늘 이전 날짜만 비활성화
-                    const isWeekend =
-                      current && (current.day() === 0 || current.day() === 6);
-                    return isBeforeToday || isWeekend;
-                  }}
-                  suffixIcon={
-                    <div>
-                      <Image
-                        src={calendar}
-                        width={20}
-                        height={20}
-                        className="lg:block hidden"
-                        alt={"icon"}
-                      />
-                      <Image
-                        src={calendarMo}
-                        width={18}
-                        height={18}
-                        className="block lg:hidden"
-                        alt={"icon"}
-                      />
-                    </div>
-                  }
-                  className="w-full lg:h-[41px] h-[34px]"
-                />
-              </div>
-            </dd>
-          </dl>
-
-          <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitTime")}
-            </dt>
-            <dd>
-              <div className="w-full flex gap-[10px] items-center">
-                <Select
-                  placeholder={dict(
-                    "work.guestservices.visitor.visitTimePlaceholder",
-                  )}
-                  value={
-                    formData?.visitTime
-                      ? dayjs(formData?.visitTime, "HH:mm:ss").format("HH:mm")
-                      : undefined
-                  }
-                  onChange={(val) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      visitTime: `${val}:00`,
-                    }));
-                  }}
-                  className="w-full "
-                  open={getTimeOptions().length > 0 ? undefined : false} // 드롭다운 강제 닫기
-                  disabled={getTimeOptions().length === 0}
-                  suffixIcon={
-                    <div>
-                      <Image
-                        src={selectArrow}
-                        width={20}
-                        height={20}
-                        className="lg:block hidden"
-                        alt={"icon"}
-                      />
-                      <Image
-                        src={selectArrowMo}
-                        width={18}
-                        height={18}
-                        className="block lg:hidden"
-                        alt={"icon"}
-                      />
-                    </div>
-                  }
-                >
-                  {getTimeOptions().map((formatted) => (
-                    <Option
-                      key={formatted}
-                      value={formatted}
-                      className="inputoption"
-                    >
-                      {formatted}
-                    </Option>
-                  ))}
-                </Select>
-              </div>
-            </dd>
-          </dl>
-        </li>
 
         <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitBuilding")}
+              {dict("join.userInfo.tenant")}
             </dt>
             <dd>
-              <div className="w-full flex gap-[10px] items-center">
-                <Select
-                  value={formData?.visitBuilding}
-                  onChange={(value) => {
-                    setFormData({
-                      ...formData,
-                      visitBuilding: value,
-                      companyId: null,
-                    });
-                    mutateOfficeList(value);
-                  }}
-                  className="w-full "
-                  placeholder={dict(
-                    "work.guestservices.visitor.visitBuildingPlaceholder",
-                  )}
-                  suffixIcon={
-                    <div>
-                      <Image
-                        src={selectArrow}
-                        width={20}
-                        height={20}
-                        className="lg:block hidden"
-                        alt={"icon"}
-                      />
-                      <Image
-                        src={selectArrowMo}
-                        width={18}
-                        height={18}
-                        className="block lg:hidden"
-                        alt={"icon"}
-                      />
-                    </div>
-                  }
-                >
-                  {buildingList?.map((office) => (
-                    <Option
-                      key={office.code}
-                      value={office.code}
-                      className="inputoption"
-                    >
-                      {office.value}
-                    </Option>
-                  ))}
-                </Select>
-              </div>
-            </dd>
-          </dl>
-
-          <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitTenant")}
-            </dt>
-            <dd className="font-0">
               <div className="w-full flex gap-[10px] items-center">
                 <Select
                   value={formData?.companyId}
@@ -506,15 +339,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
                     setFormData({ ...formData, companyId: value })
                   }
                   className="w-full "
-                  placeholder={
-                    formData?.visitBuilding
-                      ? dict(
-                          "work.guestservices.visitor.visitTenantPlaceholder",
-                        )
-                      : dict(
-                          "work.guestservices.visitor.visitTenantSelectFirst",
-                        )
-                  }
+                  placeholder={dict("join.userInfo.tenantPlaceholder")}
                   open={officeList?.length > 0 ? undefined : false}
                   disabled={!officeList || officeList.length === 0}
                   suffixIcon={
@@ -549,154 +374,243 @@ export default function JoinForm({ onClose, userInfo, dict }) {
               </div>
             </dd>
           </dl>
-        </li>
 
-        <li className="w-full flex-wrap lg:flex-nowrap">
-          <dl className="flex flex-col gap-2">
+          <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitPurpose")}
+              {dict("join.userInfo.name")}
             </dt>
-            <dd className="">
-              <TextArea
-                placeholder={dict(
-                  "work.guestservices.visitor.visitPurposePlaceholder",
-                )}
-                value={formData?.visitPurpose}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    visitPurpose: e.target.value,
-                  })
-                }
-                className="custom-textarea p-2.5 rounded border w-full"
-              />
+            <dd className="font-0">
+              <div className="w-full flex gap-[10px] items-center">
+                <Input
+                  placeholder={dict("join.userInfo.namePlaceholder")}
+                  value={formData?.name || ""}
+                  onChange={handleChange}
+                  onCompositionStart={() => setIsComposing(true)}
+                  onCompositionEnd={(e) => {
+                    setIsComposing(false);
+                    // 조합 끝난 값도 정제
+                    setFormData({
+                      ...formData,
+                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                    });
+                  }}
+                  maxLength={20}
+                  className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
+                />
+              </div>
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("join.userInfo.gender")}
+            </dt>
+            <dd className="font-0">
+              <div className="w-full flex gap-[10px] items-center lg:h-[41px] h-[34px]">
+                <Radio.Group
+                  value={formData?.paymentType === "paid" ? 2 : 1}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      paymentType: e.target.value === 2 ? "paid" : "free",
+                    })
+                  }
+                  options={[
+                    { value: 1, label: dict("join.userInfo.genderMale") },
+                    { value: 2, label: dict("join.userInfo.genderFemale") },
+                  ]}
+                  className="flex flex-row gap-[8px] lg:items-center"
+                />
+              </div>
             </dd>
           </dl>
         </li>
-        <li className="w-full flex gap-3 lg:gap-5  flex-wrap lg:flex-nowrap">
+        <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitorName")}
+              {dict("join.userInfo.userid")}
             </dt>
-            <dd className="">
-              <Input
-                placeholder={dict(
-                  "work.guestservices.visitor.visitorNamePlaceholder",
-                )}
-                value={formData?.name || ""}
-                onChange={handleChange}
-                onCompositionStart={() => setIsComposing(true)}
-                onCompositionEnd={(e) => {
-                  setIsComposing(false);
-                  // 조합 끝난 값도 정제
-                  setFormData({
-                    ...formData,
-                    name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
-                  });
-                }}
-                maxLength={20}
-                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
-              />
+            <dd>
+              <div className="w-full flex gap-[10px] items-center">
+                <Input
+                  placeholder={dict("join.userInfo.namePlaceholder")}
+                  value={formData?.name || ""}
+                  onChange={handleChange}
+                  onCompositionStart={() => setIsComposing(true)}
+                  onCompositionEnd={(e) => {
+                    setIsComposing(false);
+                    // 조합 끝난 값도 정제
+                    setFormData({
+                      ...formData,
+                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                    });
+                  }}
+                  maxLength={20}
+                  className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
+                />
+                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap">
+                  {dict("join.userInfo.useridCheck")}
+                </button>
+              </div>
             </dd>
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitorCount")}
+              {dict("join.userInfo.password")}
             </dt>
-            <dd className="text-0">
-              <Input
-                placeholder={dict(
-                  "work.guestservices.visitor.visitorCountPlaceholder",
-                )}
-                value={Number(formData?.visitNumber) || ""}
-                maxLength={2}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    visitNumber: e.target.value.replace(/\D/g, ""),
-                  })
-                }
-                className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px] "
-              />
+            <dd className="font-0">
+              <div className="w-full flex gap-[10px] items-center">
+                <Input.Password
+                  rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
+                  placeholder={dict("common.login.pwPlaceholder")}
+                  className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
+                  iconRender={(visible) => (
+                    <Image src={visible ? eyeOff : eyeOn} alt="ico" />
+                  )}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("join.userInfo.passwordConfirm")}
+            </dt>
+            <dd className="font-0">
+              <div className="w-full flex gap-[10px] items-center lg:h-[41px] h-[34px]">
+                <Input.Password
+                  rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
+                  placeholder={dict("common.login.pwPlaceholder")}
+                  className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
+                  iconRender={(visible) => (
+                    <Image src={visible ? eyeOff : eyeOn} alt="ico" />
+                  )}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
             </dd>
           </dl>
         </li>
-
-        <li className="w-full flex gap-3 lg:gap-5 flex-wrap lg:flex-nowrap">
+        <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitorEmail")}
+              {dict("join.userInfo.tenant")}
             </dt>
-            <dd className="text-f14">
-              <Input
-                placeholder={dict(
-                  "work.guestservices.visitor.visitorEmailPlaceholder",
-                )}
-                value={formData?.email || ""}
-                maxLength={50}
-                onChange={handleChangeEmail}
-                onCompositionStart={() => setIsComposing(true)}
-                onCompositionEnd={handleCompositionEnd}
-                className={`p-2.5 rounded border w-full ${
-                  formData?.email && !isValidEmail(formData?.email)
-                    ? "border-red-500"
-                    : ""
-                }`}
-              />
-              {formData?.email && !isValidEmail(formData?.email) && (
-                <p className="text-red-500 text-xs mt-1">
-                  {dict("work.guestservices.visitor.emailError")}
-                </p>
-              )}
+            <dd>
+              <div className="w-full flex gap-[10px] items-center">
+                <Select
+                  value={formData?.companyId}
+                  onChange={(value) =>
+                    setFormData({ ...formData, companyId: value })
+                  }
+                  className="w-full "
+                  placeholder={dict("join.userInfo.tenantPlaceholder")}
+                  open={officeList?.length > 0 ? undefined : false}
+                  disabled={!officeList || officeList.length === 0}
+                  suffixIcon={
+                    <div>
+                      <Image
+                        src={selectArrow}
+                        width={20}
+                        height={20}
+                        className="lg:block hidden"
+                        alt={"icon"}
+                      />
+                      <Image
+                        src={selectArrowMo}
+                        width={18}
+                        height={18}
+                        className="block lg:hidden"
+                        alt={"icon"}
+                      />
+                    </div>
+                  }
+                >
+                  {officeList?.map((company) => (
+                    <Option
+                      key={company.companyId}
+                      value={company.companyId}
+                      className="inputoption"
+                    >
+                      {company.companyName}
+                    </Option>
+                  ))}
+                </Select>
+              </div>
             </dd>
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("work.guestservices.visitor.visitorPhone")}
+              {dict("join.userInfo.name")}
             </dt>
-            <dd className="">
-              <Input
-                placeholder={dict(
-                  "work.guestservices.visitor.visitorPhonePlaceholder",
-                )}
-                value={formData?.tel ? formatPhoneNumber(formData.tel) : ""}
-                maxLength={13}
-                onChange={(e) => {
-                  const onlyNumbers = e.target.value.replace(/\D/g, "");
-                  setFormData({
-                    ...formData,
-                    tel: onlyNumbers,
-                  });
-                }}
-                className={`p-2.5 rounded border w-full ${
-                  formData?.tel && !isValidPhoneNumber(formData?.tel)
-                    ? "border-red-500"
-                    : ""
-                }`}
-              />
-              {formData?.tel && !isValidPhoneNumber(formData?.tel) && (
-                <p className="text-red-500 text-xs mt-1">
-                  {dict("work.guestservices.visitor.phoneError")}
-                </p>
-              )}
-              <p className="text-[0.9rem] mt-1 text-themeBlack">
-                * {dict("work.guestservices.visitor.visitorPhoneNotice")}
-              </p>
+            <dd className="font-0">
+              <div className="w-full flex gap-[10px] items-center">
+                <Input
+                  placeholder={dict("join.userInfo.namePlaceholder")}
+                  value={formData?.name || ""}
+                  onChange={handleChange}
+                  onCompositionStart={() => setIsComposing(true)}
+                  onCompositionEnd={(e) => {
+                    setIsComposing(false);
+                    // 조합 끝난 값도 정제
+                    setFormData({
+                      ...formData,
+                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                    });
+                  }}
+                  maxLength={20}
+                  className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
+                />
+              </div>
+            </dd>
+          </dl>
+
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("join.userInfo.gender")}
+            </dt>
+            <dd className="font-0">
+              <div className="w-full flex gap-[10px] items-center lg:h-[41px] h-[34px]">
+                <Radio.Group
+                  value={formData?.paymentType === "paid" ? 2 : 1}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      paymentType: e.target.value === 2 ? "paid" : "free",
+                    })
+                  }
+                  options={[
+                    { value: 1, label: dict("join.userInfo.genderMale") },
+                    { value: 2, label: dict("join.userInfo.genderFemale") },
+                  ]}
+                  className="flex flex-row gap-[8px] lg:items-center"
+                />
+              </div>
             </dd>
           </dl>
         </li>
       </ul>
 
-      <div className="mt-8 lg:mt-[60px] text-center">
+      <div className="mt-8 lg:mt-[60px] flex justify-center gap-2">
         <button
           className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold
             ${isFormValid && !isSubmitting ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={submitForm}
           disabled={!isFormValid || isSubmitting}
         >
-          {dict("work.guestservices.visitor.registerButton")}
+          {dict("join.userInfo.joinButton")}
+        </button>
+
+        <button
+          className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold
+            ${isFormValid && !isSubmitting ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+          onClick={submitForm}
+          disabled={!isFormValid || isSubmitting}
+        >
+          {dict("join.userInfo.cancelButton")}
         </button>
       </div>
       <Loading visible={isSubmitting} />

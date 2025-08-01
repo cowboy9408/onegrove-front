@@ -54,9 +54,32 @@ const Map = ({
 
   // 하이라이트 태그 제거 함수
   const removeHighlightTag = (dabeeoMap) => {
-    if (highlightTagId && dabeeoMap && dabeeoMap.tag && typeof dabeeoMap.tag.clear === "function") {
+    if (dabeeoMap && dabeeoMap.tag) {
       try {
-        dabeeoMap.tag.clear(highlightTagId);
+        // 1. 저장된 highlightTagId로 제거
+        if (highlightTagId && typeof dabeeoMap.tag.clear === "function") {
+          dabeeoMap.tag.clear(highlightTagId);
+        }
+        
+        // 2. 모든 태그를 제거하는 방법도 시도
+        if (typeof dabeeoMap.tag.clearAll === "function") {
+          dabeeoMap.tag.clearAll();
+        }
+        
+        // 3. DOM에서 직접 하이라이트 태그 요소들 제거
+        const highlightElements = document.querySelectorAll('img[src="/images/icon/icon_place_red.svg"], .highlight-tag-image');
+        highlightElements.forEach(element => {
+          if (element.parentElement) {
+            element.parentElement.remove();
+          }
+        });
+        
+        // 4. 컨테이너 요소들도 제거
+        const highlightContainers = document.querySelectorAll('.highlight-tag-container');
+        highlightContainers.forEach(container => {
+          container.remove();
+        });
+        
         setHighlightTagId(null);
         // console.log("하이라이트 태그 제거 완료");
       } catch (error) {
@@ -259,17 +282,50 @@ const Map = ({
       // 4. 하이라이트 (Tag API) - 마지막에 실행
       if (dabeeoMap.tag && typeof dabeeoMap.tag.setPOITag === "function") {
         try {
-          removeHighlightTag(dabeeoMap); // 기존 태그 제거
+          // 기존 태그 제거 (더 강력한 제거)
+          removeHighlightTag(dabeeoMap);
+          
+          // 추가 대기 시간으로 DOM 정리 완료 보장
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
           const highlightTag = document.createElement('div');
-          highlightTag.style.width = '48px';
-          highlightTag.style.height = '48px';
-          highlightTag.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
-          highlightTag.style.border = '4px solid #ff0000';
-          highlightTag.style.borderRadius = '50%';
-          highlightTag.style.boxShadow = '0 0 10px rgba(255, 0, 0, 0.8)';
-          highlightTag.style.pointerEvents = 'none';
-          highlightTag.style.zIndex = '1000';
-          highlightTag.style.opacity = '0.3';
+          
+          // SVG 이미지를 사용하는 img 요소 생성
+          const imgElement = document.createElement('img');
+          imgElement.src = '/images/icon/icon_place_red.svg';
+          imgElement.style.width = '23px';
+          imgElement.style.height = '28px';
+          imgElement.style.pointerEvents = 'none';
+          imgElement.style.zIndex = '1000';
+          imgElement.style.marginTop = '-46px';
+          
+          // 위아래 애니메이션 추가
+          imgElement.style.animation = 'bounce 0.8s ease-in-out infinite';
+          imgElement.style.transformOrigin = 'center bottom';
+          
+          // CSS 애니메이션 키프레임 추가
+          if (!document.getElementById('bounce-animation')) {
+            const style = document.createElement('style');
+            style.id = 'bounce-animation';
+            style.textContent = `
+              @keyframes bounce {
+                0%, 100% {
+                  transform: translateY(0px);
+                }
+                50% {
+                  transform: translateY(-6px);
+                }
+              }
+            `;
+            document.head.appendChild(style);
+          }
+          
+          // img 요소를 highlightTag에 추가
+          highlightTag.appendChild(imgElement);
+          
+          // 고유한 클래스 추가로 식별 가능하게 만들기
+          highlightTag.className = 'highlight-tag-container';
+          imgElement.className = 'highlight-tag-image';
           
           const tagResult = dabeeoMap.tag.setPOITag({
             parentId: poi.id,

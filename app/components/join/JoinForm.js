@@ -383,7 +383,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
               <div className="w-full flex gap-[10px] items-center">
                 <Input
                   placeholder={dict("join.userInfo.namePlaceholder")}
-                  value={formData?.name || ""}
+                  value={formData?.userName || ""}
                   onChange={handleChange}
                   onCompositionStart={() => setIsComposing(true)}
                   onCompositionEnd={(e) => {
@@ -496,61 +496,13 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("join.userInfo.tenant")}
+              {dict("join.userInfo.phone")}
             </dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
-                <Select
-                  value={formData?.companyId}
-                  onChange={(value) =>
-                    setFormData({ ...formData, companyId: value })
-                  }
-                  className="w-full "
-                  placeholder={dict("join.userInfo.tenantPlaceholder")}
-                  open={officeList?.length > 0 ? undefined : false}
-                  disabled={!officeList || officeList.length === 0}
-                  suffixIcon={
-                    <div>
-                      <Image
-                        src={selectArrow}
-                        width={20}
-                        height={20}
-                        className="lg:block hidden"
-                        alt={"icon"}
-                      />
-                      <Image
-                        src={selectArrowMo}
-                        width={18}
-                        height={18}
-                        className="block lg:hidden"
-                        alt={"icon"}
-                      />
-                    </div>
-                  }
-                >
-                  {officeList?.map((company) => (
-                    <Option
-                      key={company.companyId}
-                      value={company.companyId}
-                      className="inputoption"
-                    >
-                      {company.companyName}
-                    </Option>
-                  ))}
-                </Select>
-              </div>
-            </dd>
-          </dl>
-
-          <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("join.userInfo.name")}
-            </dt>
-            <dd className="font-0">
-              <div className="w-full flex gap-[10px] items-center">
                 <Input
-                  placeholder={dict("join.userInfo.namePlaceholder")}
-                  value={formData?.name || ""}
+                  placeholder={dict("join.userInfo.phonePlaceholder")}
+                  value={""}
                   onChange={handleChange}
                   onCompositionStart={() => setIsComposing(true)}
                   onCompositionEnd={(e) => {
@@ -564,35 +516,73 @@ export default function JoinForm({ onClose, userInfo, dict }) {
                   maxLength={20}
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
+                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap">
+                  {dict("join.userInfo.authentication")}
+                </button>
+              </div>
+            </dd>
+          </dl>
+          
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("join.userInfo.authNumber")}
+            </dt>
+            <dd>
+              <div className="w-full flex gap-[10px] items-center">
+                <Input
+                  placeholder={dict("join.userInfo.authPlaceholder")}
+                  value={""}
+                  onChange={handleChange}
+                  onCompositionStart={() => setIsComposing(true)}
+                  onCompositionEnd={(e) => {
+                    setIsComposing(false);
+                    // 조합 끝난 값도 정제
+                    setFormData({
+                      ...formData,
+                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                    });
+                  }}
+                  maxLength={20}
+                  className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
+                />
+                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap">
+                  {dict("join.userInfo.authApply")}
+                </button>
               </div>
             </dd>
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("join.userInfo.gender")}
+              {dict("join.userInfo.email")}
             </dt>
             <dd className="font-0">
               <div className="w-full flex gap-[10px] items-center lg:h-[41px] h-[34px]">
-                <Radio.Group
-                  value={formData?.paymentType === "paid" ? 2 : 1}
-                  onChange={(e) =>
+                <Input
+                  placeholder={dict("join.userInfo.emailPlaceholder")}
+                  value={""}
+                  onChange={handleChange}
+                  onCompositionStart={() => setIsComposing(true)}
+                  onCompositionEnd={(e) => {
+                    setIsComposing(false);
+                    // 조합 끝난 값도 정제
                     setFormData({
                       ...formData,
-                      paymentType: e.target.value === 2 ? "paid" : "free",
-                    })
-                  }
-                  options={[
-                    { value: 1, label: dict("join.userInfo.genderMale") },
-                    { value: 2, label: dict("join.userInfo.genderFemale") },
-                  ]}
-                  className="flex flex-row gap-[8px] lg:items-center"
+                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                    });
+                  }}
+                  maxLength={50}
+                  className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
               </div>
             </dd>
           </dl>
         </li>
       </ul>
+
+      <p className="whitespace-pre-wrap mt-[80px] text-center text-themeBlack text-f16 font-semibold">
+        {dict("join.userInfo.joinText")}
+      </p>
 
       <div className="mt-8 lg:mt-[60px] flex justify-center gap-2">
         <button

@@ -12,6 +12,7 @@ import { setCookie, deleteCookie } from "cookies-next";
 import LanguageSwitcher from "@/app/components/common/LanguageSwitcher/index.js";
 import useSWR from "swr";
 import { invalidateOnAuthChange } from "@/app/lib/swrUtils";
+import { isNativeApp } from "@/app/lib/nativeBridge";
 import searchBlack from "@images/icon/ic-search.svg";
 import "./style.scss";
 
@@ -89,6 +90,16 @@ export default function Header() {
   useEffect(() => {
     setCookie("locale", currentLocale);
   }, [currentLocale]);
+
+  // 인앱브라우저 여부 확인 및 콘솔 출력
+  useEffect(() => {
+    const nativeAppStatus = isNativeApp();
+    if (nativeAppStatus) {
+      console.log('Running in Native App', nativeAppStatus);
+    } else {
+      console.log('Running in Web browser', nativeAppStatus);
+    }
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {

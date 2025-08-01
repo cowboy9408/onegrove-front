@@ -56,29 +56,54 @@ const Map = ({
   const removeHighlightTag = (dabeeoMap) => {
     if (dabeeoMap && dabeeoMap.tag) {
       try {
+        // console.log("하이라이트 태그 제거 시작 - 현재 highlightTagId:", highlightTagId);
+        
         // 1. 저장된 highlightTagId로 제거
         if (highlightTagId && typeof dabeeoMap.tag.clear === "function") {
           dabeeoMap.tag.clear(highlightTagId);
+          // console.log("highlightTagId로 태그 제거 완료:", highlightTagId);
         }
         
         // 2. 모든 태그를 제거하는 방법도 시도
         if (typeof dabeeoMap.tag.clearAll === "function") {
           dabeeoMap.tag.clearAll();
+          // console.log("clearAll로 모든 태그 제거 완료");
         }
         
-        // 3. DOM에서 직접 하이라이트 태그 요소들 제거
-        const highlightElements = document.querySelectorAll('img[src="/images/icon/icon_place_red.svg"], .highlight-tag-image');
-        highlightElements.forEach(element => {
+        // 3. DOM에서 직접 하이라이트 태그 요소들 제거 (더 포괄적으로)
+        const highlightElements = document.querySelectorAll('img[src="/images/icon/icon_place_red.svg"], .highlight-tag-image, [style*="bounce"]');
+        // console.log("발견된 하이라이트 요소 개수:", highlightElements.length);
+        highlightElements.forEach((element, index) => {
+          // console.log(`하이라이트 요소 ${index + 1} 제거:`, element);
           if (element.parentElement) {
             element.parentElement.remove();
+          } else {
+            element.remove();
           }
         });
         
         // 4. 컨테이너 요소들도 제거
-        const highlightContainers = document.querySelectorAll('.highlight-tag-container');
-        highlightContainers.forEach(container => {
+        const highlightContainers = document.querySelectorAll('.highlight-tag-container, [class*="highlight"]');
+        // console.log("발견된 하이라이트 컨테이너 개수:", highlightContainers.length);
+        highlightContainers.forEach((container, index) => {
+          // console.log(`하이라이트 컨테이너 ${index + 1} 제거:`, container);
           container.remove();
         });
+        
+        // 5. 지도 컨테이너 내의 모든 하이라이트 관련 요소 제거
+        const mapContainer = document.querySelector('.map, [data-map-container]');
+        if (mapContainer) {
+          const mapHighlightElements = mapContainer.querySelectorAll('img[src="/images/icon/icon_place_red.svg"], [style*="bounce"], [class*="highlight"]');
+          // console.log("지도 컨테이너 내 하이라이트 요소 개수:", mapHighlightElements.length);
+          mapHighlightElements.forEach((element, index) => {
+            // console.log(`지도 컨테이너 하이라이트 요소 ${index + 1} 제거:`, element);
+            if (element.parentElement) {
+              element.parentElement.remove();
+            } else {
+              element.remove();
+            }
+          });
+        }
         
         setHighlightTagId(null);
         // console.log("하이라이트 태그 제거 완료");
@@ -286,7 +311,22 @@ const Map = ({
           removeHighlightTag(dabeeoMap);
           
           // 추가 대기 시간으로 DOM 정리 완료 보장
-          await new Promise(resolve => setTimeout(resolve, 100));
+          await new Promise(resolve => setTimeout(resolve, 200));
+          
+          // 제거 후 중복 체크
+          const remainingElements = document.querySelectorAll('img[src="/images/icon/icon_place_red.svg"], [style*="bounce"]');
+          if (remainingElements.length > 0) {
+            // console.log("제거 후에도 남은 하이라이트 요소 발견:", remainingElements.length);
+            remainingElements.forEach((element, index) => {
+              // console.log(`강제 제거 ${index + 1}:`, element);
+              if (element.parentElement) {
+                element.parentElement.remove();
+              } else {
+                element.remove();
+              }
+            });
+            await new Promise(resolve => setTimeout(resolve, 100));
+          }
           
           const highlightTag = document.createElement('div');
           
@@ -333,6 +373,25 @@ const Map = ({
             tag: highlightTag
           });
           if (tagResult && tagResult.id) setHighlightTagId(tagResult.id);
+          
+          // 태그 생성 후 중복 체크 및 정리
+          await new Promise(resolve => setTimeout(resolve, 100));
+          const allHighlightElements = document.querySelectorAll('img[src="/images/icon/icon_place_red.svg"], [style*="bounce"]');
+          // console.log("태그 생성 후 전체 하이라이트 요소 개수:", allHighlightElements.length);
+          
+          if (allHighlightElements.length > 1) {
+            // console.log("중복 하이라이트 요소 발견, 첫 번째만 남기고 제거");
+            // 첫 번째 요소만 남기고 나머지 제거
+            for (let i = 1; i < allHighlightElements.length; i++) {
+              const element = allHighlightElements[i];
+              // console.log(`중복 요소 제거 ${i}:`, element);
+              if (element.parentElement) {
+                element.parentElement.remove();
+              } else {
+                element.remove();
+              }
+            }
+          }
         } catch (error) {
           console.log("POI 하이라이트 태그 설정 실패:", error.message);
         }
@@ -985,6 +1044,19 @@ const Map = ({
     return () => {
       // 비동기 작업 중단 신호를 보내기 위해 플래그를 true로 설정합니다.
       isCancelled = true;
+      
+      // 하이라이트 태그 정리
+      // console.log("컴포넌트 언마운트 - 하이라이트 태그 정리");
+      const allHighlightElements = document.querySelectorAll('img[src="/images/icon/icon_place_red.svg"], [style*="bounce"], [class*="highlight"]');
+      allHighlightElements.forEach((element, index) => {
+        // console.log(`언마운트 시 하이라이트 요소 제거 ${index + 1}:`, element);
+        if (element.parentElement) {
+          element.parentElement.remove();
+        } else {
+          element.remove();
+        }
+      });
+      
       // 부모로부터 받은 removeMap 함수를 호출하여 지도 관련 리소스를 정리합니다.
       removeMap();
     };

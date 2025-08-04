@@ -27,7 +27,7 @@ dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
 
-export default function JoinForm({ onClose, userInfo, dict }) {
+export default function JoinForm({ dict }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
@@ -37,19 +37,19 @@ export default function JoinForm({ onClose, userInfo, dict }) {
   const [user, setUser] = useState(null);
   const [buildingList, setBuildingList] = useState(null);
   const [officeList, setOfficeList] = useState(null);
+  const [authNumber, setAuthNumber] = useState(null);
+  const [authCheckNumber, setAuthCheckNumber] = useState(null);
+  const [agreement, setAgreement] = useState("N");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     companyId: null,
-    visitDate: null,
-    visitTime: null,
-    visitBuilding: null,
-    visitPurpose: null,
     name: null,
-    visitNumber: null,
+    username: null,
+    gender: "M",
+    password: null,
+    passwordConfirm: null,
     email: null,
     tel: null,
-    agreedPrivacyPolicy: "N",
-    agreedTerms: "N",
   });
 
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
@@ -62,12 +62,40 @@ export default function JoinForm({ onClose, userInfo, dict }) {
     const value = e.target.value;
     if (isComposing) {
       // 조합 중에는 그대로 입력
+      // setFormData({ ...formData, userName: value });
+    } else {
+      // 조합이 끝난 후에만 필터 적용
+      // setFormData({
+      //   ...formData,
+      //   userName: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+      // });
+    }
+  };
+
+  const handleChangeName = (e) => {
+    const value = e.target.value;
+    if (isComposing) {
+      // 조합 중에는 그대로 입력
       setFormData({ ...formData, name: value });
     } else {
       // 조합이 끝난 후에만 필터 적용
       setFormData({
         ...formData,
         name: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+      });
+    }
+  };
+
+  const handleChangeUsername = (e) => {
+    const value = e.target.value;
+    if (isComposing) {
+      // 조합 중에는 그대로 입력
+      setFormData({ ...formData, username: value });
+    } else {
+      // 조합이 끝난 후에만 필터 적용
+      setFormData({
+        ...formData,
+        username: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
       });
     }
   };
@@ -107,41 +135,28 @@ export default function JoinForm({ onClose, userInfo, dict }) {
     }
   }, [hasHydrated, accessToken]);
 
-  // 인증 토큰이 준비된 후 빌딩 목록 호출
+
   useEffect(() => {
-    if (!hasHydrated) return;
-    if (accessToken) {
-      mutateBuildingList();
-    }
-  }, [hasHydrated, accessToken]);
+    mutateOfficeList();
+  }, []);
+
+  useEffect(() => {
+    console.log(formData, isFormValid, agreement);
+  }, [formData]);
 
   const logout = () => {
     try {
       useAuthStore.getState().removeAccessToken();
-      onClose();
+      // onClose();
     } catch (error) {
       console.error(error);
     }
   };
 
-  const mutateBuildingList = async () => {
-    try {
-      const res = await _axios.get(`/api/v1/visit/building-list?lang=${currentLocale}`);
-      if (res.data.success) {
-        setBuildingList(res.data?.data);
-      } else {
-        setBuildingList(null);
-      }
-    } catch (error) {
-      console.error("빌딩 목록 조회 실패:", error);
-      setBuildingList(null);
-    }
-  };
-
-  const mutateOfficeList = async (officeCode) => {
+  const mutateOfficeList = async () => {
     try {
       const res = await _axios.get(
-        `/api/v1/visit/office-info?lang=${currentLocale}&officeCode=${officeCode}`,
+        `/api/v1/user/company-list`,
       );
       if (res.data.success) {
         setOfficeList(res.data?.data);
@@ -152,6 +167,43 @@ export default function JoinForm({ onClose, userInfo, dict }) {
       console.error(err);
     }
   };
+
+  const handleAuthentication = async () => {
+    try {
+      const phoneNumber = formData.tel.replace(/-/g, '');
+      // console.log("phoneNumber", phoneNumber);
+      const res = await _axios.get(
+        `/api/v1/user/confirm-send-phone?phoneNumber=${phoneNumber}`,
+      );
+      if (res.data.success) {
+        setAuthCheckNumber(res.data?.data);
+      } else {
+        setAuthCheckNumber(null);
+      }
+      alert(res.data?.message);
+    } catch (err) {
+      console.error(err);
+      alert(err?.response?.data?.message)
+    }
+  }
+
+  const handleUsernameCheck = async () => {
+    try {
+      const res = await _axios.get(
+        `/api/v1/user/duplicate-check?username=${formData.username}`,
+      );
+
+      console.log("duplicate-check", res.data);
+      if (res.data.success) {
+        alert("사용 가능한 아이디입니다.");
+      } else {
+        alert("이미 사용 중인 아이디입니다.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert(err?.response?.data?.message)
+    }
+  }
 
   // useEffect(() => {
   //   console.log(formData)
@@ -177,6 +229,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
 
   // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
   const formatPhoneNumber = (phoneNumber) => {
+    if (!phoneNumber) return "";
     const cleaned = phoneNumber.replace(/\D/g, "");
     if (cleaned.length === 11) {
       return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
@@ -193,6 +246,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
 
   // 전화번호 형식 validation 함수
   const isValidPhoneNumber = (phoneNumber) => {
+    if (!phoneNumber) return false;
     const cleaned = phoneNumber.replace(/\D/g, "");
     // 최소 10자리, 0으로 시작하는지 확인
     return cleaned.length >= 10 && cleaned.startsWith("0");
@@ -202,6 +256,21 @@ export default function JoinForm({ onClose, userInfo, dict }) {
   const isValidEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
+  };
+
+  const resetForm = () => {
+    setFormData({
+      companyId: null,
+      name: null,
+      username: null,
+      gender: "M",
+      password: null,
+      passwordConfirm: null,
+      email: null,
+      tel: null,
+    });
+    setAgreement("N");
+    setAuthNumber(null);
   };
 
   const submitForm = async () => {
@@ -215,29 +284,26 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         tel: formatPhoneNumber(formData.tel),
       };
 
-      const res = await _axios.post("/api/v1/visit/insert", submitData);
+      const res = await _axios.post("/api/v1/user/insert", submitData);
       if (res.status === 200) {
         alert(res.data.message);
 
         // 모든 입력값 초기화
         setFormData({
           companyId: null,
-          visitDate: null,
-          visitTime: null,
-          visitBuilding: null,
-          visitPurpose: null,
           name: null,
-          visitNumber: null,
+          username: null,
+          gender: "M",
+          password: null,
+          passwordConfirm: null,
           email: null,
           tel: null,
-          agreedPrivacyPolicy: "N",
-          agreedTerms: "N",
         });
 
-        // 연관된 상태도 초기화
-        setOfficeList(null);
+        setAgreement("N");
+        setAuthNumber(null);
 
-        onClose();
+        // onClose();
       }
     } catch (error) {
       const msg = error?.response?.data?.message;
@@ -250,47 +316,24 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         alert(msg);
         logout();
       } else if (error?.response?.status === 500) {
-        alert("필수 항목을 모두 입력 후 예약하기를 눌러주세요.");
+        alert("필수 항목을 모두 입력 후 회원가입을 눌러주세요.");
       }
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const getTimeOptions = () => {
-    const now = dayjs();
-    const selectedDate = dayjs(formData.visitDate);
-    return Array.from({ length: 19 }, (_, i) => {
-      const hour = 9 + Math.floor(i / 2);
-      const minute = i % 2 === 0 ? "00" : "30";
-      const timeString = `${hour.toString().padStart(2, "0")}:${minute}`;
-      const fullDateTime = dayjs(
-        `${selectedDate.format("YYYY-MM-DD")} ${timeString}`,
-        "YYYY-MM-DD HH:mm",
-      );
-
-      // 오늘이고 현재 시간보다 이전이면 제외
-      if (selectedDate.isSame(dayjs(), "day") && fullDateTime.isBefore(now)) {
-        return null;
-      }
-      return timeString;
-    }).filter(Boolean);
-  };
 
   // 이메일 형식 validation을 포함한 폼 유효성 검사
   const isFormValid =
-    formData?.visitDate &&
-    formData?.visitTime &&
     formData?.name &&
+    formData?.username &&
     formData?.tel?.length > 10 &&
     isValidPhoneNumber(formData?.tel) &&
     formData?.email &&
     isValidEmail(formData?.email) &&
     formData?.companyId &&
-    formData?.visitBuilding &&
-    formData?.visitPurpose &&
-    formData?.agreedPrivacyPolicy === "Y" &&
-    formData?.agreedTerms === "Y";
+    agreement === "Y";
 
   return (
     <div className="relative guestmodal px-auto">
@@ -307,12 +350,9 @@ export default function JoinForm({ onClose, userInfo, dict }) {
           <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
             <Checkbox
               className="w-full custom-checkbox "
-              checked={formData?.agreedPrivacyPolicy === "Y"}
+              checked={agreement === "Y"}
               onChange={(e) => {
-                setFormData({
-                  ...formData,
-                  agreedPrivacyPolicy: e.target.checked ? "Y" : "N",
-                });
+                setAgreement(e.target.checked ? "Y" : "N");
               }}
             >
               <span>{dict("join.agreement.listTitle")}</span>
@@ -384,7 +424,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
                 <Input
                   placeholder={dict("join.userInfo.namePlaceholder")}
                   value={formData?.name || ""}
-                  onChange={handleChange}
+                  onChange={handleChangeName}
                   onCompositionStart={() => setIsComposing(true)}
                   onCompositionEnd={(e) => {
                     setIsComposing(false);
@@ -408,16 +448,16 @@ export default function JoinForm({ onClose, userInfo, dict }) {
             <dd className="font-0">
               <div className="w-full flex gap-[10px] items-center lg:h-[41px] h-[34px]">
                 <Radio.Group
-                  value={formData?.paymentType === "paid" ? 2 : 1}
+                  value={formData?.gender === "M" ? "M" : "F"}
                   onChange={(e) =>
                     setFormData({
                       ...formData,
-                      paymentType: e.target.value === 2 ? "paid" : "free",
+                      gender: e.target.value,
                     })
                   }
                   options={[
-                    { value: 1, label: dict("join.userInfo.genderMale") },
-                    { value: 2, label: dict("join.userInfo.genderFemale") },
+                    { value: "M", label: dict("join.userInfo.genderMale") },
+                    { value: "F", label: dict("join.userInfo.genderFemale") },
                   ]}
                   className="flex flex-row gap-[8px] lg:items-center"
                 />
@@ -434,21 +474,24 @@ export default function JoinForm({ onClose, userInfo, dict }) {
               <div className="w-full flex gap-[10px] items-center">
                 <Input
                   placeholder={dict("join.userInfo.namePlaceholder")}
-                  value={formData?.name || ""}
-                  onChange={handleChange}
+                  value={formData?.username || ""}
+                  onChange={handleChangeUsername}
                   onCompositionStart={() => setIsComposing(true)}
                   onCompositionEnd={(e) => {
                     setIsComposing(false);
                     // 조합 끝난 값도 정제
                     setFormData({
                       ...formData,
-                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                      username: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
                     });
                   }}
                   maxLength={20}
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
-                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap">
+                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                  disabled={formData?.username?.length < 4}
+                  onClick={handleUsernameCheck}
+                >
                   {dict("join.userInfo.useridCheck")}
                 </button>
               </div>
@@ -468,7 +511,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOff : eyeOn} alt="ico" />
                   )}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 />
               </div>
             </dd>
@@ -487,7 +530,7 @@ export default function JoinForm({ onClose, userInfo, dict }) {
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOff : eyeOn} alt="ico" />
                   )}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => setFormData({ ...formData, passwordConfirm: e.target.value })}
                 />
               </div>
             </dd>
@@ -496,103 +539,142 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("join.userInfo.tenant")}
+              {dict("join.userInfo.phone")}
             </dt>
             <dd>
               <div className="w-full flex gap-[10px] items-center">
-                <Select
-                  value={formData?.companyId}
-                  onChange={(value) =>
-                    setFormData({ ...formData, companyId: value })
-                  }
-                  className="w-full "
-                  placeholder={dict("join.userInfo.tenantPlaceholder")}
-                  open={officeList?.length > 0 ? undefined : false}
-                  disabled={!officeList || officeList.length === 0}
-                  suffixIcon={
-                    <div>
-                      <Image
-                        src={selectArrow}
-                        width={20}
-                        height={20}
-                        className="lg:block hidden"
-                        alt={"icon"}
-                      />
-                      <Image
-                        src={selectArrowMo}
-                        width={18}
-                        height={18}
-                        className="block lg:hidden"
-                        alt={"icon"}
-                      />
-                    </div>
-                  }
-                >
-                  {officeList?.map((company) => (
-                    <Option
-                      key={company.companyId}
-                      value={company.companyId}
-                      className="inputoption"
-                    >
-                      {company.companyName}
-                    </Option>
-                  ))}
-                </Select>
-              </div>
-            </dd>
-          </dl>
-
-          <dl className="flex flex-col gap-2 w-full">
-            <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("join.userInfo.name")}
-            </dt>
-            <dd className="font-0">
-              <div className="w-full flex gap-[10px] items-center">
                 <Input
-                  placeholder={dict("join.userInfo.namePlaceholder")}
-                  value={formData?.name || ""}
-                  onChange={handleChange}
-                  onCompositionStart={() => setIsComposing(true)}
-                  onCompositionEnd={(e) => {
-                    setIsComposing(false);
-                    // 조합 끝난 값도 정제
+                  placeholder={dict("join.userInfo.phonePlaceholder")}
+                  value={formData?.tel || "010-"}
+                  maxLength={13}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    
+                    // 010-으로 시작하지 않으면 010- 추가
+                    if (!value.startsWith("010-")) {
+                      setFormData({
+                        ...formData,
+                        tel: "010-",
+                      });
+                      return;
+                    }
+                    
+                    // 010- 이후 부분만 숫자 허용
+                    const afterPrefix = value.substring(4);
+                    const onlyNumbers = afterPrefix.replace(/\D/g, "");
+                    
+                    // 8자리까지만 입력 가능
+                    const limitedNumbers = onlyNumbers.slice(0, 8);
+                    
+                    // 포맷팅된 번호 생성
+                    let formattedNumber = "010-";
+                    if (limitedNumbers.length === 0) {
+                      // 숫자가 없으면 010-만 유지
+                      formattedNumber = "010-";
+                    } else if (limitedNumbers.length >= 4) {
+                      formattedNumber += `${limitedNumbers.substring(0, 4)}-${limitedNumbers.substring(4)}`;
+                    } else {
+                      formattedNumber += limitedNumbers;
+                    }
+                    
                     setFormData({
                       ...formData,
-                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                      tel: formattedNumber,
                     });
                   }}
-                  maxLength={20}
+                  onKeyDown={(e) => {
+                    // 백스페이스 키 처리
+                    if (e.key === 'Backspace') {
+                      const currentValue = e.target.value;
+                      const cursorPosition = e.target.selectionStart;
+                      
+                      // 커서가 대시 바로 앞에 있을 때 대시를 건너뛰도록 처리
+                      if (cursorPosition === 9 && currentValue.charAt(8) === '-') {
+                        e.preventDefault();
+                        const newValue = currentValue.substring(0, 8) + currentValue.substring(9);
+                        setFormData({
+                          ...formData,
+                          tel: newValue,
+                        });
+                        // 커서 위치 조정
+                        setTimeout(() => {
+                          e.target.setSelectionRange(8, 8);
+                        }, 0);
+                      }
+                    }
+                  }}
+                  className={`p-2.5 rounded border w-full ${
+                    formData?.tel && !isValidPhoneNumber(formData?.tel)
+                      ? "border-red-500"
+                      : ""
+                  }`}
+                />
+                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                  onClick={handleAuthentication} 
+                  disabled={formData?.tel?.length < 13 || !isValidPhoneNumber(formData?.tel)}
+                >
+                  {dict("join.userInfo.authentication")}
+                </button>
+              </div>
+            </dd>
+          </dl>
+          
+          <dl className="flex flex-col gap-2 w-full">
+            <dt className="text-f14 lg:text-f16 font-medium">
+              {dict("join.userInfo.authNumber")}
+            </dt>
+            <dd>
+              <div className="w-full flex gap-[10px] items-center">
+                <Input
+                  placeholder={dict("join.userInfo.authPlaceholder")}
+                  value={authNumber}
+                  onChange={(e) => setAuthNumber(e.target.value)}
+                  disabled={!authCheckNumber}
+                  maxLength={4}
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
+                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                  disabled={authNumber?.length !== 4 || authCheckNumber !== authNumber}
+                >
+                  {dict("join.userInfo.authApply")}
+                </button>
               </div>
             </dd>
           </dl>
 
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
-              {dict("join.userInfo.gender")}
+              {dict("join.userInfo.email")}
             </dt>
             <dd className="font-0">
-              <div className="w-full flex gap-[10px] items-center lg:h-[41px] h-[34px]">
-                <Radio.Group
-                  value={formData?.paymentType === "paid" ? 2 : 1}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      paymentType: e.target.value === 2 ? "paid" : "free",
-                    })
-                  }
-                  options={[
-                    { value: 1, label: dict("join.userInfo.genderMale") },
-                    { value: 2, label: dict("join.userInfo.genderFemale") },
-                  ]}
-                  className="flex flex-row gap-[8px] lg:items-center"
+              <div className="w-full flex flex-col gap-[3px] items-start lg:h-[41px] h-[34px]">
+                <Input
+                  placeholder={dict("join.userInfo.emailPlaceholder")}
+                  value={formData?.email || ""}
+                  maxLength={50}
+                  onChange={handleChangeEmail}
+                  onCompositionStart={() => setIsComposing(true)}
+                  onCompositionEnd={handleCompositionEnd}
+                  className={`p-2.5 rounded border w-full ${
+                    formData?.email && !isValidEmail(formData?.email)
+                      ? "border-red-500"
+                      : ""
+                  }`}
                 />
+                {formData?.email && !isValidEmail(formData?.email) && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {dict("work.guestservices.visitor.emailError")}
+                  </p>
+                )}
               </div>
             </dd>
           </dl>
         </li>
       </ul>
+
+      <p className="whitespace-pre-wrap mt-[80px] text-center text-themeBlack text-f16 font-semibold">
+        {dict("join.userInfo.joinText")}
+      </p>
 
       <div className="mt-8 lg:mt-[60px] flex justify-center gap-2">
         <button
@@ -605,10 +687,8 @@ export default function JoinForm({ onClose, userInfo, dict }) {
         </button>
 
         <button
-          className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold
-            ${isFormValid && !isSubmitting ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
-          onClick={submitForm}
-          disabled={!isFormValid || isSubmitting}
+          className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeBlack text-white`}
+          onClick={resetForm}
         >
           {dict("join.userInfo.cancelButton")}
         </button>

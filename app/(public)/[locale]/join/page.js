@@ -86,9 +86,9 @@ export default function JoinPage({ params }) {
   );
 
   return (
-    <div className="">
+    <div className="detail-wrap">
       <div className="wrap">
-        <div className="w-full pt-[60px] xl:pt-[150px] mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
+        <div className="w-full mx-auto xl:max-w-[1260px] xl:px-[30px] xl:mx-auto xl:mp-20 box-border overflow-hidden">
           <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">
             {dict("join.title")}
           </h3>

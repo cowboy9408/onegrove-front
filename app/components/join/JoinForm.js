@@ -629,12 +629,12 @@ export default function JoinForm({ dict }) {
                   placeholder={dict("join.userInfo.authPlaceholder")}
                   value={authNumber}
                   onChange={(e) => setAuthNumber(e.target.value)}
-                  disabled={!authCheckNumber}
+                  // disabled={!authCheckNumber}
                   maxLength={4}
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
                 <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
-                  disabled={authNumber?.length !== 4 || authCheckNumber !== authNumber}
+                  disabled={authNumber?.length !== 4}
                 >
                   {dict("join.userInfo.authApply")}
                 </button>

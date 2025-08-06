@@ -38,6 +38,7 @@ export default function JoinForm({ dict }) {
   const [buildingList, setBuildingList] = useState(null);
   const [officeList, setOfficeList] = useState(null);
   const [authNumber, setAuthNumber] = useState(null);
+  const [authCheck, setAuthCheck] = useState(false);
   const [authCheckNumber, setAuthCheckNumber] = useState(null);
   const [agreement, setAgreement] = useState("N");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -177,10 +178,35 @@ export default function JoinForm({ dict }) {
       );
       if (res.data.success) {
         setAuthCheckNumber(res.data?.data);
+        setAuthCheck(true);
       } else {
         setAuthCheckNumber(null);
+        setAuthCheck(false);
       }
       alert(res.data?.message);
+    } catch (err) {
+      console.error(err);
+      alert(err?.response?.data?.message)
+      setAuthCheck(false);
+    }
+  }
+
+  const handleAuthApply = async () => {
+    try {
+      const phoneNumber = formData.tel.replace(/-/g, '');
+      const res = await _axios.post(
+        `/api/v1/user/check-code`,
+        {
+          phoneNumber: phoneNumber,
+          code: authNumber
+        }
+      );
+      if (res.data.success) {
+        alert(res.data?.message);
+        setAuthCheck(true);
+      } else {
+        alert(res.data?.message);
+      }
     } catch (err) {
       console.error(err);
       alert(err?.response?.data?.message)
@@ -344,7 +370,15 @@ export default function JoinForm({ dict }) {
       <div className="lg:mt-4 mt-2">
         <div className="text-f14 font-normal border border-[#D2CDC7] p-3 h-[110px] overflow-auto">
           <strong>개인정보 처리방침</strong><br /><br />
-          이지스자산운용 주식회사(이하 ‘회사’라고 합니다)는 이용자의 개인정보를 안전하게 관리하고 있으며, 이용자가 언제든지 쉽게 확인할 수 있도록 「개인정보 보호법」 제30조에 따라 개인정보 처리방침을 공개하고 있습니다.
+          이지스자산운용 주식회사(이하 ‘회사’라고 합니다)는 이용자의 개인정보를 안전하게 관리하고 있으며, 이용자가 언제든지 쉽게 확인할 수 있도록 「개인정보 보호법」 제30조에 따라 개인정보 처리방침을 공개하고 있습니다.<br /><br />
+
+          1. 개인정보의 수집 ∙ 이용<br />
+          ① 회사가 견적조회, 투어, 상담 문의 시 수집<br />
+          ∙ 이용하는 개인정보는 다음과 같습니다.<br />
+          - 수집 목적 : 회원 식별, 서비스 제공 및 응대<br />
+          - 수집 항목 : 성명, 휴대폰번호, 이메일주소<br />
+          - 보유 및 이용기간 : 해당 서비스 완료일 로부터 90일<br /><br />
+          ② 다만, 회사는 위에서 정한 보유 ∙ 이용 기간에도 불구하고 관련 법령에 따라 개인정보를 일정기간 보유합니다.
         </div>
         <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
           <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
@@ -613,7 +647,7 @@ export default function JoinForm({ dict }) {
                   onClick={handleAuthentication} 
                   disabled={formData?.tel?.length < 13 || !isValidPhoneNumber(formData?.tel)}
                 >
-                  {dict("join.userInfo.authentication")}
+                  {authCheck ? dict("join.userInfo.authentication2") : dict("join.userInfo.authentication")}
                 </button>
               </div>
             </dd>
@@ -629,12 +663,13 @@ export default function JoinForm({ dict }) {
                   placeholder={dict("join.userInfo.authPlaceholder")}
                   value={authNumber}
                   onChange={(e) => setAuthNumber(e.target.value)}
-                  disabled={!authCheckNumber}
-                  maxLength={4}
+                  disabled={!authCheck}
+                  maxLength={6}
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
                 <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
-                  disabled={authNumber?.length !== 4 || authCheckNumber !== authNumber}
+                  disabled={authNumber?.length !== 6 || !authCheck}
+                  onClick={handleAuthApply}
                 >
                   {dict("join.userInfo.authApply")}
                 </button>

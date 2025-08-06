@@ -843,6 +843,7 @@
       "phone": "전화번호",
       "phonePlaceholder": "하이픈(‘-’) 제외하고 숫자 11자리 입력해 주세요.",
       "authentication": "인증요청",
+      "authentication2": "재요청",
       "authNumber": "인증번호",
       "authPlaceholder": "인증번호를 입력해주세요.",
       "authApply": "확인",

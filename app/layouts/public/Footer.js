@@ -224,11 +224,11 @@ export default function Footer() {
               </li>
               <li>
                 <span
-                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16 cursor-pointer ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    showModal();
-                  }}
+                  className={`font-medium text-[#3D3935] text-f14 xl:text-f16 ${currentLocale !== "en" ? ` xm:whitespace-normal whitespace-nowrap` : ""}`}
+                  // onClick={(e) => {
+                  //   e.preventDefault();
+                  //   showModal();
+                  // }}
                 >
                   {dict("footer.etcmenu.floor")}
                 </span>

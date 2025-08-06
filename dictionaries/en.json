@@ -624,6 +624,7 @@
       "phone": "Phone",
       "phonePlaceholder": "Please enter 11 numbers excluding hyphens (‘-’).",
       "authentication": "Authentication",
+      "authentication2": "Re-Authentication",
       "authNumber": "Auth Number",
       "authPlaceholder": "Please enter the authentication number",
       "authApply": "Auth Accept",

@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
-import KeyVisualNoApi from "@/app/components/common/keyVisualNoApi/KeyVisual";
 import LineBanner from "@/app/components/common/LineBanner/page";
 import { useAuthStore } from "@/app/store/auth";
 import { parseJwt } from "@/app/lib/jwtUtils";
@@ -12,7 +11,6 @@ import _axios from "@/app/lib/axios";
 import useSWR from "swr";
 import {
   Input,
-  InputNumber,
   Modal,
   Select,
   Radio,
@@ -22,9 +20,7 @@ import {
 import dayjs from "dayjs";
 import "dayjs/locale/ko";
 import locale from "antd/es/date-picker/locale/ko_KR";
-
 import JoinForm from "@/app/components/join/JoinForm";
-import GuestserviceView from "@/app/components/guestservice/GuestserviceView";
 const fetcherOnly = (url) => _axios.get(url).then((res) => res.data || []);
 const { Option } = Select;
 import icoClose from "@images/icon/ic_close.svg";
@@ -42,20 +38,6 @@ export default function JoinPage({ params }) {
   const [user, setUser] = useState(null);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const tab = searchParams.get("tab") || "resist"; // 기본값 설정
-
-  const tabData = [
-    {
-      id: 0,
-      value: "resist",
-      title: dict("work.guestservices.visitor.preRegistration"),
-    },
-    {
-      id: 1,
-      value: "detail",
-      title: dict("work.guestservices.visitor.preRegistrationInquiry"),
-    },
-  ];
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -101,8 +83,7 @@ export default function JoinPage({ params }) {
 
           <div className="overflow-hidden pt-10 lg:pt-[60px] lg:px-[60px] flex flex-col gap-[16px] lg:gap-[32px]">
             <div className="flex flex-col justify-center gap-[20px]">
-              {tab === "resist" && <JoinForm dict={dict} />}
-              {tab === "detail" && <GuestserviceView dict={dict} />}
+              <JoinForm dict={dict} />
             </div>
           </div>
         </div>

@@ -39,7 +39,12 @@ export default function JoinForm({ dict }) {
   const [officeList, setOfficeList] = useState(null);
   const [authNumber, setAuthNumber] = useState(null);
   const [authCheck, setAuthCheck] = useState(false);
-  const [authCheckNumber, setAuthCheckNumber] = useState(null);
+  const [authCheckNumber, setAuthCheckNumber] = useState(0);
+  
+  // 카운트다운 관련 상태
+  const [showTimer, setShowTimer] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(300); // 5분 = 300초
+  const [timerId, setTimerId] = useState(null);
   const [agreement, setAgreement] = useState("N");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -93,11 +98,29 @@ export default function JoinForm({ dict }) {
       // 조합 중에는 그대로 입력
       setFormData({ ...formData, username: value });
     } else {
-      // 조합이 끝난 후에만 필터 적용
+      // 영문 소문자 + 숫자만 허용 (띄어쓰기, 특수문자, 대문자 불가)
       setFormData({
         ...formData,
-        username: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+        username: value.replace(/[^a-z0-9]/g, ""),
       });
+    }
+  };
+
+  const handleChangePassword = (e) => {
+    const value = e.target.value;
+    // 영문 대소문자, 숫자, 특수기호만 허용 (8-16자)
+    const filteredValue = value.replace(/[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, "");
+    if (filteredValue.length <= 16) {
+      setFormData({ ...formData, password: filteredValue });
+    }
+  };
+
+  const handleChangePasswordConfirm = (e) => {
+    const value = e.target.value;
+    // 영문 대소문자, 숫자, 특수기호만 허용 (8-16자)
+    const filteredValue = value.replace(/[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, "");
+    if (filteredValue.length <= 16) {
+      setFormData({ ...formData, passwordConfirm: filteredValue });
     }
   };
 
@@ -143,7 +166,64 @@ export default function JoinForm({ dict }) {
 
   useEffect(() => {
     console.log(formData, isFormValid, agreement);
-  }, [formData]);
+  }, [formData, agreement]);
+
+  // 타이머 관련 함수들
+  const startCountdown = () => {
+    setShowTimer(true);
+    setTimeLeft(300); // 5분 = 300초
+    
+    const id = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          // 시간 만료
+          clearInterval(id);
+          resetAuthState();
+          return 0;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+    
+    setTimerId(id);
+  };
+
+  const stopCountdown = () => {
+    if (timerId) {
+      clearInterval(timerId);
+      setTimerId(null);
+    }
+    setShowTimer(false);
+    setTimeLeft(300);
+  };
+
+  const resetAuthState = () => {
+    setAuthCheck(false);
+    setAuthNumber(null);
+    setAuthCheckNumber(0);
+    setShowTimer(false);
+    setTimeLeft(300);
+    if (timerId) {
+      clearInterval(timerId);
+      setTimerId(null);
+    }
+  };
+
+  // 시간 포맷팅 함수 (초 -> mm:ss)
+  const formatTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
+  // 컴포넌트 언마운트 시 타이머 정리
+  useEffect(() => {
+    return () => {
+      if (timerId) {
+        clearInterval(timerId);
+      }
+    };
+  }, [timerId]);
 
   const logout = () => {
     try {
@@ -177,10 +257,11 @@ export default function JoinForm({ dict }) {
         `/api/v1/user/confirm-send-phone?phoneNumber=${phoneNumber}`,
       );
       if (res.data.success) {
-        setAuthCheckNumber(res.data?.data);
+        setAuthCheckNumber(1);
         setAuthCheck(true);
+        startCountdown(); // 카운트다운 시작
       } else {
-        setAuthCheckNumber(null);
+        setAuthCheckNumber(0);
         setAuthCheck(false);
       }
       alert(res.data?.message);
@@ -202,14 +283,18 @@ export default function JoinForm({ dict }) {
         }
       );
       if (res.data.success) {
-        alert(res.data?.message);
+        // alert(res.data?.message);
+        setAuthCheckNumber(2);
         setAuthCheck(true);
+        stopCountdown(); // 인증 성공 시 카운트다운 중지
       } else {
-        alert(res.data?.message);
+        // alert(res.data?.message);
+        setAuthCheckNumber(3);
       }
     } catch (err) {
       console.error(err);
-      alert(err?.response?.data?.message)
+      setAuthCheckNumber(3);
+      // alert(err?.response?.data?.message)
     }
   }
 
@@ -231,9 +316,9 @@ export default function JoinForm({ dict }) {
     }
   }
 
-  // useEffect(() => {
-  //   console.log(formData)
-  // }, [formData]);
+  useEffect(() => {
+    console.log(formData)
+  }, [formData]);
 
   const showModal = (val) => {
     if (val === "terms") {
@@ -297,6 +382,7 @@ export default function JoinForm({ dict }) {
     });
     setAgreement("N");
     setAuthNumber(null);
+    resetAuthState(); // 인증 상태와 타이머도 함께 초기화
   };
 
   const submitForm = async () => {
@@ -328,6 +414,7 @@ export default function JoinForm({ dict }) {
 
         setAgreement("N");
         setAuthNumber(null);
+        resetAuthState(); // 인증 상태와 타이머도 함께 초기화
 
         // onClose();
       }
@@ -352,7 +439,7 @@ export default function JoinForm({ dict }) {
 
   // 이메일 형식 validation을 포함한 폼 유효성 검사
   const isFormValid =
-    formData?.name &&
+    formData?.name?.length > 1 &&
     formData?.username &&
     formData?.tel?.length > 10 &&
     isValidPhoneNumber(formData?.tel) &&
@@ -507,19 +594,19 @@ export default function JoinForm({ dict }) {
             <dd>
               <div className="w-full flex gap-[10px] items-center">
                 <Input
-                  placeholder={dict("join.userInfo.namePlaceholder")}
+                  placeholder={dict("join.userInfo.useridPlaceholder")}
                   value={formData?.username || ""}
                   onChange={handleChangeUsername}
                   onCompositionStart={() => setIsComposing(true)}
                   onCompositionEnd={(e) => {
                     setIsComposing(false);
-                    // 조합 끝난 값도 정제
+                    // 영문 소문자 + 숫자만 허용 (띄어쓰기, 특수문자, 대문자 불가)
                     setFormData({
                       ...formData,
-                      username: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                      username: e.target.value.replace(/[^a-z0-9]/g, ""),
                     });
                   }}
-                  maxLength={20}
+                  maxLength={30}
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
                 <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
@@ -540,12 +627,14 @@ export default function JoinForm({ dict }) {
               <div className="w-full flex gap-[10px] items-center">
                 <Input.Password
                   rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
-                  placeholder={dict("common.login.pwPlaceholder")}
+                  placeholder={dict("join.userInfo.passwordPlaceholder")}
                   className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOff : eyeOn} alt="ico" />
                   )}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  value={formData?.password || ""}
+                  onChange={handleChangePassword}
+                  maxLength={16}
                 />
               </div>
             </dd>
@@ -556,16 +645,23 @@ export default function JoinForm({ dict }) {
               {dict("join.userInfo.passwordConfirm")}
             </dt>
             <dd className="font-0">
-              <div className="w-full flex gap-[10px] items-center lg:h-[41px] h-[34px]">
+              <div className="w-full flex flex-col gap-1 items-start lg:min-h-[41px] min-h-[34px]">
                 <Input.Password
                   rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
-                  placeholder={dict("common.login.pwPlaceholder")}
+                  placeholder={dict("join.userInfo.passwordConfirmPlaceholder")}
                   className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOff : eyeOn} alt="ico" />
                   )}
-                  onChange={(e) => setFormData({ ...formData, passwordConfirm: e.target.value })}
+                  value={formData?.passwordConfirm || ""}
+                  onChange={handleChangePasswordConfirm}
+                  maxLength={16}
                 />
+                {(formData?.password?.length >= 8 && formData?.passwordConfirm !== formData?.password) ? (
+                  <p className="text-themeRed text-xs mt-1">
+                    {dict("join.userInfo.passwordError")}
+                  </p>
+                ) : (<></>)}
               </div>
             </dd>
           </dl>
@@ -658,15 +754,45 @@ export default function JoinForm({ dict }) {
               {dict("join.userInfo.authNumber")}
             </dt>
             <dd>
-              <div className="w-full flex gap-[10px] items-center">
-                <Input
-                  placeholder={dict("join.userInfo.authPlaceholder")}
-                  value={authNumber}
-                  onChange={(e) => setAuthNumber(e.target.value)}
-                  disabled={!authCheck}
-                  maxLength={6}
-                  className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
-                />
+              <div className="w-full flex gap-[10px] items-start">
+                <div className="relative w-full">
+                  <Input
+                    placeholder={dict("join.userInfo.authPlaceholder")}
+                    value={authNumber}
+                    onChange={(e) => setAuthNumber(e.target.value)}
+                    disabled={!authCheck}
+                    maxLength={6}
+                    className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
+                  />
+                  {showTimer && (
+                    <>
+                      <span className="absolute right-2 top-2 lg:top-2.5 text-themeRed text-f12 lg:text-f14">
+                        {formatTime(timeLeft)}
+                      </span>
+                    </>
+                  )}
+
+                  {authCheckNumber ? (
+                    <>
+                      {authCheckNumber === 1 && (
+                        <p className="text-themeBlack text-xs mt-1">
+                          {dict("join.userInfo.authPlaceholder1")}
+                        </p>
+                      )}
+                      {authCheckNumber === 2 && (
+                        <p className="text-themeRed text-xs mt-1">
+                          {dict("join.userInfo.authPlaceholder2")}
+                        </p>
+                      )}
+                      {authCheckNumber === 3 && (
+                        <p className="text-themeRed text-xs mt-1">
+                          {dict("join.userInfo.authPlaceholder3")}
+                        </p>
+                      )}
+                    </>
+                  ) : (<></>)}
+                  
+                </div>
                 <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
                   disabled={authNumber?.length !== 6 || !authCheck}
                   onClick={handleAuthApply}
@@ -697,7 +823,7 @@ export default function JoinForm({ dict }) {
                   }`}
                 />
                 {formData?.email && !isValidEmail(formData?.email) && (
-                  <p className="text-red-500 text-xs mt-1">
+                  <p className="text-themeRed text-xs mt-1">
                     {dict("work.guestservices.visitor.emailError")}
                   </p>
                 )}

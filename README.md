@@ -6,22 +6,22 @@ Next.js 14 기반의 다국어 지원 웹사이트+인앱브라우저용 페이�
 ## 프로젝트 개요
 
 - **프로젝트명**: One Grove Frontend
-- **기술스택**: Next.js 14, React 18, TypeScript (JS), SCSS, Tailwind CSS
-- **다국어 지원**: 한국어(ko), 영어(en)
+- **기술스택**: Next.js 14, React 18, JavaScript (JS), SCSS, Tailwind CSS
+- **다국어 지원**: 국문(ko), 영문(en)
 - **인증 시스템**: JWT 기반 인증
 - **상태관리**: Zustand, SWR
 - **애니메이션**: GSAP, Framer Motion
-- **지도**: Dabeeo Maps
+- **지도**: Dabeeo Maps (https://api-sample.dabeeomaps.com/mapOption)
 
 ## 프로젝트 구조
 
 ```
 front/
 ├── app/                          # Next.js App Router
-│   ├── (auth)/                   # 인증이 필요한 페이지들
+│   ├── (auth)/                   # 로그인 기반 페이지
 │   │   └── [locale]/
 │   │       ├── user/             # 사용자 페이지
-│   │       └── work/             # 예약 페이지들
+│   │       └── work/             # 예약 페이지
 │   │           ├── executiveroom/
 │   │           ├── guestservices/
 │   │           ├── meetingroom/
@@ -29,12 +29,12 @@ front/
 │   ├── (public)/                 # 비로그인 페이지
 │   │   └── [locale]/
 │   │       ├── about/            # 회사 소개
-│   │       ├── lifestyle/        # 라이프스타일
-│   │       ├── whatson/          # 이벤트 & 뉴스
-│   │       ├── work/             # 업무 공간
-│   │       └── utils/            # 유틸리티 페이지들
+│   │       ├── lifestyle/        # lifestyle 서브메인 및 상세
+│   │       ├── whatson/          # event & promotion, Stories of One Grove, Press & media
+│   │       ├── work/             # work 서브메인
+│   │       └── utils/            # 기타 유틸리티 페이지
 │   ├── api/                      # API 라우트
-│   ├── components/               # 재사용 가능한 컴포넌트들
+│   ├── components/               # 재사용 가능한 컴포넌트
 │   │   ├── auth/                 # 인증 관련 컴포넌트
 │   │   ├── common/               # 공통 컴포넌트
 │   │   ├── lifestyle/            # 라이프스타일 관련
@@ -47,16 +47,16 @@ front/
 │   └── store/                    # Zustand 스토어
 ├── dictionaries/                 # 다국어 번역 파일
 ├── i18n/                         # 국제화 설정
-├── public/                       # 정적 파일들
-│   ├── images/                   # 이미지 파일들
-│   ├── font/                     # 폰트 파일들
-│   └── download/                 # 다운로드 파일들
+├── public/                       
+│   ├── images/                   # 이미지 파일
+│   ├── font/                     # 폰트 파일
+│   └── download/                 # 다운로드 파일
 └── style/                        # 글로벌 스타일
 ```
 
 ## 상세
 
-### 필수 요구사항
+### Environment
 
 - Node.js 22.14 
 - yarn
@@ -88,12 +88,8 @@ NEXT_PUBLIC_API_BASE_URL=https://frontapi-dev.onegrove.kr
 ## 다국어 지원
 
 ### 지원 언어
-- 한국어 (ko) - 기본 언어
-- 영어 (en)
-
-### 번역 파일 위치
-- `dictionaries/ko.json` - 한국어 번역
-- `dictionaries/en.json` - 영어 번역
+- `dictionaries/ko.json` - 국문
+- `dictionaries/en.json` - 영어
 
 ### 사용법
 ```javascript
@@ -190,7 +186,7 @@ export default function MyComponent() {
 - **React Big Calendar**: 대용량 캘린더
 
 ### 기타
-- **next-intl**: 국제화
+- **next-intl**: 국/영문 다국어파일 처리 
 - **js-cookie**: 쿠키 관리
 - **jsonwebtoken**: JWT 처리
 
@@ -241,7 +237,7 @@ next build
 
 ### 컴포넌트 작성 규칙
 1. 컴포넌트별 폴더 생성
-2. `page.js` (또는 컴포넌트명.js) - 메인 컴포넌트
+2. `page.js`or `index.js`(또는 컴포넌트명.js)
 3. `style.scss` - 스타일 파일
 4. 필요한 경우 하위 컴포넌트 추가
 
@@ -252,7 +248,7 @@ next build
 4. 컴포넌트별 스타일 격리
 
 ### 다국어 처리
-1. 번역 키는 계층 구조로 구성
+1. ko.json, en.json에 object 형식으로 구성
 2. 컴포넌트에서 `useTranslations` 훅 사용
 
 

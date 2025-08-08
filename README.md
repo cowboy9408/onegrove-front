@@ -1,6 +1,7 @@
 # One Grove Frontend Project
 
-원그로브(One Grove) 프론트엔드 프로젝트입니다. Next.js 14 기반의 다국어 지원 웹사이트로, 오피스와 리테일, 녹지가 공존하는 복합공간을 소개하는 플랫폼입니다.
+원그로브(One Grove) 프론트엔드 프로젝트입니다.
+Next.js 14 기반의 다국어 지원 웹사이트+인앱브라우저용 페이지입니다.
 
 ## 프로젝트 개요
 
@@ -11,7 +12,6 @@
 - **상태관리**: Zustand, SWR
 - **애니메이션**: GSAP, Framer Motion
 - **지도**: Dabeeo Maps
-- **배포**: Vercel (추정)
 
 ## 프로젝트 구조
 
@@ -21,12 +21,12 @@ front/
 │   ├── (auth)/                   # 인증이 필요한 페이지들
 │   │   └── [locale]/
 │   │       ├── user/             # 사용자 페이지
-│   │       └── work/             # 업무 공간 예약 페이지들
+│   │       └── work/             # 예약 페이지들
 │   │           ├── executiveroom/
 │   │           ├── guestservices/
 │   │           ├── meetingroom/
 │   │           └── relaxroom/
-│   ├── (public)/                 # 공개 페이지들
+│   ├── (public)/                 # 비로그인 페이지
 │   │   └── [locale]/
 │   │       ├── about/            # 회사 소개
 │   │       ├── lifestyle/        # 라이프스타일
@@ -39,7 +39,7 @@ front/
 │   │   ├── common/               # 공통 컴포넌트
 │   │   ├── lifestyle/            # 라이프스타일 관련
 │   │   ├── whatson/              # 이벤트 관련
-│   │   └── work/                 # 업무 공간 관련
+│   │   └── work/                 # work 서브메인
 │   ├── context/                  # React Context
 │   ├── hooks/                    # Custom Hooks
 │   ├── layouts/                  # 레이아웃 컴포넌트
@@ -54,7 +54,7 @@ front/
 └── style/                        # 글로벌 스타일
 ```
 
-## 🚀 시작하기
+## 상세
 
 ### 필수 요구사항
 
@@ -82,7 +82,7 @@ yarn lint
 
 ### 환경 변수 설정
 
-프로젝트 루트에 `.env.local` 파일을 생성하고 다음 변수들을 설정하세요:
+`.env.local` 파일을 생성하고 다음 변수들을 설정
 
 ```env
 NEXT_PUBLIC_API_BASE_URL=https://frontapi-dev.onegrove.kr
@@ -130,7 +130,7 @@ export default function MyComponent() {
 
 ### 스타일 시스템
 - **SCSS**: 메인 스타일링 시스템
-- **Tailwind CSS**: 유틸리티 클래스
+- **Tailwind CSS**: tailwind.config.js 가이드 적용
 - **CSS Modules**: 컴포넌트별 스타일 격리
 
 ### 주요 스타일 파일
@@ -142,46 +142,48 @@ export default function MyComponent() {
 각 컴포넌트는 자체 스타일 파일을 가집니다:
 - `component-name/style.scss` - SCSS 소스
 - `component-name/style.css` - 컴파일된 CSS
-- `component-name/style.css.map` - 소스맵
+- `component-name/style.css.map` 
 
 ## 주요 페이지 구조
 
-### 1. 메인 페이지 (`/`)
+### 1. 메인 (`/`)
 - 키비주얼 섹션
 - What's On 섹션
 - In One Grove 섹션
 - Works 섹션
 
 ### 2. Lifestyle (`/lifestyle`)
+- 서브메인
 - 브랜드 소개
 - 상세 정보
 - 지도 연동
 
 ### 3. What's On (`/whatson`)
+- 서브메인
 - 이벤트 & 프로모션
 - Stories of One Grove
 - Press & Media
 - Neighborhood
 
 ### 4. Work (`/work`)
-- 회의실 예약
-- 게스트 서비스
-- 휴게실
-- 임원실
+- 서브메인
+- meeting room / executive room 예약
+- 방문 예약
+- sleeping room 예약
 
 ### 5. user (`/user`)
-- 사용자 정보 관리
+- 개인정보 수정
 
 ## 주요 라이브러리
 
-### UI & 애니메이션
-- **GSAP**: 고급 애니메이션
+### UI
+- **GSAP**: 애니메이션
 - **Framer Motion**: React 애니메이션
 - **Swiper**: 슬라이더
 - **Ant Design**: UI 컴포넌트
 
 ### 데이터 관리
-- **SWR**: 데이터 페칭
+- **SWR**: 데이터 패칭
 - **Zustand**: 상태 관리
 - **Axios**: HTTP 클라이언트
 
@@ -215,6 +217,7 @@ export default function MyComponent() {
 ```bash
 # 프로덕션 빌드
 yarn build
+next build
 
 # 정적 파일 최적화
 - 이미지 최적화 (Sharp)
@@ -224,8 +227,6 @@ yarn build
 
 ### 배포 환경
 - **개발**: 로컬 개발 서버 (포트 3001)
-- **스테이징**: Vercel Preview
-- **프로덕션**: Vercel Production
 
 ## SEO & 메타데이터
 
@@ -248,23 +249,15 @@ yarn build
 4. 필요한 경우 하위 컴포넌트 추가
 
 ### 스타일 작성 규칙
-1. SCSS 사용 권장
-2. BEM 방법론 적용
+1. SCSS 사용
+2. 최대한 tailwind 활용
 3. 반응형 디자인 고려
 4. 컴포넌트별 스타일 격리
 
 ### 다국어 처리
 1. 번역 키는 계층 구조로 구성
 2. 컴포넌트에서 `useTranslations` 훅 사용
-3. 동적 번역은 `t.rich()` 사용
 
-## 문제 해결
-
-### 일반적인 이슈
-1. **포트 충돌**: 기본 포트 3001 사용
-2. **API 연결 실패**: 환경 변수 확인
-3. **스타일 미적용**: SCSS 컴파일 확인
-4. **인증 오류**: 토큰 만료 확인
 
 ### 디버깅
 ```bash

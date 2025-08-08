@@ -140,6 +140,9 @@ export default function Header() {
       if (pathname?.includes("work/") && pathname !== "/work") {
         router.push(`/work`);
       }
+      if (pathname?.includes("user")) {
+        router.push(`/`);
+      }
     } catch (error) {
       console.error(error);
     }
@@ -640,9 +643,9 @@ export default function Header() {
                 </li>
               </ul> */}
             </li>
-            {userInfo && (
+            {user && (
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
-                <span className="text-themeLGrey mr-3">{userInfo?.name}{currentLocale === "ko" && "님"}</span>
+                <span className="text-themeLGrey mr-3">{userInfo?.name || '사용자'}{currentLocale === "ko" && "님"}</span>
                 <button
                   className={`font-medium text-f14 underline cursor-pointer text-themeLGrey fill-white`}
                   onClick={() => headerLogout()}
@@ -655,7 +658,7 @@ export default function Header() {
         </div>
 
         <ul className="flex lg:gap-0 items-center duration-0 delay-0">
-          {userInfo && (
+          {user && (
             <li
               className={`relative font-medium hidden lg:block lg:text-f12 xl:text-f16 lg:mr-6 xl:mr-8 py-[16px] group cursor-pointer
               ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}

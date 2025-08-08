@@ -29,6 +29,7 @@ export default function Header() {
   const dict = useTranslations();
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const accessToken = useAuthStore((state) => state.accessToken);
+  const userInfo = useAuthStore((state) => state.userInfo);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const [user, setUser] = useState(null);
   const [lastScrollTop, setLastScrollTop] = useState(0);
@@ -124,6 +125,7 @@ export default function Header() {
     if (accessToken) {
       const claims = parseJwt(accessToken);
       setUser(claims);
+      console.log(userInfo);
     } else {
       setUser(null);
     }
@@ -162,6 +164,7 @@ export default function Header() {
     "search",
     "work/",
     "join",
+    "user"
   ];
 
   useEffect(() => {
@@ -637,8 +640,9 @@ export default function Header() {
                 </li>
               </ul> */}
             </li>
-            {user && (
+            {userInfo && (
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
+                <span className="text-themeLGrey mr-3">{userInfo?.name}{currentLocale === "ko" && "님"}</span>
                 <button
                   className={`font-medium text-f14 underline cursor-pointer text-themeLGrey fill-white`}
                   onClick={() => headerLogout()}
@@ -651,13 +655,43 @@ export default function Header() {
         </div>
 
         <ul className="flex lg:gap-0 items-center duration-0 delay-0">
-          {user && (
+          {userInfo && (
             <li
-              className={`font-medium hidden lg:block lg:text-f12 xl:text-f16 underline cursor-pointer lg:mr-6 xl:mr-8
+              className={`relative font-medium hidden lg:block lg:text-f12 xl:text-f16 lg:mr-6 xl:mr-8 py-[16px] group cursor-pointer
               ${((lastScrollTop >= 5 || isCurrentDetail) && !(isActive && isMobile)) || isSearchOpen ? "text-themeBlack fill-themeBlack" : "text-white fill-white"}`}
-              onClick={() => headerLogout()}
+              
             >
-              {dict("header.menu.logout")}
+              <Link className=""
+                href="/user"
+                onClick={() => setIsActive(false)}
+              >
+                {userInfo?.name}{currentLocale === "ko" && "님"}
+              </Link>
+              <ul
+                className={`transform lg:hidden group-hover:lg:block lg:opacity-0 lg:min-w-[120px] group-hover:lg:opacity-100 group-hover:lg:bg-opacity-100 transition-all ease-out duration-300  border-t-white border-opacity-20 
+                lg:absolute lg:top-full lg:left-[-12px] overflow-hidden lg:bg-white lg:rounded-[4px] lg:p-[12px] lg:border lg:border-[#E6E2E1] lg:border-t-[#E6E2E1] lg:border-opacity-100 lg:max-h-[500px]
+              `}
+              >
+                <li className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700 cursor-pointer`}>
+                  <Link
+                    className={`text-left text-themeWhite lg:text-themeBlack`}
+                    href="/user"
+                    onClick={() => setIsActive(false)}
+                  >
+                    프로필
+                  </Link>
+                </li>
+                <li
+                  className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700 cursor-pointer`}
+                >
+                  <button
+                    className={`text-left text-themeWhite lg:text-themeBlack lg:text-f12 xl:text-f16 cursor-pointer`}
+                    onClick={() => headerLogout()}
+                  >
+                    {dict("header.menu.logout")}
+                  </button>
+                </li>
+              </ul>
             </li>
           )}
 

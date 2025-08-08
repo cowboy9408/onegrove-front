@@ -124,7 +124,7 @@ export default function MyComponent() {
 ### 스타일 시스템
 - **SCSS**: 메인 스타일링 시스템
 - **Tailwind CSS**: `tailwind.config.js` 가이드 적용
-- **CSS Modules**: 컴포넌트별 스타일 격리
+- **CSS Modules**: 컴포넌트별 스타일 분리 처리
 
 ### 주요 스타일 파일
 - `style/common.scss` - 글로벌 스타일

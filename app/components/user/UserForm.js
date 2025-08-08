@@ -56,10 +56,8 @@ export default function JoinForm({ dict }) {
     phoneNumber: null,
   });
 
-  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
-  const [termsModalOpen, setTermsModalOpen] = useState(false);
-  const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [isComposing, setIsComposing] = useState(false);
+  const [isPassChange, setIsisPassChange] = useState(false);
   const [password, setPassword] = useState("");
 
   const handleChange = (e) => {
@@ -335,24 +333,6 @@ export default function JoinForm({ dict }) {
     console.log(formData)
   }, [formData]);
 
-  const showModal = (val) => {
-    if (val === "terms") {
-      setTermsModalOpen(true);
-    } else if (val === "privacy") {
-      setPrivacyModalOpen(true);
-    }
-  };
-
-  const handleOk = () => {
-    setTermsModalOpen(false);
-    setPrivacyModalOpen(false);
-  };
-
-  const handleCancel = () => {
-    setTermsModalOpen(false);
-    setPrivacyModalOpen(false);
-  };
-
   // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
   const formatPhoneNumber = (phoneNumber) => {
     if (!phoneNumber) return "";
@@ -601,17 +581,20 @@ export default function JoinForm({ dict }) {
                   rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
                   placeholder={dict("join.userInfo.passwordPlaceholder")}
                   className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
-                  iconRender={(visible) => (
-                    <Image src={visible ? eyeOff : eyeOn} alt="ico" />
-                  )}
-                  value={formData?.password || ""}
+                  // iconRender={(visible) => (
+                  //   <Image src={visible ? eyeOff : eyeOn} alt="ico" />
+                  // )}
+                  value={formData?.password || "1234"}
                   onChange={handleChangePassword}
+                  onClick={() => setIsisPassChange(true)}
+                  readonly={true}
                   maxLength={16}
                 />
 
-                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
-                  disabled={true}
-                  onClick={handleUsernameCheck}
+                <button className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap ${isPassChange ? "" : "hidden"}`}
+                  onClick={() => {
+                    
+                  }}
                 >
                   {dict("join.userInfo.passwordChange")}
                 </button>

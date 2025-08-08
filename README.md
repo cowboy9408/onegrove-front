@@ -75,9 +75,6 @@ yarn build
 
 # 프로덕션 서버 실행
 yarn start
-
-# 린트 검사
-yarn lint
 ```
 
 ### 환경 변수 설정
@@ -130,7 +127,7 @@ export default function MyComponent() {
 
 ### 스타일 시스템
 - **SCSS**: 메인 스타일링 시스템
-- **Tailwind CSS**: tailwind.config.js 가이드 적용
+- **Tailwind CSS**: `tailwind.config.js` 가이드 적용
 - **CSS Modules**: 컴포넌트별 스타일 격리
 
 ### 주요 스타일 파일
@@ -263,9 +260,6 @@ next build
 ```bash
 # 개발 모드에서 콘솔 로그 확인
 yarn dev
-
-# 린트 오류 확인
-yarn lint
 
 # 빌드 오류 확인
 yarn build

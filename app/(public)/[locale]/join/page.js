@@ -46,7 +46,7 @@ export default function JoinPage({ params }) {
       if (claims) {
         setUser(claims);
         setTimeout(() => {
-          
+          router.push('/');
         }, 500); // 데이터 로딩 후 스크롤 실행
       }
     }

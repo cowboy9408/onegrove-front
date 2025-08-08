@@ -38,12 +38,12 @@ export default function JoinForm({ dict }) {
   const [authNumber, setAuthNumber] = useState(null);
   const [authCheck, setAuthCheck] = useState(false);
   const [authCheckNumber, setAuthCheckNumber] = useState(0);
+  const userInfo = useAuthStore((state) => state.userInfo);
   
   // 카운트다운 관련 상태
   const [showTimer, setShowTimer] = useState(false);
   const [timeLeft, setTimeLeft] = useState(300); // 5분 = 300초
   const [timerId, setTimerId] = useState(null);
-  const [agreement, setAgreement] = useState("N");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     companyId: null,
@@ -152,6 +152,8 @@ export default function JoinForm({ dict }) {
       if (claims) {
         setUser(claims);
       }
+    } else {
+      router.push('/');
     }
   }, [hasHydrated, accessToken]);
 
@@ -160,9 +162,10 @@ export default function JoinForm({ dict }) {
     mutateOfficeList();
   }, []);
 
+
   useEffect(() => {
-    console.log(formData, isFormValid, agreement);
-  }, [formData, agreement]);
+    console.log(formData, isFormValid, userInfo);
+  }, [formData]);
 
   // 타이머 관련 함수들
   const startCountdown = () => {
@@ -375,7 +378,6 @@ export default function JoinForm({ dict }) {
       email: null,
       phoneNumber: null,
     });
-    setAgreement("N");
     setAuthNumber(null);
     resetAuthState(); // 인증 상태와 타이머도 함께 초기화
   };
@@ -407,7 +409,6 @@ export default function JoinForm({ dict }) {
           phoneNumber: null,
         });
 
-        setAgreement("N");
         setAuthNumber(null);
         resetAuthState(); // 인증 상태와 타이머도 함께 초기화
 
@@ -440,8 +441,7 @@ export default function JoinForm({ dict }) {
     isValidPhoneNumber(formData?.phoneNumber) &&
     formData?.email &&
     isValidEmail(formData?.email) &&
-    formData?.companyId &&
-    agreement === "Y";
+    formData?.companyId;
 
   return (
     <div className="relative guestmodal px-auto">
@@ -460,16 +460,16 @@ export default function JoinForm({ dict }) {
               {dict("join.userInfo.tenant")}
             </dt>
             <dd>
-              <div className="w-full flex gap-[10px] items-center">
+              <div className="w-full flex flex-col gap-2 items-start">
                 <Select
-                  value={formData?.companyId}
+                  value={userInfo?.companyId || formData?.companyId}
                   onChange={(value) =>
                     setFormData({ ...formData, companyId: value })
                   }
                   className="w-full "
                   placeholder={dict("join.userInfo.tenantPlaceholder")}
                   open={officeList?.length > 0 ? undefined : false}
-                  disabled={!officeList || officeList.length === 0}
+                  disabled={true}
                   suffixIcon={
                     <div>
                       <Image
@@ -499,6 +499,9 @@ export default function JoinForm({ dict }) {
                     </Option>
                   ))}
                 </Select>
+                <p className="text-themeBlack text-xs mt-1">
+                  {dict("join.userInfo.tenantPlaceholder1")}
+                </p>
               </div>
             </dd>
           </dl>
@@ -568,6 +571,10 @@ export default function JoinForm({ dict }) {
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
               </div>
+
+              <p className="text-themeBlack text-xs mt-1">
+                  {dict("join.userInfo.namePlaceholder1")}
+                </p>
             </dd>
           </dl>
 
@@ -587,7 +594,7 @@ export default function JoinForm({ dict }) {
                   value={formData?.password || "1234"}
                   onChange={handleChangePassword}
                   onClick={() => setIsisPassChange(true)}
-                  readonly={true}
+                  readOnly={true}
                   maxLength={16}
                 />
 

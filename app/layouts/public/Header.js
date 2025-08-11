@@ -651,7 +651,7 @@ export default function Header() {
                   href="/user"
                   onClick={() => setIsActive(false)}
                 >
-                  프로필
+                  {dict("header.menu.profile")}
                 </Link>
                 <button
                   className={`font-medium text-f14 underline cursor-pointer text-themeLGrey fill-white`}
@@ -688,7 +688,7 @@ export default function Header() {
                     href="/user"
                     onClick={() => setIsActive(false)}
                   >
-                    프로필
+                    {dict("header.menu.profile")}
                   </Link>
                 </li>
                 <li

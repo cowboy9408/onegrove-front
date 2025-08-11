@@ -104,12 +104,12 @@ export default function PressMediaDetail() {
         </div>
       </div>
       {/*하단 리스트 영역*/}
-      <BottomList
+      {/* <BottomList
         maxLength={3}
         data={eventRandomList || []}
         title={dict(`bottomList.listData.listTitle`)}
         subtitle={dict(`bottomList.listData.listSubTitle`)}
-      />
+      /> */}
 
       <div className="mt-[80px] xl:mt-[150px]">
         <LineBanner data={banner} />

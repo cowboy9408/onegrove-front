@@ -52,7 +52,22 @@ export default function WorkPage({ params }) {
           keyVisualMo: visual.moImg?.path,
         })),
       );
-      setDetailId(workSubmain?.contentList[0]?.contentId);
+      
+      // 도메인에 따라 detailId 설정
+      const hostname = window.location.hostname;
+      let domainDetailId;
+      
+      if (hostname === 'front-dev.onegrove.kr') {
+        domainDetailId = 100;
+      } else if (hostname === 'onegrove.kr' || hostname === 'www.onegrove.kr') {
+        domainDetailId = 9;
+      } else {
+        // 로컬 개발 환경이나 다른 도메인의 경우 기존 로직 사용
+        // domainDetailId = workSubmain?.contentList[0]?.contentId;
+        domainDetailId = 100;
+      }
+      
+      setDetailId(domainDetailId);
     } else {
       setSubmainData([]);
     }
@@ -99,7 +114,8 @@ export default function WorkPage({ params }) {
         MoDescription: <>{dict("work.excellence.description")}</>,
         button: dict("work.excellence.button"),
       },
-      url: detailId === null ? "" : `/work/${detailId}`,
+      url: `/work/${detailId}`
+      // url: detailId === null ? "" : `/work/${detailId}`,
     },
   };
 
@@ -128,13 +144,13 @@ export default function WorkPage({ params }) {
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         /> */}
-        <BottomList
+        {/* <BottomList
           maxLength={2}
           data={Array.isArray(eventRandomList) ? eventRandomList : []}
           title={dict(`bottomList.listData.listTitle`)}
           subtitle={dict(`bottomList.listData.listSubTitle`)}
         />
-        <div className="mt-[80px] lg:mt-[150px] px-0 lg:px-[30px] xl:max-w-[1260px] lg:mx-auto"></div>
+        <div className="mt-[80px] lg:mt-[150px] px-0 lg:px-[30px] xl:max-w-[1260px] lg:mx-auto"></div> */}
         <div className="mt-[80px] lg:mt-[150px]">
           <LineBanner data={banner} />
         </div>

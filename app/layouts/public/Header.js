@@ -645,7 +645,14 @@ export default function Header() {
             </li>
             {user && (
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
-                <span className="text-themeLGrey mr-3">{userInfo?.name || '사용자'}{currentLocale === "ko" && "님"}</span>
+                <span className={`text-themeLGrey mr-3 ${(window?.location?.hostname === 'onegrove.kr' || window?.location?.hostname === 'www.onegrove.kr') ? "hidden" : ""}`}>{userInfo?.name || '사용자'}{currentLocale === "ko" && "님"}</span>
+                <Link
+                  className={`font-medium text-f14 cursor-pointer text-themeLGrey fill-white mr-3`}
+                  href="/user"
+                  onClick={() => setIsActive(false)}
+                >
+                  {dict("header.menu.profile")}
+                </Link>
                 <button
                   className={`font-medium text-f14 underline cursor-pointer text-themeLGrey fill-white`}
                   onClick={() => headerLogout()}
@@ -677,11 +684,11 @@ export default function Header() {
               >
                 <li className={`text-left text-[16px] font-medium p-[10px] hover:lg:bg-[#E6E2E180] bg-opacity-50 transition-[display] delay-700 cursor-pointer`}>
                   <Link
-                    className={`text-left text-themeWhite lg:text-themeBlack`}
+                    className={`text-left text-themeWhite lg:text-themeBlack ${(window?.location?.hostname === 'onegrove.kr' || window?.location?.hostname === 'www.onegrove.kr') ? "hidden" : ""}`}
                     href="/user"
                     onClick={() => setIsActive(false)}
                   >
-                    프로필
+                    {dict("header.menu.profile")}
                   </Link>
                 </li>
                 <li

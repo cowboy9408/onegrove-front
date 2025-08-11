@@ -40,6 +40,7 @@ export default function JoinForm({ dict, checkPass }) {
   const [authCheckNumber, setAuthCheckNumber] = useState(0);
   const userInfo = useAuthStore((state) => state.userInfo);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isPhoneChange, setPhoneChange] = useState(false);
   
   // 카운트다운 관련 상태
   const [showTimer, setShowTimer] = useState(false);
@@ -431,7 +432,7 @@ export default function JoinForm({ dict, checkPass }) {
       formData?.phoneNumber?.length > 10 &&
       isValidPhoneNumber(formData?.phoneNumber) &&
       formData?.email?.length > 1 &&
-      isValidEmail(formData?.email) && !isSubmitting && authCheckNumber === 2) 
+      isValidEmail(formData?.email) && !isSubmitting) 
       ) return;
 
     setIsSubmitting(true);
@@ -442,7 +443,7 @@ export default function JoinForm({ dict, checkPass }) {
         phoneNumber: formatPhoneNumber(formData.phoneNumber)
       };
 
-      if(authCheckNumber === 2) {
+      if(isPhoneChange) {
         submitData.checkPhoneYn = "Y";
       }
 
@@ -532,7 +533,7 @@ export default function JoinForm({ dict, checkPass }) {
     isValidPhoneNumber(formData?.phoneNumber) &&
     formData?.email?.length > 1 &&
     isValidEmail(formData?.email) &&
-    formData?.companyId && authCheckNumber === 2;
+    formData?.companyId;
 
   const isPassValid =
     passData?.password?.length > 3 &&
@@ -760,6 +761,7 @@ export default function JoinForm({ dict, checkPass }) {
                     });
                   }}
                   onKeyDown={(e) => {
+                    setPhoneChange(true);
                     // 백스페이스 키 처리
                     if (e.key === 'Backspace') {
                       const currentValue = e.target.value;
@@ -786,7 +788,9 @@ export default function JoinForm({ dict, checkPass }) {
                       : ""
                   }`}
                 />
-                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                <button className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap
+                  ${isPhoneChange ? "" : "hidden"}
+                  ${formData?.phoneNumber?.length < 13 || !isValidPhoneNumber(formData?.phoneNumber) ? "cursor-not-allowed" : ""}`}
                   onClick={handleAuthentication} 
                   disabled={formData?.phoneNumber?.length < 13 || !isValidPhoneNumber(formData?.phoneNumber)}
                 >
@@ -891,7 +895,7 @@ export default function JoinForm({ dict, checkPass }) {
               isValidPhoneNumber(formData?.phoneNumber) &&
               formData?.email?.length > 1 &&
               isValidEmail(formData?.email)) 
-              && !isSubmitting && authCheckNumber === 2) ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+              && !isSubmitting) ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={submitForm}
           disabled={isSubmitting}
         >

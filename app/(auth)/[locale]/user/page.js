@@ -93,26 +93,24 @@ export default function UserPage({ params }) {
 
       const res = await _axios.post("/api/v1/user/profile/check-password", submitData);
       if (res.status === 200) {
-        alert(res.data.message);
+        // alert(res.data.message);
 
-        // 모든 입력값 초기화
-        resetForm();
+        // checkPass는 유지하고 isPassCheck만 true로 설정
         setIsSubmitting(false);
         setIsPassCheck(true);
         // onClose();
+      } else {
+        alert("입력한 비밀번호가 맞지 않습니다.");
       }
     } catch (error) {
       const msg = error?.response?.data?.message;
       if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.")
-          alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.")
-          alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
+        alert("입력한 비밀번호가 맞지 않습니다.");
       } else if ([401, 403].includes(error?.response?.status)) {
         alert(msg);
         logout();
       } else if (error?.response?.status === 500) {
-        alert("필수 항목을 모두 입력 후 회원가입을 눌러주세요.");
+        alert("입력한 비밀번호가 맞지 않습니다.");
       }
     } finally {
       setIsSubmitting(false);
@@ -137,7 +135,7 @@ export default function UserPage({ params }) {
             <div className="flex flex-col justify-center gap-[20px]">
 
               {isPassCheck ? (
-                <UserForm dict={dict}/>
+                <UserForm dict={dict} checkPass={checkPass} />
               ) : (
                 <div className="overflow-hidden pt-10 lg:pt-[60px]">
                   <h3 className="text-f24 xl:text-f32 leading-[120%] font-chap font-normal text-center text-themeBlack px-[20px] tracking-chap64">

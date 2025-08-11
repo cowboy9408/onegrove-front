@@ -25,7 +25,7 @@ dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
 
-export default function JoinForm({ dict }) {
+export default function JoinForm({ dict, checkPass }) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
@@ -39,6 +39,7 @@ export default function JoinForm({ dict }) {
   const [authCheck, setAuthCheck] = useState(false);
   const [authCheckNumber, setAuthCheckNumber] = useState(0);
   const userInfo = useAuthStore((state) => state.userInfo);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   
   // 카운트다운 관련 상태
   const [showTimer, setShowTimer] = useState(false);
@@ -56,8 +57,14 @@ export default function JoinForm({ dict }) {
     phoneNumber: null,
   });
 
+  const [passData, setPassData] = useState({
+    password: null,
+    newPassword: null,
+    confirmPassword: null
+  });
+
   const [isComposing, setIsComposing] = useState(false);
-  const [isPassChange, setIsisPassChange] = useState(false);
+  const [isPassChange, setIsPassChange] = useState(false);
   const [password, setPassword] = useState("");
 
   const handleChange = (e) => {
@@ -164,7 +171,16 @@ export default function JoinForm({ dict }) {
 
 
   useEffect(() => {
-    console.log(formData, isFormValid, userInfo);
+    console.log(
+      (formData?.name?.length > 1 &&
+      formData?.username?.length > 1 &&
+      formData?.phoneNumber?.length > 10 &&
+      isValidPhoneNumber(formData?.phoneNumber) &&
+      formData?.email?.length > 1 &&
+      isValidEmail(formData?.email)) && !isSubmitting,
+      '----',
+      formData?.companyId,
+      formData, userInfo);
   }, [formData]);
 
   // 타이머 관련 함수들
@@ -332,9 +348,21 @@ export default function JoinForm({ dict }) {
     }
   }
 
+  // useEffect(() => {
+  //   console.log(formData)
+  // }, [formData]);
+
   useEffect(() => {
-    console.log(formData)
-  }, [formData]);
+    console.log('UserForm passData checkPass:', passData, checkPass);
+    console.log(
+      passData?.password?.length > 3,
+      passData?.newPassword?.length > 7,
+      passData?.confirmPassword?.length > 7,
+      passData?.password === checkPass,
+      passData?.password !== passData?.newPassword,
+      passData?.newPassword === passData?.confirmPassword
+    )
+  }, [passData, checkPass]);
 
   // 전화번호 형식 변환 함수 (숫자 -> 대시 포함 형식)
   const formatPhoneNumber = (phoneNumber) => {
@@ -367,11 +395,24 @@ export default function JoinForm({ dict }) {
     return emailRegex.test(email);
   };
 
+  // 비밀번호 복잡도 검증 함수
+  const isPasswordComplex = (password) => {
+    if (!password || password.length < 4) return false;
+    
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasLowerCase = /[a-z]/.test(password);
+    const hasNumbers = /\d/.test(password);
+    const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+    
+    // 영문 대소문자, 숫자, 특수문자 중 2가지 이상 조합
+    const categories = [hasUpperCase || hasLowerCase, hasNumbers, hasSpecialChar];
+    const validCategories = categories.filter(Boolean);
+    
+    return validCategories.length >= 2;
+  };
+
   const resetForm = () => {
     setFormData({
-      companyId: null,
-      name: null,
-      username: null,
       gender: "M",
       password: null,
       passwordConfirm: null,
@@ -383,15 +424,27 @@ export default function JoinForm({ dict }) {
   };
 
   const submitForm = async () => {
-    if (!isFormValid) return;
+    // console.log(isFormValid)
+    if (
+      !(formData?.name?.length > 1 &&
+      formData?.username?.length > 1 &&
+      formData?.phoneNumber?.length > 10 &&
+      isValidPhoneNumber(formData?.phoneNumber) &&
+      formData?.email?.length > 1 &&
+      isValidEmail(formData?.email) && !isSubmitting && authCheckNumber === 2) 
+      ) return;
 
     setIsSubmitting(true);
     try {
       // API 요청 시 대시가 포함된 형식으로 전송
       const submitData = {
         ...formData,
-        phoneNumber: formatPhoneNumber(formData.phoneNumber),
+        phoneNumber: formatPhoneNumber(formData.phoneNumber)
       };
+
+      if(authCheckNumber === 2) {
+        submitData.checkPhoneYn = "Y";
+      }
 
       const res = await _axios.post("/api/v1/user/profile/update", submitData);
       if (res.status === 200) {
@@ -417,10 +470,10 @@ export default function JoinForm({ dict }) {
     } catch (error) {
       const msg = error?.response?.data?.message;
       if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.")
-          alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.")
-          alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
+        if (msg === "수정할 수 없습니다.")
+          alert("변경할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
+        else if (msg === "이미 등록된 변경이 있습니다.")
+          alert("해당 날짜와 시간에는 이미 등록된 변경이 있습니다.");
       } else if ([401, 403].includes(error?.response?.status)) {
         alert(msg);
         logout();
@@ -433,15 +486,62 @@ export default function JoinForm({ dict }) {
   };
 
 
+  const changePass = async () => {
+    if (!isPassValid) return;
+
+    setIsSubmitting(true);
+    try {
+      // API 요청 시 대시가 포함된 형식으로 전송
+      const submitData = {
+        ...passData
+      };
+
+      const res = await _axios.post("/api/v1/user/change-password", submitData);
+      if (res.status === 200) {
+        alert(dict("join.userInfo.changePasswordMessage"));
+        setIsModalOpen(false);
+        // 모든 입력값 초기화
+        setPassData({
+          password: null,
+          newPassword: null,
+          confirmPassword: null
+        });
+        // onClose();
+      }
+    } catch (error) {
+      const msg = error?.response?.data?.message;
+      if (error?.response?.status === 400) {
+        alert(msg);
+      } else if ([401, 403].includes(error?.response?.status)) {
+        alert(msg);
+        logout();
+      } else if (error?.response?.status === 500) {
+        alert(msg);
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+
   // 이메일 형식 validation을 포함한 폼 유효성 검사
   const isFormValid =
     formData?.name?.length > 1 &&
-    formData?.username &&
+    formData?.username?.length > 1 &&
     formData?.phoneNumber?.length > 10 &&
     isValidPhoneNumber(formData?.phoneNumber) &&
-    formData?.email &&
+    formData?.email?.length > 1 &&
     isValidEmail(formData?.email) &&
-    formData?.companyId;
+    formData?.companyId && authCheckNumber === 2;
+
+  const isPassValid =
+    passData?.password?.length > 3 &&
+    passData?.newPassword?.length > 7 &&
+    passData?.confirmPassword?.length > 7 &&
+    passData?.password === checkPass &&
+    passData?.password !== passData?.newPassword &&
+    passData?.newPassword === passData?.confirmPassword &&
+    isPasswordComplex(passData?.newPassword);
 
   return (
     <div className="relative guestmodal px-auto">
@@ -588,19 +688,23 @@ export default function JoinForm({ dict }) {
                   rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
                   placeholder={dict("join.userInfo.passwordPlaceholder")}
                   className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
-                  // iconRender={(visible) => (
-                  //   <Image src={visible ? eyeOff : eyeOn} alt="ico" />
-                  // )}
-                  value={formData?.password || "1234"}
+                  iconRender={(visible) => (
+                    <Image 
+                      src={visible ? eyeOff : eyeOn} 
+                      alt="ico" 
+                      style={{ pointerEvents: 'none' }}
+                    />
+                  )}
+                  value={checkPass || formData?.password || ""}
                   onChange={handleChangePassword}
-                  onClick={() => setIsisPassChange(true)}
+                  onClick={() => setIsPassChange(true)}
                   readOnly={true}
                   maxLength={16}
                 />
 
                 <button className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap ${isPassChange ? "" : "hidden"}`}
                   onClick={() => {
-                    
+                    setIsModalOpen(true);
                   }}
                 >
                   {dict("join.userInfo.passwordChange")}
@@ -780,14 +884,181 @@ export default function JoinForm({ dict }) {
       <div className="mt-8 lg:mt-[60px] flex justify-center gap-2">
         <button
           className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold
-            ${isFormValid && !isSubmitting ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+            ${(
+              (formData?.name?.length > 1 &&
+              formData?.username?.length > 1 &&
+              formData?.phoneNumber?.length > 10 &&
+              isValidPhoneNumber(formData?.phoneNumber) &&
+              formData?.email?.length > 1 &&
+              isValidEmail(formData?.email)) 
+              && !isSubmitting && authCheckNumber === 2) ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
           onClick={submitForm}
-          disabled={!isFormValid || isSubmitting}
+          disabled={isSubmitting}
         >
           {dict("join.userInfo.editButton")}
         </button>
       </div>
       <Loading visible={isSubmitting} />
+
+      <Modal
+        open={isModalOpen}
+        onCancel={() => setIsModalOpen(false)}
+        footer={null}
+        centered
+        title={
+          <h2 className="mb-[24px] lg:mb-[40px] text-f24 font-bold text-themeBlack mt-[20px] ml-[-4px] lg:ml-[16px]">
+            {dict("join.userInfo.changePassword")}
+          </h2>
+        }
+        closeIcon={
+          <Image
+            src={icoClose}
+            width={40}
+            height={40}
+            alt="close"
+            className="lg:w-10 lg:h-10"
+            onClick={() => {
+              setIsModalOpen(false);
+            }}
+          />
+        }
+        width={{
+          xs: "90%",
+          sm: "80%",
+          md: "70%",
+          lg: "800px",
+          xl: "50%",
+          xxl: "40%",
+        }}
+      >
+        <div className="guestmodal px-[-4px] lg:px-[16px] pb-[20px]">
+          <ul className="flex flex-col gap-3 lg:gap-5 items-start">
+            <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
+              <dl className="flex flex-col gap-2 w-full lg:max-w-[calc(50%-6px)]">
+                <dt className="text-f14 lg:text-f16 font-medium">
+                  {dict("join.userInfo.currentPassword")}
+                </dt>
+                <dd>
+                  <div className="w-full flex flex-col gap-2 items-start">
+                    <Input.Password
+                      rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
+                      placeholder={dict("join.userInfo.passwordPlaceholder")}
+                      className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
+                      iconRender={(visible) => (
+                        <Image src={visible ? eyeOff : eyeOn} alt="ico" />
+                      )}
+                      value={passData?.password || ""}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        // 영문 대소문자, 숫자, 특수기호만 허용 (8-16자)
+                        const filteredValue = value.replace(/[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, "");
+                        if (filteredValue.length <= 16) {
+                          setPassData({ ...passData, password: filteredValue });
+                        }
+                      }}
+                      maxLength={16}
+                    />
+
+                    {(passData?.password !== null && passData?.password !== "" && passData?.password !== checkPass) && (
+                      <p className="text-themeRed text-xs">
+                        {dict("join.userInfo.currentPasswordCheck")}
+                      </p>
+                    )}
+                  </div>
+                </dd>
+              </dl>
+            </li>
+            <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">
+                  {dict("join.userInfo.newPassword")}
+                </dt>
+                <dd>
+                  <div className="w-full flex flex-col gap-2 items-start">
+                    <Input.Password
+                      rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
+                      placeholder={dict("join.userInfo.passwordPlaceholder")}
+                      className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
+                      iconRender={(visible) => (
+                        <Image src={visible ? eyeOff : eyeOn} alt="ico" />
+                      )}
+                      value={passData?.newPassword || ""}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        // 영문 대소문자, 숫자, 특수기호만 허용 (8-16자)
+                        const filteredValue = value.replace(/[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, "");
+                        if (filteredValue.length <= 16) {
+                          setPassData({ ...passData, newPassword: filteredValue });
+                        }
+                      }}
+                      maxLength={16}
+                    />
+                    {( passData?.newPassword !== null && passData?.newPassword?.length < 8) && (
+                      <p className="text-themeRed text-xs">
+                        {dict("join.userInfo.passwordCheck")}
+                      </p>
+                    )}
+                    {(passData?.newPassword?.length >= 8 && !isPasswordComplex(passData?.newPassword)) && (
+                      <p className="text-themeRed text-xs">
+                        {dict("join.userInfo.passwordCheck")}
+                      </p>
+                    )}
+                    {(passData?.newPassword?.length >= 8 && passData?.newPassword === checkPass) && (
+                      <p className="text-themeRed text-xs">
+                        {dict("join.userInfo.passwordDiff")}
+                      </p>
+                    )}
+                  </div>
+                </dd>
+              </dl>
+
+              <dl className="flex flex-col gap-2 w-full">
+                <dt className="text-f14 lg:text-f16 font-medium">
+                  {dict("join.userInfo.newPassword2")}
+                </dt>
+                <dd>
+                  <div className="w-full flex flex-col gap-2 items-start">
+                    <Input.Password
+                      rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
+                      placeholder={dict("join.userInfo.passwordPlaceholder")}
+                      className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
+                      iconRender={(visible) => (
+                        <Image src={visible ? eyeOff : eyeOn} alt="ico" />
+                      )}
+                      value={passData?.confirmPassword || ""}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        // 영문 대소문자, 숫자, 특수기호만 허용 (8-16자)
+                        const filteredValue = value.replace(/[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, "");
+                        if (filteredValue.length <= 16) {
+                          setPassData({ ...passData, confirmPassword: filteredValue });
+                        }
+                      }}
+                      maxLength={16}
+                    />
+                    {(passData?.confirmPassword !== null && passData?.confirmPassword !== "" && passData?.confirmPassword !== passData?.newPassword) && (
+                      <p className="text-themeRed text-xs">
+                        {dict("join.userInfo.confirmPasswordCheck")}
+                      </p>
+                    )}
+                  </div>
+                </dd>
+              </dl>
+            </li>
+          </ul>
+
+          <div className="mt-8 lg:mt-[60px] flex justify-center gap-2">
+            <button
+              className={`workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold
+                ${isPassValid && !isSubmitting ? "bg-themeBlack text-white" : "bg-themeWhite text-themeGrey cursor-not-allowed"}`}
+              onClick={changePass}
+              disabled={!isPassValid}
+            >
+              {dict("join.userInfo.editButton")}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

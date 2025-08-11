@@ -125,7 +125,7 @@ export default function Header() {
     if (accessToken) {
       const claims = parseJwt(accessToken);
       setUser(claims);
-      console.log(userInfo);
+      // console.log(userInfo);
     } else {
       setUser(null);
     }

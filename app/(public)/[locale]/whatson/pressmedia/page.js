@@ -114,7 +114,7 @@ export default function PressMedia() {
             </div>
           )}
 
-          {eventRandomList?.length > 1 ? (
+          {/* {eventRandomList?.length > 1 ? (
             <BottomList
               maxLength={2}
               data={eventRandomList || []}
@@ -123,7 +123,7 @@ export default function PressMedia() {
             />
           ) : (
             <></>
-          )}
+          )} */}
 
           <div className="mt-[60px] xl:mt-[120px]">
             <LineBanner data={banner} />

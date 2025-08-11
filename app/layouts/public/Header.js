@@ -647,7 +647,7 @@ export default function Header() {
               <li className="lg:hidden pl-[20px] pb-[20px] pt-[32px]">
                 <span className={`text-themeLGrey mr-3 ${(window?.location?.hostname === 'onegrove.kr' || window?.location?.hostname === 'www.onegrove.kr') ? "hidden" : ""}`}>{userInfo?.name || '사용자'}{currentLocale === "ko" && "님"}</span>
                 <Link
-                  className={`font-medium text-f14 cursor-pointer text-themeLGrey fill-white mr-3`}
+                  className={`font-medium text-f14 cursor-pointer text-themeLGrey fill-white mr-3 ${(window?.location?.hostname === 'onegrove.kr' || window?.location?.hostname === 'www.onegrove.kr') ? "hidden" : ""}`}
                   href="/user"
                   onClick={() => setIsActive(false)}
                 >

@@ -650,7 +650,17 @@
       "visitDetails": "방문 등록 내용",
       "checkButton": "방문예약 확인",
       "confirmButton": "확인",
-      "noDataMessage": "등록된 방문 내용이 없습니다."
+      "noDataMessage": "등록된 방문 내용이 없습니다.",
+
+      "changePassword": "Change Password",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "newPassword2": "Confirm New Password",
+      "passwordCheck": "Please enter your password in the correct format.",
+      "passwordDiff": "Please enter a password different from your existing password.",
+      "currentPasswordCheck": "Please re-enter your current password.",
+      "confirmPasswordCheck": "Please confirm the password you entered.",
+      "changePasswordMessage": "Password change completed."
     }
   },
   "header": {

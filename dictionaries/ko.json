@@ -869,7 +869,17 @@
       "visitDetails": "방문 등록 내용",
       "checkButton": "방문예약 확인",
       "confirmButton": "확인",
-      "noDataMessage": "등록된 방문 내용이 없습니다."
+      "noDataMessage": "등록된 방문 내용이 없습니다.",
+
+      "changePassword": "비밀번호 변경",
+      "currentPassword": "현재 비밀번호",
+      "newPassword": "새로운 비밀번호",
+      "newPassword2": "새로운 비밀번호 확인",
+      "passwordCheck": "비밀번호 양식에 맞게 입력해 주세요.",
+      "passwordDiff": "현재 비밀번호와 다른 비밀번호를 입력하세요.",
+      "currentPasswordCheck": "현재 비밀번호를 다시 확인해 주세요.",
+      "confirmPasswordCheck": "입력한 비밀번호를 확인해 주세요.",
+      "changePasswordMessage": "비밀번호 변경이 완료되었습니다."
     }
   },
   "header": {

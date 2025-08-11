@@ -114,7 +114,7 @@ export default function WorkPage({ params }) {
         MoDescription: <>{dict("work.excellence.description")}</>,
         button: dict("work.excellence.button"),
       },
-      url: `/work/${detailId}`
+      url: `/whatson/stories/${detailId}`
       // url: detailId === null ? "" : `/work/${detailId}`,
     },
   };

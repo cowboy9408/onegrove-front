@@ -126,28 +126,101 @@ const Map = ({
       pois = mapData.dataPoi.pois;
     }
 
+    // 디버깅: POI 데이터 확인 (필요시 주석 해제)
+    // console.log("POI 데이터 로드 상태:", {
+    //   targetLocation,
+    //   mapDataKeys: Object.keys(mapData),
+    //   poisLength: pois ? pois.length : 0,
+    //   samplePOIs: pois ? pois.slice(0, 3).map(poi => ({
+    //     id: poi.id,
+    //     title: poi.title,
+    //     name: poi.name,
+    //     titleByLanguages: poi.titleByLanguages,
+    //     metadatas: poi.metadatas
+    //   })) : []
+    // });
+
     // 매칭 점수와 함께 POI 후보들을 수집
     const candidates = pois.map(poi => {
       let poiNameText = null;
+      
+      // 1. titleByLanguages에서 이름 추출
       if (poi.titleByLanguages && Array.isArray(poi.titleByLanguages)) {
-        const koTitle = poi.titleByLanguages.find(n => n.lang === lang || "ko");
-        if (koTitle && koTitle.text) poiNameText = koTitle.text;
+        // 현재 언어 우선 검색
+        const currentLangTitle = poi.titleByLanguages.find(n => n.lang === lang);
+        if (currentLangTitle && currentLangTitle.text) {
+          poiNameText = currentLangTitle.text;
+        } else {
+          // 현재 언어가 없으면 한국어 검색
+          const koTitle = poi.titleByLanguages.find(n => n.lang === "ko");
+          if (koTitle && koTitle.text) {
+            poiNameText = koTitle.text;
+          } else if (poi.titleByLanguages[0] && poi.titleByLanguages[0].text) {
+            poiNameText = poi.titleByLanguages[0].text;
+          }
+        }
       }
+      
+      // 2. name 배열에서 이름 추출
       if (!poiNameText && poi.name && Array.isArray(poi.name)) {
-        const koName = poi.name.find(n => n.lang === lang || "ko");
-        if (koName && koName.text) poiNameText = koName.text;
+        const currentLangName = poi.name.find(n => n.lang === lang);
+        if (currentLangName && currentLangName.text) {
+          poiNameText = currentLangName.text;
+        } else {
+          const koName = poi.name.find(n => n.lang === "ko");
+          if (koName && koName.text) {
+            poiNameText = koName.text;
+          } else if (poi.name[0] && poi.name[0].text) {
+            poiNameText = poi.name[0].text;
+          }
+        }
       }
+      
+      // 3. metadatas 배열에서 "Name" 필드 추출 (새로 추가)
+      if (!poiNameText && poi.metadatas && Array.isArray(poi.metadatas)) {
+        const nameMetadata = poi.metadatas.find(meta => 
+          meta.fieldKey === "Name" && meta.value && Array.isArray(meta.value)
+        );
+        if (nameMetadata) {
+          // 현재 언어 우선 검색
+          const currentLangValue = nameMetadata.value.find(v => v.lang === lang);
+          if (currentLangValue && currentLangValue.value) {
+            poiNameText = currentLangValue.value;
+          } else {
+            // 현재 언어가 없으면 한국어 검색
+            const koValue = nameMetadata.value.find(v => v.lang === "ko");
+            if (koValue && koValue.value) {
+              poiNameText = koValue.value;
+            } else if (nameMetadata.value[0] && nameMetadata.value[0].value) {
+              poiNameText = nameMetadata.value[0].value;
+            }
+          }
+        }
+      }
+      
+      // 4. title 직접 값
       if (!poiNameText && poi.title) poiNameText = poi.title;
       
       if (!poiNameText) return null;
       
-      const normalizeText = (text) => text.trim().toLowerCase().replace(/[^ - 가-힣\w\s]/g, '').replace(/\s+/g, ' ').trim();
-      const normalizeTextNoSpaces = (text) => text.trim().toLowerCase().replace(/[^가-힣\w]/g, ''); // 공백 완전 제거
+      const normalizeText = (text) => text.trim().toLowerCase().replace(/[^\w가-힣\s]/g, '').replace(/\s+/g, ' ').trim();
+      const normalizeTextNoSpaces = (text) => text.trim().toLowerCase().replace(/[^\w가-힣]/g, ''); // 공백 완전 제거
+      
+      // 언어 감지 함수
+      const isKorean = (text) => /[가-힣]/.test(text);
+      const isEnglish = (text) => /[a-zA-Z]/.test(text) && !/[가-힣]/.test(text);
       
       const poiName = normalizeText(poiNameText);
       const targetName = normalizeText(targetLocation);
       const poiNameNoSpaces = normalizeTextNoSpaces(poiNameText);
       const targetNameNoSpaces = normalizeTextNoSpaces(targetLocation);
+      
+      // 디버깅 로그 (필요시 주석 해제)
+      // console.log("POI 매칭 시도:", {
+      //   original: { target: targetLocation, poi: poiNameText },
+      //   normalized: { target: targetName, poi: poiName },
+      //   noSpaces: { target: targetNameNoSpaces, poi: poiNameNoSpaces }
+      // });
       
       let score = 0;
       let matchType = '';
@@ -180,26 +253,116 @@ const Map = ({
         score = 300 + poiNameNoSpaces.length;
         matchType = '공백제거검색어포함POI';
       }
+      // 2-2. 부분 매칭 강화 (더 관대한 조건)
+      else if (poiNameNoSpaces.length >= 3 && targetNameNoSpaces.length >= 3) {
+        // POI명이 검색어에 포함되는 경우 (더 관대한 조건)
+        if (targetNameNoSpaces.includes(poiNameNoSpaces)) {
+          score = 250 + poiNameNoSpaces.length;
+          matchType = '부분매칭검색어포함POI';
+        }
+        // 검색어가 POI명에 포함되는 경우 (더 관대한 조건)  
+        else if (poiNameNoSpaces.includes(targetNameNoSpaces)) {
+          score = 200 + targetNameNoSpaces.length;
+          matchType = '부분매칭POI포함검색어';
+        }
+        // 공통 부분 문자열 매칭 (언어별 다른 기준)
+        else {
+          const targetIsKorean = isKorean(targetLocation);
+          const poiIsKorean = isKorean(poiNameText);
+          
+          if (targetIsKorean || poiIsKorean) {
+            // 한국어가 포함된 경우: 기존 로직 (최소 3글자)
+            for (let i = Math.min(poiNameNoSpaces.length, targetNameNoSpaces.length); i >= 3; i--) {
+              let found = false;
+              for (let j = 0; j <= poiNameNoSpaces.length - i; j++) {
+                const poiSubstr = poiNameNoSpaces.substring(j, j + i);
+                if (targetNameNoSpaces.includes(poiSubstr)) {
+                  score = 150 + i * 10;
+                  matchType = '공통부분문자열';
+                  found = true;
+                  break;
+                }
+              }
+              if (found) break;
+            }
+          } else {
+            // 순수 영문인 경우: 단어 단위 매칭만 허용
+            const poiWords = poiName.split(' ').filter(word => word.length >= 2);
+            const targetWords = targetName.split(' ').filter(word => word.length >= 2);
+            
+            if (poiWords.length > 0 && targetWords.length > 0) {
+              // 완전 단어 매칭만 허용
+              const matchingWords = poiWords.filter(poiWord => 
+                targetWords.some(targetWord => poiWord === targetWord)
+              );
+              
+              if (matchingWords.length > 0) {
+                // 매칭된 단어가 의미있는 길이인지 확인 (2글자 이상)
+                const meaningfulMatches = matchingWords.filter(word => word.length >= 2);
+                if (meaningfulMatches.length > 0) {
+                  const wordScore = meaningfulMatches.reduce((sum, word) => sum + word.length, 0);
+                  const matchRatio = meaningfulMatches.length / Math.max(poiWords.length, targetWords.length);
+                  
+                  // 더 엄격한 조건: 매칭 비율 30% 이상, 단어 점수 4 이상
+                  if (matchRatio >= 0.3 && wordScore >= 4) {
+                    score = 120 + wordScore + (matchRatio * 30);
+                    matchType = '영문단어매칭';
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      
+      // 디버깅: 매칭 결과 로그 (필요시 주석 해제)
+      // if (score > 0) {
+      //   console.log("매칭 성공:", poiNameText, "점수:", score, "타입:", matchType);
+      // }
       // 3. 단어 수준 매칭 (낮은 점수, 더 엄격한 조건)
       else {
-        const poiWords = poiName.split(' ').filter(word => word.length > 2); // 3글자 이상만
-        const targetWords = targetName.split(' ').filter(word => word.length > 2); // 3글자 이상만
+        const targetIsKorean = isKorean(targetLocation);
+        const poiIsKorean = isKorean(poiNameText);
         
-        if (poiWords.length > 0 && targetWords.length > 0) {
-          // 완전 단어 매칭만 허용 (부분 포함 제외)
-          const matchingWords = poiWords.filter(poiWord => 
-            targetWords.some(targetWord => poiWord === targetWord)
-          );
+        if (targetIsKorean || poiIsKorean) {
+          // 한국어가 포함된 경우: 기존 로직 (3글자 이상)
+          const poiWords = poiName.split(' ').filter(word => word.length > 2);
+          const targetWords = targetName.split(' ').filter(word => word.length > 2);
           
-          if (matchingWords.length > 0) {
-            // 매칭된 단어의 길이와 개수를 고려하여 점수 계산
-            const wordScore = matchingWords.reduce((sum, word) => sum + word.length, 0);
-            const matchRatio = matchingWords.length / Math.max(poiWords.length, targetWords.length);
+          if (poiWords.length > 0 && targetWords.length > 0) {
+            const matchingWords = poiWords.filter(poiWord => 
+              targetWords.some(targetWord => poiWord === targetWord)
+            );
             
-            // 매칭 비율이 50% 이상이고, 매칭된 단어가 충분히 긴 경우만 유효
-            if (matchRatio >= 0.5 && wordScore >= 6) {
-              score = 100 + wordScore + (matchRatio * 50);
-              matchType = '단어매칭';
+            if (matchingWords.length > 0) {
+              const wordScore = matchingWords.reduce((sum, word) => sum + word.length, 0);
+              const matchRatio = matchingWords.length / Math.max(poiWords.length, targetWords.length);
+              
+              if (matchRatio >= 0.5 && wordScore >= 6) {
+                score = 100 + wordScore + (matchRatio * 50);
+                matchType = '단어매칭';
+              }
+            }
+          }
+        } else {
+          // 순수 영문인 경우: 더 엄격한 단어 매칭
+          const poiWords = poiName.split(' ').filter(word => word.length >= 3); // 최소 3글자
+          const targetWords = targetName.split(' ').filter(word => word.length >= 3);
+          
+          if (poiWords.length > 0 && targetWords.length > 0) {
+            const matchingWords = poiWords.filter(poiWord => 
+              targetWords.some(targetWord => poiWord === targetWord)
+            );
+            
+            if (matchingWords.length > 0) {
+              const wordScore = matchingWords.reduce((sum, word) => sum + word.length, 0);
+              const matchRatio = matchingWords.length / Math.max(poiWords.length, targetWords.length);
+              
+              // 영문은 더 엄격한 조건: 매칭 비율 60% 이상, 단어 점수 8 이상
+              if (matchRatio >= 0.6 && wordScore >= 8) {
+                score = 90 + wordScore + (matchRatio * 40);
+                matchType = '영문단어매칭';
+              }
             }
           }
         }
@@ -219,7 +382,7 @@ const Map = ({
     
     if (candidates.length > 0) {
       const bestMatch = candidates[0];
-      // console.log(`POI 매칭 결과: "${targetLocation}" -> "${bestMatch.poiName}" (점수: ${bestMatch.score}, 타입: ${bestMatch.matchType})`);
+      console.log(`POI 매칭 결과: "${targetLocation}" -> "${bestMatch.poiName}" (점수: ${bestMatch.score}, 타입: ${bestMatch.matchType})`);
       
       // 디버깅을 위한 상위 3개 후보 출력
       if (candidates.length > 1) {
@@ -568,7 +731,7 @@ const Map = ({
   };
 
   // POI 기반 지도 설정 함수
-  const setupMapWithPOI = async (dabeeoMap, floors) => {
+  const setupMapWithPOI = async (dabeeoMap, floors, matchedFloorId = null) => {
     // 허용된 층들만 필터링하고 순서 지정
     const floorOrder = [
       { original: 'B2F', display: lang === 'ko' ? '지하 2층' : 'B2F' },
@@ -584,30 +747,92 @@ const Map = ({
       });
     }).filter(Boolean) : [];
 
-    // 1층 탭 활성화 함수 (매칭되는 층이나 가게명이 없을 경우 1층이 default)
-    const activateDefaultFloorTab = () => {
-      // 1층 찾기
-      const oneFloor = filteredFloors.find(floor => {
-        const koName = floor.name.find((n) => n.lang === lang || "ko");
-        return koName && koName.text === '1F';
-      });
+    // floorList에 맞게 탭 활성화 함수 (현재 viewer 층 상태를 유지)
+    const activateCurrentFloorTab = () => {
+      // 현재 viewer에서 활성화된 층 확인 (매칭된 층 ID 최우선)
+      let currentActiveFloorId = null;
       
-      const defaultFloorId = oneFloor ? oneFloor.id : (filteredFloors.length > 0 ? filteredFloors[0].id : null);
+      // 1. 매칭된 층 ID가 있으면 최우선 사용
+      if (matchedFloorId) {
+        currentActiveFloorId = matchedFloorId;
+        console.log("탭 활성화: 매칭된 층 ID 사용:", matchedFloorId);
+      }
       
-      if (defaultFloorId) {
-        setCurrentFloor(defaultFloorId);
+      // 2. dabeeoMap context에서 현재 층 확인
+      if (!currentActiveFloorId && dabeeoMap && dabeeoMap.context && typeof dabeeoMap.context.getCurrentFloor === "function") {
+        try {
+          currentActiveFloorId = dabeeoMap.context.getCurrentFloor();
+        } catch (e) {
+          console.log("getCurrentFloor 호출 실패:", e.message);
+        }
+      }
+      
+      // 3. currentFloor state 확인
+      if (!currentActiveFloorId && currentFloor) {
+        currentActiveFloorId = currentFloor;
+      }
+      
+      // 4. 현재 활성화된 탭에서 확인
+      if (!currentActiveFloorId) {
+        const floorList = document.getElementById("floorList");
+        if (floorList) {
+          const activeTab = floorList.querySelector(`.${styles.floorItemActive}`);
+          if (activeTab) {
+            currentActiveFloorId = activeTab.getAttribute('data-floor-id');
+          }
+        }
+      }
+      
+      // 5. 모든 방법이 실패하면 1층으로 fallback
+      if (!currentActiveFloorId) {
+        const oneFloor = filteredFloors.find(floor => {
+          const koName = floor.name.find((n) => n.lang === lang || "ko");
+          return koName && koName.text === '1F';
+        });
+        currentActiveFloorId = oneFloor ? oneFloor.id : (filteredFloors.length > 0 ? filteredFloors[0].id : null);
+      }
+      
+      // 현재 층으로 탭 UI 업데이트 (층 변경은 하지 않음)
+      if (currentActiveFloorId) {
+        setCurrentFloor(currentActiveFloorId);
         
-        // 탭 UI 업데이트
         setTimeout(() => {
           const floorList = document.getElementById("floorList");
           if (floorList) {
             const allFloorItems = floorList.querySelectorAll(`.${styles.floorItem}`);
+            let tabActivated = false;
+            
             allFloorItems.forEach(floorItem => {
               floorItem.classList.remove(styles.floorItemActive);
-              if (floorItem.getAttribute('data-floor-id') === defaultFloorId) {
+              if (floorItem.getAttribute('data-floor-id') === currentActiveFloorId) {
                 floorItem.classList.add(styles.floorItemActive);
+                tabActivated = true;
               }
             });
+            
+            // 탭 활성화 실패 시 1층으로 fallback
+            if (!tabActivated) {
+              console.log("activateCurrentFloorTab: 탭 활성화 실패 - 1층으로 fallback");
+              
+              const oneFloorForFallback = filteredFloors.find(floor => {
+                const koName = floor.name.find((n) => n.lang === "ko");
+                return koName && koName.text === '1F';
+              });
+              
+              const fallbackFloorId = oneFloorForFallback ? oneFloorForFallback.id : 
+                                     (filteredFloors.length > 0 ? filteredFloors[0].id : null);
+              
+              if (fallbackFloorId) {
+                allFloorItems.forEach(floorItem => {
+                  floorItem.classList.remove(styles.floorItemActive);
+                  if (floorItem.getAttribute('data-floor-id') === fallbackFloorId) {
+                    floorItem.classList.add(styles.floorItemActive);
+                  }
+                });
+                setCurrentFloor(fallbackFloorId);
+                console.log("activateCurrentFloorTab: 1층으로 자동 fallback 완료:", fallbackFloorId);
+              }
+            }
           }
         }, 100);
       }
@@ -627,7 +852,7 @@ const Map = ({
         await centerMapAndZoom19(dabeeoMap);
         await moveToFloorCenter(dabeeoMap, defaultFloor.id, mapData);
         removeHighlightTag(dabeeoMap);
-        activateDefaultFloorTab(); // 1층 탭 활성화
+        activateCurrentFloorTab(); // 현재 층 탭 활성화
       }
       return;
     }
@@ -642,46 +867,97 @@ const Map = ({
       setOriginalTargetFloorId(matchedPOI.floorId); // 원래 타겟 층 저장
       await highlightAndMoveToPOI(dabeeoMap, matchedPOI);
     } else {
-      // 매칭되는 POI가 없으면: 1층, 줌 19, 하이라이트 없음
-      console.log("매칭되는 POI가 없음 - 1층으로 이동");
-      const oneFloor = filteredFloors.find(floor => {
-        const koName = floor.name.find((n) => n.lang === lang || "ko");
-        return koName && koName.text === '1F';
-      });
+      // 매칭되는 POI가 없으면: 현재 층 유지, 줌 19, 하이라이트 없음
+      console.log("매칭되는 POI가 없음 - 현재 층 유지");
       
-      const defaultFloor = oneFloor || (filteredFloors.length > 0 ? filteredFloors[0] : null);
+      // 현재 활성화된 층 확인 (매칭된 층 ID 최우선)
+      let currentActiveFloorId = null;
       
-      if (defaultFloor) {        
-        // 안전한 층 변경
-        let floorChanged = false;
-        if (dabeeoMap.context && typeof dabeeoMap.context.setActiveFloor === "function") {
-          try {
-            dabeeoMap.context.setActiveFloor(defaultFloor.id);
-            floorChanged = true;
-          } catch (e) {
-            console.log("1층 setActiveFloor 실패:", e.message);
+      // 1. 매칭된 층 ID가 있으면 최우선 사용
+      if (matchedFloorId) {
+        currentActiveFloorId = matchedFloorId;
+        console.log("매칭된 층 ID 사용:", matchedFloorId);
+      }
+      
+      // 2. dabeeoMap context에서 현재 층 확인
+      if (!currentActiveFloorId && dabeeoMap && dabeeoMap.context && typeof dabeeoMap.context.getCurrentFloor === "function") {
+        try {
+          currentActiveFloorId = dabeeoMap.context.getCurrentFloor();
+        } catch (e) {
+          console.log("getCurrentFloor 호출 실패:", e.message);
+        }
+      }
+      
+      // 3. currentFloor state 확인
+      if (!currentActiveFloorId && currentFloor) {
+        currentActiveFloorId = currentFloor;
+      }
+      
+      // 4. 현재 활성화된 탭에서 확인
+      if (!currentActiveFloorId) {
+        const floorList = document.getElementById("floorList");
+        if (floorList) {
+          const activeTab = floorList.querySelector(`.${styles.floorItemActive}`);
+          if (activeTab) {
+            currentActiveFloorId = activeTab.getAttribute('data-floor-id');
           }
         }
+      }
+      
+      // 5. 모든 방법이 실패하면 1층으로 fallback
+      if (!currentActiveFloorId) {
+        const oneFloor = filteredFloors.find(floor => {
+          const koName = floor.name.find((n) => n.lang === lang || "ko");
+          return koName && koName.text === '1F';
+        });
+        currentActiveFloorId = oneFloor ? oneFloor.id : (filteredFloors.length > 0 ? filteredFloors[0].id : null);
+      }
+      
+      // 확인된 층이 있으면 해당 층으로 처리, 없으면 1층으로 이동
+      if (currentActiveFloorId) {
+        // 현재 층 정보 찾기
+        const targetFloor = filteredFloors.find(floor => floor.id === currentActiveFloorId) || 
+                           (filteredFloors.length > 0 ? filteredFloors[0] : null);
         
-        if (!floorChanged && dabeeoMap.context && typeof dabeeoMap.context.changeFloor === "function") {
-          try {
-            if (dabeeoMap.context.container || document.querySelector(".map")) {
-              await dabeeoMap.context.changeFloor(defaultFloor.id);
-              floorChanged = true;
+        if (targetFloor) {
+          // 층이 이미 활성화되어 있으면 층 변경 없이 줌과 센터만 조정
+          const needFloorChange = dabeeoMap.context && 
+            (typeof dabeeoMap.context.getCurrentFloor !== "function" || 
+             dabeeoMap.context.getCurrentFloor() !== targetFloor.id);
+          
+          if (needFloorChange) {
+            // 안전한 층 변경
+            let floorChanged = false;
+            if (dabeeoMap.context && typeof dabeeoMap.context.setActiveFloor === "function") {
+              try {
+                dabeeoMap.context.setActiveFloor(targetFloor.id);
+                floorChanged = true;
+              } catch (e) {
+                console.log("setActiveFloor 실패:", e.message);
+              }
             }
-          } catch (e) {
-            console.log("1층 changeFloor 실패:", e.message);
+            
+            if (!floorChanged && dabeeoMap.context && typeof dabeeoMap.context.changeFloor === "function") {
+              try {
+                if (dabeeoMap.context.container || document.querySelector(".map")) {
+                  await dabeeoMap.context.changeFloor(targetFloor.id);
+                  floorChanged = true;
+                }
+              } catch (e) {
+                console.log("changeFloor 실패:", e.message);
+              }
+            }
+            
+            if (floorChanged) {
+              await new Promise(resolve => setTimeout(resolve, 300));
+            }
           }
+          
+          await centerMapAndZoom19(dabeeoMap);
+          await moveToFloorCenter(dabeeoMap, targetFloor.id, mapData);
+          removeHighlightTag(dabeeoMap);
+          activateCurrentFloorTab(); // 현재 층 탭 활성화
         }
-        
-        if (floorChanged) {
-          await new Promise(resolve => setTimeout(resolve, 300));
-        }
-        
-        await centerMapAndZoom19(dabeeoMap);
-        await moveToFloorCenter(dabeeoMap, defaultFloor.id, mapData);
-        removeHighlightTag(dabeeoMap);
-        activateDefaultFloorTab(); // 1층 탭 활성화
       }
     }
   };
@@ -953,9 +1229,46 @@ const Map = ({
         
         if (!foundAndActivated) {
           console.log("탭 활성화 실패 - 해당 층 ID를 가진 탭을 찾을 수 없음:", activeFloorId);
+          
+          // 1층으로 자동 fallback
+          const oneFloorForFallback = floors.find(floor => {
+            const koName = floor.name.find((n) => n.lang === "ko");
+            return koName && koName.text === '1F';
+          });
+          
+          const fallbackFloorId = oneFloorForFallback ? oneFloorForFallback.id : 
+                                 (floors && floors.length > 0 ? floors[0].id : null);
+          
+          if (fallbackFloorId && fallbackFloorId !== activeFloorId) {
+            console.log("1층으로 자동 fallback:", fallbackFloorId);
+            
+            // 1층 탭 활성화
+            allFloorItems.forEach(floorItem => {
+              floorItem.classList.remove(styles.floorItemActive);
+              if (floorItem.getAttribute('data-floor-id') === fallbackFloorId) {
+                floorItem.classList.add(styles.floorItemActive);
+                foundAndActivated = true;
+              }
+            });
+            
+            setCurrentFloor(fallbackFloorId);
+            
+            // 지도도 1층으로 변경
+            if (dabeeoMap && dabeeoMap.context) {
+              try {
+                if (typeof dabeeoMap.context.setActiveFloor === "function") {
+                  dabeeoMap.context.setActiveFloor(fallbackFloorId);
+                } else if (typeof dabeeoMap.context.changeFloor === "function") {
+                  dabeeoMap.context.changeFloor(fallbackFloorId);
+                }
+              } catch (error) {
+                console.log("1층으로 지도 변경 실패:", error.message);
+              }
+            }
+          }
+        } else {
+          setCurrentFloor(activeFloorId);
         }
-        
-        setCurrentFloor(activeFloorId);
       };
 
       // 지도 로드 완료 후 현재 층 확인 및 탭 활성화
@@ -988,16 +1301,45 @@ const Map = ({
           updateActiveTab(matchedFloorId);
         }, 2000);
       } else {
-        // 매칭된 층이 없는 경우 1층 활성화 재시도
+        // 매칭된 층이 없는 경우 현재 활성화된 층으로 유지
         setTimeout(() => {
           if (floors && floors.length > 0) {
-            const oneFloorForRetry = floors.find(floor => {
-              const koName = floor.name.find((n) => n.lang === lang || "ko");
-              return koName && koName.text === '1F';
-            });
-            const retryFloor = oneFloorForRetry?.id || floors[0].id;
-            console.log("매칭된 층 없음 - 1층 활성화 재시도");
-            updateActiveTab(retryFloor);
+            // 현재 활성화된 층 확인
+            let currentActiveFloorId = null;
+            
+            // 1. dabeeoMap context에서 현재 층 확인
+            if (dabeeoMap && dabeeoMap.context && typeof dabeeoMap.context.getCurrentFloor === "function") {
+              try {
+                currentActiveFloorId = dabeeoMap.context.getCurrentFloor();
+              } catch (e) {
+                console.log("getCurrentFloor 호출 실패:", e.message);
+              }
+            }
+            
+            // 2. 현재 활성화된 탭에서 확인
+            if (!currentActiveFloorId) {
+              const floorList = document.getElementById("floorList");
+              if (floorList) {
+                const activeTab = floorList.querySelector(`.${styles.floorItemActive}`);
+                if (activeTab) {
+                  currentActiveFloorId = activeTab.getAttribute('data-floor-id');
+                }
+              }
+            }
+            
+            // 3. 현재 층이 확인되지 않으면 1층으로 fallback
+            if (!currentActiveFloorId) {
+              const oneFloorForRetry = floors.find(floor => {
+                const koName = floor.name.find((n) => n.lang === lang || "ko");
+                return koName && koName.text === '1F';
+              });
+              currentActiveFloorId = oneFloorForRetry?.id || floors[0].id;
+              console.log("매칭된 층 없음 - 1층으로 fallback");
+            } else {
+              console.log("매칭된 층 없음 - 현재 층 유지:", currentActiveFloorId);
+            }
+            
+            updateActiveTab(currentActiveFloorId);
           }
         }, 2000);
       }
@@ -1033,7 +1375,7 @@ const Map = ({
       }
 
       // POI 기반 지도 설정 (최초 로드 시에만 실행)
-      await setupMapWithPOI(dabeeoMap, floors);
+      await setupMapWithPOI(dabeeoMap, floors, matchedFloorId);
     };
 
     // 컴포넌트가 마운트되거나 의존성이 변경되었을 때 지도 로드 함수를 실행합니다.
@@ -1077,9 +1419,9 @@ const Map = ({
         floors = mapData.dataFloor.floors;
       }
       
-      setupMapWithPOI(map, floors);
+      setupMapWithPOI(map, floors, matchedFloorId);
     }
-  }, [targetLocation, isMapLoaded, map, mapData]);
+  }, [targetLocation, isMapLoaded, map, mapData, matchedFloorId]);
 
   return (
     <div className={styles.map} id="viewer">

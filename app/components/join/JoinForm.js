@@ -40,13 +40,16 @@ export default function JoinForm({ dict }) {
   const [authNumber, setAuthNumber] = useState(null);
   const [authCheck, setAuthCheck] = useState(false);
   const [authCheckNumber, setAuthCheckNumber] = useState(0);
-  
+  const [isAuthApplied, setIsAuthApplied] = useState(false);
+
   // 카운트다운 관련 상태
   const [showTimer, setShowTimer] = useState(false);
   const [timeLeft, setTimeLeft] = useState(300); // 5분 = 300초
   const [timerId, setTimerId] = useState(null);
   const [agreement, setAgreement] = useState("N");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUsernameChecked, setIsUsernameChecked] = useState(false);
+
   const [formData, setFormData] = useState({
     companyId: null,
     name: null,
@@ -109,7 +112,10 @@ export default function JoinForm({ dict }) {
   const handleChangePassword = (e) => {
     const value = e.target.value;
     // 영문 대소문자, 숫자, 특수기호만 허용 (8-16자)
-    const filteredValue = value.replace(/[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, "");
+    const filteredValue = value.replace(
+      /[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g,
+      "",
+    );
     if (filteredValue.length <= 16) {
       setFormData({ ...formData, password: filteredValue });
     }
@@ -118,7 +124,10 @@ export default function JoinForm({ dict }) {
   const handleChangePasswordConfirm = (e) => {
     const value = e.target.value;
     // 영문 대소문자, 숫자, 특수기호만 허용 (8-16자)
-    const filteredValue = value.replace(/[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, "");
+    const filteredValue = value.replace(
+      /[^a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g,
+      "",
+    );
     if (filteredValue.length <= 16) {
       setFormData({ ...formData, passwordConfirm: filteredValue });
     }
@@ -159,7 +168,6 @@ export default function JoinForm({ dict }) {
     }
   }, [hasHydrated, accessToken]);
 
-
   useEffect(() => {
     mutateOfficeList();
   }, []);
@@ -172,7 +180,7 @@ export default function JoinForm({ dict }) {
   const startCountdown = () => {
     setShowTimer(true);
     setTimeLeft(300); // 5분 = 300초
-    
+
     const id = setInterval(() => {
       setTimeLeft((prevTime) => {
         if (prevTime <= 1) {
@@ -184,7 +192,7 @@ export default function JoinForm({ dict }) {
         return prevTime - 1;
       });
     }, 1000);
-    
+
     setTimerId(id);
   };
 
@@ -213,7 +221,7 @@ export default function JoinForm({ dict }) {
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
-    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+    return `${minutes.toString().padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`;
   };
 
   // 컴포넌트 언마운트 시 타이머 정리
@@ -236,9 +244,7 @@ export default function JoinForm({ dict }) {
 
   const mutateOfficeList = async () => {
     try {
-      const res = await _axios.get(
-        `/api/v1/user/company-list`,
-      );
+      const res = await _axios.get(`/api/v1/user/company-list`);
       if (res.data.success) {
         setOfficeList(res.data?.data);
       } else {
@@ -251,7 +257,7 @@ export default function JoinForm({ dict }) {
 
   const handleAuthentication = async () => {
     try {
-      const phoneNumber = formData.tel.replace(/-/g, '');
+      const phoneNumber = formData.tel.replace(/-/g, "");
       // console.log("phoneNumber", phoneNumber);
       const res = await _axios.get(
         `/api/v1/user/confirm-send-phone?phoneNumber=${phoneNumber}`,
@@ -267,36 +273,37 @@ export default function JoinForm({ dict }) {
       alert(res.data?.message);
     } catch (err) {
       console.error(err);
-      alert(err?.response?.data?.message)
+      alert(err?.response?.data?.message);
       setAuthCheck(false);
     }
-  }
+  };
 
   const handleAuthApply = async () => {
     try {
-      const phoneNumber = formData.tel.replace(/-/g, '');
-      const res = await _axios.post(
-        `/api/v1/user/check-code`,
-        {
-          phoneNumber: phoneNumber,
-          code: authNumber
-        }
-      );
+      const phoneNumber = formData.tel.replace(/-/g, "");
+      const res = await _axios.post(`/api/v1/user/check-code`, {
+        phoneNumber: phoneNumber,
+        code: authNumber,
+      });
+
       if (res.data.success) {
-        // alert(res.data?.message);
+        alert("인증이 완료되었습니다.");
         setAuthCheckNumber(2);
         setAuthCheck(true);
+        setIsAuthApplied(true); // 인증 성공 시 버튼 비활성화
         stopCountdown(); // 인증 성공 시 카운트다운 중지
       } else {
         // alert(res.data?.message);
         setAuthCheckNumber(3);
+        setIsAuthApplied(false); // 실패면 잠금 해제 상태 유지
       }
     } catch (err) {
       console.error(err);
       setAuthCheckNumber(3);
+      setIsAuthApplied(false); // 오류 시에도 잠금 해제
       // alert(err?.response?.data?.message)
     }
-  }
+  };
 
   const handleUsernameCheck = async () => {
     try {
@@ -307,18 +314,33 @@ export default function JoinForm({ dict }) {
       console.log("duplicate-check", res.data);
       if (res.data.success) {
         alert("사용 가능한 아이디입니다.");
+        setIsUsernameChecked(true); //
       } else {
         alert("이미 사용 중인 아이디입니다.");
+        setIsUsernameChecked(false); // 실패면 그대로 활성화 상태 유지
       }
     } catch (err) {
       console.error(err);
-      alert(err?.response?.data?.message)
+      alert(err?.response?.data?.message);
+      setIsUsernameChecked(false); // 에러 시에도 활성화 유지
     }
-  }
+  };
 
   useEffect(() => {
-    console.log(formData)
+    console.log(formData);
   }, [formData]);
+
+  useEffect(() => {
+    if (!formData?.username) {
+      setIsUsernameChecked(false);
+    }
+  }, [formData?.username]);
+
+  useEffect(() => {
+    if (!authNumber) {
+      setIsAuthApplied(false); // 인증번호 입력창이 비워지면 버튼 재활성화
+    }
+  }, [authNumber]);
 
   const showModal = (val) => {
     if (val === "terms") {
@@ -436,7 +458,6 @@ export default function JoinForm({ dict }) {
     }
   };
 
-
   // 이메일 형식 validation을 포함한 폼 유효성 검사
   const isFormValid =
     formData?.name?.length > 1 &&
@@ -456,16 +477,29 @@ export default function JoinForm({ dict }) {
 
       <div className="lg:mt-4 mt-2">
         <div className="text-f14 font-normal border border-[#D2CDC7] p-3 h-[110px] overflow-auto">
-          <strong>개인정보 처리방침</strong><br /><br />
-          이지스자산운용 주식회사(이하 ‘회사’라고 합니다)는 이용자의 개인정보를 안전하게 관리하고 있으며, 이용자가 언제든지 쉽게 확인할 수 있도록 「개인정보 보호법」 제30조에 따라 개인정보 처리방침을 공개하고 있습니다.<br /><br />
-
-          1. 개인정보의 수집 ∙ 이용<br />
-          ① 회사가 견적조회, 투어, 상담 문의 시 수집<br />
-          ∙ 이용하는 개인정보는 다음과 같습니다.<br />
-          - 수집 목적 : 회원 식별, 서비스 제공 및 응대<br />
-          - 수집 항목 : 성명, 휴대폰번호, 이메일주소<br />
-          - 보유 및 이용기간 : 해당 서비스 완료일 로부터 90일<br /><br />
-          ② 다만, 회사는 위에서 정한 보유 ∙ 이용 기간에도 불구하고 관련 법령에 따라 개인정보를 일정기간 보유합니다.
+          <strong>개인정보 처리방침</strong>
+          <br />
+          <br />
+          이지스자산운용 주식회사(이하 ‘회사’라고 합니다)는 이용자의 개인정보를
+          안전하게 관리하고 있으며, 이용자가 언제든지 쉽게 확인할 수 있도록
+          「개인정보 보호법」 제30조에 따라 개인정보 처리방침을 공개하고
+          있습니다.
+          <br />
+          <br />
+          1. 개인정보의 수집 ∙ 이용
+          <br />
+          ① 회사가 견적조회, 투어, 상담 문의 시 수집
+          <br />
+          ∙ 이용하는 개인정보는 다음과 같습니다.
+          <br />
+          - 수집 목적 : 회원 식별, 서비스 제공 및 응대
+          <br />
+          - 수집 항목 : 성명, 휴대폰번호, 이메일주소
+          <br />
+          - 보유 및 이용기간 : 해당 서비스 완료일 로부터 90일
+          <br />
+          <br />② 다만, 회사는 위에서 정한 보유 ∙ 이용 기간에도 불구하고 관련
+          법령에 따라 개인정보를 일정기간 보유합니다.
         </div>
         <div className="flex flex-wrap mt-4 lg:mt-3 gap-3 justify-between ">
           <div className="flex-auto max-w-full w-full lg:max-w-[calc(50%-6px)]">
@@ -486,7 +520,6 @@ export default function JoinForm({ dict }) {
         {dict("join.userInfo.title")}
       </h4>
       <ul className="flex flex-col gap-3 lg:gap-5 items-start">
-
         <li className="w-full flex gap-4 flex-wrap lg:flex-nowrap">
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
@@ -609,8 +642,11 @@ export default function JoinForm({ dict }) {
                   maxLength={30}
                   className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
                 />
-                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
-                  disabled={formData?.username?.length < 4}
+                <button
+                  className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                  disabled={
+                    (formData?.username?.length ?? 0) < 4 || isUsernameChecked
+                  }
                   onClick={handleUsernameCheck}
                 >
                   {dict("join.userInfo.useridCheck")}
@@ -657,11 +693,14 @@ export default function JoinForm({ dict }) {
                   onChange={handleChangePasswordConfirm}
                   maxLength={16}
                 />
-                {(formData?.password?.length >= 8 && formData?.passwordConfirm !== formData?.password) ? (
+                {formData?.password?.length >= 8 &&
+                formData?.passwordConfirm !== formData?.password ? (
                   <p className="text-themeRed text-xs mt-1">
                     {dict("join.userInfo.passwordError")}
                   </p>
-                ) : (<></>)}
+                ) : (
+                  <></>
+                )}
               </div>
             </dd>
           </dl>
@@ -679,7 +718,7 @@ export default function JoinForm({ dict }) {
                   maxLength={13}
                   onChange={(e) => {
                     const value = e.target.value;
-                    
+
                     // 010-으로 시작하지 않으면 010- 추가
                     if (!value.startsWith("010-")) {
                       setFormData({
@@ -688,14 +727,14 @@ export default function JoinForm({ dict }) {
                       });
                       return;
                     }
-                    
+
                     // 010- 이후 부분만 숫자 허용
                     const afterPrefix = value.substring(4);
                     const onlyNumbers = afterPrefix.replace(/\D/g, "");
-                    
+
                     // 8자리까지만 입력 가능
                     const limitedNumbers = onlyNumbers.slice(0, 8);
-                    
+
                     // 포맷팅된 번호 생성
                     let formattedNumber = "010-";
                     if (limitedNumbers.length === 0) {
@@ -706,7 +745,7 @@ export default function JoinForm({ dict }) {
                     } else {
                       formattedNumber += limitedNumbers;
                     }
-                    
+
                     setFormData({
                       ...formData,
                       tel: formattedNumber,
@@ -714,14 +753,19 @@ export default function JoinForm({ dict }) {
                   }}
                   onKeyDown={(e) => {
                     // 백스페이스 키 처리
-                    if (e.key === 'Backspace') {
+                    if (e.key === "Backspace") {
                       const currentValue = e.target.value;
                       const cursorPosition = e.target.selectionStart;
-                      
+
                       // 커서가 대시 바로 앞에 있을 때 대시를 건너뛰도록 처리
-                      if (cursorPosition === 9 && currentValue.charAt(8) === '-') {
+                      if (
+                        cursorPosition === 9 &&
+                        currentValue.charAt(8) === "-"
+                      ) {
                         e.preventDefault();
-                        const newValue = currentValue.substring(0, 8) + currentValue.substring(9);
+                        const newValue =
+                          currentValue.substring(0, 8) +
+                          currentValue.substring(9);
                         setFormData({
                           ...formData,
                           tel: newValue,
@@ -739,16 +783,22 @@ export default function JoinForm({ dict }) {
                       : ""
                   }`}
                 />
-                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
-                  onClick={handleAuthentication} 
-                  disabled={formData?.tel?.length < 13 || !isValidPhoneNumber(formData?.tel)}
+                <button
+                  className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                  onClick={handleAuthentication}
+                  disabled={
+                    formData?.tel?.length < 13 ||
+                    !isValidPhoneNumber(formData?.tel)
+                  }
                 >
-                  {authCheck ? dict("join.userInfo.authentication2") : dict("join.userInfo.authentication")}
+                  {authCheck
+                    ? dict("join.userInfo.authentication2")
+                    : dict("join.userInfo.authentication")}
                 </button>
               </div>
             </dd>
           </dl>
-          
+
           <dl className="flex flex-col gap-2 w-full">
             <dt className="text-f14 lg:text-f16 font-medium">
               {dict("join.userInfo.authNumber")}
@@ -790,11 +840,15 @@ export default function JoinForm({ dict }) {
                         </p>
                       )}
                     </>
-                  ) : (<></>)}
-                  
+                  ) : (
+                    <></>
+                  )}
                 </div>
-                <button className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
-                  disabled={authNumber?.length !== 6 || !authCheck}
+                <button
+                  className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                  disabled={
+                    authNumber?.length !== 6 || !authCheck || isAuthApplied
+                  }
                   onClick={handleAuthApply}
                 >
                   {dict("join.userInfo.authApply")}
@@ -855,8 +909,7 @@ export default function JoinForm({ dict }) {
         </button>
       </div>
       <Loading visible={isSubmitting} />
-      
-      
+
       <ModalPrivacy
         open={privacyModalOpen}
         onOk={handleOk}

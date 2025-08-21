@@ -92,7 +92,7 @@ export default function JoinForm({ dict }) {
       // 조합이 끝난 후에만 필터 적용
       setFormData({
         ...formData,
-        name: value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+        name: value.replace(/[^가-힣a-zA-Z\s]/g, ""), // 숫자 제외
       });
     }
   };
@@ -486,17 +486,41 @@ export default function JoinForm({ dict }) {
         // onClose();
       }
     } catch (error) {
-      const msg = error?.response?.data?.message;
-      if (error?.response?.status === 400) {
-        if (msg === "예약할 수 없습니다.")
+      // 1) 상태코드를 안전하게 숫자로 파싱
+      const rawStatus = error?.response?.status;
+      const status =
+        typeof rawStatus === "string" ? Number(rawStatus) : rawStatus;
+
+      // 2) 서버에서 내려주는 에러 메시지들 통합
+      const msg =
+        error?.response?.data?.message || error?.response?.data?.error || "";
+      const msgText = String(msg);
+
+      // 3) "409 CONFLICT" 또는 "중복" 키워드까지 감안해 분기
+      if (status === 400) {
+        if (msgText === "예약할 수 없습니다.")
           alert("예약할 수 없는 날짜와 시간 입니다. 다시 확인해주세요.");
-        else if (msg === "이미 등록된 예약이 있습니다.")
+        else if (msgText === "이미 등록된 예약이 있습니다.")
           alert("해당 날짜와 시간에는 이미 등록된 예약이 있습니다.");
-      } else if ([401, 403].includes(error?.response?.status)) {
-        alert(msg);
+        else
+          alert(msgText || "요청이 올바르지 않습니다. 입력값을 확인해주세요.");
+      } else if (
+        status === 409 ||
+        /409\s*CONFLICT/i.test(msgText) ||
+        /중복\s*된?\s*이메일/.test(msgText)
+      ) {
+        alert("이미 등록된 이메일이 있습니다. 다른 이메일을 사용해주세요.");
+      } else if (status === 401 || status === 403) {
+        alert(msgText || "인증이 만료되었습니다. 다시 로그인해주세요.");
         logout();
-      } else if (error?.response?.status === 500) {
+      } else if (status === 500) {
         alert("필수 항목을 모두 입력 후 회원가입을 눌러주세요.");
+      } else {
+        // 예외 케이스: 상태코드가 없거나, 위 조건에 걸리지 않을 때
+        alert(
+          msgText ||
+            "요청 처리 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -508,6 +532,7 @@ export default function JoinForm({ dict }) {
     formData?.name?.length > 1 &&
     //  아이디: 소문자+숫자, 5~20자
     isValidUsername(formData?.username) &&
+    isUsernameChecked &&
     // 전화/이메일 기존 조건 유지
     formData?.tel?.length > 10 &&
     isValidPhoneNumber(formData?.tel) &&
@@ -637,7 +662,7 @@ export default function JoinForm({ dict }) {
                     // 조합 끝난 값도 정제
                     setFormData({
                       ...formData,
-                      name: e.target.value.replace(/[^가-힣a-zA-Z0-9\s]/g, ""),
+                      name: e.target.value.replace(/[^가-힣a-zA-Z\s]/g, ""),
                     });
                   }}
                   maxLength={20}

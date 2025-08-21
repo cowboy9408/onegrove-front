@@ -66,6 +66,8 @@ export default function JoinForm({ dict }) {
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [isComposing, setIsComposing] = useState(false);
   const [password, setPassword] = useState("");
+  const [usernameError, setUsernameError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
 
   const handleChange = (e) => {
     const value = e.target.value;
@@ -97,15 +99,28 @@ export default function JoinForm({ dict }) {
 
   const handleChangeUsername = (e) => {
     const value = e.target.value;
+
     if (isComposing) {
-      // 조합 중에는 그대로 입력
       setFormData({ ...formData, username: value });
+      return;
+    }
+
+    // 영문 소문자 + 숫자만 허용
+    const raw = value.replace(/[^a-z0-9]/g, "");
+    setFormData({ ...formData, username: raw });
+
+    // 아이디가 바뀌면 중복확인 상태 해제
+    setIsUsernameChecked(false);
+
+    // 안내 문구 세팅
+    if (!raw) {
+      setUsernameError("");
+    } else if (!/^[a-z0-9]+$/.test(raw)) {
+      setUsernameError("아이디는 영문 소문자와 숫자만 가능합니다.");
+    } else if (!/^[a-z0-9]{5,20}$/.test(raw)) {
+      setUsernameError("아이디는 5~20자여야 합니다.");
     } else {
-      // 영문 소문자 + 숫자만 허용 (띄어쓰기, 특수문자, 대문자 불가)
-      setFormData({
-        ...formData,
-        username: value.replace(/[^a-z0-9]/g, ""),
-      });
+      setUsernameError("");
     }
   };
 
@@ -391,6 +406,26 @@ export default function JoinForm({ dict }) {
     return emailRegex.test(email);
   };
 
+  // ID: 소문자+숫자, 5~20자
+  const isValidUsername = (v) => /^[a-z0-9]{5,20}$/.test(v || "");
+
+  // PW: 8~16자, 대/소/숫자/특수 각 1개 이상
+  // PW: 8~16자, 대문자/소문자/숫자/특수 중 최소 2종류 조합
+  const isStrongPassword = (v) => {
+    const s = v || "";
+    if (s.length < 8 || s.length > 16) return false;
+
+    const hasUpper = /[A-Z]/.test(s);
+    const hasLower = /[a-z]/.test(s);
+    const hasDigit = /[0-9]/.test(s);
+    const hasSpecial = /[^A-Za-z0-9]/.test(s);
+
+    const count = [hasUpper, hasLower, hasDigit, hasSpecial].filter(
+      Boolean,
+    ).length;
+    return count >= 2;
+  };
+
   const resetForm = () => {
     setFormData({
       companyId: null,
@@ -471,14 +506,20 @@ export default function JoinForm({ dict }) {
   // 이메일 형식 validation을 포함한 폼 유효성 검사
   const isFormValid =
     formData?.name?.length > 1 &&
-    formData?.username &&
+    //  아이디: 소문자+숫자, 5~20자
+    isValidUsername(formData?.username) &&
+    // 전화/이메일 기존 조건 유지
     formData?.tel?.length > 10 &&
     isValidPhoneNumber(formData?.tel) &&
     formData?.email &&
     isValidEmail(formData?.email) &&
     formData?.companyId &&
     agreement === "Y" &&
-    authCheckNumber === 2;
+    // 휴대폰 인증 성공(확인 버튼 성공)
+    authCheckNumber === 2 &&
+    // 비밀번호: 강도 + 일치
+    isStrongPassword(formData?.password) &&
+    formData?.password === formData?.passwordConfirm;
 
   return (
     <div className="relative guestmodal px-auto">
@@ -636,27 +677,44 @@ export default function JoinForm({ dict }) {
               {dict("join.userInfo.userid")}
             </dt>
             <dd>
-              <div className="w-full flex gap-[10px] items-center">
-                <Input
-                  placeholder={dict("join.userInfo.useridPlaceholder")}
-                  value={formData?.username || ""}
-                  onChange={handleChangeUsername}
-                  onCompositionStart={() => setIsComposing(true)}
-                  onCompositionEnd={(e) => {
-                    setIsComposing(false);
-                    // 영문 소문자 + 숫자만 허용 (띄어쓰기, 특수문자, 대문자 불가)
-                    setFormData({
-                      ...formData,
-                      username: e.target.value.replace(/[^a-z0-9]/g, ""),
-                    });
-                  }}
-                  maxLength={30}
-                  className="p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px]"
-                />
+              <div className="w-full flex gap-[10px] items-start">
+                {/* Input + 안내문구를 세로로 쌓기 */}
+                <div className="flex-1 flex flex-col">
+                  <Input
+                    placeholder={dict("join.userInfo.useridPlaceholder")}
+                    value={formData?.username || ""}
+                    onChange={handleChangeUsername}
+                    onCompositionStart={() => setIsComposing(true)}
+                    onCompositionEnd={(e) => {
+                      setIsComposing(false);
+                      const raw = e.target.value.replace(/[^a-z0-9]/g, "");
+                      setFormData({ ...formData, username: raw });
+
+                      // 조합 종료 시 에러 재평가
+                      if (!raw) setUsernameError("");
+                      else if (!/^[a-z0-9]+$/.test(raw))
+                        setUsernameError(
+                          "아이디는 영문 소문자와 숫자만 가능합니다.",
+                        );
+                      else if (!/^[a-z0-9]{5,20}$/.test(raw))
+                        setUsernameError("아이디는 5~20자여야 합니다.");
+                      else setUsernameError("");
+                    }}
+                    maxLength={30}
+                    className={`p-2.5 rounded border w-full text-f14 box-border lg:h-[41px] h-[34px] ${
+                      usernameError ? "border-red-500" : ""
+                    }`}
+                  />
+                  {usernameError && (
+                    <p className="mt-1 text-xs text-red-500">{usernameError}</p>
+                  )}
+                </div>
+
                 <button
                   className="workbutton px-3 py-2 lg:px-4 lg:py-2.5 rounded text-f12 lg:text-f14 font-semibold bg-themeWhite text-themeBlack whitespace-nowrap"
+                  // 형식 통과 + (아직 중복확인 안 함) 일 때만 활성
                   disabled={
-                    (formData?.username?.length ?? 0) < 4 || isUsernameChecked
+                    !isValidUsername(formData?.username) || isUsernameChecked
                   }
                   onClick={handleUsernameCheck}
                 >
@@ -671,11 +729,15 @@ export default function JoinForm({ dict }) {
               {dict("join.userInfo.password")}
             </dt>
             <dd className="font-0">
-              <div className="w-full flex gap-[10px] items-center">
+              <div className="w-full flex flex-col gap-1 items-start">
                 <Input.Password
-                  rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] "
+                  rootClassName="border-themeWhite max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px]"
                   placeholder={dict("join.userInfo.passwordPlaceholder")}
-                  className="flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite box-border text-themeBlack "
+                  className={`flex-1 p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border box-border text-themeBlack ${
+                    formData?.password && !isStrongPassword(formData?.password)
+                      ? "border-red-500"
+                      : "border-themeWhite"
+                  }`}
                   iconRender={(visible) => (
                     <Image src={visible ? eyeOff : eyeOn} alt="ico" />
                   )}
@@ -683,6 +745,13 @@ export default function JoinForm({ dict }) {
                   onChange={handleChangePassword}
                   maxLength={16}
                 />
+                {formData?.password &&
+                  !isStrongPassword(formData?.password) && (
+                    <p className="text-themeRed text-xs mt-1">
+                      비밀번호는 8~16자이며, 대/소문자/숫자/특수문자 중 최소
+                      2가지 이상을 포함해야 합니다.
+                    </p>
+                  )}
               </div>
             </dd>
           </dl>

@@ -413,9 +413,19 @@ export default function JoinForm({ dict }) {
     setIsSubmitting(true);
     try {
       // API 요청 시 대시가 포함된 형식으로 전송
+      const phoneDigits = String(formData?.tel || "").replace(/-/g, "");
+
       const submitData = {
-        ...formData,
-        tel: formatPhoneNumber(formData.tel),
+        companyId: Number(formData.companyId),
+        name: formData.name?.trim(),
+        gender: formData.gender || "M",
+        username: formData.username?.trim(),
+        password: formData.password,
+        passwordConfirm: formData.passwordConfirm,
+        phoneNumber: phoneDigits, //
+        email: formData.email?.trim(),
+        role: "MEMBER", //
+        checkPhoneYn: authCheckNumber === 2 ? "Y" : "N",
       };
 
       const res = await _axios.post("/api/v1/user/insert", submitData);
@@ -467,7 +477,8 @@ export default function JoinForm({ dict }) {
     formData?.email &&
     isValidEmail(formData?.email) &&
     formData?.companyId &&
-    agreement === "Y";
+    agreement === "Y" &&
+    authCheckNumber === 2;
 
   return (
     <div className="relative guestmodal px-auto">

@@ -7,14 +7,15 @@ import icoClose from "@images/icon/ic_close.svg";
 import eyeOff from "@images/icon/ico-visibility_off.svg";
 import eyeOn from "@images/icon/ico-visibility_on.svg";
 import logo from "@images/logo-login.svg";
-import { Input, Modal } from "antd";
+import { Checkbox, Input, Modal } from "antd";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { getCookie } from "cookies-next";
 import { invalidateOnAuthChange } from "@/app/lib/swrUtils";
+import Link from "next/link";
 
 export function LoginModal({ open, onClose, onSuccess }) {
   const dict = useTranslations();
@@ -154,8 +155,8 @@ export function LoginModal({ open, onClose, onSuccess }) {
           <Input
             placeholder={dict("common.login.idPlaceholder")}
             value={username}
-            onChange={(e) =>
-              setUsername(e.target.value.replace(/[^a-zA-Z0-9]/g, "")) // 영문+숫자만 허용, 공백 및 특수문자 제거
+            onChange={
+              (e) => setUsername(e.target.value.replace(/[^a-zA-Z0-9]/g, "")) // 영문+숫자만 허용, 공백 및 특수문자 제거
             }
             className="flex-1 max-h-[34px] h-full lg:h-[41px] lg:max-h-[41px] p-2 lg:p-2.5 text-f12 lg:text-f14 rounded border border-themeWhite text-themeBlack box-border"
           />
@@ -169,6 +170,24 @@ export function LoginModal({ open, onClose, onSuccess }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+          <div className="flex justify-between lg:pt-1 lg:pb-1 pt-2 pb-2">
+            {/*<Checkbox*/}
+            {/*  className="w-full custom-checkbox "*/}
+            {/*  checked={}*/}
+            {/*  onChange={}*/}
+            {/*>*/}
+            {/*  <span>{dict("common.login.idSave")}</span>*/}
+            {/*</Checkbox>*/}
+            <Link
+              href={"/join"}
+              className={
+                "underline ml-auto hover:text-themeBlack hover:underline p-1 -mr-1 lg:text-f14 text-f12"
+              }
+            >
+              {dict("join.userInfo.joinButton")}
+            </Link>
+            {/*<Link href={"/"}>{dict("join.userInfo.findPassword")}</Link>*/}
+          </div>
           <button
             disabled={disabled}
             // onClick={handleLogin}

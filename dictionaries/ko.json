@@ -879,7 +879,9 @@
       "passwordDiff": "현재 비밀번호와 다른 비밀번호를 입력하세요.",
       "currentPasswordCheck": "현재 비밀번호를 다시 확인해 주세요.",
       "confirmPasswordCheck": "입력한 비밀번호를 확인해 주세요.",
-      "changePasswordMessage": "비밀번호 변경이 완료되었습니다."
+      "changePasswordMessage": "비밀번호 변경이 완료되었습니다.",
+
+      "findPassword" : "비밀번호 찾기"
     }
   },
   "header": {
@@ -1011,7 +1013,8 @@
       "list": {
         "desc1" :"입주사 회원가입 / 매니저 승인 문의 : EAST 02-6444-7510 / WEST 02-6444-7512",
         "desc2" :"ID / PW를 잊어버리신 경우 각 입주사별 관리자에게 문의 바랍니다."
-      }
+      },
+      "idSave" : "아이디저장"
     }
   },
   "util": {

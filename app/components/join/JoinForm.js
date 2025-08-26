@@ -23,6 +23,7 @@ import eyeOff from "@images/icon/ico-visibility_off.svg";
 import eyeOn from "@images/icon/ico-visibility_on.svg";
 import "./style.scss";
 import Image from "next/image";
+
 dayjs.extend(isSameOrBefore);
 const { Option } = Select;
 const { TextArea } = Input;
@@ -32,7 +33,7 @@ export default function JoinForm({ dict }) {
   const accessToken = useAuthStore((state) => state.accessToken);
   const removeAccessToken = useAuthStore((state) => state.removeAccessToken);
   const today = dayjs();
-  const router = useRouter();
+  const router = useRouter(); 
   const currentLocale = useLocale();
   const [user, setUser] = useState(null);
   const [buildingList, setBuildingList] = useState(null);
@@ -466,6 +467,7 @@ export default function JoinForm({ dict }) {
       const res = await _axios.post("/api/v1/user/insert", submitData);
       if (res.status === 200) {
         alert(res.data.message);
+                router.push("/");   // 확인 누르면 메인화면으로 이동
 
         // 모든 입력값 초기화
         setFormData({

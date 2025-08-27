@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { getCookie } from "cookies-next";
 import { invalidateOnAuthChange } from "@/app/lib/swrUtils";
 import Link from "next/link";
+import FindPwModal from "@/app/components/auth/FindPwModal";
 
 export function LoginModal({ open, onClose, onSuccess }) {
   const dict = useTranslations();
@@ -27,6 +28,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
   const [disabled, setDisabled] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
+  const [isFindPwOpen, setFindPwOpen] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -178,15 +180,25 @@ export function LoginModal({ open, onClose, onSuccess }) {
             {/*>*/}
             {/*  <span>{dict("common.login.idSave")}</span>*/}
             {/*</Checkbox>*/}
-            <Link
-              href={"/join"}
-              className={
-                "underline ml-auto hover:text-themeBlack hover:underline p-1 -mr-1 lg:text-f14 text-f12"
-              }
-            >
-              {dict("join.userInfo.joinButton")}
-            </Link>
-            {/*<Link href={"/"}>{dict("join.userInfo.findPassword")}</Link>*/}
+            <div className="w-full mt-2 flex justify-end items-center gap-3">
+              <Link
+                href="/join"
+                className="underline hover:text-themeBlack hover:underline p-1 lg:text-f14 text-f12"
+              >
+                {dict("join.userInfo.joinButton")}
+              </Link>
+
+              <Link
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setFindPwOpen(true); // 모달 열기
+                }}
+                className="underline hover:text-themeBlack hover:underline p-1 lg:text-f14 text-f12"
+              >
+                {dict("join.userInfo.findPassword")}
+              </Link>
+            </div>
           </div>
           <button
             disabled={disabled}
@@ -216,6 +228,13 @@ export function LoginModal({ open, onClose, onSuccess }) {
           </ul>
         </div>
       </Modal>
+      {/* 로그인 모달 JSX 어딘가 아래쪽에 추가 */}
+      {isFindPwOpen && (
+        <FindPwModal
+          open={isFindPwOpen}
+          onClose={() => setFindPwOpen(false)} // ← **여기서만 닫게 함**
+        />
+      )}
     </div>,
     document.body,
   );

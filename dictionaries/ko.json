@@ -860,6 +860,7 @@
 
       
       "joinButton": "회원가입",
+      "findPassword": "비밀번호 찾기",
       "cancelButton": "취소",
       "editButton": "변경",
       "applyButton": "확인",
@@ -998,9 +999,12 @@
     "placeholder" : "",
     "login" : {
       "title" : "입주사 로그인",
+      "findPwTitle" : "비밀번호 찾기",
       "idPlaceholder" : "아이디를 입력해주세요.",
       "pwPlaceholder" : "비밀번호를 입력해주세요",
+      "emailPlaceholder" : "이메일을 입력해주세요.",
       "button" : "로그인",
+      "confirmButton": "확인",
       "notice" : "본 서비스는 원그로브 입주사 회원과 관리자 전용 서비스로\n입주사 매니저의 승인을 받은 회원에 한하여 로그인이 가능합니다.",
       "listTitle" : "로그인에 어려움이 있으신가요?",
       "pwChangeBtn": "비밀번호 변경",

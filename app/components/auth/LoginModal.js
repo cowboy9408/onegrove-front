@@ -29,6 +29,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
   const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
   const [isFindPwOpen, setFindPwOpen] = useState(false);
+  const [saveId, setSaveId] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -38,10 +39,20 @@ export function LoginModal({ open, onClose, onSuccess }) {
     setDisabled(!(username && password));
   }, [username, password]);
 
+  useEffect(() => {
+    const saved = localStorage.getItem("savedUsername");
+    if (saved) {
+      setUsername(saved);
+      setSaveId(true);
+    }
+  }, []);
+
   const handleLogin = async () => {
     const data = new URLSearchParams();
     data.append("username", username);
     data.append("password", password);
+
+    const usernameSnapshot = username;
 
     const locale = getCookie("NEXT_LOCALE");
     try {
@@ -73,10 +84,17 @@ export function LoginModal({ open, onClose, onSuccess }) {
 
         setUserInfo(restUserInfo);
 
+        if (saveId && usernameSnapshot) {
+          localStorage.setItem("savedUsername", usernameSnapshot);
+        } else {
+          localStorage.removeItem("savedUsername");
+        }
+
         setUsername("");
         setPassword("");
         setErrorMessage("");
         onClose();
+        onSuccess?.({ warningLogin, isInit });
         onSuccess?.({
           warningLogin: res.data.warningLogin,
           isInit: res.data.isInit,
@@ -173,13 +191,20 @@ export function LoginModal({ open, onClose, onSuccess }) {
             onChange={(e) => setPassword(e.target.value)}
           />
           <div className="flex justify-between lg:pt-1 lg:pb-1 pt-2 pb-2">
-            {/*<Checkbox*/}
-            {/*  className="w-full custom-checkbox "*/}
-            {/*  checked={}*/}
-            {/*  onChange={}*/}
-            {/*>*/}
-            {/*  <span>{dict("common.login.idSave")}</span>*/}
-            {/*</Checkbox>*/}
+            <div className="flex items-center gap-2 pt-2 pb-2 lg:pt-1 lg:pb-1">
+              <Checkbox
+                className="shrink-0" // 체크박스는 고정폭으로
+                checked={saveId}
+                onChange={(e) => {
+                  const next = typeof e === "boolean" ? e : e?.target?.checked;
+                  setSaveId(!!next);
+                }}
+              >
+                <span className="text-f12 lg:text-f14 leading-none">
+                  {dict("common.login.idSave")}
+                </span>
+              </Checkbox>
+            </div>
             <div className="w-full mt-2 flex justify-end items-center gap-3">
               <Link
                 href="/join"

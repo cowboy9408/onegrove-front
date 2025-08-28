@@ -205,7 +205,7 @@ export function LoginModal({ open, onClose, onSuccess }) {
                 </span>
               </Checkbox>
             </div>
-            <div className="w-full mt-2 flex justify-end items-center gap-3">
+            <div className="w-full mt-1 flex justify-end items-center gap-3">
               <Link
                 href="/join"
                 className="underline hover:text-themeBlack hover:underline p-1 lg:text-f14 text-f12"
